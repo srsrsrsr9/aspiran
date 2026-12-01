@@ -520,7 +520,7 @@ private fun SelfCheck(outline: Boolean) {
     Text(Brand.MASCOT, style = MaterialTheme.typography.labelSmall)
     Text(
         if (outline) "“An outline a day beats a perfect answer once a month.”"
-        else "“Written is better than perfect. Your pod can see it once the pod server is on.”",
+        else "“Written is better than perfect. Your pod can see it once it's connected.”",
         fontStyle = FontStyle.Italic,
         style = MaterialTheme.typography.bodyLarge,
     )
@@ -532,7 +532,7 @@ private fun LearnAndPlay(library: ContentLibrary, hindi: Boolean, onOpen: (Strin
     // Mock papers have their own place in Prep → Mocks.
     val items = library.items.filter { it.kind !in setOf("sound", "winddown", "mock", "read", "quote", "pyq") && it.data["play"] == null }
     if (items.isEmpty()) return
-    Text(if (hindi) "संपादकों की ओर से और" else "More from the editors", style = MaterialTheme.typography.titleLarge)
+    Text(if (hindi) "और अभ्यास" else "More to practise", style = MaterialTheme.typography.titleLarge)
     items.forEach { item ->
         val h = hindi && item.hindi
         FlatCard(Modifier.clickable { onOpen(item.id) }) {

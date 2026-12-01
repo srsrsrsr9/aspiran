@@ -84,6 +84,8 @@ import com.upscpods.app.data.InstPost
 import com.upscpods.app.data.InstProgress
 import com.upscpods.app.data.InstReviewItem
 import com.upscpods.app.data.Institute
+import com.upscpods.app.data.BlockList
+import com.upscpods.app.data.Safety
 import com.upscpods.app.data.InvitePreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -421,7 +423,7 @@ private fun ChatView(inst: Institute, m: InstMe, onNeedToTalk: () -> Unit) {
     FlatCard {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (messages.isEmpty()) Small("No messages yet. Say hello.")
-            messages.forEach { x ->
+            messages.filterNot { !it.mine && BlockList.centreKey(it.name) in Safety.blocked }.forEach { x ->
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(if (x.mine) "You" else x.name, fontWeight = FontWeight.Bold)
@@ -430,7 +432,7 @@ private fun ChatView(inst: Institute, m: InstMe, onNeedToTalk: () -> Unit) {
                         Small(whenText(x.at))
                     }
                     Text(x.text)
-                    if (!x.mine) TextButton(onClick = { reporting = x }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Report", fontSize = 12.sp) }
+                    if (!x.mine) TextButton(onClick = { reporting = x }, modifier = Modifier.heightIn(min = 48.dp)) { Text("Report or block", fontSize = 12.sp) }
                 }
             }
         }
@@ -447,10 +449,13 @@ private fun ChatView(inst: Institute, m: InstMe, onNeedToTalk: () -> Unit) {
     Small("Your batch and your teachers see this chat. Be kind; teachers can hide messages.")
     reporting?.let { x ->
         var why by remember { mutableStateOf("") }
-        AlertDialog(onDismissRequest = { reporting = null }, title = { Text("Report this message") },
-            text = { Column { Text("What's wrong with it? Your teachers will see this."); OutlinedTextField(why, { why = it.take(300) }, modifier = Modifier.fillMaxWidth()) } },
-            confirmButton = { Button(onClick = { reporting = null; scope.launch { runCatching { inst.report(x.id, why.ifBlank { "Reported" }) } } }) { Text("Report") } },
-            dismissButton = { TextButton(onClick = { reporting = null }) { Text("Cancel") } })
+        ReportOrBlock(x.name, true, "What's wrong with it? Your teachers will see this.",
+            onReport = {
+                reporting = null
+                scope.launch { error = runCatching { inst.report(x.id, why.ifBlank { "Reported" }) }.fold({ "Reported. Your teachers will see it." }, { "The report didn't go. Try again when you're connected." }) }
+            },
+            onBlock = { Safety.block(BlockList.centreKey(x.name), x.name); reporting = null },
+            onDismiss = { reporting = null }) { OutlinedTextField(why, { why = it.take(300) }, modifier = Modifier.fillMaxWidth()) }
     }
 }
 
@@ -574,6 +579,7 @@ private fun DoubtCard(inst: Institute, d: InstDoubt, onHeld: (String) -> Unit) {
                         }
                         Text(r.text)
                         if (r.role == "ai") Small("A quick first answer from Aspiran. Your teacher checks doubts too.")
+                        if (r.role == "ai") ReportReply(r.text, where = "centre first answer")
                     }
                 } ?: Small("Loading…")
                 OutlinedTextField(reply, { reply = it.take(3000) }, placeholder = { Text("Still unclear? Ask again here.") }, minLines = 2, modifier = Modifier.fillMaxWidth())

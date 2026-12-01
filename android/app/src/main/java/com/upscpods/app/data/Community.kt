@@ -166,11 +166,18 @@ class Community(private val server: () -> String, private val memberId: () -> St
         }) != null
 
     suspend fun plusStatus(): PlusStatus? = get("/plus/status?member=${memberId()}")?.let { json.decodeFromJsonElement(PlusStatus.serializer(), it) }
+        ?.also { PlayBilling.serverReady = it.playReady }
 
-    /** A Google Play purchase (data/PlayBilling.kt): the server checks it with Google and grants the year. "granted", "pending", or null. */
-    suspend fun playVerify(purchaseToken: String, productId: String): String? =
-        post("/plus/play/verify", buildJsonObject { put("memberId", memberId()); put("purchaseToken", purchaseToken); put("productId", productId) })
-            ?.get("status")?.jsonPrimitive?.contentOrNull
+    /** A Google Play purchase (data/PlayBilling.kt): the server checks it with Google and grants the year. Code 0 when unreachable. */
+    suspend fun playVerify(member: String, purchaseToken: String, productId: String): PlayAnswer = withContext(Dispatchers.IO) {
+        val body = buildJsonObject { put("memberId", member); put("purchaseToken", purchaseToken); put("productId", productId) }
+        runCatching {
+            val req = Request.Builder().url(server() + "/plus/play/verify").post(body.toString().toRequestBody("application/json".toMediaType())).build()
+            http.newCall(req).execute().use { r ->
+                PlayAnswer(r.code, runCatching { json.parseToJsonElement(r.body.string()).jsonObject["status"]?.jsonPrimitive?.contentOrNull }.getOrNull())
+            }
+        }.getOrDefault(PlayAnswer(0, null))
+    }
 
     /** Report one Chotu reply: its id, a reason and that reply's text. Never the chat. */
     suspend fun reportChotu(messageId: String, reason: String, text: String): Boolean =
@@ -235,7 +242,7 @@ class Community(private val server: () -> String, private val memberId: () -> St
      */
     suspend fun evaluate(question: String, words: Int, text: String?, jpeg: ByteArray?, hindi: Boolean = false): AnswerFeedback = withContext(Dispatchers.IO) {
         val base = server()
-        if (base.isBlank()) return@withContext AnswerFeedback(error = "Answer review needs the pod server. Set it in Me → My Path.")
+        if (base.isBlank()) return@withContext AnswerFeedback(error = "Answer review needs a connection. Try again when you're online.")
         val body = buildJsonObject {
             put("memberId", memberId()); put("question", question); put("words", words)
             if (hindi) put("lang", "hi")
@@ -261,7 +268,7 @@ class Community(private val server: () -> String, private val memberId: () -> St
      */
     suspend fun interviewFollow(name: String, style: String, question: String, answer: String, hindi: Boolean): BoardReply = withContext(Dispatchers.IO) {
         val base = server()
-        if (base.isBlank()) return@withContext BoardReply(note = "Follow-ups need the pod server. Carry on with the next question.")
+        if (base.isBlank()) return@withContext BoardReply(note = "Follow-ups need a connection. Carry on with the next question.")
         val body = buildJsonObject {
             put("memberId", memberId()); put("question", question); put("answer", answer); put("hindi", hindi)
             put("persona", buildJsonObject { put("name", name); put("style", style) })
@@ -284,7 +291,7 @@ class Community(private val server: () -> String, private val memberId: () -> St
     }
 
     /** "Delete my data": erases the pod membership, messages, consent record and sign-in account on the server. */
-    suspend fun privacyDelete(): Boolean { Metrics.forgetAnalytics(); return post("/privacy/delete", buildJsonObject { put("memberId", memberId()) }) != null }
+    suspend fun privacyDelete(): Boolean = (post("/privacy/delete", buildJsonObject { put("memberId", memberId()) }) != null).also { if (it) Metrics.forgetAnalytics() }
 
     private suspend fun get(path: String): JsonObject? = call(path) { url(it) }
     private suspend fun post(path: String, body: JsonObject): JsonObject? =

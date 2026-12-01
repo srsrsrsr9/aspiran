@@ -157,7 +157,7 @@ class Journey(context: Context) {
             if (firstWeek && open.isNotEmpty() && (doneToday < PER_DAY || back)) {
                 val s = open.first()
                 val (line, cta) = when (s) {
-                    Starter.CHAI -> t("Three short cards on today's news, about three minutes. Each ends with one question.", "आज की खबरों पर तीन छोटे कार्ड, करीब तीन मिनट। हर कार्ड के आख़िर में एक सवाल।") to
+                    Starter.CHAI -> t("Short cards on today's news, about three minutes. Each ends with one question.", "आज की खबरों पर छोटे कार्ड, करीब तीन मिनट। हर कार्ड के आख़िर में एक सवाल।") to
                         t("Read today's Chai", "आज की चाय पढ़ें")
                     Starter.NUDGE -> (if (mem.inReview > 0) t("${cards(mem.inReview)} you answered are set to come back, just before you'd forget them. Want a nudge when they do?",
                         "आपके ${cards(mem.inReview)} लौटने के लिए तय हैं, ठीक भूलने से पहले। तब एक याद दिलाना चाहेंगे?")

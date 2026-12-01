@@ -417,7 +417,7 @@ class PodClient(context: Context, val roomId: String? = null) {
                 outbox = outbox.filterNot { it.clientId != null && it.clientId == m.clientId }
                 messages = (messages + m).takeLast(200)
                 // New since the member last looked: the Pod tab and the room list show it as a badge.
-                if (m.memberId != memberId) unread++
+                if (m.memberId != memberId && m.memberId !in Safety.blocked) unread++
                 saveCache()
             }
             "presence" -> online = ev["online"]?.jsonArray?.map { it.jsonPrimitive.content } ?: emptyList()

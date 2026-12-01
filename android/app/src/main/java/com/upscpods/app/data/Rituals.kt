@@ -323,6 +323,8 @@ object Rituals {
                 )
             }
             .build()
+        // No permission on Android 13+ throws or shows nothing; either way the app carries on.
+        @Suppress("MissingPermission")
         runCatching { nm.notify(noteId(r), n) }.onSuccess {
             if (preview) return@onSuccess
             val p = prefs(context)

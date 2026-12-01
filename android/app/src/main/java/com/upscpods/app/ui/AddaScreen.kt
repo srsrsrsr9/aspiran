@@ -220,7 +220,7 @@ private fun DayTwoPersona(staged: StagedProfile, hindi: Boolean, onSynced: () ->
                 q.opts.forEach { (v, label) -> FilterChip(selected = answers[q.key] == v, onClick = { answers = answers + (q.key to v) }, label = { Text(label) }) }
             } else OutlinedTextField(value = answers[q.key] ?: "", onValueChange = { answers = answers + (q.key to it.take(80)) }, placeholder = { Text(q.text ?: "") }, singleLine = true)
         }
-        Text(if (hindi) "मैचिंग के लिए सिर्फ़ प्रयासों की संख्या पॉड सर्वर पर जाती है; बाक़ी इसी फ़ोन पर रहता है।" else "Only your attempts go to the pod server, for matching. The rest stays on this phone.",
+        Text(if (hindi) "मैचिंग के लिए सिर्फ़ प्रयासों की संख्या हमारे सर्वर पर जाती है; बाक़ी इसी फ़ोन पर रहता है।" else "Only your attempts go to the pod server, for matching. The rest stays on this phone.",
             style = MaterialTheme.typography.labelSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
             Button(onClick = {
@@ -464,7 +464,7 @@ fun ProfileAskCard(staged: StagedProfile, context: String, quiet: Boolean = fals
     FlatCard(Modifier.padding(horizontal = if (context == "pod") 16.dp else 0.dp, vertical = 4.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             done?.let { Text(it, style = MaterialTheme.typography.bodySmall); return@Column }
-            if (context == "pod") Text("To match you with people at your stage. These three go to the pod server; nothing else does.", style = MaterialTheme.typography.bodySmall)
+            if (context == "pod") Text("To match you with people at your stage. Only these three are sent for the match.", style = MaterialTheme.typography.bodySmall)
             questions.forEach { q ->
                 Text(q.q, style = MaterialTheme.typography.titleSmall)
                 q.note?.let { Text(it, style = MaterialTheme.typography.labelSmall) }

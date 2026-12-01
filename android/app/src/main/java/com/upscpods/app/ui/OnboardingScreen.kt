@@ -171,7 +171,7 @@ fun OnboardingScreen(
                             RequestLanguageCard(requests, community)
                         }
                         Step.SIGN_IN -> {
-                            ChotuSays("Now sign in, so your pod, stamps and settings stay yours, and the Adda stays safe. Your number or email is only for signing in: your pod never sees it, and it never goes to me.")
+                            ChotuSays("Now sign in, so your pod, stamps and settings stay yours, and the Adda stays safe. Your sign-in is only for signing in: your pod never sees it, and it never goes to me.")
                             if (com.upscpods.app.data.Auth.signedIn) Text("You're signed in.", style = MaterialTheme.typography.bodyLarge)
                             else signIn?.invoke { next() }
                         }
@@ -245,20 +245,35 @@ private fun Consent(adult: Boolean, onAdult: (Boolean) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { onAdult(!adult) }) {
         Checkbox(checked = adult, onCheckedChange = onAdult)
-        Text("I'm 18 or older, and I've read what we keep", style = MaterialTheme.typography.bodyLarge)
+        Text("I'm 18 or older, and I agree to the terms and privacy policy", style = MaterialTheme.typography.bodyLarge)
     }
+    LegalLinks()
+    Text("Be kind in pods and rooms. Abuse, harassment and spam are removed, and you can report a message or block its writer from its ⋮ button.", style = MaterialTheme.typography.bodySmall)
     TextButton(onClick = { open = !open }) { Text(if (open) "Hide what we keep" else "What we keep, in plain words") }
     if (open) FlatCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Bullet("What you tell the app stays on this phone. It asks one small question at a time, only when it helps.")
-            Bullet("Your sign-in (phone number or Google email) is kept only to sign you in. Your pod never sees it.")
+            Bullet("Your journal, mood and Close the Day notes stay on this phone. It asks one small question at a time, only when it helps.")
+            Bullet("Your sign-in (your Google account, or your username) is kept only to sign you in. Your pod never sees it.")
             Bullet("To match your pod, only four answers go to our server: stage, attempts, language and study time. You'll see each one in Me → Profile, and can delete it.")
-            Bullet("Your mood and Close the Day entries never leave this phone.")
-            Bullet("We never sell or share your data, and there are no ads.")
+            Bullet("What you post in pods and rooms, and your chats with Chotu, are kept on our server. Chats with Chotu are kept 180 days to improve the app.")
+            Bullet("We count what you use (screens, questions answered, crashes) under a random id, never your name. Switch usage analytics off in Me → Privacy.")
+            Bullet("Questions to Chotu and answers you send for review go to an outside text service that writes the reply.")
+            Bullet("We never sell your data, and there are no ads. The privacy policy lists the services that run the app.")
             Bullet("Delete everything any time from Me, in two taps.")
         }
     }
 
+}
+
+/** The terms and the privacy policy, in the browser. */
+@Composable
+fun LegalLinks() {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val base = "https://app.aspiran.in/legal"
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        TextButton(onClick = { runCatching { uri.openUri("$base/privacy.html") } }) { Text("Privacy policy") }
+        TextButton(onClick = { runCatching { uri.openUri("$base/terms.html") } }) { Text("Terms") }
+    }
 }
 
 @Composable

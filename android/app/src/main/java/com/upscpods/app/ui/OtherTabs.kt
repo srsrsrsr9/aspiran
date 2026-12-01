@@ -105,7 +105,7 @@ fun MyPathTab(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Focus", style = MaterialTheme.typography.titleMedium)
-                Text("Close distracting apps while you study, and set daily limits.", style = MaterialTheme.typography.bodySmall)
+                Text(if (com.upscpods.app.BuildConfig.FOCUS_GUARD) "Close distracting apps while you study, and set daily limits." else "Focus blocks of 25, 50 or 90 minutes, then a real break.", style = MaterialTheme.typography.bodySmall)
             }
             OutlinedButton(onClick = onOpenFocus) { Text("Open") }
         }

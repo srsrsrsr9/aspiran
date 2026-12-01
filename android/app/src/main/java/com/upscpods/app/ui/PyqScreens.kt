@@ -5,12 +5,15 @@ import android.net.Uri
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +24,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,19 +63,26 @@ fun PyqScreen(papers: List<PyqPaper>, focus: PyqFocus?, onWrite: (MainsTask) -> 
     }
     PrepSpace {
         Scaffold(topBar = { TopAppBar(title = { Text("Past UPSC questions") }, navigationIcon = { TextButton(onClick = onClose) { Text("← Back") } }) }) { padding ->
-            Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("The questions UPSC actually set, from the papers on upsc.gov.in. Mains: write one in Answer Studio. Prelims: answers only from UPSC's official key.",
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Lazy: a paper can hold about 1,000 questions, and drawing them all at once froze the page.
+            LazyColumn(Modifier.fillMaxSize().padding(padding), state = key(paper, topic) { rememberLazyListState() },
+                contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                item(key = "intro") {
+                    Text("The questions UPSC actually set, from the papers on upsc.gov.in. Mains: write one in Answer Studio. Prelims: answers only from UPSC's official key.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 if (shelves.isEmpty()) {
-                    Text("Past papers land here once our editors have checked them against UPSC's PDFs.", style = MaterialTheme.typography.titleSmall)
-                    return@Column
+                    item(key = "empty") { Text("Past papers land here soon.", style = MaterialTheme.typography.titleSmall) }
+                    return@LazyColumn
                 }
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    shelves.forEach { s -> FilterChip(selected = s.id == paper, onClick = { paper = s.id }, label = { Text(s.short) }) }
+                item(key = "shelves") {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        shelves.forEach { s -> FilterChip(selected = s.id == paper, onClick = { paper = s.id }, label = { Text(s.short) }) }
+                    }
                 }
-                if (topic != null) Text("Under “$topic” · ${shown.size}", style = MaterialTheme.typography.titleMedium)
-                if (shown.isEmpty()) Text("No past question sits under this topic yet.", style = MaterialTheme.typography.bodyMedium)
-                shown.forEach { pq -> if (pq.paper.mains) MainsPyq(pq, onWrite) else PrelimsPyq(pq) }
+                if (topic != null) item(key = "topic") { Text("Under “$topic” · ${shown.size}", style = MaterialTheme.typography.titleMedium) }
+                if (shown.isEmpty()) item(key = "none") { Text("No past question sits under this topic yet.", style = MaterialTheme.typography.bodyMedium) }
+                // Keyed by the question, so an answer someone picked is still there when they scroll back.
+                items(shown, key = { "q:" + it.id }) { pq -> if (pq.paper.mains) MainsPyq(pq, onWrite) else PrelimsPyq(pq) }
             }
         }
     }

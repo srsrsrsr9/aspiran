@@ -91,7 +91,7 @@ fun MockListTab(
     var confirm by remember { mutableStateOf<MockPaper?>(null) }
     Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Mock papers", style = MaterialTheme.typography.titleLarge)
-        Text("Timed, with negative marking. Full screen, and your blocked apps stay closed until you submit.", style = MaterialTheme.typography.bodyMedium)
+        Text("Full screen, with negative marking." + (if (com.upscpods.app.BuildConfig.FOCUS_GUARD) " Your blocked apps stay closed until you submit." else ""), style = MaterialTheme.typography.bodyMedium)
         if (active != null) {
             FlatCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -109,7 +109,7 @@ fun MockListTab(
         if (quick != null) PaperCard(quick, enabled = active == null) { confirm = quick }
         else Text("A quick mock appears once there are 10 or more checked questions.", style = MaterialTheme.typography.bodySmall)
         if (papers.isEmpty()) {
-            Text("Full-length papers appear here after an editor writes and approves them on the desk. Connect to the pod server once to get them; after that they open offline.",
+            Text("Full-length papers appear here once you've connected to the internet. After that they open offline.",
                 style = MaterialTheme.typography.bodySmall)
         }
         if (history.isNotEmpty()) {
@@ -162,7 +162,6 @@ private fun PaperCard(p: MockPaper, enabled: Boolean, onStart: () -> Unit) {
             Text(p.title, style = MaterialTheme.typography.titleMedium)
             Text("${p.questions.size} questions · ${if (p.countUp) "about ${p.minutes} min suggested, no countdown" else "${p.minutes} min"} · ${p.marking.label()} per question",
                 style = MaterialTheme.typography.bodySmall)
-            if (p.checkedBy != null) Text("Checked by ${p.checkedBy}${p.checkedOn?.let { ", $it" } ?: ""} ✓", style = MaterialTheme.typography.bodySmall)
             if (p.note.isNotBlank()) Text(p.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedButton(onClick = onStart, enabled = enabled) { Text("Start") }
         }
@@ -335,7 +334,7 @@ private fun PaletteCell(i: Int, answered: Boolean, review: Boolean, current: Boo
 @Composable
 private fun FullScreen() {
     val view = LocalView.current
-    val window = (LocalContext.current as? Activity)?.window
+    val window = androidx.activity.compose.LocalActivity.current?.window
     DisposableEffect(window) {
         val ctl = window?.let { WindowCompat.getInsetsController(it, view) }
         ctl?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

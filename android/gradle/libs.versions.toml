@@ -55,7 +55,7 @@ androidx-media3-ui = { group = "androidx.media3", name = "media3-ui", version.re
 androidx-media3-datasource = { group = "androidx.media3", name = "media3-datasource", version.ref = "media3" }
 androidx-media3-database = { group = "androidx.media3", name = "media3-database", version.ref = "media3" }
 
-# Google Play Billing for Plus (data/PlayBilling.kt): built but off, behind BuildConfig.PLAY_BILLING and the server's play_billing flag.
+# Google Play Billing for Plus (data/PlayBilling.kt): in the build, asleep until the server's plus and play_billing flags are on.
 play-billing = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "playBilling" }
 # Play in-app updates (data/Updates.kt): the "A new version is ready" pop-over.
 play-app-update = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }

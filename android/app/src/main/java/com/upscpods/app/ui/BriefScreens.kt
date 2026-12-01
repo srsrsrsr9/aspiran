@@ -87,7 +87,7 @@ fun SkeletonsScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit
     val k = all.indexOfFirst { it.d.str("id") == open }
     val s = all.getOrNull(k)
     Page(if (s != null) "${s.code} · Q${s.n}" else "Answer skeletons", { if (open != null) open = null else onClose() }) {
-        if (all.isEmpty()) { Text("Answer skeletons appear here once an English and a Hindi editor approve them."); return@Page }
+        if (all.isEmpty()) { Text("Answer skeletons appear here soon."); return@Page }
         if (s == null) {
             Text("${all.size} real Mains questions, each with a way in: what the question word asks, an opening, headings, a close and the slip most people make. Try your own outline first.")
             all.groupBy { it.code }.forEach { (code, list) ->
@@ -134,7 +134,7 @@ fun EthicsScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     val c = cases.firstOrNull { it.str("id") == open }
     Page("Ethics (GS4)", { if (open != null) open = null else onClose() }) {
-        if (cases.isEmpty() && gl.isEmpty()) { Text("GS4 cases, thinkers and terms appear here once an English and a Hindi editor approve them."); return@Page }
+        if (cases.isEmpty() && gl.isEmpty()) { Text("GS4 cases, thinkers and terms appear here soon."); return@Page }
         if (c == null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = tab == "cases", onClick = { tab = "cases" }, label = { Text("Cases (${cases.size})") })
             FilterChip(selected = tab == "thinkers", onClick = { tab = "thinkers" }, label = { Text("Thinkers (${thinkers.size})") })
@@ -223,7 +223,7 @@ fun CsatScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     val w = weeks.firstOrNull { it.str("id") == open }
     Page(if (w != null) "CSAT · week ${weeks.indexOf(w) + 1}" else "CSAT, one set a week", { if (open != null) open = null else onClose() }) {
-        if (weeks.isEmpty()) { Text("CSAT sets appear here once an English and a Hindi editor approve them."); return@Page }
+        if (weeks.isEmpty()) { Text("CSAT sets appear here soon."); return@Page }
         if (w == null) {
             Text("Ten mixed questions (numbers, reasoning, a table) and one passage with three questions. About 30 minutes. Every answer has a worked why.")
             weeks.forEachIndexed { i, x ->

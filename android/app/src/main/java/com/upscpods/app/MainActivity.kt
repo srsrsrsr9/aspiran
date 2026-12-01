@@ -21,6 +21,7 @@ import com.upscpods.app.ui.LongReadsScreen
 import com.upscpods.app.ui.PlusInfoScreen
 import com.upscpods.app.ui.PlayBuy
 import com.upscpods.app.data.PlayBilling
+import com.upscpods.app.data.PlayRules
 import com.upscpods.app.ui.PlusBanner
 import com.upscpods.app.ui.SevenWays
 import com.upscpods.app.ui.CaPlayerScreen
@@ -298,12 +299,16 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The first week, step by step, and what the person has done (data/Journey.kt).
     val journey = remember { Journey(context) }
     // Growth counts (data/Metrics.kt): first open with the Play referrer, then one app_open a day. Never any text.
+    remember { com.upscpods.app.data.Safety.init(context) { id, reason, text -> community.reportChotu(id, reason, text) }; true }
     LaunchedEffect(Unit) { Metrics.init(context, { pod.serverUrl }, { Auth.session?.memberId ?: pod.memberId }); Metrics.boot() }
     // Language requests made offline (or before a server was set) go up when the server can be reached.
     LaunchedEffect(Unit) { langRequests.sync(community) }
     // The admin console's switches, banners and sign-in settings; the last answer holds offline.
     val config = remember { AppConfig(context) { pod.serverUrl } }
     LaunchedEffect(Unit) { config.refresh() }
+    // Ahead of every screen that could show the WhatsApp contact (PlayBilling.contactShows).
+    PlayBilling.plusFlag = config.plus
+    PlayBilling.playFlag = config.playBilling
     val scope = rememberCoroutineScope()
 
     // Sign-in (data/Auth.kt, auth-build.md). Not needed with no server set (debug), or while the server doesn't require
@@ -601,7 +606,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     var syllabusFocus by rememberSaveable { mutableStateOf<String?>(null) }
     // Practice → PYQ: past UPSC papers from the library, opened on a paper or one syllabus topic. A Mains one goes to
     // Answer Studio as the picked question, and Studio's back returns to the list.
-    val pyqPapers = remember(library.items) { Pyqs.papers(library) }
+    // Read off the main thread: 85 papers are about 2,750 questions, too many to decode while a screen is being drawn.
+    val pyqPapers by androidx.compose.runtime.produceState(emptyList<com.upscpods.app.data.PyqPaper>(), library.items) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Pyqs.papers(library) }
+    }
     val pyqCounts = remember(pyqPapers) { Pyqs.counts(Pyqs.all(pyqPapers)) }
     var pyqPaper by rememberSaveable { mutableStateOf<String?>(null) }
     var pyqTopic by rememberSaveable { mutableStateOf<String?>(null) }
@@ -610,11 +618,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The tour ends on the Plus pitch, with the server's prices.
     var plusPrice by remember { mutableStateOf<Int?>(null) }
     var jeetuTaste by remember { mutableStateOf(false) }
-    var playReady by remember { mutableStateOf(false) }
     LaunchedEffect(overlay, tab, touring) {
         if (plusMember == null || tab == Tab.PREP || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
             community.plusStatus()?.let {
-                plusMember = it.plan != null; plusPrice = it.yearlyInr(); playReady = it.playReady
+                plusMember = it.plan != null; plusPrice = it.yearlyInr()
                 // Chotu on the phone is Plus only; the answer is remembered so it works without internet too.
                 if (!debugPlus) chotu.plusAnswered(it.plan != null)
                 // Jeetu: Plus, or a free member's first-14-days taste. An older server sends nothing: Plus only.
@@ -634,12 +641,20 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         debriefDue = false
         if (result == null) debrief = chotu.facts()?.takeIf { it.debrief(hindi) != null }
     }
-    // Google Play Billing for Plus (data/PlayBilling.kt, server play.ts): only in a build made with PLAY_BILLING, and only while
-    // the server's plus and play_billing flags are on and its Play check is set up. Otherwise nothing here runs.
-    val playBilling = remember { if (PlayBilling.built) PlayBilling(context, community) { Auth.session?.memberId ?: pod.memberId } else null }
+    // Google Play Billing for Plus (data/PlayBilling.kt, server play.ts): only in a build made with PLAY_BILLING, for someone
+    // signed in, and only while the server's plus and play_billing flags are on and its Play check is set up. Otherwise
+    // nothing here runs. It also runs for members, to finish a purchase that was granted but not yet closed with Google.
+    val playAccount = { Auth.session?.let { it.memberId.ifBlank { pod.memberId } } }
+    val playBilling = remember { if (PlayBilling.built) PlayBilling(context, community, playAccount) else null }
     playBilling?.onGranted = { plusMember = true; chotu.plusAnswered(true) }
-    val playOn = playBilling != null && config.plus && config.playBilling && playReady && plusMember == false
-    LaunchedEffect(playOn) { if (playOn) playBilling?.resume() }
+    val playRuns = PlayRules.mayRun(PlayBilling.built, config.plus, config.playBilling, PlayBilling.serverReady == true, playAccount())
+    val playOn = playBilling != null && PlayRules.mayBuy(playRuns, plusMember)
+    // On switching on, on a changed account, and each time the app comes back (a pending payment may have gone through).
+    LifecycleResumeEffect(playBilling, playRuns, playAccount()) {
+        playBilling?.on = playRuns
+        playBilling?.resume()
+        onPauseOrDispose { }
+    }
     DisposableEffect(playBilling) { onDispose { playBilling?.close() } }
     var tool by rememberSaveable { mutableStateOf(ShelfTool.COMPASS) }
     LaunchedEffect(day.dayClosed) { if (loaded) { closedDays = repo.closedDays(); staged.checkStamps(closedDays, pod.joinedOn) } }
@@ -724,6 +739,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // Everything the app keeps on this phone. The server address stays, so the person can sign in again.
     val wipeLocal = {
         ProfileStore.clear(context)
+        com.upscpods.app.data.Safety.forget()
         Metrics.forget()
         roadmap.forget()
         scope.launch { repo.deleteJournal() }
@@ -884,7 +900,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             mocks.papers(library), weekQs, bankQs, misses, mockHistory, prep.pieces(library).size, prep.reads(library).size, plusWays(prep.pieces(library)),
             plusGate, plusQuiet, hindi, prepAnswer, onTool = openTool,
             onMocks = { overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.MOCKS }, onClose = { overlay = prepBack },
-            play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note) { (context as? Activity)?.let(playBilling::buy) } else null,
+            play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
         )
         Overlay.ESSAY -> EssayScreen(library, hindi, onClose = { overlay = Overlay.NONE })
         Overlay.FIRST_WEEK -> {
@@ -1229,7 +1245,12 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                             // The server's copy goes first (pod membership, messages, consent record, the sign-in account),
                             // then the Firebase user, while the phone still has the member id and the token.
                             scope.launch {
-                                if (!community.privacyDelete()) community.syncProfile(emptyMap(), clear = StagedProfile.SYNCED)
+                                // Offline or refused: nothing is wiped and nobody is told it's deleted when it isn't.
+                                if (!community.privacyDelete() && Auth.signedIn) {
+                                    android.widget.Toast.makeText(context, if (hindi) "अभी डिलीट नहीं हुआ। इंटरनेट से जुड़कर फिर कोशिश करें, या hello@aspiran.in पर लिखें।"
+                                        else "Not deleted yet. Connect to the internet and try again, or write to hello@aspiran.in.", android.widget.Toast.LENGTH_LONG).show()
+                                    return@launch
+                                }
                                 Auth.deleteFirebaseUser()?.let { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show() }
                                 wipeLocal()
                             }

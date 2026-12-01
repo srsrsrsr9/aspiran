@@ -297,7 +297,7 @@ fun OptionalScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit)
             sub == null -> {
                 Text("Topic by topic: why it matters, a note to read, questions to write, and things to recall. The same order as the GS topics.")
                 val subjects = all.mapNotNull { it.str("optional") }.distinct().sorted()
-                if (subjects.isEmpty()) Text("Optional topics appear here once an editor approves them.")
+                if (subjects.isEmpty()) Text("Optional topics appear here soon.")
                 subjects.forEach { k ->
                     FlatCard(Modifier.fillMaxWidth().clickable { subject = k }) {
                         Column(Modifier.padding(12.dp)) {
@@ -388,7 +388,7 @@ fun TermsScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit) {
         // search: where and how many matched, after a pause in typing. Never the words.
         val found = rows.size
         androidx.compose.runtime.LaunchedEffect(needle) { if (needle.length >= 2) { kotlinx.coroutines.delay(1500); Metrics.search("terms", found) } }
-        if (rows.isEmpty()) Text(if (lists.isEmpty()) "Term lists appear here once an editor approves them." else "No term matches.")
+        if (rows.isEmpty()) Text(if (lists.isEmpty()) "Term lists appear here soon." else "No term matches.")
         rows.take(300).forEach { t ->
             FlatCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp)) {

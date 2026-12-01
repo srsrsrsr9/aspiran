@@ -106,7 +106,7 @@ fun InterviewScreen(library: ContentLibrary, community: Community, hindi: Boolea
     BackHandler { if (editingDaf && daf.values.any { it.isNotBlank() }) editingDaf = false else onClose() }
     Scaffold(topBar = { TopAppBar(title = { Text("Mock interview") }, navigationIcon = { TextButton(onClick = onClose) { Text("← Back") } }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (qs.isEmpty()) { Text("The board's questions appear here once an English and a Hindi editor approve them."); return@Column }
+            if (qs.isEmpty()) { Text("The board's questions appear here soon."); return@Column }
             if (editingDaf) {
                 Text("Your DAF, in short", style = MaterialTheme.typography.headlineSmall)
                 Text("The board asks from your Detailed Application Form. Fill what you can; questions that need an empty field are skipped. This stays on this phone.")
@@ -183,6 +183,7 @@ fun InterviewScreen(library: ContentLibrary, community: Community, hindi: Boolea
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("${p?.name?.pick(hindi) ?: "Board member"}", style = MaterialTheme.typography.labelMedium)
                         Text(fu)
+                        ReportReply(fu, hindi, "interview follow-up")
                     }
                 }
                 OutlinedTextField(value = followAnswer, onValueChange = { followAnswer = it }, placeholder = { Text("Your answer to the follow-up") }, modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp))

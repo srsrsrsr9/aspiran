@@ -107,7 +107,8 @@ data class DeviceProbe(val ramGb: Double, val freeGb: Double) {
         fun of(context: Context): DeviceProbe {
             val am = context.getSystemService(ActivityManager::class.java)
             val mem = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
-            return DeviceProbe(mem.totalMem / 1e9, context.filesDir.usableSpace / 1e9)
+            // The on-phone model only runs on 64-bit phones; others never download it and use Chotu online.
+            return DeviceProbe(if (android.os.Build.SUPPORTED_64_BIT_ABIS.isEmpty()) 0.0 else mem.totalMem / 1e9, context.filesDir.usableSpace / 1e9)
         }
     }
 }
@@ -307,7 +308,7 @@ class Chotu private constructor(private val app: Context) {
             if (state is ChotuState.Downloading || state is ChotuState.Ready || state is ChotuState.Loading) return@launch
             state = when {
                 listed.isFailure -> ChotuState.NoModel(listed.exceptionOrNull()?.message ?: CANT_CHECK)
-                listed.getOrThrow().isEmpty() -> ChotuState.NoModel("The pod server doesn't have ${Brand.MASCOT_SHORT}'s model file yet.")
+                listed.getOrThrow().isEmpty() -> ChotuState.NoModel("${Brand.MASCOT_SHORT}'s file isn't ready to download yet.")
                 else -> probe.pick(listed.getOrThrow())?.let { ChotuState.NotDownloaded(it, probe) } ?: ChotuState.Unsupported(probe)
             }
         }
@@ -664,8 +665,8 @@ class Chotu private constructor(private val app: Context) {
         if (base.isBlank()) return kotlin.Result.failure(Exception(NO_SERVER))
         return runCatching {
             http.newCall(Request.Builder().url("$base/models").build()).execute().use { r ->
-                if (!r.isSuccessful) throw Exception("The pod server answered ${r.code} for the model list.")
-                val arr = json.parseToJsonElement(r.body.string()).jsonObject["models"] ?: throw Exception("The pod server sent no model list.")
+                if (!r.isSuccessful) throw Exception("The download list didn't open (${r.code}).")
+                val arr = json.parseToJsonElement(r.body.string()).jsonObject["models"] ?: throw Exception("The download list was empty.")
                 json.decodeFromJsonElement(kotlinx.serialization.builtins.ListSerializer(ModelSpec.serializer()), arr)
             }
         }.recoverCatching { throw Exception(CANT_CHECK) } // Never a raw network error on screen.
@@ -975,7 +976,7 @@ class Chotu private constructor(private val app: Context) {
         const val OFFLINE_REPLY = "I can't answer without internet just now. Ask again when you're connected."
         const val CLOUD_TROUBLE = "I couldn't reach the server just now. Try again in a minute."
         const val CANT_CHECK = "Couldn't check just now. Try again when you're online."
-        const val NO_SERVER = "Set your pod server in My Path first; ${Brand.MASCOT_SHORT}'s model downloads from there."
+        const val NO_SERVER = "Connect to the internet first, then try again."
 
         /**
          * The phone's rules, kept to a few lines for a small model, and written so that no line makes sense as a
@@ -1083,7 +1084,7 @@ class ModelDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         call.execute().use { r ->
             when {
                 r.code == 416 -> { part.delete(); throw java.io.IOException("server refused the resume point") }
-                r.code == 404 -> throw Fatal("The pod server doesn't have this model file (404). It needs to be put on the server first.")
+                r.code == 404 -> throw Fatal("This file isn't ready to download yet.")
                 r.code == 401 || r.code == 403 -> throw Fatal("The download link was refused (${r.code}).")
                 r.code >= 500 -> throw java.io.IOException("server error ${r.code}")
                 !r.isSuccessful -> throw Fatal("The download link answered ${r.code}.")

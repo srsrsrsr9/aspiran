@@ -113,7 +113,7 @@ fun SheetsScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     val d = all.firstOrNull { it.str("id") == open }
     Page(if (d != null) subjectName(d.str("subject")) else "Printable sheets", { if (open != null) open = null else onClose() }) {
-        if (all.isEmpty()) { Text("One-page sheets appear here once an English and a Hindi editor approve them."); return@Page }
+        if (all.isEmpty()) { Text("One-page sheets appear here soon."); return@Page }
         if (d == null) {
             Text("${all.size} one-page sheets: tables, timelines and lists. Read them here; print them from the web app and pin them up.")
             bySubject(all).forEach { (sub, items) ->
@@ -183,7 +183,7 @@ fun TalksScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit) {
     val d = all.firstOrNull { it.str("id") == open }
     fun recording(x: JsonObject, lang: String) = ((x["recording"] as? JsonObject)?.get(lang) as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull } ?: emptyList()
     Page(if (d != null) subjectName(d.str("subject")) else "Audio lectures", { if (open != null) open = null else onClose() }) {
-        if (all.isEmpty()) { Text("Audio lectures appear here once an English and a Hindi editor approve them."); return@Page }
+        if (all.isEmpty()) { Text("Audio lectures appear here soon."); return@Page }
         if (d == null) {
             Text("${all.size} talks of 10 to 15 minutes, in chapters, each ending with three quick checks. For a walk, the bus or the kitchen.")
             bySubject(all).forEach { (sub, items) ->
