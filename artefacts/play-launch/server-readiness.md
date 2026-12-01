@@ -67,13 +67,13 @@ Run on 1 Dec, on local servers only.
 
 - `npm run check`: passes.
 - `npm run check:schema`: passes on the fixed code (d29f7f4).
-- `npm run test:all`, 29 suites, in groups because the Mac kept sleeping. All on d29f7f4:
-  - **26 passed:** smoke, auth, community, rooms, friends, chotu, jeetu, coach, voice, languages, mocks, metrics, roadmap, payments,
-    password, ca, pyq, try, models-hf, factwatch, interactives, institutes, insights, site, reviews, marketing.
-  - **1 failed: posts.** Not caused by this work: with 2,750 past questions in the library, the daily Telegram question moved along one
-    question at a time and stayed in the same paper for weeks. Main has the same fault. Fixed after d29f7f4 in `src/posts.ts`, with a
-    test at eight library sizes. Rerun: still running when this was written.
-  - **chai, providers:** still running when this was written.
+- `npm run test:all`, 29 suites, run in groups because the Mac kept sleeping. **All 29 have passed, not all on one commit:**
+  - 27 on d29f7f4: every suite except posts and chai.
+  - posts and chai on 9744cc0, which differs from d29f7f4 only in `src/posts.ts`, its test and this file.
+- posts failed first, for a real reason. With 2,750 past questions in the library, the daily Telegram question moved along one question at a
+  time and stayed in the same paper for weeks. Fixed, with a test at eight library sizes. Main has the same fault until this is merged.
+- chai didn't start at first: an old local server held its port. It passed on a fresh port.
+- Run everything once more after merging with the website branch.
 
 ## How many students can it carry
 
