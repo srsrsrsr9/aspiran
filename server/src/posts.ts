@@ -71,7 +71,7 @@ export function shareableCards(brief: any): any[] {
 
 /**
  * The past question of the day, the same for everyone on a day and different from one day to the next: every question
- * of every approved paper (sample papers left out), stepped through by a large prime so years and papers mix.
+ * of every approved paper (sample papers left out), stepped through in long strides so years and papers mix.
  */
 export function pickPyq(papers: any[], day: string): { paper: any; q: any } | null {
   const all: { paper: any; q: any }[] = [];
@@ -91,7 +91,12 @@ export function pickPyq(papers: any[], day: string): { paper: any; q: any } | nu
   if (!all.length) return null;
   all.sort((a, b) => (`${a.paper.id}#${String(a.q.n).padStart(3, "0")}` < `${b.paper.id}#${String(b.q.n).padStart(3, "0")}` ? -1 : 1));
   const n = Math.floor(Date.parse(day + "T00:00:00Z") / 864e5);
-  return all[(n * 7919) % all.length];
+  // About 0.618 of the way round each day, and no common factor with the count, so every question comes up once before
+  // any repeats and the papers stay mixed however many there are. (A fixed step crawled through one paper at some sizes.)
+  const gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : x);
+  let stride = Math.max(1, Math.round(all.length * 0.618));
+  while (gcd(stride, all.length) !== 1) stride++;
+  return all[(n * stride) % all.length];
 }
 
 const PAPER_NAME: Record<string, string> = { prelims: "GS Paper I", gs1: "GS Paper I", gs2: "GS Paper II", gs3: "GS Paper III", gs4: "GS Paper IV", csat: "CSAT" };

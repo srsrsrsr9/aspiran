@@ -63,11 +63,17 @@ anyone for care alerts; the backup left out payments.
 
 ## Tests
 
+Run on 1 Dec, on local servers only.
+
 - `npm run check`: passes.
-- `npm run check:schema`: passed on the code before these fixes. The fixes add no tables; the check after them is part of the run below.
-- `npm run test:all` (29 suites) on the fixed code: **not finished when this was written.** The Mac went to sleep during it. Passed so far, none failed:
-  smoke, auth, community, rooms, friends, chotu, jeetu, coach, voice, languages, mocks, metrics, roadmap. Payments passed in a
-  separate run of the same code. Still to run: payments again, password and the 14 after it. **Don't deploy until it has finished clean.**
+- `npm run check:schema`: passes on the fixed code (d29f7f4).
+- `npm run test:all`, 29 suites, in groups because the Mac kept sleeping. All on d29f7f4:
+  - **26 passed:** smoke, auth, community, rooms, friends, chotu, jeetu, coach, voice, languages, mocks, metrics, roadmap, payments,
+    password, ca, pyq, try, models-hf, factwatch, interactives, institutes, insights, site, reviews, marketing.
+  - **1 failed: posts.** Not caused by this work: with 2,750 past questions in the library, the daily Telegram question moved along one
+    question at a time and stayed in the same paper for weeks. Main has the same fault. Fixed after d29f7f4 in `src/posts.ts`, with a
+    test at eight library sizes. Rerun: still running when this was written.
+  - **chai, providers:** still running when this was written.
 
 ## How many students can it carry
 

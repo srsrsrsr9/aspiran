@@ -50,6 +50,13 @@ const seen = new Set();
 for (let i = 0; i < 60; i++) { const d = new Date(Date.UTC(2026, 10, 1) + i * 864e5).toISOString().slice(0, 10); const p = P.pickPyq(papers, d); assert.ok(!p.paper.sample); seen.add(p.paper.id); }
 assert.ok(seen.size >= 5, "two months of questions come from many papers: " + [...seen].join(", "));
 assert.equal(P.pickPyq([], day), null);
+// Whatever the library's size, the papers stay mixed and nothing repeats early (at 2,640 questions a fixed step used to crawl).
+for (const size of [1, 2, 3, 100, 2639, 2640, 2641, 7919]) {
+  const lib = Array.from({ length: Math.ceil(size / 20) }, (_, i) => ({ id: "csm-" + String(1000 + i), exam: "mains", questions: Array.from({ length: Math.min(20, size - i * 20) }, (_, q) => ({ n: q + 1, en: { q: "Q" } })) }));
+  const got = Array.from({ length: Math.min(60, size) }, (_, i) => P.pickPyq(lib, new Date(Date.UTC(2026, 10, 1) + i * 864e5).toISOString().slice(0, 10)));
+  assert.equal(new Set(got.map((g) => g.paper.id + "/" + g.q.n)).size, got.length, "no repeats at " + size);
+  assert.ok(new Set(got.map((g) => g.paper.id)).size >= Math.min(5, lib.length), "papers mixed at " + size);
+}
 // A CSAT question that reads a shared passage never goes out without it.
 const csat = { id: "csp-2016-csat", exam: "prelims", year: 2016, paper: "csat", passages: [{ id: "p1", en: { text: "A passage." } }],
   questions: [{ n: "1", nodes: ["csat-1"], en: { q: "What does the passage imply?", options: ["a", "b", "c", "d"] }, answer: 0, passage: "p1" },
