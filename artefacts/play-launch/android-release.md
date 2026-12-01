@@ -1,7 +1,7 @@
 # Android: first public Play release (1 Dec 2026)
 
 ## Verdict: build version 20 (0.7.1). Don't ship 19.
-Version 19 works, but it has: no way to block a member, no visible report button, privacy text that wasn't true, "checked by editors" claims, and account deletion that wiped the phone even when the server delete failed. Release lint also failed on it. Version 20 fixes these.
+**Versions 18 and 19 crash on past papers** (Prep > Practice > PYQ), so 18 is not a safe fallback either. Version 19 also has: no way to block a member, no visible report button, privacy text that wasn't true, "checked by editors" claims, and account deletion that wiped the phone even when the server delete failed. Release lint also failed on it. Version 20 fixes these.
 
 ## Your decision first: Plus price while Play Billing is off
 The app shows the ₹3,999 price, a free trial and your WhatsApp number to buy Plus. Google can reject an app that points people to pay outside Play.
@@ -12,20 +12,36 @@ No Cashfree or web checkout link was found in the app. Admin announcements open 
 ## What was fixed in 20
 Report and block in pods, rooms, private notes, Answer hour and centre chat, with unblock in Me > Privacy; reports that really send; true privacy text with policy and terms links; consent wording; honest deletion; no editor or developer wording; two dead Need to talk buttons removed; 32-bit phones never offered the on-phone model; two lint errors; the tour's raw browser error when offline.
 
+## The past-papers crash (confirmed, fixed)
+Tested with all 86 papers in `content/pyq/pyq.json` (2,753 questions; 2,750 show in the app) on a small emulator (720x1280, 3 GB, 192 MB app heap).
+- **Before:** tapping Start froze the page for over 20 seconds, then the app closed with "out of memory". `ui/PyqScreens.kt:62` drew a whole paper at once (about 1,000 questions). Versions 18 and 19 have the same line.
+- **After:** the page opens within the 2 seconds the test waits; 40 fast scrolls, no freeze or crash, 46 MB of app memory. A picked answer is still there after scrolling away and back. The papers are also read off the main thread, and a new test checks that no two questions share an id.
+
+## What version 20 shows for Plus
+As built by default (Play Billing off), seen on screen: "₹3,999 a year", "Special offer: eligible candidates can try Plus free", WhatsApp number 98766 56573 as a link, and a "WhatsApp us to know more" button. Same as 18 and 19.
+With `PLUS_OFFER` off: that release build compiles, and no WhatsApp link is left anywhere in its code. It wasn't walked on screen. The list of what Plus does stays.
+
+## Nothing you rely on was removed without saying so
+Removed or reworded: "checked by / written by our editors" claims; two Need to talk buttons that did nothing; "your blocked apps stay closed" and "Timed" on mocks (blocking isn't in the Play build); "three" from "Three short cards" on Chai; the Focus row and list where focus blocking is off; the on-phone Chotu download on 32-bit phones; and the raw Google error (the friendly message keeps "Copy error details"). Price, trial and WhatsApp are unchanged unless you switch them off.
+
 ## Evidence
 - 19: 39 unit tests pass; debug and release bundle build; release lint fails (2 errors).
-- 20: unit tests (5 new), release APK, release bundle (throwaway key) and release lint all pass. **This run was before the last small edit** (the tour's offline page, `TryDemo.kt`). That edit built as a debug app; the full release run was restarted but not finished.
+- 20, final code: 45 unit tests, 0 failed; release APK, release bundle (throwaway key) and release lint all BUILD SUCCESSFUL on 1 Dec.
 - Target SDK 36, min 26. Native code 16 KB aligned. No ad id, no foreground service, no open network traffic, no backup, no deep links. Only MainActivity and library parts are exported.
 - App Links not added: the server has no assetlinks.json.
-- Emulator (small 720x1280 screen, Android, local server, test sign-in): front door, offline cold start, onboarding, sign-in, consent, first Chai to the end, "Spot a mistake" reached the server, Adda, Pod, Chotu, Prep, Me, Need to talk, Privacy with links, room message menu, Block hides the messages.
+- Emulator walk (debug build, local server, test sign-in), all working: front door, offline cold start, onboarding, sign-in, consent, first Chai to the end, "Spot a mistake", Adda, Pod, Chotu page, Prep, past papers, Mocks, Plus, Me, Need to talk, Privacy with links, report in a room (the report reached the server), block, Blocked people and unblock, deletion offline ("Not deleted yet…", nothing wiped), deletion online (done, back to the start), the tour offline ("The tour needs the internet", Try again).
+- Largest text (1.5x): usable. The Plus strip is cut to "Every mock" and the fourth syllabus number runs off the edge. Cosmetic.
+- Hindi: works, but most labels on Pod, Prep, Me and the start page stay in English. The listing must not promise a Hindi app.
 
-## Not tested
-- Real Google sign-in, Play Billing, notifications, a real phone, online Chotu, video.
-- Hindi walk, large font, the Blocked people list and unblock on screen, pressing Report in a room, the offline deletion message, the tour's offline page on screen, the PLUS_OFFER-off build.
-- Early on, the audit by mistake installed a debug build on the listing session's "Shots" emulator and overwrote its app settings. That session was told. Only test data.
+## Not tested, ever
+- Real Google sign-in, Play Billing, Play update card, notifications, a real phone, video, voice.
+- Online Chotu and study helper replies (no keys locally), so their Report buttons were checked in code only. Centre chat and private lead notes likewise.
+- The release APK was walked only at the front door and offline cold start, before the last changes. The walk above used the debug build of the same code.
+- The past papers test used the repo's papers, not the live server's answer (it needs sign-in).
+- Early on, this work by mistake installed a debug build on the listing session's "Shots" emulator and overwrote its test app settings. That session was told.
 
 ## Known, not blocking
-- After a sleep or restart nothing was lost in the walk. The Chotu notice says "Until now your chats stayed on this phone", which is odd for a new member.
+- The Chotu notice says "Until now your chats stayed on this phone", which is odd for a new member.
 - https://app.aspiran.in/legal/delete must be live before review. The report limit is 30 a day per person.
 
 ## Your steps (macOS)
