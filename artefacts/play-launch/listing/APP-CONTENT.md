@@ -5,7 +5,7 @@
 
 ## 0. If you ship version 20 (0.7.1): what is still open
 Checked in the code on the Android branch (e21d65b) and server branch (89fc6df). Not merged or live when this was written.
-- **Still open, yours to decide: mismatch 1** (the price and WhatsApp number). Build 20 has a switch; the default still shows them. Recommended: hide them until Play Billing is on.
+- **Mismatch 1 (price and WhatsApp number): owner decided 1 Dec, shown, known rejection risk.** Build 20 ships with them showing to everyone, Google's reviewer included. Nothing in these answers hides it. If Google rejects for this, the two honest ways out are turning Play Billing on or removing the price and number for everyone in the next build.
 - **Fixed in code, 20:** block and report for members (2); report on software replies (3); "Spot a mistake" sends (4); policy link in the app (5); privacy text (6).
 - **Fixed on the server branch, not deployed yet:** privacy page gaps (7) and `https://app.aspiran.in/legal/delete`. Deploy before review, then use that as the deletion link.
 - **Still wrong on screen in 20:** Mocks says blocked apps stay closed (`ui/MockScreens.kt:94`); Answer Studio says it blocks apps (`ui/AnswerStudio.kt:211`), which the Play build doesn't do; "Three short cards" (`data/Journey.kt:160`).
@@ -15,7 +15,7 @@ Checked in the code on the Android branch (e21d65b) and server branch (89fc6df).
 
 | # | What's wrong | Where | Who | How serious |
 |---|---|---|---|---|
-| 1 | **The app shows ₹3,999 and a WhatsApp link to get Plus, while Play Billing is off in 19.** Google can read this as taking people outside Play to pay. | `ui/PrepScreens.kt:687-716, 791-799, 1071-1072, 1214-1215, 1224`; `ui/Tour.kt:171`; `ui/CurrentAffairsScreens.kt:550,556`; `ui/MockIntelScreen.kt:253` | Android | Blocks launch. Most likely rejection |
+| 1 | **The app shows ₹3,999 and a WhatsApp link to get Plus, while Play Billing is off in 19.** Google can read this as taking people outside Play to pay. | `ui/PrepScreens.kt:687-716, 791-799, 1071-1072, 1214-1215, 1224`; `ui/Tour.kt:171`; `ui/CurrentAffairsScreens.kt:550,556`; `ui/MockIntelScreen.kt:253` | Owner | **Owner decided 1 Dec, shown, known rejection risk.** Still the most likely reason for a rejection |
 | 2 | **No way to block or hide another member.** Play asks for report *and* block wherever people chat. | pods, rooms and centre chat. Report exists: `ui/PodScreen.kt:158,174`, `ui/InstituteScreen.kt:433,450` | Android + server | Blocks launch |
 | 3 | **Some written-by-software replies have no Report button.** Play's AI-generated content policy asks for in-app reporting of them. Present for Chotu chat (`ui/ChotuScreen.kt:344-349, 418-443` → `/chotu/report`) and Jeetu (`ui/Jeetu.kt:276` → `/jeetu/report`). **Missing:** Explain simpler (`ui/ChotuScreen.kt:494`); Chotu in the pod (`ui/PodScreen.kt:482-485`); pod friends (`ui/PodScreen.kt:486, 546-556`, and line 158 leaves them out); answer marking (`ui/AnswerStudio.kt:402`); interview follow-up (`ui/InterviewScreen.kt:125-126`); centre first answer (`ui/InstituteScreen.kt:555` on) | Android | Blocks launch |
 | 4 | **Chai card "Spot a mistake? Tell us" sends nothing** but says it was reported. | `ui/ChaiScreen.kt:303` | Android | High: untrue to members |
@@ -51,7 +51,8 @@ Choose **All or some functionality is restricted**, then add one instruction.
 5. Chat with the study buddy: Chotu tab. Each reply has a Report button under it.
 6. Member chat: Pod tab. Press and hold a message to report it.
 7. Crisis helplines: the three-dot menu, top right, on every tab.
-8. Account deletion: Me > My Path > Delete my account and data.
+8. Paid membership: the app shows "Plus" at Rs 3,999 a year on the tour and on locked Prep features, with a WhatsApp number to ask about it. Nothing is paid for inside this version, and Google Play Billing is not switched on yet. No Plus account is needed to review the rest.
+9. Account deletion: Me > My Path > Delete my account and data.
 The Federalism topic on the first screen also opens without any account.
 Coaching centre screens need a code from a centre and are not needed for review.
 ```
@@ -84,7 +85,7 @@ Category: **Reference, News or Educational** (or All other app types). Then:
 - Can users report users or content? **Yes**
 - Is chat moderated? **Yes** (reports go to the admin queue)
 - Shares the user's location with others? **No**
-- Digital purchases? **No** in 19 (billing is off). Redo this the day billing goes on
+- Digital purchases? **Yes.** Plus is a paid digital membership the app advertises (₹3,999 a year). Members ask for it on WhatsApp; there is no Play checkout while billing is off. Say exactly that if Google asks
 - Cash rewards, unrestricted internet: **No**
 
 Distress wording and helplines exist. If a question asks about self-harm: the app doesn't show or encourage it.
