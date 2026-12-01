@@ -121,10 +121,11 @@ Use a spare free member for each test: someone already on Plus doesn't see Buy.
 Admin → **play_billing** off. The button goes. People who already paid keep Plus.
 A purchase in the middle of being confirmed can't finish while it's off: if someone paid, switch it on again within three days or refund them.
 
-## One decision: the WhatsApp contact
-You chose on 1 Dec to keep the price and WhatsApp number in Android. Google's payments policy says an app may not lead users to
-another payment method, and it lists buttons, links and **messaging**. India has a user choice billing programme, but you must enrol in it.
-Once Play Billing works, the WhatsApp purchase contact is no longer needed. Recommended: show only the Google Play button.
+## Decided: the WhatsApp contact (owner, 1 Dec 2026)
+- Play Billing **off**: Android keeps showing the price and the WhatsApp number. Google may reject the app for this.
+- Play Billing **on**: Android shows only the Google Play button. No WhatsApp purchase contact anywhere.
+
+Check it in step 8: after switching on, the WhatsApp number is gone from the Plus page and its questions.
 
 ## Sources (Google's pages, read 1 Dec 2026)
 [Getting ready](https://developer.android.com/google/play/billing/getting-ready) ·
