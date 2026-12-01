@@ -8,7 +8,7 @@ Checked in the code on the Android branch (e21d65b) and server branch (89fc6df).
 - **Mismatch 1 (price and WhatsApp number): owner decided 1 Dec, shown, known rejection risk.** Build 20 ships with them showing to everyone, Google's reviewer included. Nothing in these answers hides it. If Google rejects for this, the two honest ways out are turning Play Billing on or removing the price and number for everyone in the next build.
 - **Fixed in code, 20:** block and report for members (2); report on software replies (3); "Spot a mistake" sends (4); policy link in the app (5); privacy text (6).
 - **Fixed on the server branch, not deployed yet:** privacy page gaps (7) and `https://app.aspiran.in/legal/delete`. Deploy before review, then use that as the deletion link.
-- **Still wrong on screen in 20:** Mocks says blocked apps stay closed (`ui/MockScreens.kt:94`); Answer Studio says it blocks apps (`ui/AnswerStudio.kt:211`), which the Play build doesn't do; "Three short cards" (`data/Journey.kt:160`).
+- **Mocks, Chai card count and the slow past-papers page:** fixed in dcac6ae. **Still to check in 20:** Answer Studio says it blocks apps (`ui/AnswerStudio.kt:211`), which the Play build doesn't do.
 - The Data safety CSV still holds for 20: turning analytics off stops only the outside analytics; our own usage counts still go.
 
 ## 1. Mismatches: fix or decide before you send 19 for review

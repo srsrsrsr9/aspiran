@@ -1,14 +1,14 @@
 # Play listing pack for Aspiran (in.aspiran.app)
 
-1 Dec 2026. Text written for version 19 (0.7.0). **Not finished: only 3 English screenshots are final (1, 6, 7); 2, 3, 4, 5, 8 and all Hindi are still to capture.**
+1 Dec 2026. For version 20 (0.7.1). **All 8 English and 8 Hindi screenshots are final.**
 Read the mismatches at the top of `APP-CONTENT.md` before pasting anything.
 
 ## Paste order (Play Console)
 1. Grow > Store presence > Main store listing, English (India):
    - Name: `text/name.en-IN.txt`. Short: `text/short.en-IN.txt`. Full: `text/full.en-IN.txt`.
    - Icon: `artefacts/play/play-icon-512.png` (checked, fine). Feature graphic: `feature-graphic.png`.
-   - Phone screenshots: `screens/en-IN/`, in number order. Three are ready and final (Play needs at least 2, and 4 to be considered for featuring).
-2. Manage translations > Hindi (hi-IN): the same three `.hi-IN.txt` files. Without Hindi images, Play shows the English ones.
+   - Phone screenshots: `screens/en-IN/`, in number order (1 to 8).
+2. Manage translations > Hindi (hi-IN): the same three `.hi-IN.txt` files. Hindi screenshots: `screens/hi-IN/`, 1 to 8.
 3. Policy > App content: follow `APP-CONTENT.md` top to bottom.
 4. Data safety > Import from CSV: `data_safety_import-2026-12-01-v19.csv`. Read the preview before you submit.
 5. Release notes: `text/release-20.*.txt` (version 20, 0.7.1, is the one to ship; the 19 notes are kept only in case).
@@ -52,12 +52,15 @@ Production is inactive. The closed track has 18 (0.6.0); 19 was never put there.
 "3 cards a day" and "topic paths" are not claimed, because they aren't true on Android today.
 
 ## Screenshots: what they are
-The real Android app on an emulator (debug build 20, 0.7.1), against a local server with the project's content and a
-made-up member. The status bar is cropped off.
-- **Final, English: 1** (Chai card, 20 Nov), **6** (practice question), **7** (syllabus garden on Prep).
-- **Removed: 4** (it showed a made-up review) **and 5** (its past-paper list had been cut to 6 questions). Being retaken:
-  4 as a real Mains answer skeleton from the content, caption "Write Mains. Outline first." / "उत्तर लिखिए, पहले ढाँचा".
-- **Not captured yet: 2, 3, 4, 5, 8 in English, and all 8 in Hindi.**
+All 16 are final. They are the real Android app (a debug copy of 20, 0.7.1, changed only so it opens on the right screen)
+on an emulator, against a local server with the project's own content. The status bar is cropped off.
+- 1 Chai card. 2 flashcards. 3 syllabus note with Read aloud. 4 a Mains answer skeleton. 5 past papers. 6 practice question.
+  7 syllabus garden. 8 pod chat.
+- 4 replaces the made-up review: every word in it is published content. 5 is the full, uncut past-paper list.
+- 8 is staged: Asha, Neha and Ravi are made-up members with typed-in messages, and the pod count (4 of 8) was set to match.
+- English 1, 6 and 7 were taken a little earlier in the same build. Screen labels in the Hindi set are often English, as in the app.
+- Hindi 5 shows an English question, because the Android past-papers page ignores the Hindi text we hold
+  (`ui/PyqScreens.kt` reads only `q.en`). It is true of 20; retake it when that is fixed.
 
 ## Only you can see in Console
 What is live in the listing now; the test tracks and their countries; the developer contact details; whether Data safety and
