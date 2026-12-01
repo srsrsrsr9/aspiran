@@ -166,11 +166,18 @@ class Community(private val server: () -> String, private val memberId: () -> St
         }) != null
 
     suspend fun plusStatus(): PlusStatus? = get("/plus/status?member=${memberId()}")?.let { json.decodeFromJsonElement(PlusStatus.serializer(), it) }
+        ?.also { PlayBilling.serverReady = it.playReady }
 
-    /** A Google Play purchase (data/PlayBilling.kt): the server checks it with Google and grants the year. "granted", "pending", or null. */
-    suspend fun playVerify(purchaseToken: String, productId: String): String? =
-        post("/plus/play/verify", buildJsonObject { put("memberId", memberId()); put("purchaseToken", purchaseToken); put("productId", productId) })
-            ?.get("status")?.jsonPrimitive?.contentOrNull
+    /** A Google Play purchase (data/PlayBilling.kt): the server checks it with Google and grants the year. Code 0 when unreachable. */
+    suspend fun playVerify(member: String, purchaseToken: String, productId: String): PlayAnswer = withContext(Dispatchers.IO) {
+        val body = buildJsonObject { put("memberId", member); put("purchaseToken", purchaseToken); put("productId", productId) }
+        runCatching {
+            val req = Request.Builder().url(server() + "/plus/play/verify").post(body.toString().toRequestBody("application/json".toMediaType())).build()
+            http.newCall(req).execute().use { r ->
+                PlayAnswer(r.code, runCatching { json.parseToJsonElement(r.body.string()).jsonObject["status"]?.jsonPrimitive?.contentOrNull }.getOrNull())
+            }
+        }.getOrDefault(PlayAnswer(0, null))
+    }
 
     /** Report one Chotu reply: its id, a reason and that reply's text. Never the chat. */
     suspend fun reportChotu(messageId: String, reason: String, text: String): Boolean =

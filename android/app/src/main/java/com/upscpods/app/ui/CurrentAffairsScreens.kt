@@ -547,7 +547,7 @@ private fun LockedScene(ca: CurrentAffairs, w: CaWeek, e: CaEpisode, quiet: Bool
         Column(Modifier.align(Alignment.Center).fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(if (hindi) "दृश्य ${e.n} · PLUS" else "SCENE ${e.n} · PLUS", color = CA_GOLD, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, letterSpacing = 1.6.sp)
             Text(e.title, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, lineHeight = 29.sp)
-            Text(if (quiet || !com.upscpods.app.BuildConfig.PLUS_OFFER) "🔒 Plus" else "🔒 Unlock with Plus · ${Honest.inr(PLUS_YEARLY_INR)} a year",
+            Text(if (quiet || !com.upscpods.app.BuildConfig.PLUS_OFFER) "🔒 Plus" else "🔒 Unlock with Plus · ${plusPriceText()} a year",
                 Modifier.clip(RoundedCornerShape(999.dp)).background(Color(0xE6141C34)).clickable(enabled = !quiet, onClick = onSeePlus)
                     .padding(horizontal = 14.dp, vertical = 8.dp), color = CA_GOLD, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             if (!quiet) {

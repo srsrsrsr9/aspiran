@@ -36,12 +36,12 @@ android {
         // Sign-in (auth-build.md). No google-services.json: the four Firebase values come from local.properties
         // (firebase.apiKey, firebase.appId, firebase.projectId, firebase.webClientId), -Pupsc.firebase.<key>=..., or env.
         firebaseConfig.forEach { (field, value) -> buildConfigField("String", field, "\"$value\"") }
-        // Google Play Billing for Plus (data/PlayBilling.kt). Off unless the build asks for it with -Pupsc.playBilling=true:
-        // a build without it never starts a purchase, whatever the server's play_billing flag says.
         // The price, the free trial and its WhatsApp number on every Plus screen. The owner's call: build with
         // -Pupsc.plusOffer=false (or change != to == here) to leave them all out while Play Billing is off.
         buildConfigField("boolean", "PLUS_OFFER", (project.findProperty("upsc.plusOffer") != "false").toString())
-        buildConfigField("boolean", "PLAY_BILLING", (project.findProperty("upsc.playBilling") == "true").toString())
+        // Google Play Billing for Plus (data/PlayBilling.kt), in every build and asleep until the server's plus and
+        // play_billing flags are on and its Play check is set up. -Pupsc.playBilling=false leaves it out altogether.
+        buildConfigField("boolean", "PLAY_BILLING", (project.findProperty("upsc.playBilling") != "false").toString())
         // Focus blocks close apps through an accessibility service (data/FocusGuard). Debug builds have it. Release and
         // review builds leave it out (src/release and src/review AndroidManifest.xml) until Play has approved the
         // accessibility declaration; to put it back, delete src/release/AndroidManifest.xml and set this to true there.

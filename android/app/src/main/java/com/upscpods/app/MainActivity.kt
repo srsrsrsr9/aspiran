@@ -21,6 +21,7 @@ import com.upscpods.app.ui.LongReadsScreen
 import com.upscpods.app.ui.PlusInfoScreen
 import com.upscpods.app.ui.PlayBuy
 import com.upscpods.app.data.PlayBilling
+import com.upscpods.app.data.PlayRules
 import com.upscpods.app.ui.PlusBanner
 import com.upscpods.app.ui.SevenWays
 import com.upscpods.app.ui.CaPlayerScreen
@@ -305,6 +306,9 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The admin console's switches, banners and sign-in settings; the last answer holds offline.
     val config = remember { AppConfig(context) { pod.serverUrl } }
     LaunchedEffect(Unit) { config.refresh() }
+    // Ahead of every screen that could show the WhatsApp contact (PlayBilling.contactShows).
+    PlayBilling.plusFlag = config.plus
+    PlayBilling.playFlag = config.playBilling
     val scope = rememberCoroutineScope()
 
     // Sign-in (data/Auth.kt, auth-build.md). Not needed with no server set (debug), or while the server doesn't require
@@ -614,11 +618,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The tour ends on the Plus pitch, with the server's prices.
     var plusPrice by remember { mutableStateOf<Int?>(null) }
     var jeetuTaste by remember { mutableStateOf(false) }
-    var playReady by remember { mutableStateOf(false) }
     LaunchedEffect(overlay, tab, touring) {
         if (plusMember == null || tab == Tab.PREP || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
             community.plusStatus()?.let {
-                plusMember = it.plan != null; plusPrice = it.yearlyInr(); playReady = it.playReady
+                plusMember = it.plan != null; plusPrice = it.yearlyInr()
                 // Chotu on the phone is Plus only; the answer is remembered so it works without internet too.
                 if (!debugPlus) chotu.plusAnswered(it.plan != null)
                 // Jeetu: Plus, or a free member's first-14-days taste. An older server sends nothing: Plus only.
@@ -638,12 +641,20 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         debriefDue = false
         if (result == null) debrief = chotu.facts()?.takeIf { it.debrief(hindi) != null }
     }
-    // Google Play Billing for Plus (data/PlayBilling.kt, server play.ts): only in a build made with PLAY_BILLING, and only while
-    // the server's plus and play_billing flags are on and its Play check is set up. Otherwise nothing here runs.
-    val playBilling = remember { if (PlayBilling.built) PlayBilling(context, community) { Auth.session?.memberId ?: pod.memberId } else null }
+    // Google Play Billing for Plus (data/PlayBilling.kt, server play.ts): only in a build made with PLAY_BILLING, for someone
+    // signed in, and only while the server's plus and play_billing flags are on and its Play check is set up. Otherwise
+    // nothing here runs. It also runs for members, to finish a purchase that was granted but not yet closed with Google.
+    val playAccount = { Auth.session?.let { it.memberId.ifBlank { pod.memberId } } }
+    val playBilling = remember { if (PlayBilling.built) PlayBilling(context, community, playAccount) else null }
     playBilling?.onGranted = { plusMember = true; chotu.plusAnswered(true) }
-    val playOn = playBilling != null && config.plus && config.playBilling && playReady && plusMember == false
-    LaunchedEffect(playOn) { if (playOn) playBilling?.resume() }
+    val playRuns = PlayRules.mayRun(PlayBilling.built, config.plus, config.playBilling, PlayBilling.serverReady == true, playAccount())
+    val playOn = playBilling != null && PlayRules.mayBuy(playRuns, plusMember)
+    // On switching on, on a changed account, and each time the app comes back (a pending payment may have gone through).
+    LifecycleResumeEffect(playBilling, playRuns, playAccount()) {
+        playBilling?.on = playRuns
+        playBilling?.resume()
+        onPauseOrDispose { }
+    }
     DisposableEffect(playBilling) { onDispose { playBilling?.close() } }
     var tool by rememberSaveable { mutableStateOf(ShelfTool.COMPASS) }
     LaunchedEffect(day.dayClosed) { if (loaded) { closedDays = repo.closedDays(); staged.checkStamps(closedDays, pod.joinedOn) } }
@@ -889,7 +900,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             mocks.papers(library), weekQs, bankQs, misses, mockHistory, prep.pieces(library).size, prep.reads(library).size, plusWays(prep.pieces(library)),
             plusGate, plusQuiet, hindi, prepAnswer, onTool = openTool,
             onMocks = { overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.MOCKS }, onClose = { overlay = prepBack },
-            play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note) { (context as? Activity)?.let(playBilling::buy) } else null,
+            play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
         )
         Overlay.ESSAY -> EssayScreen(library, hindi, onClose = { overlay = Overlay.NONE })
         Overlay.FIRST_WEEK -> {

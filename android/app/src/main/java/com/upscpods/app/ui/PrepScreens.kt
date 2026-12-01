@@ -112,6 +112,8 @@ import com.upscpods.app.data.MockRecord
 import com.upscpods.app.BuildConfig
 import com.upscpods.app.data.PlusGate
 import com.upscpods.app.data.Prep
+import com.upscpods.app.data.PlayBilling
+import com.upscpods.app.data.PlayRules
 import com.upscpods.app.data.PrepQ
 import com.upscpods.app.data.SUBJECTS
 import com.upscpods.app.data.TopicTally
@@ -687,12 +689,14 @@ private val PLAN_ROWS = listOf(
 
 /** The one price on show (owner, 17 Nov 2026): a year of Plus at ₹3,999. The server's figure wins when it has one. */
 const val PLUS_YEARLY_INR = 3999
+/** The price as shown: Google Play's own once it's known (only while Play Billing is on), else ours. */
+fun plusPriceText(inr: Int = PLUS_YEARLY_INR): String = PlayRules.price(PlayBilling.price, Honest.inr(inr))
 private const val WA_NUMBER = "919876656573"
 private const val WA_SHOWN = "98766 56573"
 private fun waLink(hindi: Boolean) = "https://wa.me/$WA_NUMBER?text=" +
     android.net.Uri.encode(if (hindi) "नमस्ते, मुझे Plus के मुफ़्त ऑफ़र के बारे में जानना है।" else "Hi, I'd like to know about the free Plus offer.")
 
-/** Opens WhatsApp with a prefilled note about the free offer. The only Plus action in the app: Google Play's payments policy. */
+/** Opens WhatsApp with a prefilled note about the free offer. While Play Billing is off it's the only Plus action in the app. */
 private fun openPilot(context: Context, hindi: Boolean) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(waLink(hindi)))) }
 }
@@ -704,10 +708,10 @@ private fun openPilot(context: Context, hindi: Boolean) {
 @Composable
 fun PlusOffer(hindi: Boolean, inr: Int = PLUS_YEARLY_INR, modifier: Modifier = Modifier) {
     if (!BuildConfig.PLUS_OFFER) return
-    val price = Honest.inr(inr)
+    val price = plusPriceText(inr)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(if (hindi) "$price सालाना" else "$price a year", color = Color(0xFFFFD08A), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
-        SelectionContainer {
+        if (PlayBilling.contactShows) SelectionContainer {
             Text(buildAnnotatedString {
                 withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = Color(0xFFFFB547))) { append(if (hindi) "विशेष ऑफ़र: " else "Special offer: ") }
                 append(if (hindi) "योग्य उम्मीदवार Plus मुफ़्त आज़मा सकते हैं। ज़्यादा जानने के लिए हमें WhatsApp करें: " else "eligible candidates can try Plus free. WhatsApp us to know more: ")
@@ -788,10 +792,10 @@ private fun Stage(accent: Color, modifier: Modifier = Modifier, pad: Int = 22, c
     )
 }
 
-/** The one Plus action in the app. Google Play's payments policy: it only opens a WhatsApp chat. */
+/** It only opens a WhatsApp chat. The one Plus action in the app, and gone while Play Billing is on ([PlayButton]). */
 @Composable
 private fun PilotButton(hindi: Boolean, modifier: Modifier = Modifier) {
-    if (!BuildConfig.PLUS_OFFER) return
+    if (!BuildConfig.PLUS_OFFER || !PlayBilling.contactShows) return
     val context = LocalContext.current
     Box(
         modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(999.dp)).background(Brush.linearGradient(GRAD))
@@ -806,7 +810,7 @@ private fun PilotButton(hindi: Boolean, modifier: Modifier = Modifier) {
  */
 class PlayBuy(val busy: Boolean, val note: String?, val onBuy: () -> Unit)
 
-/** Under the WhatsApp chat, only when [PlayBuy] is given. Play's own sheet takes the payment. */
+/** In place of the WhatsApp chat, only when [PlayBuy] is given. Play's own sheet takes the payment. */
 @Composable
 private fun PlayButton(play: PlayBuy, hindi: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -815,7 +819,8 @@ private fun PlayButton(play: PlayBuy, hindi: Boolean) {
                 .clickable(enabled = !play.busy, onClick = play.onBuy).padding(horizontal = 24.dp, vertical = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(if (play.busy) (if (hindi) "Google Play खुल रहा है…" else "Opening Google Play…") else (if (hindi) "Google Play पर एक साल लें" else "Get a year on Google Play"),
+            Text(if (play.busy) (if (hindi) "Google Play खुल रहा है…" else "Opening Google Play…") else 
+                (if (hindi) "Google Play पर एक साल लें" else "Get a year on Google Play") + (PlayBilling.price?.let { " · $it" } ?: ""),
                 color = GOLD, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
         }
         play.note?.let { Text(it, color = TX2, fontSize = 13.sp) }
@@ -1052,7 +1057,8 @@ private fun ChotuTurns(hindi: Boolean) {
  * Plus, with the free-trial offer; still no buy button and no link to the website. The one action is a WhatsApp chat,
  * and in quiet times (pause, result days, after a hard moment, 22:30 to 06:00) it goes quiet; the gate doesn't.
  * Blocks fade and rise in as they scroll into view; motion stops with the phone's "remove animations".
- * [play] adds a Google Play purchase under the chat; it's null (no buy button) unless Play Billing is switched on.
+ * [play] adds a Google Play purchase; it's null (no buy button) unless Play Billing is switched on. While it's on, the chat and
+ * the free-trial wording are gone (PlayRules.contactShows).
  */
 @Composable
 private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, bank: List<PrepQ>, misses: List<PrepQ>, hist: List<MockRecord>, pieces: Int, reads: Int,
@@ -1224,7 +1230,8 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
 
     Text("Questions", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 10.dp))
     Faq("What stays free?", "Everything you use today: the Adda, your pod, Chotu's Talk, Calm, Chai, Today's 3, daily Prelims practice, Learn and play, long reads and one full mock paper a month. Plus never locks any of it.")
-    if (BuildConfig.PLUS_OFFER) Faq("What does Plus cost?", "${Honest.inr(PLUS_YEARLY_INR)} for a year. Eligible candidates can try it free: WhatsApp us on $WA_SHOWN to know more, and if you're eligible, Plus opens on this account.")
+    if (BuildConfig.PLUS_OFFER) Faq("What does Plus cost?", "${plusPriceText()} for a year." +
+        if (PlayBilling.contactShows) " Eligible candidates can try it free: WhatsApp us on $WA_SHOWN to know more, and if you're eligible, Plus opens on this account." else " You buy it through Google Play, and it doesn't renew by itself.")
     Faq("Does Plus guarantee a better score?", "No one honest can promise that. What Plus does is show you exactly where your marks are going and give you the tools to work on it. The work is still yours.")
     Faq("Is my data private?", "Your mock scores, insights and error log stay on this phone, never on our server.")
     Faq("Already have Plus?", "Sign in with that account and every tool here opens.")
