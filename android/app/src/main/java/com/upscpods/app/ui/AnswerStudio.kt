@@ -443,6 +443,7 @@ private fun FeedbackView(fb: AnswerFeedback, words: Int, focusArea: String? = nu
         if (sk.conclusion.isNotBlank()) Text("Conclusion: ${sk.conclusion}", style = MaterialTheme.typography.bodyMedium)
     }
     Text("A second opinion, next to your own marks. It can be wrong; your pod and your own judgement come first.", style = MaterialTheme.typography.bodySmall)
+    ReportReply(listOf(fb.summary, fb.areas.values.joinToString("\n") { it.note + " " + it.fix }).joinToString("\n").trim(), where = "answer feedback")
 }
 
 /** Where "Send to pod" posts: one of your open rooms (Mains answer writing first), or your matched pod. */

@@ -53,7 +53,7 @@ fun WhyLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
 fun QuoteLine(quote: Quote, hindi: Boolean, onReadMore: ((String) -> Unit)?, modifier: Modifier = Modifier) {
     Column(modifier.padding(vertical = 8.dp)) {
         Text("“${quote.text.pick(hindi)}”", style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
-        Text(quote.credit + if (hindi && quote.text.hi != null) " · translated by our Hindi editor" else "", style = MaterialTheme.typography.labelSmall)
+        Text(quote.credit + if (hindi && quote.text.hi != null) " · हिंदी अनुवाद: Aspiran" else "", style = MaterialTheme.typography.labelSmall)
         val book = quote.readMore
         if (book != null && onReadMore != null) TextButton(onClick = { onReadMore(book) }) { Text("Read more") }
     }

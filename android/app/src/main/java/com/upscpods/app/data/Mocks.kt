@@ -155,7 +155,7 @@ class Mocks(context: Context) {
         if (pool.size < 10) return null
         val qs = pool.shuffled(kotlin.random.Random(seed)).take(25)
         return MockPaper(QUICK, "Quick mock", "GS1", kotlin.math.ceil(qs.size * 1.2).toInt(), Marking(2.0, -0.66),
-            "Built from checked Chai questions and the starter bank. Practice only, not an official paper.", qs)
+            "Built from Chai questions and the starter bank. Practice only, not an official paper.", qs)
     }
 
     fun active(): ActiveMock? = read(activeFile, ActiveMock.serializer())

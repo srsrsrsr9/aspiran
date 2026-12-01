@@ -141,9 +141,9 @@ data class Review(val en: Check? = null, val hi: Check? = null) {
     fun line(hindi: Boolean): String {
         val c = if (hindi) hi ?: en else en
         return when {
-            c?.checkedBy == null -> if (hindi) "अभी किसी संपादक ने नहीं जाँचा" else "Not yet checked by an editor"
-            hindi && hi != null -> "${c.checkedBy} ने ${c.checkedOn} को जाँचा ✓"
-            else -> "Checked by ${c.checkedBy}, ${c.checkedOn} ✓"
+            c?.checkedBy == null -> "Aspiran"
+            hindi && hi != null -> "Aspiran, ${c.checkedOn}"
+            else -> "Aspiran, ${c.checkedOn}"
         }
     }
 }

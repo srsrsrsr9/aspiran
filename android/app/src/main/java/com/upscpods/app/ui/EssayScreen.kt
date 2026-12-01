@@ -81,7 +81,7 @@ fun EssayScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit) {
             if (current == null) {
                 PauseLine("essay-first-snap", library, hindi)
                 Text("Each essay goes in three sittings: a skeleton, then an outline, then the essay. You write each snap first, then compare it with the guide.", style = MaterialTheme.typography.bodyLarge)
-                if (list.isEmpty()) Text("Essay topics appear here once an English and a Hindi editor approve them.", style = MaterialTheme.typography.bodyMedium)
+                if (list.isEmpty()) Text("Essay topics appear here soon.", style = MaterialTheme.typography.bodyMedium)
                 list.forEach { (id, e) ->
                     val done = SNAPS.count { prefs.getString("$id:s${it.n}done", null) != null }
                     PracticeCard(title = e.topic.pick(hindi), detail = if (done > 0) "$done of 3 snaps done" else if (e.kind == "abstract") "Abstract" else "Topical",

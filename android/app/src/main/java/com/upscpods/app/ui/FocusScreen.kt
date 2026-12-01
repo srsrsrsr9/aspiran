@@ -69,7 +69,7 @@ fun FocusScreen(onClose: () -> Unit) {
                             val left = (until - now) / 1000
                             Text(Focus.label(c).ifBlank { "Focus block" }, style = MaterialTheme.typography.titleMedium)
                             Text("%d:%02d".format(left / 60, left % 60), style = MaterialTheme.typography.displayMedium)
-                            Text("${blocked.size} apps closed until it ends.", style = MaterialTheme.typography.bodySmall)
+                            if (serviceOn) Text("${blocked.size} apps closed until it ends.", style = MaterialTheme.typography.bodySmall)
                             OutlinedButton(onClick = { confirmStop = true }) { Text("Stop") }
                         } else {
                             Text("Start a focus block", style = MaterialTheme.typography.titleMedium)
@@ -89,7 +89,7 @@ fun FocusScreen(onClose: () -> Unit) {
                 FlatCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Focus can't close apps yet", style = MaterialTheme.typography.titleMedium)
-                        Text("Closing apps needs a permission Google reviews separately; it comes in a later version. Focus blocks still work; the apps you pick below stay open.", style = MaterialTheme.typography.bodyMedium)
+                        Text("Closing apps needs a permission Google reviews separately; it comes in a later version. Focus blocks still work.", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
@@ -102,6 +102,8 @@ fun FocusScreen(onClose: () -> Unit) {
                     }
                 }
             }
+            // Without the app closer there is nothing to pick: no list, no limits that do nothing.
+            if (BuildConfig.FOCUS_GUARD) {
             item {
                 Text("Apps to close during focus blocks", style = MaterialTheme.typography.titleMedium)
                 Text("Daily limits work any time: once the minutes are used, the app closes until midnight.", style = MaterialTheme.typography.bodySmall)
@@ -118,6 +120,7 @@ fun FocusScreen(onClose: () -> Unit) {
                     }
                     TextButton(onClick = { limitFor = app.pkg }) { Text(if (app.pkg in limits) "Change limit" else "Daily limit") }
                 }
+            }
             }
             item { Text("Desktop too: the focus extension closes sites during the same kind of block. See the web app's Focus page.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 16.dp)) }
         }

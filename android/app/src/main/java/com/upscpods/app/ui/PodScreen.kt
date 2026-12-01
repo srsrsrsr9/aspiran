@@ -66,6 +66,10 @@ import com.upscpods.app.data.PodClient
 import com.upscpods.app.data.PodMessage
 import com.upscpods.app.data.PodStatus
 import com.upscpods.app.data.StudyRoom
+import com.upscpods.app.data.BlockList
+import com.upscpods.app.data.Safety
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
@@ -115,9 +119,9 @@ fun PodTab(
         StatusLine(pod, onOpenSettings)
         if (pod.status == PodStatus.NO_SERVER) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Your pod lives on the pod server.", style = MaterialTheme.typography.titleMedium)
+                Text("Your pod isn't connected yet.", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "For testing, run the server on your PC (see server/README.md) and put its address in Me → My Path → Pod server.",
+                    "Check your connection and open the app again.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedButton(onClick = onOpenSettings) { Text("Open My Path") }
@@ -144,7 +148,7 @@ fun PodTab(
             StudyRoomCard(pod, library)
         }
         val list = rememberLazyListState()
-        val shown = pod.messages + pod.outbox
+        val shown = pod.messages.filterNot { it.memberId in Safety.blocked } + pod.outbox
         LaunchedEffect(shown.size) { if (shown.isNotEmpty()) list.animateScrollToItem(shown.lastIndex) }
         LazyColumn(
             Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
@@ -155,7 +159,7 @@ fun PodTab(
                 Text("Quiet so far. Say hello, or send a chai ping.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(vertical = 16.dp))
             }
             items(shown, key = { it.id }) { m ->
-                Bubble(m, mine = m.memberId == pod.memberId, sending = m in pod.outbox, onLongPress = { if (m.kind in setOf("chat", "favour", "offer", "answer") && m.memberId != pod.memberId) reporting = m },
+                Bubble(m, mine = m.memberId == pod.memberId, sending = m in pod.outbox, onReport = if (m.kind in REPORTABLE && m.memberId != pod.memberId) ({ reporting = m }) else null,
                     thanked = m.id in pod.thanked, loadPhoto = community::photo,
                     onThank = if (m.kind in setOf("chat", "favour", "offer") && m.memberId != pod.memberId && pod.status == PodStatus.ONLINE) ({ pod.thank(m.id) }) else null)
             }
@@ -172,12 +176,12 @@ fun PodTab(
     if (askLead) LeadNotesDialog(pod, onOpenNeedToTalk, onDismiss = { askLead = false })
 
     reporting?.let { m ->
-        AlertDialog(
-            onDismissRequest = { reporting = null },
-            title = { Text("Report this message?") },
-            text = { Text("A moderator will see it. ${m.name} won't be told who reported it.") },
-            confirmButton = { TextButton(onClick = { pod.report(m.id, "member report"); reporting = null }) { Text("Report") } },
-            dismissButton = { TextButton(onClick = { reporting = null }) { Text("Cancel") } },
+        ReportOrBlock(
+            m.name, canBlock = BlockList.canBlock(m.memberId),
+            note = if (BlockList.canBlock(m.memberId)) "A moderator will see this message. ${m.name} won't be told who reported it." else "A moderator will see this message.",
+            onReport = { if (!pod.report(m.id, "member report")) pod.notice = "You're offline, so the report didn't go. Try again when you're connected."; reporting = null },
+            onBlock = { Safety.block(m.memberId, m.name); pod.notice = "${m.name} is blocked on this phone. Undo in Me → Privacy."; reporting = null },
+            onDismiss = { reporting = null },
         )
     }
 }
@@ -288,7 +292,7 @@ private fun StatusLine(pod: PodClient, onOpenSettings: () -> Unit) {
                 PodStatus.ONLINE -> if (pod.online.size <= 1) "Only you here right now" else "${pod.online.size} here now"
                 PodStatus.CONNECTING -> "Connecting…"
                 PodStatus.OFFLINE -> "Offline · messages send when you're back"
-                PodStatus.NO_SERVER -> "No pod server set"
+                PodStatus.NO_SERVER -> "Not connected"
                 PodStatus.PAUSED -> pod.pausedNote ?: "Pod chat is paused for now"
             },
             style = MaterialTheme.typography.bodyMedium,
@@ -425,7 +429,17 @@ private fun FavourDialog(kind: String, onDismiss: () -> Unit, onSend: (String) -
 private fun LeadNotesDialog(pod: PodClient, onOpenNeedToTalk: () -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     var replyTo by rememberSaveable { mutableStateOf<String?>(null) }
-    val notes = pod.privateNotes.filterNot { it.memberId == "compare" || (it.name.endsWith("(pod helper)") && it.memberId != pod.memberId) }
+    var reporting by remember { mutableStateOf<PodMessage?>(null) }
+    val scope = rememberCoroutineScope()
+    reporting?.let { n ->
+        ReportOrBlock(n.name, true, "A moderator will see this note. ${n.name} won't be told who reported it.",
+            onReport = {
+                reporting = null
+                scope.launch { pod.notice = if (Safety.report(n.text, "private pod note from ${n.memberId}")) "Reported. Thank you." else "The report didn't go. Try again when you're connected." }
+            },
+            onBlock = { Safety.block(n.memberId, n.name); reporting = null }, onDismiss = { reporting = null })
+    }
+    val notes = pod.privateNotes.filterNot { it.memberId in Safety.blocked || it.memberId == "compare" || (it.name.endsWith("(pod helper)") && it.memberId != pod.memberId) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (pod.isLead) "Private notes from your pod" else "Ask ${pod.lead ?: "your pod lead"} privately") },
@@ -438,11 +452,14 @@ private fun LeadNotesDialog(pod: PodClient, onOpenNeedToTalk: () -> Unit, onDism
                 )
                 notes.takeLast(8).forEach { n ->
                     val mine = n.memberId == pod.memberId
-                    Text(
-                        (if (mine) "You" else n.name) + ": " + n.text,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = if (pod.isLead && !mine) Modifier.clickable { replyTo = n.memberId } else Modifier,
-                    )
+                    Row(verticalAlignment = Alignment.Top) {
+                        Text(
+                            (if (mine) "You" else n.name) + ": " + n.text,
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = (if (pod.isLead && !mine) Modifier.clickable { replyTo = n.memberId } else Modifier).weight(1f),
+                        )
+                        if (!mine) MoreButton(n.name) { reporting = n }
+                    }
                 }
                 if (pod.isLead && notes.isEmpty()) Text("No notes yet.", style = MaterialTheme.typography.bodyMedium)
                 if (!pod.isLead || replyTo != null) {
@@ -474,30 +491,33 @@ private fun LeadNotesDialog(pod: PodClient, onOpenNeedToTalk: () -> Unit, onDism
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Bubble(
-    m: PodMessage, mine: Boolean, sending: Boolean, onLongPress: () -> Unit, thanked: Boolean = false, onThank: (() -> Unit)? = null,
+    m: PodMessage, mine: Boolean, sending: Boolean, onReport: (() -> Unit)?, thanked: Boolean = false, onThank: (() -> Unit)? = null,
     loadPhoto: (suspend (String) -> ByteArray?)? = null,
 ) {
     val time = timeFmt.format(Instant.ofEpochMilli(m.ts))
     when (m.kind) {
         "ritual", "chotu", "quiz" -> Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-            Text("${Brand.MASCOT} · $time", style = MaterialTheme.typography.labelSmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("${Brand.MASCOT} · $time", style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+                onReport?.let { MoreButton(Brand.MASCOT, it) }
+            }
             Text(m.text, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
         }
-        "friend", "friend_quiz" -> FriendBubble(m, time)
+        "friend", "friend_quiz" -> FriendBubble(m, time, onReport)
         "ping", "system" -> Text(
             "${m.text} · $time",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         )
-        else -> Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
+        else -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
             Column(
                 Modifier.widthIn(max = 300.dp)
                     .background(
                         if (mine) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
                         RoundedCornerShape(12.dp),
                     )
-                    .combinedClickable(onClick = {}, onLongClick = onLongPress)
+                    .combinedClickable(onClick = {}, onLongClick = { onReport?.invoke() })
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             ) {
                 val tag = when (m.kind) { "favour" -> " · asks a favour"; "offer" -> " · offers help"; "answer" -> " · Answer hour"; else -> "" }
@@ -513,7 +533,18 @@ private fun Bubble(
                         modifier = Modifier.heightIn(min = 48.dp).clickable(onClickLabel = "Thank ${m.name}") { onThank() }.padding(horizontal = 8.dp, vertical = 14.dp))
                 }
             }
+            onReport?.let { MoreButton(m.name, it) }
         }
+    }
+}
+
+/** Every message someone else wrote can be reported, and its writer blocked. */
+private val REPORTABLE = setOf("chat", "favour", "offer", "answer", "ping", "ritual", "chotu", "quiz", "friend", "friend_quiz")
+
+@Composable
+private fun MoreButton(name: String, onClick: () -> Unit) {
+    Box(Modifier.size(48.dp).clickable(onClickLabel = "Report or block", onClick = onClick), contentAlignment = Alignment.Center) {
+        Text("⋮", Modifier.semantics { contentDescription = "Report or block: $name" }, style = MaterialTheme.typography.titleMedium)
     }
 }
 
@@ -543,14 +574,15 @@ private val FRIENDS = mapOf(
 )
 
 @Composable
-private fun FriendBubble(m: PodMessage, time: String) {
+private fun FriendBubble(m: PodMessage, time: String, onReport: (() -> Unit)?) {
     var about by remember { mutableStateOf(false) }
     val (color, bio) = FRIENDS[m.memberId] ?: (Color.Gray to "One of Chotu's study helpers.")
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable(onClickLabel = "About ${m.name}") { about = !about }) {
             Kulhad(ChotuMood.HAPPY, 22.dp, cupColor = color)
             Spacer(Modifier.size(6.dp))
-            Text("${m.name.removeSuffix(" · AI").removeSuffix(" · study helper")} · study helper · $time", style = MaterialTheme.typography.labelSmall)
+            Text("${m.name.removeSuffix(" · AI").removeSuffix(" · study helper")} · study helper · $time", style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+            onReport?.let { MoreButton(m.name, it) }
         }
         if (about) Text("$bio Not a member, never counted, never messages anyone privately.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(m.text, style = MaterialTheme.typography.bodyLarge)
@@ -693,6 +725,10 @@ private fun AnswerHourCard(pod: PodClient, library: ContentLibrary?, hindi: Bool
                     ) {
                         Text("Answer ${i + 1}${if (pick == k) " · stronger" else ""}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                         Text(t, style = MaterialTheme.typography.bodyMedium)
+                        val id = if (k == "a") p.aId else p.bId
+                        TextButton(onClick = {
+                            pod.notice = if (pod.report(id, "answer hour answer")) "Reported. Thank you." else "The report didn't go. Try again when you're connected."
+                        }) { Text("Report this answer", style = MaterialTheme.typography.labelSmall) }
                     }
                 }
                 OutlinedTextField(value = reason, onValueChange = { reason = it.take(300) }, placeholder = { Text("One reason (about the answers, not the people)") }, modifier = Modifier.fillMaxWidth())

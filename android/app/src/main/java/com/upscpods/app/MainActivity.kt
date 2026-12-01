@@ -298,6 +298,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The first week, step by step, and what the person has done (data/Journey.kt).
     val journey = remember { Journey(context) }
     // Growth counts (data/Metrics.kt): first open with the Play referrer, then one app_open a day. Never any text.
+    remember { com.upscpods.app.data.Safety.init(context) { id, reason, text -> community.reportChotu(id, reason, text) }; true }
     LaunchedEffect(Unit) { Metrics.init(context, { pod.serverUrl }, { Auth.session?.memberId ?: pod.memberId }); Metrics.boot() }
     // Language requests made offline (or before a server was set) go up when the server can be reached.
     LaunchedEffect(Unit) { langRequests.sync(community) }
@@ -724,6 +725,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // Everything the app keeps on this phone. The server address stays, so the person can sign in again.
     val wipeLocal = {
         ProfileStore.clear(context)
+        com.upscpods.app.data.Safety.forget()
         Metrics.forget()
         roadmap.forget()
         scope.launch { repo.deleteJournal() }
@@ -1229,7 +1231,12 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                             // The server's copy goes first (pod membership, messages, consent record, the sign-in account),
                             // then the Firebase user, while the phone still has the member id and the token.
                             scope.launch {
-                                if (!community.privacyDelete()) community.syncProfile(emptyMap(), clear = StagedProfile.SYNCED)
+                                // Offline or refused: nothing is wiped and nobody is told it's deleted when it isn't.
+                                if (!community.privacyDelete() && Auth.signedIn) {
+                                    android.widget.Toast.makeText(context, if (hindi) "अभी डिलीट नहीं हुआ। इंटरनेट से जुड़कर फिर कोशिश करें, या hello@aspiran.in पर लिखें।"
+                                        else "Not deleted yet. Connect to the internet and try again, or write to hello@aspiran.in.", android.widget.Toast.LENGTH_LONG).show()
+                                    return@launch
+                                }
                                 Auth.deleteFirebaseUser()?.let { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_LONG).show() }
                                 wipeLocal()
                             }

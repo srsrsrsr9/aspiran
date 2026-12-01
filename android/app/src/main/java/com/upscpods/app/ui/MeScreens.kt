@@ -164,7 +164,7 @@ private fun sourceLabel(s: String) = when (s) { "asked" -> "You answered"; "infe
 @Composable
 private fun ProfilePage(staged: StagedProfile, community: Community) {
     val scope = rememberCoroutineScope()
-    Text("Everything here stays on this phone, apart from the four pod-matching fields, which also go to the pod server. Delete any of them and it's gone from both.", style = MaterialTheme.typography.bodyMedium)
+    Text("Everything here stays on this phone, apart from the four pod-matching fields, which also go to our server. Delete any of them and it's gone from both.", style = MaterialTheme.typography.bodyMedium)
     if (staged.fields.isEmpty()) Text("Nothing yet. The app asks one small question at a time, when it helps.", style = MaterialTheme.typography.bodySmall)
     staged.fields.forEach { (key, f) ->
         FlatCard {
@@ -172,7 +172,7 @@ private fun ProfilePage(staged: StagedProfile, community: Community) {
                 Column(Modifier.weight(1f)) {
                     Text(StagedProfile.LABEL[key] ?: key, style = MaterialTheme.typography.labelLarge)
                     Text(StagedProfile.labelOf(key, f.value), style = MaterialTheme.typography.bodyLarge)
-                    Text(sourceLabel(f.source) + " · " + if (key in StagedProfile.SYNCED) "on this phone and the pod server (for matching)" else "on this phone only",
+                    Text(sourceLabel(f.source) + " · " + if (key in StagedProfile.SYNCED) "on this phone and our server (for matching)" else "on this phone only",
                         style = MaterialTheme.typography.bodySmall)
                 }
                 TextButton(onClick = {
@@ -279,20 +279,43 @@ private fun PrivacyPage(staged: StagedProfile, adminResult: Boolean) {
             }
         }
     }
+    BlockedPeople()
     Text("What leaves this phone", style = MaterialTheme.typography.titleSmall)
     listOf(
-        "Your sign-in (phone number or Google email), only to sign you in. Your pod never sees it, and it never goes to ${Brand.MASCOT_SHORT} or any outside service.",
-        "Pod messages you send, to your pod.",
+        "Your sign-in (your Google account, or your username), only to sign you in. Your pod never sees it, and it never goes to ${Brand.MASCOT_SHORT}.",
+        "What you post in pods, rooms and a centre's chat, kept so others there can read it. Photos you share to a pod are kept 7 days.",
         "Four matching fields (stage, attempts, language, study time), to find your pod.",
-        "Questions to the online ${Brand.MASCOT_SHORT}, sent to an outside text service (Google, Groq or NVIDIA) to write the reply. We don't save them, but that service may keep them for a while under its own terms, so leave out anything personal.",
+        "Questions to the online ${Brand.MASCOT_SHORT}, sent to an outside text service (Google, Groq or NVIDIA) to write the reply. That service may keep them for a while under its own terms, so leave out anything personal.",
+        "Your chats with ${Brand.MASCOT_SHORT}, online and on the phone, kept on our server for 180 days to improve the app. With Plus, they also shape your study profile.",
+        "What you use and when (screens, questions answered and whether right, minutes studied), as counts under a random id.",
+        "Doubts you send to your coaching centre, if you joined one.",
         "An answer you send to Answer Studio (the photo or the text), to the same kind of outside service to mark it. We don't keep the photo.",
-        "A reply you report: that reply and your reason. Not the chat.",
+        "Anything you report: that message or reply, and your reason. Not the chat.",
         "How many practice questions you answered, added to the season counter with no name.",
     ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
     Text("What never leaves", style = MaterialTheme.typography.titleSmall)
     listOf("Close the Day, mood and journal", "Your nickname on the online ${Brand.MASCOT_SHORT}", "Anything that looks like distress: that's checked on the phone first")
         .forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
     Text("Download or delete everything from Me → My Path.", style = MaterialTheme.typography.bodySmall)
+    LegalLinks()
+}
+
+/** Everyone blocked on this phone, each with Unblock. */
+@Composable
+private fun BlockedPeople() {
+    val people = com.upscpods.app.data.Safety.blocked.people
+    FlatCard {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Blocked people", style = MaterialTheme.typography.titleSmall)
+            if (people.isEmpty()) Text("Nobody. To block someone, tap ⋮ beside their message.", style = MaterialTheme.typography.bodySmall)
+            people.forEach { (key, name) ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(name, Modifier.weight(1f))
+                    TextButton(onClick = { com.upscpods.app.data.Safety.unblock(key) }) { Text("Unblock") }
+                }
+            }
+        }
+    }
 }
 
 @Composable

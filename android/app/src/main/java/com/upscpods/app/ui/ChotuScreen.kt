@@ -496,16 +496,19 @@ fun ExplainSimpler(chotu: Chotu?, card: String, hindi: Boolean) {
     if (chotu == null || (chotu.onPhone == null && !chotu.cloudAvailable)) return
     var open by rememberSaveable(card) { mutableStateOf(false) }
     var answer by remember(card) { mutableStateOf("") }
+    var done by remember(card) { mutableStateOf(false) }
     TextButton(onClick = { open = !open }) { Text(if (hindi) "आसान भाषा में समझाओ" else "Explain simpler") }
     if (open) {
         LaunchedEffect(card) {
             if (answer.isEmpty()) chotu.explain(card)
                 .catch { answer = "Couldn't explain this one right now." }
                 .collect { answer = it }
+            done = true
         }
         Column(Modifier.padding(bottom = 8.dp)) {
             Text(Brand.MASCOT, style = MaterialTheme.typography.labelSmall)
             Text(if (answer.isEmpty()) AnnotatedString("…") else chatMarkdown(answer), style = MaterialTheme.typography.bodyLarge)
+            if (done && answer.isNotEmpty()) ReportReply(answer, hindi, "explain simpler")
         }
     }
 }

@@ -28,9 +28,6 @@ fun NeedToTalkSheet(onDial: (String) -> Unit, onDismiss: () -> Unit) {
             Helplines.all.forEach { h ->
                 OutlinedButton(onClick = { onDial(h.dial) }, modifier = Modifier.fillMaxWidth()) { Text("Call ${h.label}") }
             }
-            // Buddy and pod lead need the pod server; shown so people know they're coming.
-            OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) { Text("Message my buddy") }
-            OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) { Text("Message my pod lead") }
         }
     }
 }

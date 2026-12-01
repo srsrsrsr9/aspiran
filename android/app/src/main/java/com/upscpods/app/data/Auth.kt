@@ -197,7 +197,7 @@ object Auth {
         val text = "$what. Details: $detail"
         android.util.Log.w("UpscAuth", text, e)
         main.post { lastGoogleError = text }
-        return AuthError(text)
+        return AuthError(if (e is GetCredentialCancellationException) "Google sign-in was closed before it finished. Tap the button to try again." else "$what. Check your connection and try again. If it keeps happening, copy the details below and write to hello@aspiran.in.")
     }
 
     /**
@@ -205,7 +205,7 @@ object Auth {
      * [establish]. Returns the session and whether a new password must be chosen (after a temporary one from staff).
      */
     suspend fun passwordSignIn(server: String, signUp: Boolean, username: String, password: String, memberIdHint: String?): Pair<AuthSession, Boolean> = withContext(Dispatchers.IO) {
-        if (server.isBlank()) throw AuthError("Set the pod server first (Me → My Path).")
+        if (server.isBlank()) throw AuthError("Couldn't reach Aspiran. Try again when you're online.")
         val body = buildJsonObject {
             put("username", username.trim().lowercase()); put("password", password)
             memberIdHint?.let { put("memberId", it) }; put("appVersion", "android-" + BuildConfig.VERSION_NAME)
@@ -235,7 +235,7 @@ object Auth {
 
     /** POST /auth/password/<op>. [signedIn] sends this phone's session token (for the account's own recovery email). */
     private fun pwCall(server: String, op: String, body: JsonObject = JsonObject(emptyMap()), signedIn: Boolean = false): JsonObject {
-        if (server.isBlank()) throw AuthError("Set the pod server first (Me → My Path).")
+        if (server.isBlank()) throw AuthError("Couldn't reach Aspiran. Try again when you're online.")
         val b = Request.Builder().url("$server/auth/password/$op").post(body.toString().toRequestBody("application/json".toMediaType()))
         if (signedIn) b.header("Authorization", "Bearer ${pwToken ?: throw AuthError("Please sign in again.")}")
         return postForSession(b.build())
@@ -297,7 +297,7 @@ object Auth {
      * phone's existing member id, so nothing is lost. Returns the session, or throws with a sentence to show.
      */
     suspend fun establish(server: String, memberIdHint: String?): AuthSession = withContext(Dispatchers.IO) {
-        if (server.isBlank()) throw AuthError("Set the pod server first (Me → My Path).")
+        if (server.isBlank()) throw AuthError("Couldn't reach Aspiran. Try again when you're online.")
         val t = tokenBlocking(force = true) ?: throw AuthError("Not signed in.")
         val body = buildJsonObject { memberIdHint?.let { put("memberId", it) }; put("appVersion", "android-" + BuildConfig.VERSION_NAME) }
         val req = Request.Builder().url("$server/auth/session").header("Authorization", "Bearer $t")

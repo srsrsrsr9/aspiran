@@ -63,7 +63,7 @@ fun PyqScreen(papers: List<PyqPaper>, focus: PyqFocus?, onWrite: (MainsTask) -> 
                 Text("The questions UPSC actually set, from the papers on upsc.gov.in. Mains: write one in Answer Studio. Prelims: answers only from UPSC's official key.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (shelves.isEmpty()) {
-                    Text("Past papers land here once our editors have checked them against UPSC's PDFs.", style = MaterialTheme.typography.titleSmall)
+                    Text("Past papers land here soon.", style = MaterialTheme.typography.titleSmall)
                     return@Column
                 }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

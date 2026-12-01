@@ -109,6 +109,7 @@ import com.upscpods.app.data.Metrics
 import com.upscpods.app.data.MockMcq
 import com.upscpods.app.data.MockPaper
 import com.upscpods.app.data.MockRecord
+import com.upscpods.app.BuildConfig
 import com.upscpods.app.data.PlusGate
 import com.upscpods.app.data.Prep
 import com.upscpods.app.data.PrepQ
@@ -179,8 +180,8 @@ fun PrepEntries(pieces: Int, questions: Int, reads: Int, plusOn: Boolean, showPl
                 onLearn: () -> Unit, onReads: () -> Unit, onTool: (PrepTool) -> Unit, onPlusInfo: () -> Unit,
                 listen: String? = null, onListen: () -> Unit = {}) {
     Text("Learn and play", style = MaterialTheme.typography.titleLarge)
-    EntryCard("Learn and play", if (pieces > 0) "${plural(pieces, "piece")}, $questions questions and cards, by format and subject. Free." else "Pieces appear here once an editor approves them.", onLearn)
-    EntryCard("Long reads", if (reads > 0) "${plural(reads, "read")} for a proper sit-down session. Free." else "Long reads appear here after an editor approves them.", onReads)
+    EntryCard("Learn and play", if (pieces > 0) "${plural(pieces, "piece")}, $questions questions and cards, by format and subject. Free." else "Pieces appear here soon.", onLearn)
+    EntryCard("Long reads", if (reads > 0) "${plural(reads, "read")} for a proper sit-down session. Free." else "Long reads appear here soon.", onReads)
     if (listen != null) EntryCard("Listen", listen, onListen)
     Text("Revision tools", style = MaterialTheme.typography.titleMedium)
     PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }, tag = plusOn) }
@@ -210,7 +211,7 @@ fun LearnHubScreen(library: ContentLibrary, prep: Prep, hindi: Boolean, plusOn: 
     PrepPage("Learn and play", onClose) {
         val total = all.sumOf { prep.sizeOf(it.first) }
         Text(if (all.isNotEmpty()) "${plural(all.size, "piece")}, $total questions and cards in all. Free. Every piece plays to an end."
-            else "Pieces appear here once an editor approves them on the desk. Connect to the pod server once to get them; after that they open offline.",
+            else "Connect to the internet once to get the pieces. After that they open offline.",
             style = MaterialTheme.typography.bodyMedium)
         if (all.isEmpty()) return@PrepPage
         val subjects = SUBJECTS.filter { (k, _) -> subjectOf.values.any { it == k } } + (if ("more" in subjectOf.values) listOf("more" to "More") else emptyList())
@@ -279,7 +280,7 @@ fun LongReadsScreen(reads: List<Pair<LibraryItem, LongRead>>, prep: Prep, hindi:
     var pick by rememberSaveable { mutableStateOf("") }
     PrepPage("Long reads", onClose) {
         Text("${reads.size} reads across ${bySubject.size} subjects. Text size is in the reader. At the end, write what you remember before you check.", style = MaterialTheme.typography.bodyMedium)
-        if (reads.isEmpty()) Text("Long reads appear here after an editor writes and approves them on the desk.")
+        if (reads.isEmpty()) Text("Connect to the internet once to get the long reads.")
         if (reads.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = pick.isEmpty(), onClick = { pick = "" }, label = { Text("All") })
             bySubject.forEach { (s, list) -> FilterChip(selected = pick == s, onClick = { pick = s }, label = { Text("$s · ${list.size}") }) }
@@ -481,10 +482,10 @@ private fun McqRun(qs: List<PrepQ>, title: String, onAnswer: (PrepQ, Boolean) ->
 
 @Composable
 fun WeeklyTestScreen(qs: List<PrepQ>, gate: PlusGate, quiet: Boolean, onAnswer: (PrepQ, Boolean) -> Unit, onSeePlus: () -> Unit, onClose: () -> Unit) = PrepPage("Weekly Chai test", onClose) {
-    Text("Every Exam Corner question from the last 7 days of Chai, as one test. Checked by an editor, like the cards.", style = MaterialTheme.typography.bodyMedium)
+    Text("Every Exam Corner question from the last 7 days of Chai, as one test.", style = MaterialTheme.typography.bodyMedium)
     when {
         gate.loading -> Muted("Loading…")
-        qs.isEmpty() -> Text("No Chai questions from the last 7 days yet. They come with each day's checked cards.")
+        qs.isEmpty() -> Text("No Chai questions from the last 7 days yet. They come with each day's cards.")
         gate.open -> McqRun(qs, "Weekly Chai test", onAnswer) { r, n ->
             Text("$r of $n right.", style = MaterialTheme.typography.headlineSmall)
             Text("Wrong ones come back in Revise my misses.")
@@ -702,6 +703,7 @@ private fun openPilot(context: Context, hindi: Boolean) {
  */
 @Composable
 fun PlusOffer(hindi: Boolean, inr: Int = PLUS_YEARLY_INR, modifier: Modifier = Modifier) {
+    if (!BuildConfig.PLUS_OFFER) return
     val price = Honest.inr(inr)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(if (hindi) "$price सालाना" else "$price a year", color = Color(0xFFFFD08A), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
@@ -789,6 +791,7 @@ private fun Stage(accent: Color, modifier: Modifier = Modifier, pad: Int = 22, c
 /** The one Plus action in the app. Google Play's payments policy: it only opens a WhatsApp chat. */
 @Composable
 private fun PilotButton(hindi: Boolean, modifier: Modifier = Modifier) {
+    if (!BuildConfig.PLUS_OFFER) return
     val context = LocalContext.current
     Box(
         modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(999.dp)).background(Brush.linearGradient(GRAD))
@@ -1120,7 +1123,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
     }
     InsideTile(SAF, "Swipe-sized stories", "Big topics, broken into ideas you can read in a minute each. Swipe, and the next idea arrives. Then it gives you recall questions.") { StoryCards() }
     InsideTile(MINT, "${ways.size} ways to play", "Fact or opinion. Find the lie. Timeline shuffle. Trap spotter. Every game is built on a real exam format.") { WayChips(ways) }
-    InsideTile(GOLD, "Chai, every morning", "The day's news that matters for UPSC, checked and cut down to cards. Five minutes with your tea, and then three questions to lock it in.") { ChaiCards() }
+    InsideTile(GOLD, "Chai, every morning", "The day's news that matters for UPSC, cut down to cards. Five minutes with your tea, and then three questions to lock it in.") { ChaiCards() }
     InsideTile(ROSE, "Mocks that explain themselves", "Every answer reviewed: what you picked, what was right, and the trap that caught you. Plus your score range, so one lucky paper doesn't fool you.") { ExplainedQuestion(mocks) }
     InsideTile(LILAC, "Talk it through with Chotu", "Stuck at midnight? Ask Chotu directly, argue a point, get it explained in simpler words, in English or Hindi.") { ChatBubbles() }
     Reveal {
@@ -1148,7 +1151,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
         "Every question you miss, in any mock or practice set, goes into one log, grouped by topic. Free members revise two a day. Plus lets you revise all of them, any time, so the same question never costs you twice.",
         if (misses.isNotEmpty()) "${plural(misses.size, "question")} already waiting in your error log." else null) { MissLoop(misses.size, hindi) }
     Feature(SAF, "05 · Weekly Chai test", "The week's current affairs, as one test.",
-        "Every Sunday, the week's checked Chai cards become a single Prelims-style test. Seven days of news, tested in one sitting, while it's still fresh.",
+        "Every Sunday, the week's Chai cards become a single Prelims-style test. Seven days of news, tested in one sitting, while it's still fresh.",
         if (week.isNotEmpty()) "${plural(week.size, "question")} in this week's test so far." else null) { ChaiWeek(week.size, hindi) }
     Feature(GOLD, "06 · Monthly compilation", "A monthly compilation to keep.",
         "Thirty days of current affairs, grouped by topic, with the questions under each. Carry it, revise it on the metro. It's built from what you actually read.", null) { CompileSheets() }
@@ -1172,7 +1175,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
     }
     val wq = (week.ifEmpty { bank }).take(2)
     if (wq.isNotEmpty()) Taste("This week's Chai test",
-        if (week.isNotEmpty()) "${plural(week.size, "question")} from the last 7 days. Two to try." else "Two to try. The test fills up with each day's checked Chai cards.") {
+        if (week.isNotEmpty()) "${plural(week.size, "question")} from the last 7 days. Two to try." else "Two to try. The test fills up with each day's Chai cards.") {
         McqRun(wq, "Weekly test taste", onAnswer)
     }
     Taste("Mock insights", if (hist.isNotEmpty()) "Your own latest paper, the Plus way." else "What your insights look like (sample).") {
@@ -1221,7 +1224,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
 
     Text("Questions", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 10.dp))
     Faq("What stays free?", "Everything you use today: the Adda, your pod, Chotu's Talk, Calm, Chai, Today's 3, daily Prelims practice, Learn and play, long reads and one full mock paper a month. Plus never locks any of it.")
-    Faq("What does Plus cost?", "${Honest.inr(PLUS_YEARLY_INR)} for a year. Eligible candidates can try it free: WhatsApp us on $WA_SHOWN to know more, and if you're eligible, Plus opens on this account.")
+    if (BuildConfig.PLUS_OFFER) Faq("What does Plus cost?", "${Honest.inr(PLUS_YEARLY_INR)} for a year. Eligible candidates can try it free: WhatsApp us on $WA_SHOWN to know more, and if you're eligible, Plus opens on this account.")
     Faq("Does Plus guarantee a better score?", "No one honest can promise that. What Plus does is show you exactly where your marks are going and give you the tools to work on it. The work is still yours.")
     Faq("Is my data private?", "Your mock scores, insights and error log stay on this phone, never on our server.")
     Faq("Already have Plus?", "Sign in with that account and every tool here opens.")
@@ -1294,7 +1297,7 @@ private fun WayChips(ways: List<String>) {
 
 @Composable
 private fun ChaiCards() {
-    Row { Text("Today's Chai", color = TX, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f)); Text("Checked · 5 min", color = TX2, fontSize = 12.sp) }
+    Row { Text("Today's Chai", color = TX, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f)); Text("5 min", color = TX2, fontSize = 12.sp) }
     listOf("Polity" to "2 min", "Economy" to "1 min", "Environment" to "1 min", "International relations" to "2 min").forEachIndexed { k, (t, m) ->
         val p = entrance(200 + k * 150, 600)
         Row(Modifier.fillMaxWidth().graphicsLayer { alpha = p; translationY = (1 - p) * 30f }.clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = .05f))

@@ -135,7 +135,7 @@ fun RoomsScreen(
         if (list == null) item {
             if (rooms.loading) Text("Loading rooms…", style = MaterialTheme.typography.bodyMedium)
             else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Rooms live on the pod server. Check your connection, or set the server in Me → My Path.", style = MaterialTheme.typography.bodyMedium)
+                Text("Couldn't reach the rooms. Check your connection.", style = MaterialTheme.typography.bodyMedium)
                 OutlinedButton(onClick = { scope.launch { rooms.refresh() } }) { Text("Try again") }
                 TextButton(onClick = onOpenSettings) { Text("Open My Path") }
             }

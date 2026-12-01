@@ -194,6 +194,7 @@ private fun ChaiCardPage(item: NewsItem, preferHindi: Boolean, showJoke: Boolean
     val l = v.labels
     var examOpen by rememberSaveable(item.id) { mutableStateOf(false) }
     var reported by rememberSaveable(item.id) { mutableStateOf(false) }
+    var reportFailed by remember(item.id) { mutableStateOf(false) }
     var keeping by rememberSaveable(item.id) { mutableStateOf(false) }
     val uri = LocalUriHandler.current
     val tragic = item.tone == Tone.TRAGIC
@@ -300,8 +301,14 @@ private fun ChaiCardPage(item: NewsItem, preferHindi: Boolean, showJoke: Boolean
             // English and Hindi have separate editors, so each language shows its own check.
             val checked = v.checkedBy?.let { l.checked(it, v.checkedOn ?: "") } ?: l.notChecked
             Text("${if (item.writtenBy != null) l.written else l.drafted} · $checked", style = MaterialTheme.typography.labelSmall)
-            TextButton(onClick = { reported = true }, enabled = !reported) {
-                Text(if (reported) l.reported else l.report)
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            TextButton(onClick = {
+                scope.launch {
+                    reported = com.upscpods.app.data.Safety.report("[${item.id}] ${v.headline}", "Chai card: possible mistake")
+                    reportFailed = !reported
+                }
+            }, enabled = !reported) {
+                Text(if (reported) l.reported else if (reportFailed) l.reportFailed else l.report)
             }
         }
     }

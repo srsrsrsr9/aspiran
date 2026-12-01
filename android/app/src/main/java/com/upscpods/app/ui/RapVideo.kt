@@ -84,7 +84,7 @@ fun RapVideoCard(server: String, reading: ReadingLanguage?) {
             Text("Watch in your language", style = MaterialTheme.typography.titleMedium)
             Text("Akela Nahi: nobody preps alone here.", style = MaterialTheme.typography.bodyMedium)
             if (server.isBlank()) {
-                Text("Needs the pod server. Once the app is connected, it plays from here.", style = MaterialTheme.typography.bodySmall)
+                Text("Connect to the internet and it plays from here.", style = MaterialTheme.typography.bodySmall)
             } else if (playing) {
                 AndroidView(
                     factory = { ctx ->

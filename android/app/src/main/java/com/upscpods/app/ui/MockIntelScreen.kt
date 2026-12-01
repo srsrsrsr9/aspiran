@@ -250,7 +250,7 @@ private fun Locked(title: String, what: String, accent: Color, quiet: Boolean, o
                     }
                 }
                 Row(Modifier.align(Alignment.Center).clip(RoundedCornerShape(999.dp)).background(Color(0xE6141C34)).padding(horizontal = 14.dp, vertical = 7.dp)) {
-                    Text(if (quiet) "🔒 Plus" else "🔒 Unlock with Plus · ${Honest.inr(PLUS_YEARLY_INR)} a year", color = AMBER, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text(if (quiet || !com.upscpods.app.BuildConfig.PLUS_OFFER) "🔒 Plus" else "🔒 Unlock with Plus · ${Honest.inr(PLUS_YEARLY_INR)} a year", color = AMBER, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                 }
             }
         }

@@ -88,7 +88,7 @@ fun SignInPanel(server: String, auth: AuthConfig?, memberIdHint: String?, onRetr
         msg?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         // A Google error carries its type and code: let the person copy it for support.
         val clip = LocalClipboardManager.current
-        if (msg != null && msg == Auth.lastGoogleError) TextButton(onClick = { clip.setText(AnnotatedString(msg ?: "")) }) { Text("Copy error details") }
+        if (msg != null && Auth.lastGoogleError != null) TextButton(onClick = { clip.setText(AnnotatedString(Auth.lastGoogleError ?: "")) }) { Text("Copy error details") }
     }
     val pwOn = auth?.password == true && server.isNotBlank()
     val recoveryOn = pwOn && auth?.recovery == true
@@ -106,7 +106,7 @@ fun SignInPanel(server: String, auth: AuthConfig?, memberIdHint: String?, onRetr
             }
             when {
                 pwOn && !googleReady && !devReady -> PasswordForm(server, memberIdHint, open = true, recoveryOn) { s, change -> if (change) mustChange = s else onDone(s) }
-                server.isBlank() -> Text("Set the pod server first, in Me → My Path. Then come back here to sign in.")
+                server.isBlank() -> Text("Couldn't reach Aspiran. Check your connection and open the app again.")
                 mode == null -> {
                     Text("Connect to the internet to sign in. It only takes a minute.")
                     OutlinedButton(enabled = !busy, onClick = { busy = true; scope.launch { onRetryConfig(); busy = false } }) { Text("Try again") }
