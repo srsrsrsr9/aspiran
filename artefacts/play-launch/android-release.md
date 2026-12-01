@@ -3,9 +3,10 @@
 ## Verdict: build version 20 (0.7.1). Don't ship 19.
 **Versions 18 and 19 crash on past papers** (Prep > Practice > PYQ), so 18 is not a safe fallback either. Version 19 also has: no way to block a member, no visible report button, privacy text that wasn't true, "checked by editors" claims, and account deletion that wiped the phone even when the server delete failed. Release lint also failed on it. Version 20 fixes these.
 
-## Your decision first: Plus price while Play Billing is off
-The app shows the ₹3,999 price, a free trial and your WhatsApp number to buy Plus. Google can reject an app that points people to pay outside Play.
-Nothing was changed: the default keeps today's behaviour. **Recommended:** hide it until Play Billing is on. In `android/app/build.gradle.kts` line 43 change `!=` to `==`.
+## Plus price while Play Billing is off: decided, shown
+Decided by the owner, 1 Dec 2026: keep it showing. Version 20 shows the ₹3,999 price, the free trial and the WhatsApp number.
+**Known risk:** Google can reject the app under its payments policy, which doesn't allow pointing people to pay outside Play.
+**Fallback if that happens:** in `android/app/build.gradle.kts` line 43 change `!=` to `==`, raise versionCode to 21 (or the next unused number), build and upload again.
 Where (in `ui/`): `PrepScreens.kt` about 687-716, 789, 1071, 1214, 1224; `Tour.kt` 171; `CurrentAffairsScreens.kt` 550, 556; `MockIntelScreen.kt` 253.
 No Cashfree or web checkout link was found in the app. Admin announcements open any link: never link one to a checkout.
 
@@ -22,7 +23,7 @@ As built by default (Play Billing off), seen on screen: "₹3,999 a year", "Spec
 With `PLUS_OFFER` off: that release build compiles, and no WhatsApp link is left anywhere in its code. It wasn't walked on screen. The list of what Plus does stays.
 
 ## Nothing you rely on was removed without saying so
-Removed or reworded: "checked by / written by our editors" claims; two Need to talk buttons that did nothing; "your blocked apps stay closed" and "Timed" on mocks (blocking isn't in the Play build); "three" from "Three short cards" on Chai; the Focus row and list where focus blocking is off; the on-phone Chotu download on 32-bit phones; and the raw Google error (the friendly message keeps "Copy error details"). Price, trial and WhatsApp are unchanged unless you switch them off.
+Removed or reworded: "checked by / written by our editors" claims; two Need to talk buttons that did nothing; "your blocked apps stay closed" and "Timed" on mocks (blocking isn't in the Play build); "three" from "Three short cards" on Chai; the Focus row and list where focus blocking is off; the on-phone Chotu download on 32-bit phones; and the raw Google error (the friendly message keeps "Copy error details"). Price, trial and WhatsApp are unchanged.
 
 ## Evidence
 - 19: 39 unit tests pass; debug and release bundle build; release lint fails (2 errors).
@@ -50,7 +51,7 @@ Removed or reworded: "checked by / written by our editors" claims; two Need to t
    cd ~/Documents/app/android
    ```
    Success: the prompt ends in `android`. Failure ("no such file"): check the folder name.
-2. Make your choice on Plus above, then open the **main** folder's `android` in Android Studio (Firebase settings live only there). Success: Gradle sync finishes. Failure: send the red text.
+2. Open the **main** folder's `android` in Android Studio (Firebase settings live only there). Success: Gradle sync finishes. Failure: send the red text.
 3. Check the version in `app/build.gradle.kts`: versionCode 20, 0.7.1. Failure (still 19): this branch isn't merged yet; stop.
 4. Build > Generate Signed App Bundle > Android App Bundle > your upload key > release. Success: "generated successfully" and no Firebase warning. Failure (Firebase values missing): wrong folder; stop.
 5. Play Console > Testing > Internal testing > new release > upload `android/app/build/outputs/bundle/release/app-release.aab`. Success: it shows 20 (0.7.1). Warnings about a deobfuscation file or native symbols are harmless. Failure "version code already used": stop and tell us.
@@ -64,7 +65,7 @@ Removed or reworded: "checked by / written by our editors" claims; two Need to t
 4. Me > Need to talk: the call button opens the dialler (don't call).
 5. Aeroplane mode: tour shows "needs the internet" with Try again. Delete my account (spare account) says nothing was deleted.
 6. Hindi, then the phone's largest font: nothing cut off.
-7. Plus: shows what you chose. Back online, delete the spare account.
+7. Plus: shows the price and the WhatsApp button. Back online, delete the spare account.
 
 ## Release notes (paste in Play)
 Welcome to Aspiran. Short daily Chai cards, practice and mocks, study rooms, and Chotu, your study buddy. English, with Hindi where it's ready.
