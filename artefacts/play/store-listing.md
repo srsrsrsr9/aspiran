@@ -1,3 +1,5 @@
+> Superseded 1 Dec 2026 by `artefacts/play-launch/listing/README.md`.
+
 # Aspiran: Play Store listing (copy and paste)
 
 3 Nov 2026, assets and copy updated 5 Nov. Everything Play Console asks for in the store listing and App content pages. The images are in this folder.
