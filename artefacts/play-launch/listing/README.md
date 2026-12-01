@@ -1,13 +1,13 @@
 # Play listing pack for Aspiran (in.aspiran.app)
 
-1 Dec 2026. Text written for version 19 (0.7.0). **Not finished: 5 English screenshots of 8, no Hindi screenshots yet.**
+1 Dec 2026. Text written for version 19 (0.7.0). **Not finished: only 3 English screenshots are final (1, 6, 7); 2, 3, 4, 5, 8 and all Hindi are still to capture.**
 Read the mismatches at the top of `APP-CONTENT.md` before pasting anything.
 
 ## Paste order (Play Console)
 1. Grow > Store presence > Main store listing, English (India):
    - Name: `text/name.en-IN.txt`. Short: `text/short.en-IN.txt`. Full: `text/full.en-IN.txt`.
    - Icon: `artefacts/play/play-icon-512.png` (checked, fine). Feature graphic: `feature-graphic.png`.
-   - Phone screenshots: `screens/en-IN/`, in number order. Five are enough for Play (it needs at least 2).
+   - Phone screenshots: `screens/en-IN/`, in number order. Three are ready and final (Play needs at least 2, and 4 to be considered for featuring).
 2. Manage translations > Hindi (hi-IN): the same three `.hi-IN.txt` files. Without Hindi images, Play shows the English ones.
 3. Policy > App content: follow `APP-CONTENT.md` top to bottom.
 4. Data safety > Import from CSV: `data_safety_import-2026-12-01-v19.csv`. Read the preview before you submit.
@@ -52,16 +52,12 @@ Production is inactive. The closed track has 18 (0.6.0); 19 was never put there.
 "3 cards a day" and "topic paths" are not claimed, because they aren't true on Android today.
 
 ## Screenshots: what they are
-All five are the real Android app on an emulator (debug build 20, 0.7.1, work in progress at the time), against a local
-server with the project's content and a made-up member. The status bar is cropped off.
-- 1: Chai card (20 Nov). 4: Answer Studio. **The review text in 4 is a made-up sample from a stub, not a real reply.**
-- 5: past papers. The list was cut to 6 questions locally to make the page open. The question and key are real.
-- 6: practice question. 7: syllabus garden on Prep.
-- Missing: 2 (recall), 3 (notes), 8 (pod), and all 8 in Hindi. The Chai Hindi for 20 Nov is broken; use 18 Nov.
-
-Captions left to use: 2 "Recall it before it fades" / भूलने से पहले याद कीजिए; 3 "Syllabus notes you can hear" / सुनने लायक पाठ्यक्रम नोट्स;
-8 "Study in a pod, not alone" / पॉड में पढ़िए, अकेले नहीं; Hindi 1 चाय के साथ करंट अफ़ेयर्स; 4 उत्तर लिखिए, जाँच देखिए;
-5 UPSC कुंजी के साथ प्रश्नपत्र; 6 अभ्यास कीजिए, फिर मॉक दीजिए; 7 पूरा पाठ्यक्रम, एक जगह.
+The real Android app on an emulator (debug build 20, 0.7.1), against a local server with the project's content and a
+made-up member. The status bar is cropped off.
+- **Final, English: 1** (Chai card, 20 Nov), **6** (practice question), **7** (syllabus garden on Prep).
+- **Removed: 4** (it showed a made-up review) **and 5** (its past-paper list had been cut to 6 questions). Being retaken:
+  4 as a real Mains answer skeleton from the content, caption "Write Mains. Outline first." / "उत्तर लिखिए, पहले ढाँचा".
+- **Not captured yet: 2, 3, 4, 5, 8 in English, and all 8 in Hindi.**
 
 ## Only you can see in Console
 What is live in the listing now; the test tracks and their countries; the developer contact details; whether Data safety and
