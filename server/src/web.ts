@@ -5,6 +5,7 @@ import { type Env, HELPLINES, bad, distress, istDay, istNow, json } from "./shar
 import { ensureSchema, sha256Hex } from "./staff";
 import { mailOn, sendMail } from "./mail";
 import { business } from "./payments";
+import { playListed } from "./play-listing";
 import { siteContent } from "./site-content";
 import { CUT_LINE, OFF_MARKER, guardAfter, guardBefore, takeOffMarker } from "./guard";
 
@@ -147,7 +148,7 @@ async function webChotu(req: Request, env: Env): Promise<Response> {
   const details = cleanDetails(body.details);
   const visitor = Object.entries(details).map(([k, v]) => `${k}: ${v}`).join("; ") || "nothing yet";
   const now = istNow();
-  const system = PROMPT.replace("{{visitor}}", visitor).replace("{{time}}", now.toISOString().slice(11, 16));
+  const system = (playListed(env) ? PROMPT.replace("The Android app is in testing on Google Play.", "The Android app is on Google Play, free to install.") : PROMPT).replace("{{visitor}}", visitor).replace("{{time}}", now.toISOString().slice(11, 16));
   try {
     const raw = await callChat(env, "chotu", [{ role: "system", content: system }, ...turns], WEB_ROUTES[lang], "visitor");
     const { text, offTopic } = takeOffMarker(raw.text);

@@ -28,6 +28,7 @@ import { plusRoute, useAllowance } from "./plus";
 import { caMediaGate, publicCa } from "./ca";
 import { paymentsRoute } from "./payments";
 import { playRoute, playVoided } from "./play";
+import { assetLinks, playConfig } from "./play-listing";
 import { activeResult, resultDays } from "./results";
 import { authRoute, isContentRoute, isMemberRoute, memberGate, publicAuthConfig } from "./auth";
 import { passwordRoute } from "./password";
@@ -71,6 +72,7 @@ export default {
     if (host === "admin.aspiran.in" && (path === "/institute" || path === "/app" || path === "/app/" || path === "/app/index.html")) {
       return Response.redirect(`https://app.aspiran.in${path}${url.search}`, 302);
     }
+    if (path === "/.well-known/assetlinks.json") return assetLinks(env, req);
     // Public topic pages for search (learn.ts): a taste of each syllabus topic, never the library.
     { const r = await learnRoute(req, env, path, ctx); if (r) return r; }
     if (path === "/" || path === "/health") return json({ ok: true, service: "upsc-pods", day: istDay() });
@@ -114,6 +116,8 @@ export default {
       // Languages members can pick, and the extra distress phrases the app checks on the device too.
       const results = await resultDays(env);
       return new Response(JSON.stringify({ flags: f, announcements, consentVersion: CONSENT_VERSION, languages: await publicLangs(env), requestable: REQUESTABLE, distress: await extraDistress(env), results, resultNow: activeResult(results), pods: await podMode(env), voice: await voiceReady(env), auth: publicAuthConfig(env, url, f.sign_in_required, f.password_login),
+        // Google Play, once the listing is public (play-listing.ts): { url }, or null.
+        play: playConfig(env),
         // Analytics for the web app (metrics.js): the public project token, or null when none is set.
         posthog: /^phc_\w{20,80}$/.test(env.POSTHOG_KEY ?? "") ? { key: env.POSTHOG_KEY, host: env.POSTHOG_HOST || "https://us.i.posthog.com" } : null }), { headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-cache" } });
     }
