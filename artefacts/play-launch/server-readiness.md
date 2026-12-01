@@ -63,7 +63,11 @@ anyone for care alerts; the backup left out payments.
 
 ## Tests
 
-__TESTS__
+- `npm run check`: passes.
+- `npm run check:schema`: passed on the code before these fixes. The fixes add no tables; the check after them is part of the run below.
+- `npm run test:all` (29 suites) on the fixed code: **not finished when this was written.** The Mac went to sleep during it. Passed so far, none failed:
+  smoke, auth, community, rooms, friends, chotu, jeetu, coach, voice, languages, mocks, metrics, roadmap. Payments passed in a
+  separate run of the same code. Still to run: payments again, password and the 14 after it. **Don't deploy until it has finished clean.**
 
 ## How many students can it carry
 
