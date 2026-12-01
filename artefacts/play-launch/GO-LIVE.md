@@ -4,7 +4,7 @@ Start here. 1 Dec 2026. The app to publish is **20 (0.7.1)**. Don't publish 18 o
 Claude doesn't sign in, upload, publish, change switches or type passwords. Do the steps in order.
 
 ## A. Before you build
-**Done 1 Dec: 1 and 2.** The server is deployed (version 232586b5; the one to go back to is 51041025).
+**Done 1 Dec: 1 and 2.** The server is deployed (version c34036bf; the one to go back to is 232586b5, the same without the quiet-day Chai change).
 
 **1. Sign in to Cloudflare.** In Terminal:
 ```bash
