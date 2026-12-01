@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { safeName } from "./safety";
 import { anonymise } from "./anonymise";
 import { type Env, HELPLINES, distress, istDay, istNow, istWeek, newId } from "./shared";
 import { extraDistress } from "./langs";
@@ -122,7 +123,7 @@ export class PodRoom extends DurableObject<Env> {
     if (url.pathname.endsWith("/ws")) {
       if (req.headers.get("upgrade") !== "websocket") return new Response("Expected WebSocket", { status: 426 });
       const memberId = url.searchParams.get("member") ?? "";
-      const name = (url.searchParams.get("name") ?? "Member").slice(0, 40);
+      const name = safeName(url.searchParams.get("name"));
       const pair = new WebSocketPair();
       const [client, server] = [pair[0], pair[1]];
       this.ctx.acceptWebSocket(server);
@@ -394,7 +395,7 @@ export class PodRoom extends DurableObject<Env> {
         return;
       }
       case "claim": {
-        if (!HOST_SLOTS.includes(msg.ritual)) return;
+        if (!HOST_SLOTS.includes(msg.ritual) || this.claims().slots.includes(msg.ritual)) return; // claimed once a week
         const c = this.claims();
         if (!c.slots.includes(msg.ritual)) c.slots.push(msg.ritual);
         this.setJson("claims", c);
@@ -471,6 +472,7 @@ export class PodRoom extends DurableObject<Env> {
         return;
       }
       case "helper_take": {
+        if (!this.allow(me.memberId)) return;
         if (this.podId.startsWith("room-")) return;
         const cur = this.helper();
         if (cur && cur.memberId !== me.memberId) return ws.send(JSON.stringify({ type: "error", message: `${cur.name} is this month's pod helper. Next month it's open again.` }));
@@ -482,6 +484,7 @@ export class PodRoom extends DurableObject<Env> {
         return;
       }
       case "helper_leave": {
+        if (!this.allow(me.memberId)) return;
         if (this.helper()?.memberId !== me.memberId) return;
         this.setJson("helper", null);
         this.post({ id: newId("m"), memberId: "system", name: "Pod", text: `${me.name} has handed back the pod helper role. Anyone can take it for the rest of the month.`, ts: Date.now(), kind: "system" });
@@ -489,6 +492,7 @@ export class PodRoom extends DurableObject<Env> {
         return;
       }
       case "answer_hour_start": {
+        if (!this.allow(me.memberId)) return;
         if (this.helper()?.memberId !== me.memberId) return ws.send(JSON.stringify({ type: "error", message: "The pod helper opens Answer hour." }));
         const q = String(msg.question ?? "").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim().slice(0, 600);
         const c = this.claims();
@@ -518,11 +522,16 @@ export class PodRoom extends DurableObject<Env> {
         return;
       }
       case "chai_ping":
+        if (!this.allow(me.memberId)) return;
         this.post({ id: newId("m"), memberId: me.memberId, name: me.name, text: `${me.name} sent a chai ping ☕`, ts: Date.now(), kind: "ping" });
         return;
       case "report": {
         const row = this.sql.exec<{ name: string; text: string; member_id: string }>("SELECT name, text, member_id FROM messages WHERE id = ?", String(msg.id)).toArray()[0];
         if (!row) return;
+        // Reports have their own limit, so a chatty minute never blocks one. A repeat of one already open isn't filed again.
+        if (!this.allow("report:" + me.memberId)) return ws.send(JSON.stringify({ type: "error", message: "Slow down a little. Try again in a minute." }));
+        const open = await this.env.DB.prepare("SELECT 1 FROM reports WHERE message_id = ? AND kind = 'report' AND status = 'open' LIMIT 1").bind(String(msg.id)).first();
+        if (open) return ws.send(JSON.stringify({ type: "reported", id: msg.id }));
         await this.env.DB.prepare(
           "INSERT INTO reports (kind, pod_id, message_id, author, member_id, text, reason, created_at) VALUES ('report', ?, ?, ?, ?, ?, ?, ?)",
         ).bind(this.podId, String(msg.id), row.name, row.member_id, row.text, String(msg.reason ?? "").slice(0, 200), new Date().toISOString()).run();
@@ -533,6 +542,7 @@ export class PodRoom extends DurableObject<Env> {
       case "room_start": {
         const minutes = [25, 50].includes(Number(msg.minutes)) ? Number(msg.minutes) : 25;
         if (this.room()) return this.join(ws, me);
+        if (!this.allow(me.memberId)) return;
         const room: Room = { startedAt: Date.now(), minutes, startedBy: me.name };
         this.setMeta("room", JSON.stringify(room));
         await this.ctx.storage.setAlarm(room.startedAt + minutes * 60_000);

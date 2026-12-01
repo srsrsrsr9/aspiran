@@ -297,6 +297,12 @@ export async function closeSockets(env: Env, memberId: string): Promise<number> 
     const r = await env.POD.get(env.POD.idFromName(m.pod_id)).fetch(`https://pod/kick?pod=${encodeURIComponent(m.pod_id)}&member=${encodeURIComponent(memberId)}&why=suspended`, { method: "POST" }).catch(() => null);
     if (r?.ok) n++;
   }
+  // Every open room they are in, too: rooms are where everyone is until matched pods switch on.
+  const { results: rooms } = await env.DB.prepare("SELECT room_id FROM room_members WHERE member_id = ?").bind(memberId).all<{ room_id: string }>();
+  for (const { room_id } of rooms) {
+    const r = await env.POD.get(env.POD.idFromName(room_id)).fetch(`https://pod/kick?pod=${encodeURIComponent(room_id)}&member=${encodeURIComponent(memberId)}&why=suspended`, { method: "POST" }).catch(() => null);
+    if (r?.ok) n++;
+  }
   if (env.COMMONS) {
     for (const room of COMMONS_ROOMS) {
       const r = await env.COMMONS.get(env.COMMONS.idFromName(room.id)).fetch(`https://commons/kick?member=${encodeURIComponent(memberId)}`, { method: "POST" }).catch(() => null);

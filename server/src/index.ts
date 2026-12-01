@@ -19,7 +19,7 @@ import { POST_SLOTS, runDailyPosts } from "./posts";
 import { statusData, statusHtml } from "./status";
 // The same starter bank the phone bundles, so the web app's practice matches.
 import BANK from "../../android/app/src/main/assets/prelims_bank.json";
-import { type Env, bad, istDay, istNow, json } from "./shared";
+import { BUILTIN_DISTRESS, type Env, bad, istDay, istNow, json } from "./shared";
 import { communityRoute, runJob } from "./community";
 import { podMode, roomsRoute } from "./rooms";
 import { answersRoute } from "./answers";
@@ -36,6 +36,8 @@ import { roadmapRoute } from "./roadmap";
 import { statNightly } from "./stat";
 import { PROFILE, profileRoute, profilesNightly, pruneChats } from "./profile";
 import { pruneGuard } from "./guard";
+import { reportAllowed } from "./safety";
+import { opsAlerts } from "./alerts";
 
 import { marketingNightly } from "./marketing";
 import { pruneWebChats, webRoute } from "./web";
@@ -50,8 +52,8 @@ export { PodRoom } from "./pod";
 export { CommonsRoom } from "./commons";
 const safeDecode = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 
-export default {
-  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+/** Every request. */
+async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     let url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
 
@@ -113,7 +115,7 @@ export default {
         : [];
       // Languages members can pick, and the extra distress phrases the app checks on the device too.
       const results = await resultDays(env);
-      return new Response(JSON.stringify({ flags: f, announcements, consentVersion: CONSENT_VERSION, languages: await publicLangs(env), requestable: REQUESTABLE, distress: await extraDistress(env), results, resultNow: activeResult(results), pods: await podMode(env), voice: await voiceReady(env), auth: publicAuthConfig(env, url, f.sign_in_required, f.password_login),
+      return new Response(JSON.stringify({ flags: f, announcements, consentVersion: CONSENT_VERSION, languages: await publicLangs(env), requestable: REQUESTABLE, distress: [...BUILTIN_DISTRESS, ...(await extraDistress(env))], results, resultNow: activeResult(results), pods: await podMode(env), voice: await voiceReady(env), auth: publicAuthConfig(env, url, f.sign_in_required, f.password_login),
         // Analytics for the web app (metrics.js): the public project token, or null when none is set.
         posthog: /^phc_\w{20,80}$/.test(env.POSTHOG_KEY ?? "") ? { key: env.POSTHOG_KEY, host: env.POSTHOG_HOST || "https://us.i.posthog.com" } : null }), { headers: { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "no-cache" } });
     }
@@ -204,7 +206,7 @@ export default {
       return json(data);
     }
     if (path.startsWith("/media/")) {
-      const key = decodeURIComponent(path.slice("/media/".length));
+      const key = safeDecode(path.slice("/media/".length));
       const locked = await caMediaGate(env, key, url);
       return locked ?? serveMedia(env, key, req, url.searchParams.has("sig"));
     }
@@ -219,6 +221,7 @@ export default {
       const id = String(b.messageId ?? "");
       if (!/^[\w-]{8,64}$/.test(id)) return bad("messageId is required");
       await ensureSchema(env);
+      if (!(await reportAllowed(env, req, gatedMember))) return json({ error: "Thanks, we have your reports. You can send more tomorrow.", code: "report_limit" }, 429);
       await env.DB.prepare("INSERT INTO reports (kind, pod_id, message_id, author, text, reason, created_at) VALUES ('chotu', 'chotu', ?, 'Chotu', ?, ?, ?)")
         .bind(id, String(b.text ?? "").slice(0, 2000), String(b.reason ?? "Reported").slice(0, 300), new Date().toISOString()).run();
       return json({ ok: true });
@@ -295,7 +298,16 @@ export default {
     if (path === "/admin") return new Response(ADMIN_HTML, { headers: { "content-type": "text/html; charset=utf-8", ...STAFF_PAGE } });
     if (path.startsWith("/admin/api/")) return adminApi(req, env, path.slice("/admin/api/".length));
 
-    return bad("Not found", 404);
+    return bad("Not found", 404);}
+
+export default {
+  /** Anything that breaks answers in JSON with CORS, so the apps can say "try again" instead of showing a blank page. */
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    try { return await route(req, env, ctx); } catch (e) {
+      console.error("unhandled", req.method, new URL(req.url).pathname, String((e as Error)?.message ?? e).slice(0, 300));
+      ctx.waitUntil(bump(env, "server_errors").catch(() => {}));
+      return json({ error: "Something went wrong on our side. Please try again in a minute.", code: "server_error" }, 500);
+    }
   },
 
   /**
@@ -313,6 +325,8 @@ export default {
     // rest, the run was cut short and left nothing (14 and 15 Nov 2026). The catch-up below covers a bad morning.
     if (hm === "05:00") ctx.waitUntil(chaiDrafts(env, hm, true));
     // Marketing: yesterday's lead-magnet and sign-up counts, and new leads and sign-ups onto the people list (marketing.ts).
+    // Mail to the owner when a care alert, a report or a run of errors is waiting (alerts.ts).
+    ctx.waitUntil(opsAlerts(env, at).then(log("alerts"), fail("alerts")));
     if (hm === "00:30") ctx.waitUntil(marketingNightly(env, at).then(log("marketing"), fail("marketing")));
     // Analytics roll-up: yesterday's events counted once into stat_daily, for Home's "How it's going" (stat.ts).
     if (hm === "01:00") ctx.waitUntil(statNightly(env, at).then(log("stats"), fail("stats")));

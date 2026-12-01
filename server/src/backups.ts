@@ -14,7 +14,9 @@ import { ensureSchema } from "./staff";
  */
 
 const BACKED_UP = ["candidates", "briefs", "pods", "members", "notes", "packs", "library", "reports", "content_versions",
-  "consents", "announcements", "incidents", "seen", "daily_counts", "settings", "staff", "audit", "privacy_requests", "llm_calls"];
+  "consents", "announcements", "incidents", "seen", "daily_counts", "settings", "staff", "audit", "privacy_requests", "llm_calls",
+  // Who paid and who has Plus, kept as a record. Not put back by a restore: newer payments must not be lost.
+  "payments", "play_purchases", "entitlements", "room_members"];
 const RESTORED = ["candidates", "briefs", "pods", "members", "notes", "packs", "library", "reports", "content_versions",
   "consents", "announcements", "incidents", "seen", "daily_counts"];
 const KEEP_DAILY = 30;

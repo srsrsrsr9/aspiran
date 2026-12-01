@@ -170,15 +170,36 @@ export async function recordFeedback(env: Env, memberId: string) {
   await env.DB.prepare("INSERT INTO usage (member_id, day, kind, n) VALUES (?, ?, 'feedback', 1) ON CONFLICT(member_id, day, kind) DO UPDATE SET n = n + 1").bind(memberId, istDay()).run();
 }
 
+/**
+ * Adds days of Plus in one statement, so two payments landing together can't overwrite each other, and so a payment can
+ * be marked and granted in the same transaction. `when` is an extra SQL condition: nothing is granted unless it holds.
+ */
+export function grantStmt(env: Env, memberId: string, plan: string, source: string, days: number, trialUsed = false, test = true, when: { sql: string; binds: unknown[] } = { sql: "1", binds: [] }) {
+  const now = new Date(), span = `+${Math.round(days)} days`;
+  return env.DB.prepare(`INSERT INTO entitlements (member_id, plan, source, starts_at, ends_at, trial_used, test)
+    SELECT ?, ?, ?, ?, ?, ?, ? WHERE ${when.sql}
+    ON CONFLICT(member_id) DO UPDATE SET plan = excluded.plan, source = excluded.source, cancelled_at = NULL,
+    ends_at = CASE WHEN entitlements.ends_at > excluded.starts_at AND entitlements.source != 'trial'
+      THEN strftime('%Y-%m-%dT%H:%M:%fZ', entitlements.ends_at, ?) ELSE excluded.ends_at END,
+    trial_used = MAX(entitlements.trial_used, excluded.trial_used), test = excluded.test`)
+    .bind(memberId, plan, source, now.toISOString(), new Date(now.getTime() + days * DAY).toISOString(), trialUsed ? 1 : 0, test ? 1 : 0, ...when.binds, span);
+}
+
 export async function grant(env: Env, memberId: string, plan: string, source: string, days: number, trialUsed?: boolean, test = true) {
-  const now = new Date();
-  const cur = await env.DB.prepare("SELECT * FROM entitlements WHERE member_id = ?").bind(memberId).first<Ent>();
-  const from = cur && cur.ends_at > now.toISOString() && cur.source !== "trial" ? new Date(cur.ends_at) : now;
-  const ends = new Date(from.getTime() + days * DAY).toISOString();
-  await env.DB.prepare(`INSERT INTO entitlements (member_id, plan, source, starts_at, ends_at, trial_used, test) VALUES (?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(member_id) DO UPDATE SET plan = excluded.plan, source = excluded.source, ends_at = excluded.ends_at, cancelled_at = NULL,
-    trial_used = MAX(entitlements.trial_used, excluded.trial_used), test = excluded.test`).bind(memberId, plan, source, now.toISOString(), ends, trialUsed || cur?.trial_used ? 1 : 0, test ? 1 : 0).run();
-  return ends;
+  await grantStmt(env, memberId, plan, source, days, trialUsed, test).run();
+  return endsAt(env, memberId);
+}
+
+export const endsAt = async (env: Env, memberId: string) =>
+  (await env.DB.prepare("SELECT ends_at FROM entitlements WHERE member_id = ?").bind(memberId).first<{ ends_at: string }>())?.ends_at ?? null;
+
+/** A refund takes back the days that payment bought, and only those: another year already paid for stays. */
+export function takeBackStmt(env: Env, memberId: string, days: number, when: { sql: string; binds: unknown[] } = { sql: "1", binds: [] }) {
+  const now = new Date().toISOString(), span = `-${Math.round(days)} days`;
+  return env.DB.prepare(`UPDATE entitlements SET
+    cancelled_at = CASE WHEN strftime('%Y-%m-%dT%H:%M:%fZ', ends_at, ?) <= ? THEN ? ELSE cancelled_at END,
+    ends_at = MIN(ends_at, MAX(?, strftime('%Y-%m-%dT%H:%M:%fZ', ends_at, ?))) WHERE member_id = ? AND source != 'trial' AND ${when.sql}`)
+    .bind(span, now, now, now, span, memberId, ...when.binds);
 }
 
 export async function plusRoute(req: Request, env: Env, path: string, url: URL): Promise<Response | null> {
@@ -254,6 +275,8 @@ export async function plusRoute(req: Request, env: Env, path: string, url: URL):
   // TEST MODE: no money moves. Refuses anything not explicitly marked as a test.
   if (path === "/plus/purchase" && req.method === "POST") {
     if (cashfreeConfigured(env)) return bad("Pay with Cashfree: Me → Plus.", 400);
+    // Test purchases are for local servers. On the live server a missing payment key must never mean free Plus.
+    if (env.AUTH_MODE !== "dev") return bad("Payments aren't set up yet.", 503);
     if (body.testMode !== true) return bad("Real payments aren't set up. Purchases work in test mode only.", 400);
     const plan = body.plan === "yearly" ? "yearly" : "monthly";
     const had = await env.DB.prepare("SELECT source FROM entitlements WHERE member_id = ?").bind(memberId).first<{ source: string }>();
@@ -268,7 +291,7 @@ export async function plusRoute(req: Request, env: Env, path: string, url: URL):
   }
   if (path === "/plus/gift" && req.method === "POST") {
     const plan = body.plan === "yearly" ? "yearly" : "monthly";
-    if (cashfreeConfigured(env) || body.testMode !== true) return bad("Gifts work in test mode only for now.", 400);
+    if (env.AUTH_MODE !== "dev" || cashfreeConfigured(env) || body.testMode !== true) return bad("Gifts work in test mode only for now.", 400);
     const code = [...crypto.getRandomValues(new Uint8Array(6))].map((b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
     await env.DB.prepare("INSERT INTO gifts (code, plan, created_at) VALUES (?, ?, ?)").bind(code, plan, new Date().toISOString()).run();
     await bump(env, "gift_purchases");
@@ -281,7 +304,9 @@ export async function plusRoute(req: Request, env: Env, path: string, url: URL):
     if (!gift[2]) return json({ valid: !g.redeemed_by, plan: g.plan, testMode: true });
     if (req.method !== "POST" || !validId(memberId)) return bad("memberId is required");
     if (g.redeemed_by) return bad("This gift has already been used.", 409);
-    await env.DB.prepare("UPDATE gifts SET redeemed_by = ?, redeemed_at = ? WHERE code = ?").bind(memberId, new Date().toISOString(), gift[1]).run();
+    // Two people opening one link together: only the first gets it.
+    const took = await env.DB.prepare("UPDATE gifts SET redeemed_by = ?, redeemed_at = ? WHERE code = ? AND redeemed_by IS NULL").bind(memberId, new Date().toISOString(), gift[1]).run();
+    if (!took.meta.changes) return bad("This gift has already been used.", 409);
     const endsAt = await grant(env, memberId, g.plan, "gift", PRICES[g.plan as "monthly" | "yearly"].days);
     return json({ ok: true, endsAt });
   }

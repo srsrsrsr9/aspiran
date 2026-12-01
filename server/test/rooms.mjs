@@ -113,6 +113,39 @@ try {
   a.ws.close(); b.ws.close();
   step("room chat works, with unread counts and the latest line on the list");
 
+  // --- Launch checks: names, floods, reports, distress spelling, erasure of a room already left -----------------
+  const t1 = rid(), t2 = rid();
+  for (const m of [t1, t2]) await post("/rooms/join", { memberId: m, roomId: "room-telugu" });
+  const fake = await connect("room-telugu", t1, encodeURIComponent("Aspiran care team"));
+  const reader = await connect("room-telugu", t2, "Ravi");
+  await fake.next((e) => e.type === "history");
+  fake.send({ type: "say", text: "hello from a borrowed name" });
+  const said = (await reader.next((e) => e.type === "msg" && e.message.memberId === t1)).message;
+  assert.equal(said.name, "Member", "nobody can call themselves the care team");
+  const reportsOf = async () => (await admin("reports?kind=report&limit=200")).data.reports.filter((r) => r.message_id === said.id).length;
+  reader.send({ type: "report", id: said.id, reason: "impersonation" }); await reader.next((e) => e.type === "reported");
+  reader.send({ type: "report", id: said.id, reason: "again" }); await reader.next((e) => e.type === "reported");
+  assert.equal(await reportsOf(), 1, "the same message is in the queue once");
+  fake.send({ type: "say", text: "I don\u2019t want  to live anymore" });
+  await fake.next((e) => e.type === "care");
+  step("borrowed staff names become Member, a repeated report is filed once, and a curly apostrophe doesn't hide distress");
+  for (let i = 0; i < 25; i++) fake.send({ type: "chai_ping" });
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.ok(reader.events.filter((e) => e.type === "msg" && e.message.kind === "ping").length <= 10, "chai pings are limited like messages");
+  await post("/rooms/leave", { memberId: t1, roomId: "room-telugu" });
+  assert.equal((await post("/privacy/delete", { memberId: t1 })).data.deleted, true);
+  const after = await connect("room-telugu", t2, "Ravi");
+  assert.ok(!(await after.next((e) => e.type === "history")).messages.some((m) => m.memberId === t1), "messages in a room they had left go too");
+  for (const c of [reader, after]) c.ws.close();
+  step("pings can't flood a room, and erasure reaches rooms the member had already left");
+  let last; for (let i = 0; i < 32; i++) last = await post("/chotu/report", { messageId: "msg-" + rid(), text: "x", reason: "test" });
+  assert.equal(last.status, 429, "reports of replies are capped for the day");
+  assert.ok((await call("/config")).data.distress.includes("suicidal"), "phones get the fuller list too");
+  assert.ok((await call("/media/%E0%A4%A")).status < 500, "a broken address is refused, not a crash");
+  const del = await call("/legal/delete");
+  assert.ok(del.status === 200 && /Delete everything/.test(del.data), "the web deletion page is there");
+  step("reply reports are capped, phones get the full distress list, and the web deletion page opens");
+
   await post("/rooms/leave", { memberId: m1, roomId: "room-telugu" });
   assert.ok(!(await post("/rooms/list", { memberId: m1 })).data.rooms.find((r) => r.id === "room-telugu").joined);
   step("leaving a room");

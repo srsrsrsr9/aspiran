@@ -115,13 +115,18 @@ export function tokenOk(req: Request, expected: string | undefined): boolean {
 /** Same starter list as the app's DistressMatcher. Needs review by a mental-health professional. */
 const DISTRESS = [
   "kill myself", "end my life", "want to die", "end it all", "no reason to live", "suicide",
+  "suicidal", "don't want to live", "dont want to live", "do not want to live", "killing myself", "ending my life",
+  "take my own life", "taking my own life", "better off dead", "wanna die", "want to be dead", "unalive myself",
+  "मर जाना चाहता", "मर जाना चाहती", "जीने का मन नहीं", "जान दे दूंगा", "जान दे दूंगी", "जान दे दूँगा", "जान दे दूँगी",
+  "mar jana chahta", "mar jana chahti", "jeene ka mann nahi", "jeene ka man nahi", "jaan de dunga", "jaan de dungi",
   "मरना चाहता", "मरना चाहती", "जीना नहीं चाहता", "जीना नहीं चाहती", "खुदकुशी", "आत्महत्या",
   "marna chahta", "marna chahti", "jeena nahi chahta", "jeena nahi chahti", "khudkushi", "sab khatam kar",
 ];
 
 /** `extra` is the other languages' lists from /admin (langs.ts extraDistress), already lower-cased. */
 export function distress(text: string, extra: string[] = []): boolean {
-  const t = text.toLowerCase();
+  // Phones type curly apostrophes and people leave double spaces; neither should hide a message from the check.
+  const t = text.toLowerCase().replace(/[\u2018\u2019\u02BC\uFF07`]/g, "'").replace(/\s+/g, " ");
   return DISTRESS.some((p) => t.includes(p)) || extra.some((p) => t.includes(p));
 }
 export const BUILTIN_DISTRESS = DISTRESS;

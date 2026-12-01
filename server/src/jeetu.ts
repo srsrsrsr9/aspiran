@@ -6,6 +6,7 @@ import { jeetuAccess, plusRoutes } from "./plus";
 import { profileFor, saveFacts } from "./profile";
 import { activeResult, resultDays } from "./results";
 import { type Env, HELPLINES, bad, distress, istNow, json } from "./shared";
+import { reportAllowed } from "./safety";
 import { ensureSchema, flags } from "./staff";
 
 /**
@@ -63,6 +64,7 @@ export async function jeetuRoute(req: Request, env: Env, path: string, member: s
     const id = String(b.messageId ?? "");
     if (!/^[\w-]{8,64}$/.test(id)) return bad("messageId is required");
     await ensureSchema(env);
+    if (!(await reportAllowed(env, req, member))) return json({ error: "Thanks, we have your reports. You can send more tomorrow.", code: "report_limit" }, 429);
     await env.DB.prepare("INSERT INTO reports (kind, pod_id, message_id, author, text, reason, created_at) VALUES ('chotu', 'jeetu', ?, 'Jeetu', ?, ?, ?)")
       .bind(id, String(b.text ?? "").slice(0, 2000), String(b.reason ?? "Reported").slice(0, 300), new Date().toISOString()).run();
     return json({ ok: true });

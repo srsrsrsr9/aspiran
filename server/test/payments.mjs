@@ -135,6 +135,24 @@ try {
     assert.ok(list.rows.some((r) => r.order_id === o.orderId && r.status === "refunded"));
     step("a refund from admin goes to Cashfree and ends Plus");
 
+    // Launch checks: the same payment reported many times at once, two years stacked, and a refund of only one of them.
+    const m6 = rid(), left = async () => { const p = (await post("/plus/status", { memberId: m6 })).data.plan; return p ? (Date.parse(p.endsAt) - Date.now()) / 86400_000 : 0; };
+    const a6 = (await post("/plus/pay/order", { memberId: m6, phone: "9123456783" })).data, b6 = (await post("/plus/pay/order", { memberId: m6, phone: "9123456783" })).data;
+    await Promise.all(Array.from({ length: 6 }, () => webhook(success(a6.orderId, a6.amountInr))));
+    assert.ok(Math.abs((await left()) - 365) < 0.1, "six reports of one payment grant one year");
+    assert.equal((await webhook({ ...success(b6.orderId, b6.amountInr), data: { ...success(b6.orderId, b6.amountInr).data, payment: { payment_status: "SUCCESS", payment_amount: b6.amountInr, payment_currency: "USD" } } })).status, 200);
+    assert.ok(Math.abs((await left()) - 365) < 0.1, "another currency grants nothing");
+    await Promise.all([webhook(success(b6.orderId, b6.amountInr)), webhook(success(b6.orderId, b6.amountInr))]);
+    assert.ok(Math.abs((await left()) - 730) < 0.1, "a second year adds to the first");
+    // Refunded in Cashfree's own dashboard (the refund webhook), told twice.
+    const rfw = { type: "REFUND_STATUS_WEBHOOK", data: { refund: { order_id: a6.orderId, refund_status: "SUCCESS", refund_amount: a6.amountInr } } };
+    assert.equal((await webhook(rfw)).status, 200); await webhook(rfw);
+    assert.ok(Math.abs((await left()) - 365) < 0.1, "the refunded year goes, the other stays");
+    const junk = "not json", jts = String(Date.now());
+    assert.equal((await call("/payments/cashfree/webhook", { method: "POST", raw: junk, headers: { "x-webhook-timestamp": jts, "x-webhook-signature": sign(jts, junk) } })).status, 400);
+    step("one payment grants one year however often it's reported, and a refund takes back only its own year");
+    await import("./launch-unit.mjs");
+
     // Google Play Billing: built, and off.
     const pm = rid(), token = "test-token." + rid() + rid();
     assert.equal((await post("/plus/status", { memberId: pm })).data.play.on, false, "no Play purchase while play_billing is off");
