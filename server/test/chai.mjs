@@ -150,6 +150,54 @@ assert.equal(P.needsDraft(["AI draft unavailable twice (AiError: 3046: Request t
 assert.equal(P.needsDraft(["Number not in source: 12"]), false);
 step(`drafting goes ${P.DRAFTS_PER_RUN} stories a slot; a failed draft is tried once more, then left to the editor`);
 
+// Quiet days (1 Dec 2026): autoPick on a real SQLite database, with a stand-in for the checking model.
+const { DatabaseSync } = await import("node:sqlite");
+const dir2 = mkdtempSync(join(tmpdir(), "chai-desk-")), out2 = join(dir2, "desk.mjs");
+await build({ entryPoints: ["src/desk.ts"], bundle: true, format: "esm", platform: "node", outfile: out2, logLevel: "error", loader: { ".html": "text" },
+  plugins: [{ name: "cf", setup(b) { b.onResolve({ filter: /^cloudflare:/ }, (a) => ({ path: a.path, namespace: "cf" })); b.onLoad({ filter: /.*/, namespace: "cf" }, () => ({ contents: "export class DurableObject {}; export class WorkerEntrypoint {}" })); } }] });
+const D = await import(pathToFileURL(out2).href);
+rmSync(dir2, { recursive: true, force: true });
+const TODAY = "2026-11-30", EARLY = new Date("2026-11-30T01:30:00Z"), LATE = new Date("2026-11-30T04:30:00Z"); // 07:00 and 10:00 IST
+async function quiet(rows, { now = EARLY, ask = () => '{"verdict":"pass"}' } = {}) {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE candidates (id TEXT PRIMARY KEY, day TEXT, source_name TEXT, source_url TEXT, title TEXT, source_text TEXT, score REAL, card_json TEXT, flags TEXT, status TEXT, en_editor TEXT, en_checked_on TEXT, hi_editor TEXT, hi_checked_on TEXT, position INTEGER, created_at TEXT); CREATE TABLE briefs (day TEXT PRIMARY KEY, json TEXT, published_at TEXT)");
+  rows.forEach(([id, d, gs, o = {}], i) => db.prepare("INSERT INTO candidates VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run(id, d, "S", o.url ?? "https://e.org/" + id, id, "text of " + id, 50 - i,
+    JSON.stringify({ id, gsPaper: gs, tone: o.tone ?? "neutral", headline: id, summary: "s" }), JSON.stringify(o.flags ?? []), o.status ?? "draft", null, null, null, null, null, ""));
+  const stmt = (sql, a = []) => ({ bind: (...b) => stmt(sql, b), all: async () => ({ results: db.prepare(sql).all(...a) }), first: async () => db.prepare(sql).get(...a) ?? null,
+    run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...a).changes) } }) });
+  const env = { DB: { prepare: (s) => stmt(s) } }, asked = [];
+  const go = () => D.autoPick(env, TODAY, now, async (_e, _p, m) => { asked.push(m[0].content); return { text: ask(m[0].content) }; });
+  const r = await go();
+  return { r, asked, env, go, row: (id) => db.prepare("SELECT * FROM candidates WHERE id = ?").get(id) };
+}
+const serious = ["t1", TODAY, "GS3", { tone: "serious" }];
+let t = await quiet([serious, ["a", "2026-11-29", "GS3"], ["b", "2026-11-28", "GS1"], ["c", "2026-11-27", "GS2"], ["d", "2026-11-26", "GS2"]]);
+assert.deepEqual(t.r.picked, ["a", "b", "c"], "three days back, spread across the papers");
+assert.deepEqual([t.row("a").day, t.row("a").status, t.row("d").day, t.row("t1").status], [TODAY, "auto", "2026-11-26", "draft"], "moved to today; a fourth day back and the serious story stay put");
+assert.ok(t.asked.every((q) => q.includes("It must still read correctly on 2026-11-30")), "the checker is told the story is older");
+assert.equal((await D.publish(t.env, TODAY)).cards, 3);
+assert.deepEqual((await t.go()).picked, [], "a second run adds nothing");
+t = await quiet([serious, ["s", "2026-11-29", "GS3", { tone: "serious" }], ["g", "2026-11-29", "GS3", { tone: "tragic" }], ["f", "2026-11-29", "GS3", { flags: ["Number not in source: 5"] }],
+  ["x", "2026-11-29", "GS3", { status: "rejected" }], ["u", "2026-11-28", "GS2", { status: "auto", url: "https://e.org/same" }], ["w", "2026-11-29", "GS2", { url: "https://e.org/same" }]]);
+assert.deepEqual([t.r.picked, t.asked.length], [[], 0], "serious, tragic, flagged, rejected and already-used stories are never even considered");
+t = await quiet([serious, ["old", "2026-11-29", "GS3"]], { ask: () => '{"verdict":"fail","reason":"the auction is over"}' });
+assert.deepEqual([t.r.picked, t.row("old").status, t.row("old").day], [[], "draft", "2026-11-29"]);
+assert.ok(t.row("old").flags.includes("the auction is over"), "a failed leftover is flagged, so it isn't asked about again");
+t = await quiet([serious, ["o1", "2026-11-29", "GS3"], ["o2", "2026-11-29", "GS2"]], { ask: () => { throw new Error("down"); } });
+assert.deepEqual([t.r.picked, t.r.unchecked, t.asked.length, t.row("o1").day], [[], "down", 1, "2026-11-29"], "no checker, nothing goes out");
+t = await quiet(Array.from({ length: 10 }, (_, i) => ["n" + i, "2026-11-29", "GS3"]).concat([serious]), { ask: () => '{"verdict":"fail"}' });
+assert.equal(t.asked.length, 6, "at most six leftovers checked in a run");
+const busy = [["t1", TODAY, "GS3"], ["t2", TODAY, "GS2"], ["t3", TODAY, "GS1"], ["a", "2026-11-29", "GS3"]];
+assert.deepEqual((await quiet(busy)).r.picked, ["t1", "t3", "t2"], "a full day uses no leftovers");
+t = await quiet([["t1", TODAY, "GS3"], ["a", "2026-11-29", "GS3"], ["b", "2026-11-29", "GS1"]]);
+assert.deepEqual([t.r.picked, t.r.reused], [["t1", "b", "a"], ["b", "a"]], "today's story leads");
+const wait = [["t1", TODAY, "GS3", { flags: [P.WAITING] }], ["a", "2026-11-29", "GS3"]];
+assert.deepEqual((await quiet(wait)).r.picked, [], "today's stories still being drafted: wait");
+assert.deepEqual((await quiet(wait, { now: LATE })).r.picked, ["a"], "from 10:00 it stops waiting");
+assert.deepEqual((await quiet([["a", "2026-11-29", "GS3"]])).r.picked, [], "no feed read yet: the morning's retries come first");
+assert.deepEqual((await quiet([["a", "2026-11-29", "GS3"]], { now: LATE })).r.picked, ["a"]);
+step("quiet days: unused stories of the last three days, through both checks; serious and flagged ones still wait");
+
 // --- Part 2: the Desk publishes three -----------------------------------------------------------------------------
 const BASE = process.env.BASE ?? "http://127.0.0.1:8787";
 const TOKEN = process.env.EDITOR_TOKEN;

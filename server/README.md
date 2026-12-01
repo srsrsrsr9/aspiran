@@ -259,6 +259,8 @@ Desk can approve more; Publish sends three. Cards an editor gave a Position go f
 places go to the best approved cards, taking a GS paper the brief doesn't have yet whenever there is one, so a usual
 day is one GS1, one GS2, one GS3. The automatic Chai (`chai_auto`, off unless the owner switches it on) fills up to
 three the same way, with the same checks as before. Briefs published before 14 Nov 2026 keep their 4 to 7 cards.
+On a quiet day (fewer than three) it then takes unused drafts from the last three days: no flags, light or neutral tone, and
+a second-model pass that also asks whether the story still reads right today. They move to today, so none goes out twice.
 After the last card both apps say "That's today's Chai. It ends." Tests: `npm run test:chai`.
 
 ## Daily posts (Telegram, WhatsApp)

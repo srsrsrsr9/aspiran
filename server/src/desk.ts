@@ -3,7 +3,7 @@ import { contentApi } from "./content";
 import { coverage } from "./coverage";
 import { caDeskApi } from "./ca";
 import { addNote, listNotes } from "./library";
-import { AUTO_HOPS, addCandidate, autoChecks, gsOf, nextPick, readVerdict } from "./pipeline";
+import { AUTO_HOPS, addCandidate, autoChecks, gsOf, nextPick, readVerdict, waitingDrafts } from "./pipeline";
 import { type Env, bad, istDay, json } from "./shared";
 import { callChat } from "./ai";
 import { business } from "./payments";
@@ -102,7 +102,11 @@ export async function publish(env: Env, day = istDay()) {
 /** How many cards the automatic Chai sends out on a day when no editor has been in: the day's three. */
 const AUTO_CARDS = CHAI_CARDS;
 
-const AUTO_CHECK = (card: any, source: string) => `You are a strict fact checker for a study app for India's UPSC exam.
+/** On a quiet day the automatic Chai may use unused drafts this many days old, and asks the checker about at most this many. */
+const LEFTOVER_DAYS = 3, LEFTOVER_CHECKS = 6;
+const daysBefore = (day: string, n: number) => new Date(Date.parse(day + "T00:00:00Z") - n * 864e5).toISOString().slice(0, 10);
+
+const AUTO_CHECK = (card: any, source: string, older?: { from: string; today: string }) => `You are a strict fact checker for a study app for India's UPSC exam.
 Below is a news SOURCE and a short CARD written from it. Decide whether the card may be sent to students with no human check.
 
 Say "pass" only if ALL of these hold:
@@ -110,7 +114,8 @@ Say "pass" only if ALL of these hold:
 - The card is neutral: no opinion, no praise or blame of a party, leader, religion, caste, community or region.
 - The story is not about deaths, disasters, violence, crime against a person, a court case about an individual, or anything a reader could find upsetting.
 - The quiz question (if any) has exactly one correct option, and the source supports it.
-
+${older ? `- The story was collected on ${older.from} and would be sent out on ${older.today}. It must still read correctly on ${older.today}: fail it if it announces an event, auction, deadline or notice whose date has passed, or uses words like "today" or "tomorrow" that are no longer true.
+` : ""}
 Reply with JSON only: {"verdict": "pass" | "fail", "reason": "one short sentence"}
 
 SOURCE:
@@ -129,13 +134,13 @@ ${JSON.stringify({ headline: card.headline, summary: card.summary, whyForUpsc: c
  * status 'auto', never an editor's name, so every app shows them as "Not yet checked by an editor". An editor can
  * still approve or reject any of them in the Desk afterwards and publish again.
  */
-export async function autoPick(env: Env, day = istDay()) {
+export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: typeof callChat = callChat) {
   const { results } = await env.DB.prepare("SELECT * FROM candidates WHERE day = ? AND status IN ('draft', 'approved', 'auto') ORDER BY score DESC").bind(day).all<CandidateRow>();
   const ready = results.filter((r) => (r.status === "approved" && r.en_editor) || r.status === "auto");
   let have = ready.length;
   const papers = new Set(ready.map(paperOf));
   const queue = results.filter((r) => r.status === "draft" && r.card_json);
-  const picked: string[] = [], held: string[] = [];
+  const picked: string[] = [], held: string[] = [], reused: string[] = [];
   let unchecked = "";
   while (have < AUTO_CARDS && queue.length) {
     const [r] = queue.splice(nextPick(queue, papers, paperOf), 1);
@@ -145,7 +150,7 @@ export async function autoPick(env: Env, day = istDay()) {
     if (flagged.length || !card.summary || !card.headline || !["light", "neutral"].includes(card.tone)) { held.push(r.title); continue; }
     let verdict: { pass: boolean; reason: string };
     try {
-      const out = await callChat(env, "guard", [{ role: "user", content: AUTO_CHECK(card, r.source_text) }], AUTO_HOPS);
+      const out = await ask(env, "guard", [{ role: "user", content: AUTO_CHECK(card, r.source_text) }], AUTO_HOPS);
       verdict = readVerdict(out.text);
     } catch (e) {
       // No checker answered: no auto card, and no point asking again for the rest of the queue in this run.
@@ -163,18 +168,59 @@ export async function autoPick(env: Env, day = istDay()) {
     picked.push(card.headline); have++;
     papers.add(paperOf(r));
   }
-  return { picked, held: held.length, ...(unchecked ? { unchecked } : {}) };
+  // A quiet day: the feeds had too little. Unused drafts of the last LEFTOVER_DAYS days fill the gap, through the same
+  // two checks (no flag, light or neutral, a pass from the second model) plus "does it still read right today". A
+  // serious or flagged draft is never taken: it keeps waiting for a person. Today's own stories come first, so this
+  // waits while they're still being drafted, or the feeds may yet be read, until 10:00 IST.
+  const late = new Date(now.getTime() + 5.5 * 3600e3).getUTCHours() >= 10;
+  const settled = async () => results.length > 0 && !(await waitingDrafts(env, day)).length;
+  if (have < AUTO_CARDS && !unchecked && (late || (await settled()))) {
+    const old = await env.DB.prepare(
+      `SELECT * FROM candidates c WHERE day >= ? AND day < ? AND status = 'draft' AND flags = '[]' AND source_text != ''
+         AND json_extract(card_json, '$.tone') IN ('light', 'neutral')
+         AND NOT EXISTS (SELECT 1 FROM candidates u WHERE u.id != c.id AND u.status IN ('auto', 'approved', 'rejected') AND (u.source_url = c.source_url OR u.title = c.title))
+       ORDER BY day DESC, score DESC`,
+    ).bind(daysBefore(day, LEFTOVER_DAYS), day).all<CandidateRow>();
+    const rest = old.results;
+    for (let checks = 0; have < AUTO_CARDS && rest.length && checks < LEFTOVER_CHECKS;) {
+      const [r] = rest.splice(nextPick(rest, papers, paperOf), 1);
+      let card: any;
+      try { card = JSON.parse(r.card_json); } catch { continue; }
+      if (!card.summary || !card.headline) continue;
+      let verdict: { pass: boolean; reason: string };
+      checks++;
+      try {
+        verdict = readVerdict((await ask(env, "guard", [{ role: "user", content: AUTO_CHECK(card, r.source_text, { from: r.day, today: day }) }], AUTO_HOPS)).text);
+      } catch (e) {
+        unchecked = String(e instanceof Error ? e.message : e).slice(0, 120);
+        break;
+      }
+      if (!verdict.pass) {
+        await env.DB.prepare("UPDATE candidates SET flags = ? WHERE id = ? AND status = 'draft'")
+          .bind(JSON.stringify([`Second check: ${verdict.reason || "did not pass"}`.slice(0, 200)]), r.id).run();
+        continue;
+      }
+      // It moves to today, so it can't go out twice. An editor who touched it meanwhile keeps it.
+      const moved = await env.DB.prepare("UPDATE candidates SET status = 'auto', day = ?, position = NULL WHERE id = ? AND status = 'draft' AND flags = '[]' AND day = ? AND card_json = ?")
+        .bind(day, r.id, r.day, r.card_json).run();
+      if (!moved.meta.changes) continue;
+      picked.push(card.headline); reused.push(card.headline); have++;
+      papers.add(paperOf(r));
+    }
+  }
+  return { picked, held: held.length, ...(reused.length ? { reused } : {}), ...(unchecked ? { unchecked } : {}) };
 }
 
 
 /** Tells the owner by email what went out, so nobody has to open the Desk to know. Quietly skipped if mail is off. */
-export async function chaiDigest(env: Env, day: string, auto: { picked: string[]; held: number; unchecked?: string } | null, result: { published: boolean; cards?: number; reason?: string }) {
+export async function chaiDigest(env: Env, day: string, auto: { picked: string[]; held: number; reused?: string[]; unchecked?: string } | null, result: { published: boolean; cards?: number; reason?: string }) {
   const to = (await business(env)).email;
   if (!mailOn(env) || !/^\S+@\S+\.\S+$/.test(to)) return;
   const base = (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
   const lines = result.published
     ? [`Today's Chai (${day}) is out: ${result.cards} card${result.cards === 1 ? "" : "s"}.`,
        ...(auto?.picked.length ? ["", "Sent by the automatic check (shown in the app as not yet checked by an editor):", ...auto.picked.map((t) => "- " + t)] : []),
+       ...(auto?.reused?.length ? ["", "A quiet news day: these came from unused stories of the last three days:", ...auto.reused.map((t) => "- " + t)] : []),
        ...(auto?.held ? ["", `${auto.held} more draft${auto.held === 1 ? " is" : "s are"} waiting for a person in the Desk.`] : [])]
     : [`No Chai went out today (${day}). ${result.reason ?? ""}`, auto ? "The automatic check found no draft it could pass on its own." : "The automatic Chai is switched off (Admin, Flags, chai_auto)."];
   if (auto?.unchecked) lines.push("", `The second check could not run: ${auto.unchecked}`);
