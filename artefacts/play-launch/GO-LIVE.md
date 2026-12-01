@@ -4,6 +4,8 @@ Start here. 1 Dec 2026. The app to publish is **20 (0.7.1)**. Don't publish 18 o
 Claude doesn't sign in, upload, publish, change switches or type passwords. Do the steps in order.
 
 ## A. Before you build
+**Done 1 Dec: 1 and 2.** The server is deployed (version 232586b5; the one to go back to is 51041025).
+
 **1. Sign in to Cloudflare.** In Terminal:
 ```bash
 cd ~/Documents/app/server
@@ -75,4 +77,4 @@ Google sign-in, notifications, video, voice and Chotu online on a real phone. An
 
 ## Also yours, soon
 - aspiran.in/privacy and /terms still say "Draft for legal review". Play uses the app's own pages, but buyers may see these.
-- Chai cards don't go out every day: none on 29 and 30 Nov. Claude looks into it after step 1.
+- Chai cards don't go out every day: none on 29 and 30 Nov. The news feeds had one new story each day, and the automatic check sent neither.
