@@ -50,7 +50,7 @@ Choose **All or some functionality is restricted**, then add one instruction.
 4. Main areas are the five tabs: Adda, Pod, Chotu, Prep and Me.
 5. Chat with the study buddy: Chotu tab. Each reply has a Report button under it.
 6. Member chat: Pod tab. Press and hold a message to report it.
-7. Crisis helplines: the three-dot menu, top right, on every tab.
+7. Need to talk (emergency number 112): the three-dot menu, top right, on every tab.
 8. Paid membership: the app shows "Plus" at Rs 3,999 a year on the tour and on locked Prep features, with a WhatsApp number to ask about it. Nothing is paid for inside this version, and Google Play Billing is not switched on yet. No Plus account is needed to review the rest.
 9. Account deletion: Me > My Path > Delete my account and data.
 The Federalism topic on the first screen also opens without any account.
@@ -88,7 +88,7 @@ Category: **Reference, News or Educational** (or All other app types). Then:
 - Digital purchases? **Yes.** Plus is a paid digital membership the app advertises (₹3,999 a year). Members ask for it on WhatsApp; there is no Play checkout while billing is off. Say exactly that if Google asks
 - Cash rewards, unrestricted internet: **No**
 
-Distress wording and helplines exist. If a question asks about self-harm: the app doesn't show or encourage it.
+Distress wording exists, and Need to talk offers the emergency number 112 (no other helplines). If a question asks about self-harm: the app doesn't show or encourage it.
 
 ## 6. Data safety
 Import `data_safety_import-2026-12-01-v19.csv` from this folder (Data safety → **Import from CSV**). 29 rows differ from the v18 file:
