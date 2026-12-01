@@ -101,6 +101,8 @@ fun TryDemoScreen(appUrl: String, onJoin: () -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     var web by remember { mutableStateOf<WebView?>(null) }
     var joined by remember { mutableStateOf(false) }
+    // The page itself didn't open (offline): our own words instead of the browser's error page.
+    var offline by remember { mutableStateOf(false) }
     val base = appUrl.trimEnd('/')
     // Joining carries the demo's kept cards into the app's Review (data/DemoCards.kt), as the demo promises.
     fun join() {
@@ -152,6 +154,9 @@ fun TryDemoScreen(appUrl: String, onJoin: () -> Unit, onClose: () -> Unit) {
                                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u))) }
                                 return true
                             }
+                            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: android.webkit.WebResourceError) {
+                                if (request.isForMainFrame) offline = true
+                            }
                             override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
                                 if (url != null && url.startsWith("$base/app") && routeOf(url) !in OPEN_ROUTES) join()
                             }
@@ -167,6 +172,15 @@ fun TryDemoScreen(appUrl: String, onJoin: () -> Unit, onClose: () -> Unit) {
                         web = this
                     }
                 }, modifier = Modifier.fillMaxSize())
+                if (offline) Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Kulhad(ChotuMood.HAPPY, 56.dp)
+                        Text("The tour needs the internet.", style = MaterialTheme.typography.titleLarge)
+                        Text("Connect and try again. · इंटरनेट से जुड़कर फिर कोशिश कीजिए।", style = ReadingText)
+                        Button(onClick = { offline = false; web?.reload() }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Try again · फिर कोशिश करें") }
+                        TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text("Back") }
+                    }
+                }
             }
         }
     }
