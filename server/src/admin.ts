@@ -269,6 +269,8 @@ route("POST", /^members\/([\w-]+)\/(suspend|unsuspend|remove|lead|move)$/, "memb
       const until = new Date(Date.now() + days * 86400_000).toISOString();
       await env.DB.prepare("UPDATE members SET suspended_until = ?, suspend_reason = ? WHERE member_id = ?").bind(until, String(body.reason ?? "").slice(0, 200), id).run();
       await podCall(env, row.pod_id, "kick", id);
+      const { results: rooms } = await env.DB.prepare("SELECT room_id FROM room_members WHERE member_id = ?").bind(id).all<{ room_id: string }>();
+      for (const r of rooms) await podCall(env, r.room_id, "kick", id);
       return json({ ok: true, until });
     }
     case "unsuspend":

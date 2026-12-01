@@ -1,7 +1,7 @@
 import { type Env, bad, json } from "./shared";
 import { bump, ensureSchema, flags, getSetting } from "./staff";
 import { logEvent } from "./metrics";
-import { grant } from "./plus";
+import { grantStmt, takeBackStmt } from "./plus";
 
 /**
  * Real payments for Plus on the web: Cashfree, one-time, a year of Plus. Behind the "plus" flag. No Play Billing.
@@ -83,20 +83,39 @@ const validId = (v: unknown) => /^[\w-]{16,64}$/.test(String(v ?? ""));
 const newOrderId = () => "upsc_" + [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const isOrderId = (v: unknown) => /^upsc_[0-9a-f]{24}$/.test(String(v ?? ""));
 
+/** The days one order buys. */
+const daysFor = (env: Env, row: PaymentRow) => row.mode === "sandbox" && env.AUTH_MODE !== "dev" ? 1 : YEAR_DAYS;
+
+/** Marks an order refunded (once) and takes back its days, together. A part refund keeps Plus unless `end` says so. */
+async function markRefunded(env: Env, row: PaymentRow, amount: number, note: string, end: boolean): Promise<boolean> {
+  const mark = env.DB.prepare("UPDATE payments SET status = 'refunded', refunded_at = ?, refund_inr = ?, refund_note = ? WHERE order_id = ? AND status = 'paid'")
+    .bind(new Date().toISOString(), amount, note, row.order_id);
+  const take = takeBackStmt(env, row.member_id, daysFor(env, row), { sql: "EXISTS (SELECT 1 FROM payments WHERE order_id = ? AND status = 'paid')", binds: [row.order_id] });
+  // The days first, while the order still says paid; then the mark. One transaction, so a repeat takes nothing more.
+  const results = await env.DB.batch(end ? [take, mark] : [mark]);
+  if (!results[results.length - 1].meta.changes) return false;
+  await logEvent(env, "refunded", { memberId: row.member_id }, { amount });
+  return true;
+}
+
 /** Marks an order paid (once) and grants the year. Returns true the first time. */
 async function markPaid(env: Env, orderId: string, amount: number, cfPaymentId: string | null): Promise<boolean> {
   const row = await env.DB.prepare("SELECT * FROM payments WHERE order_id = ?").bind(orderId).first<PaymentRow>();
   if (!row) return false;
   if (Math.round(amount * 100) !== Math.round(row.amount_inr * 100)) { await bump(env, "payment_amount_mismatch"); return false; }
-  const res = await env.DB.prepare("UPDATE payments SET status = 'paid', paid_at = ?, cf_payment_id = COALESCE(?, cf_payment_id) WHERE order_id = ? AND status IN ('created', 'failed')")
-    .bind(new Date().toISOString(), cfPaymentId, orderId).run();
-  if (!res.meta.changes) return false;
   // Cashfree lets a payer try again inside one order, so a success can follow a failed attempt: 'failed' is not final.
   // A sandbox order moved no money: its year is marked as a test entitlement.
   // On the live server a sandbox payment (no money moved) gives one day, enough to see the whole flow work and
   // nothing worth gaming. Local test servers (AUTH_MODE=dev) still give the year, so the suites can check it.
   const sandbox = row.mode === "sandbox";
-  await grant(env, row.member_id, "yearly", "cashfree", sandbox && env.AUTH_MODE !== "dev" ? 1 : YEAR_DAYS, false, sandbox);
+  // Both in one transaction: an order is never left paid without its year, and never granted twice.
+  const [, res] = await env.DB.batch([
+    grantStmt(env, row.member_id, "yearly", "cashfree", daysFor(env, row), false, sandbox,
+      { sql: "EXISTS (SELECT 1 FROM payments WHERE order_id = ? AND status IN ('created', 'failed'))", binds: [orderId] }),
+    env.DB.prepare("UPDATE payments SET status = 'paid', paid_at = ?, cf_payment_id = COALESCE(?, cf_payment_id) WHERE order_id = ? AND status IN ('created', 'failed')")
+      .bind(new Date().toISOString(), cfPaymentId, orderId),
+  ]);
+  if (!res.meta.changes) return false;
   await bump(env, "plus_purchases");
   await logEvent(env, "paid", { memberId: row.member_id }, { amount: row.amount_inr, founding: !!row.founding });
   return true;
@@ -192,12 +211,19 @@ async function webhook(req: Request, env: Env): Promise<Response> {
   // Old deliveries are refused (timestamps are in milliseconds; allow 15 minutes).
   const t = Number(ts);
   if (Number.isFinite(t) && Math.abs(Date.now() - (t < 1e12 ? t * 1000 : t)) > 15 * 60_000) return bad("Stale webhook", 400);
-  const evt = JSON.parse(raw || "{}");
+  let evt: any;
+  try { evt = JSON.parse(raw || "{}"); } catch { return bad("Not JSON", 400); }
   const orderId = String(evt?.data?.order?.order_id ?? "");
-  if (evt?.type === "PAYMENT_SUCCESS_WEBHOOK" && isOrderId(orderId) && evt?.data?.payment?.payment_status === "SUCCESS") {
+  if (evt?.type === "PAYMENT_SUCCESS_WEBHOOK" && isOrderId(orderId) && evt?.data?.payment?.payment_status === "SUCCESS"
+    && (evt.data.order.order_currency ?? "INR") === "INR" && (evt.data.payment.payment_currency ?? "INR") === "INR") {
     await markPaid(env, orderId, Number(evt.data.payment.payment_amount ?? evt.data.order.order_amount), evt.data.payment.cf_payment_id ? String(evt.data.payment.cf_payment_id) : null);
   } else if (evt?.type === "PAYMENT_FAILED_WEBHOOK" && isOrderId(orderId)) {
     await env.DB.prepare("UPDATE payments SET status = 'failed' WHERE order_id = ? AND status = 'created'").bind(orderId).run();
+  } else if (evt?.type === "REFUND_STATUS_WEBHOOK" && evt?.data?.refund?.refund_status === "SUCCESS" && isOrderId(evt.data.refund.order_id)) {
+    // A refund made in Cashfree's own dashboard. One made from Admin is already marked, so it changes nothing here.
+    const row = await env.DB.prepare("SELECT * FROM payments WHERE order_id = ?").bind(String(evt.data.refund.order_id)).first<PaymentRow>();
+    const amount = Number(evt.data.refund.refund_amount);
+    if (row?.status === "paid" && amount > 0) await markRefunded(env, row, amount, "Refunded in Cashfree", amount >= row.amount_inr);
   }
   return json({ ok: true });
 }
@@ -222,11 +248,7 @@ export async function refundPayment(env: Env, orderId: string, amountInr: number
   const amount = amountInr == null ? row.amount_inr : Math.min(Math.max(1, Math.round(amountInr)), row.amount_inr);
   const r = await cf(env, "POST", `/orders/${orderId}/refunds`, { refund_amount: amount, refund_id: "rf_" + orderId.slice(5), refund_note: (note || "Refund").slice(0, 100) });
   if (r.status >= 300) return bad("Cashfree refused the refund: " + String(r.data?.message ?? r.status).slice(0, 200), 502);
-  await env.DB.prepare("UPDATE payments SET status = 'refunded', refunded_at = ?, refund_inr = ?, refund_note = ? WHERE order_id = ?")
-    .bind(new Date().toISOString(), amount, `${note.slice(0, 200)} (by ${by})`, orderId).run();
-  await env.DB.prepare("UPDATE entitlements SET ends_at = ?, cancelled_at = ? WHERE member_id = ? AND source = 'cashfree'")
-    .bind(new Date().toISOString(), new Date().toISOString(), row.member_id).run();
-  await logEvent(env, "refunded", { memberId: row.member_id }, { amount });
+  await markRefunded(env, row, amount, `${note.slice(0, 200)} (by ${by})`, true);
   return json({ ok: true, orderId, refundInr: amount, cashfree: { refundStatus: r.data?.refund_status ?? null } });
 }
 

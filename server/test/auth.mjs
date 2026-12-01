@@ -196,6 +196,8 @@ const commonsSock = await ws(`/commons/${room}/ws?auth=${encodeURIComponent(alic
 await assert.rejects(ws(`/pods/${legacyPod}/ws?name=Bob&auth=${encodeURIComponent(bob)}`), "bob isn't in alice's pod");
 step("sockets need a sign-in and run as the account's member");
 
+await post("/rooms/join", { roomId: "room-prelims-2027" }, alice);
+const openSock = await ws(`/rooms/room-prelims-2027/ws?name=Alice&auth=${encodeURIComponent(alice)}`);
 assert.equal((await admin(`accounts/${aliceUid}/suspend`, { reason: "" })).status, 400);
 r = await admin(`accounts/${aliceUid}/suspend`, { reason: "Test: harassment reports" });
 assert.equal(r.status, 200);
@@ -204,7 +206,8 @@ assert.equal(r.data.status, "suspended");
 const closedByServer = async (sock) => { for (let i = 0; i < 50 && sock.s.readyState < 2; i++) await new Promise((x) => setTimeout(x, 100)); return sock.s.readyState >= 2; };
 assert.ok(await closedByServer(podSock), "pod socket closed");
 assert.ok(await closedByServer(commonsSock), "commons socket closed");
-assert.equal(r.data.socketsClosed, 2);
+assert.ok(await closedByServer(openSock), "open room socket closed");
+assert.ok(r.data.socketsClosed >= 3);
 assert.ok(podSock.got.some((m) => m.code === "account_suspended"));
 assert.ok(commonsSock.got.some((m) => m.code === "account_suspended"));
 step("suspending needs a reason, and closes their live pod and Commons connections at once");

@@ -1,7 +1,7 @@
 import { type Env, bad, json } from "./shared";
 import { bump, ensureSchema, flags, sha256Hex } from "./staff";
 import { logEvent } from "./metrics";
-import { PRICES, grant } from "./plus";
+import { PRICES, endsAt as plusEnds, grantStmt, takeBackStmt } from "./plus";
 
 /**
  * Google Play Billing for Plus in the Android app: built, and off. Behind the "plus" flag and its own "play_billing"
@@ -30,6 +30,9 @@ const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API = "https://androidpublisher.googleapis.com/androidpublisher/v3";
 
 export const playConfigured = (env: Env) => !!env.PLAY_SERVICE_ACCOUNT_JSON;
+
+/** A license tester's purchase moves no money: on the live server it gives one day, like a Cashfree sandbox payment. */
+const playDays = (env: Env, test: boolean) => (test && env.AUTH_MODE !== "dev" ? 1 : PRICES.yearly.days);
 
 const validId = (v: unknown) => /^[\w-]{16,64}$/.test(String(v ?? ""));
 // Play purchase tokens are long opaque strings of letters, digits and a few marks.
@@ -99,11 +102,12 @@ export async function playVoided(env: Env): Promise<{ checked: number; ended: nu
     for (const v of data.voidedPurchases ?? []) {
       if (typeof v?.purchaseToken !== "string") continue;
       checked++;
-      const row = await env.DB.prepare("SELECT member_id, status FROM play_purchases WHERE token_hash = ?").bind(await sha256Hex(v.purchaseToken)).first<{ member_id: string; status: string }>();
+      const row = await env.DB.prepare("SELECT member_id, status, test FROM play_purchases WHERE token_hash = ?").bind(await sha256Hex(v.purchaseToken)).first<{ member_id: string; status: string; test: number }>();
       if (!row || row.status === "voided") continue;
-      const now = new Date().toISOString();
-      await env.DB.prepare("UPDATE play_purchases SET status = 'voided' WHERE token_hash = ?").bind(await sha256Hex(v.purchaseToken)).run();
-      await env.DB.prepare("UPDATE entitlements SET ends_at = ?, cancelled_at = ? WHERE member_id = ? AND source = 'play'").bind(now, now, row.member_id).run();
+      await env.DB.batch([
+        env.DB.prepare("UPDATE play_purchases SET status = 'voided' WHERE token_hash = ?").bind(await sha256Hex(v.purchaseToken)),
+        takeBackStmt(env, row.member_id, playDays(env, !!row.test)),
+      ]);
       await logEvent(env, "refunded", { memberId: row.member_id }, { via: "play" });
       ended++;
     }
@@ -129,8 +133,9 @@ export async function playRoute(req: Request, env: Env, path: string): Promise<R
 
   const tokenHash = await sha256Hex(token);
   // A token we've granted before: the same member gets "granted" again (the app may have died before consuming it).
-  const seen = await env.DB.prepare("SELECT member_id FROM play_purchases WHERE token_hash = ?").bind(tokenHash).first<{ member_id: string }>();
+  const seen = await env.DB.prepare("SELECT member_id, status FROM play_purchases WHERE token_hash = ?").bind(tokenHash).first<{ member_id: string; status: string }>();
   if (seen && seen.member_id !== memberId) { await bump(env, "play_token_reused"); return bad("This purchase belongs to another account.", 409); }
+  if (seen?.status === "voided") return bad("This purchase was refunded.", 409);
   if (seen) return json({ status: "granted" });
 
   const g = await playPurchase(env, productId, token);
@@ -149,15 +154,20 @@ export async function playRoute(req: Request, env: Env, path: string): Promise<R
   // Granting is once per token, whoever asks first; a repeat finds the row and grants nothing more.
   const test = p.purchaseType === 0; // a license tester's purchase: no money moved
   const now = new Date().toISOString();
-  const res = await env.DB.prepare(`INSERT INTO play_purchases (token_hash, member_id, product_id, order_id, status, test, purchased_at, created_at, granted_at)
+  // Plus and the record of it go in together, so a failure in between can't take a payment and give nothing.
+  const [, res] = await env.DB.batch([
+    grantStmt(env, memberId, "yearly", "play", playDays(env, test), false, test,
+      { sql: "NOT EXISTS (SELECT 1 FROM play_purchases WHERE token_hash = ?)", binds: [tokenHash] }),
+    env.DB.prepare(`INSERT INTO play_purchases (token_hash, member_id, product_id, order_id, status, test, purchased_at, created_at, granted_at)
     VALUES (?, ?, ?, ?, 'granted', ?, ?, ?, ?) ON CONFLICT(token_hash) DO NOTHING`)
     .bind(tokenHash, memberId, productId, p.orderId ? String(p.orderId).slice(0, 80) : null, test ? 1 : 0,
-      p.purchaseTimeMillis ? new Date(Number(p.purchaseTimeMillis)).toISOString() : null, now, now).run();
+      p.purchaseTimeMillis ? new Date(Number(p.purchaseTimeMillis)).toISOString() : null, now, now),
+  ]);
   if (!res.meta.changes) {
     const again = await env.DB.prepare("SELECT member_id FROM play_purchases WHERE token_hash = ?").bind(tokenHash).first<{ member_id: string }>();
     return again?.member_id === memberId ? json({ status: "granted" }) : bad("This purchase belongs to another account.", 409);
   }
-  const endsAt = await grant(env, memberId, "yearly", "play", PRICES.yearly.days, false, test);
+  const endsAt = await plusEnds(env, memberId);
   await bump(env, "plus_purchases");
   await logEvent(env, "paid", { memberId }, { amount: PRICES.yearly.inr, via: "play" });
   return json({ status: "granted", endsAt, test });

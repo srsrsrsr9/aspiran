@@ -4,7 +4,7 @@ import { bump, ensureSchema, sha256Hex } from "./staff";
 import { forgetAccount } from "./auth";
 import { forgetInstituteMember } from "./institutes";
 import { anonymiseStatements } from "./metrics";
-import { forgetCounts, sweepPhotos } from "./rooms";
+import { OPEN_ROOMS, forgetCounts, sweepPhotos } from "./rooms";
 import { crmExport, forgetCrmMember } from "./marketing";
 
 /**
@@ -66,38 +66,44 @@ export async function exportMember(env: Env, memberId: string, via: string, by: 
   };
 }
 
+/** Their messages in one pod or room. Throws if the room couldn't do it, so an erasure never stops half way unnoticed. */
+async function forgetInPod(env: Env, id: string, memberId: string): Promise<any> {
+  const r = await env.POD.get(env.POD.idFromName(id)).fetch(`https://pod/forget?pod=${encodeURIComponent(id)}&member=${encodeURIComponent(memberId)}`, { method: "POST" });
+  if (!r.ok) throw new Error("erasure: a room answered " + r.status);
+  return r.json();
+}
+
+/** Rows that are only about this member. Payments stay (tax law); usage counts and reports stay without the person. */
+function forgetStatements(env: Env, memberId: string) {
+  return [
+    ...["members", "consents", "chotu_chats", "study_profiles", "device_members", "room_members", "room_starters", "interview_uses",
+      "pod_merge_optouts", "usage", "content_pulls", "entitlements"].map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE member_id = ?`).bind(memberId)),
+    env.DB.prepare("DELETE FROM ai_guard WHERE k = ?").bind("m:" + memberId),
+    env.DB.prepare("UPDATE llm_calls SET member = NULL WHERE member = ?").bind(memberId),
+    env.DB.prepare("UPDATE gifts SET redeemed_by = '(deleted)' WHERE redeemed_by = ?").bind(memberId),
+    env.DB.prepare("UPDATE scholarships SET member_id = '(deleted)' WHERE member_id = ?").bind(memberId),
+    env.DB.prepare("UPDATE scholarships SET nominated_by = '(deleted)' WHERE nominated_by = ?").bind(memberId),
+    // Reports stay for the safety record, without the words or who wrote them.
+    env.DB.prepare("UPDATE reports SET member_id = NULL, author = '(deleted member)', text = NULL WHERE member_id = ?").bind(memberId),
+    ...anonymiseStatements(env, memberId),
+  ];
+}
+
 export async function forgetMember(env: Env, memberId: string, via: string, by: string | null = null) {
   await ensureSchema(env);
   const member = await env.DB.prepare("SELECT pod_id FROM members WHERE member_id = ?").bind(memberId).first<{ pod_id: string }>();
-  let pod: any = null;
-  if (member?.pod_id) {
-    const stub = env.POD.get(env.POD.idFromName(member.pod_id));
-    pod = await stub.fetch(`https://pod/forget?pod=${encodeURIComponent(member.pod_id)}&member=${encodeURIComponent(memberId)}`, { method: "POST" }).then((r) => r.json()).catch(() => null);
-  }
+  // Everything outside the database goes first, while the rows that say where to look are still there. If any of it
+  // fails nothing is marked as deleted: the app shows "try again" and a second try does the lot.
+  // Every open room, not only today's: messages stay behind when someone leaves a room.
+  const pod = member?.pod_id ? await forgetInPod(env, member.pod_id, memberId) : null;
+  await Promise.all(OPEN_ROOMS.map((r) => forgetInPod(env, r.id, memberId)));
+  await sweepPhotos(env, { member: memberId });
+  await forgetInstituteMember(env, memberId); // coaching centres: their answers, doubts and messages
   await env.DB.batch([
     ...(member ? [env.DB.prepare("UPDATE pods SET size = MAX(size - 1, 0), lead_member = CASE WHEN lead_member = ? THEN NULL ELSE lead_member END WHERE id = ?").bind(memberId, member.pod_id)] : []),
-    env.DB.prepare("DELETE FROM members WHERE member_id = ?").bind(memberId),
-    env.DB.prepare("DELETE FROM consents WHERE member_id = ?").bind(memberId),
-    env.DB.prepare("DELETE FROM chotu_chats WHERE member_id = ?").bind(memberId),
-    env.DB.prepare("DELETE FROM study_profiles WHERE member_id = ?").bind(memberId),
-    env.DB.prepare("DELETE FROM device_members WHERE member_id = ?").bind(memberId),
-    // Reports stay for the safety record, without the words or who wrote them.
-    env.DB.prepare("UPDATE reports SET member_id = NULL, author = '(deleted member)', text = NULL WHERE member_id = ?").bind(memberId),
-    // Usage counts stay; the link to the person goes.
-    ...anonymiseStatements(env, memberId),
+    ...forgetStatements(env, memberId),
   ]);
-  // Open rooms: their messages, quiz and pinned answers, memberships and any photo they sent.
-  const { results: rooms } = await env.DB.prepare("SELECT room_id FROM room_members WHERE member_id = ?").bind(memberId).all<{ room_id: string }>().catch(() => ({ results: [] as { room_id: string }[] }));
-  for (const { room_id } of rooms) {
-    await env.POD.get(env.POD.idFromName(room_id)).fetch(`https://pod/forget?pod=${encodeURIComponent(room_id)}&member=${encodeURIComponent(memberId)}`, { method: "POST" }).catch(() => null);
-  }
-  await env.DB.prepare("DELETE FROM room_members WHERE member_id = ?").bind(memberId).run().catch(() => {});
   forgetCounts();
-  await env.DB.prepare("DELETE FROM room_starters WHERE member_id = ?").bind(memberId).run().catch(() => {});
-  await env.DB.prepare("DELETE FROM interview_uses WHERE member_id = ?").bind(memberId).run().catch(() => {});
-  await env.DB.prepare("DELETE FROM pod_merge_optouts WHERE member_id = ?").bind(memberId).run().catch(() => {});
-  await sweepPhotos(env, { member: memberId }).catch(() => null);
-  await forgetInstituteMember(env, memberId).catch(() => {}); // coaching centres: their answers, doubts and messages
   await forgetCrmMember(env, memberId); // the marketing list
   await forgetAccount(env, memberId);
   await logRequest(env, "delete", memberId, via, by);
@@ -123,15 +129,8 @@ export async function reapplyErasures(env: Env): Promise<number> {
   for (const id of ids) {
     // Their pod chat came back with the restore too.
     const m = await env.DB.prepare("SELECT pod_id FROM members WHERE member_id = ?").bind(id).first<{ pod_id: string }>();
-    if (m?.pod_id) await env.POD.get(env.POD.idFromName(m.pod_id)).fetch(`https://pod/forget?pod=${encodeURIComponent(m.pod_id)}&member=${encodeURIComponent(id)}`, { method: "POST" }).catch(() => {});
-    await env.DB.batch([
-      env.DB.prepare("DELETE FROM members WHERE member_id = ?").bind(id),
-      env.DB.prepare("DELETE FROM consents WHERE member_id = ?").bind(id),
-      env.DB.prepare("DELETE FROM chotu_chats WHERE member_id = ?").bind(id),
-      env.DB.prepare("DELETE FROM study_profiles WHERE member_id = ?").bind(id),
-      env.DB.prepare("UPDATE reports SET member_id = NULL, author = '(deleted member)', text = NULL WHERE member_id = ?").bind(id),
-      ...anonymiseStatements(env, id),
-    ]);
+    if (m?.pod_id) await forgetInPod(env, m.pod_id, id).catch(() => {});
+    await env.DB.batch(forgetStatements(env, id));
   }
   return ids.size;
 }

@@ -1,0 +1,42 @@
+import { mailOn, sendMail } from "./mail";
+import { type Env, istDay } from "./shared";
+import { ensureSchema, getSetting, llmControls, setSetting } from "./staff";
+
+/**
+ * Operations mail, every half hour from the cron, to SUPPORT_CONTACT: something is waiting for a person, or the server
+ * is in trouble. Counts and a link only: never a member's name or id, and never a word anyone wrote. Each kind is
+ * mailed when it is new, so a quiet half hour sends nothing. Care alerts go out at any hour.
+ */
+const ERRORS = 10; // unhandled errors in one half hour
+interface Seen { care: number; report: number; day: string; errors: number; capMailed: string; downMailed: string }
+const KEY = "ops_alerts";
+
+export async function opsAlerts(env: Env, at = new Date()): Promise<string[]> {
+  const to = env.SUPPORT_CONTACT ?? "";
+  if (!mailOn(env) || !to.includes("@")) return [];
+  await ensureSchema(env);
+  const day = istDay(at);
+  const old = await getSetting<Seen>(env, KEY, { care: -1, report: -1, day, errors: 0, capMailed: "", downMailed: "" });
+  const max = async (sql: string) => (await env.DB.prepare(sql).first<{ n: number }>())?.n ?? 0;
+  const care = await max("SELECT COALESCE(MAX(id), 0) AS n FROM reports WHERE kind = 'distress'");
+  const report = await max("SELECT COALESCE(MAX(id), 0) AS n FROM reports WHERE kind != 'distress'");
+  const count = async (metric: string) => (await env.DB.prepare("SELECT n FROM daily_counts WHERE day = ? AND metric = ?").bind(day, metric).first<{ n: number }>())?.n ?? 0;
+  const errors = await count("server_errors"), before = old.day === day ? old.errors : 0;
+  const calls = await count("llm_calls_ok");
+  const tokens = await count("llm_tokens_ok"), cap = await llmControls(env);
+  const down = Object.keys(await getSetting<Record<string, unknown>>(env, "ai_down", {})).sort().join(", ");
+  const next: Seen = { care, report, day, errors, capMailed: old.capMailed, downMailed: down };
+  const lines: string[] = [];
+  // The first run only notes where things stand, so old alerts don't go out again.
+  if (old.care >= 0 && care > old.care) lines.push("CARE: someone's message looks like distress. Open the Safety queue now.");
+  if (old.report >= 0 && report > old.report) lines.push("A member has reported a message. Please look within 24 hours.");
+  if (errors - before >= ERRORS) lines.push(`The server had ${errors - before} unexpected errors in the last half hour.`);
+  if ((calls >= cap.dailyCallCap || tokens >= cap.dailyTokenCap) && old.capMailed !== day) { lines.push("Today's limit on model calls is used up. Chotu and marking answer \"offline\" until midnight, or until you raise it in Admin."); next.capMailed = day; }
+  if (down && down !== old.downMailed) lines.push(`Set aside after a billing or key problem: ${down}.`);
+  let sent = true;
+  if (lines.length) sent = await sendMail(env, { to, subject: lines[0].startsWith("CARE") ? "Aspiran: a care alert is waiting" : "Aspiran: needs a look",
+    text: lines.map((l) => "- " + l).join("\n") + "\n\nhttps://admin.aspiran.in/admin\n" });
+  // Not sent: nothing is marked as told, and the next half hour tries again.
+  if (sent && (lines.length || JSON.stringify(next) !== JSON.stringify(old))) await setSetting(env, KEY, next, "alerts");
+  return lines;
+}
