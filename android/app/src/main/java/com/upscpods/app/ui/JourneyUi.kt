@@ -236,7 +236,7 @@ fun FirstFiveMinutes(name: String?, hindi: Boolean, cards: Int, onStart: () -> U
             )
             Text(
                 if (hindi) "चलिए पहले पाँच मिनट साथ करें। आज की ${cards.coerceAtLeast(1)} छोटी खबरें, हर एक के बाद एक सवाल। जो आप जवाब देंगे, वह ठीक भूलने से पहले लौटेगा।"
-                else "Let's do your first five minutes together. Today's ${cards.coerceAtLeast(1)} short news cards, one question after each. Whatever you answer comes back just before you'd forget it.",
+                else "Let's do your first five minutes together. Today's ${if (cards <= 1) "short news card" else "$cards short news cards"}, one question after each. Whatever you answer comes back just before you'd forget it.",
                 style = ReadingText, textAlign = TextAlign.Center,
             )
             FlatCard {

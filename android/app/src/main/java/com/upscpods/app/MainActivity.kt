@@ -602,7 +602,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     var syllabusFocus by rememberSaveable { mutableStateOf<String?>(null) }
     // Practice → PYQ: past UPSC papers from the library, opened on a paper or one syllabus topic. A Mains one goes to
     // Answer Studio as the picked question, and Studio's back returns to the list.
-    val pyqPapers = remember(library.items) { Pyqs.papers(library) }
+    // Read off the main thread: 85 papers are about 2,750 questions, too many to decode while a screen is being drawn.
+    val pyqPapers by androidx.compose.runtime.produceState(emptyList<com.upscpods.app.data.PyqPaper>(), library.items) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Pyqs.papers(library) }
+    }
     val pyqCounts = remember(pyqPapers) { Pyqs.counts(Pyqs.all(pyqPapers)) }
     var pyqPaper by rememberSaveable { mutableStateOf<String?>(null) }
     var pyqTopic by rememberSaveable { mutableStateOf<String?>(null) }

@@ -91,7 +91,7 @@ fun MockListTab(
     var confirm by remember { mutableStateOf<MockPaper?>(null) }
     Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Mock papers", style = MaterialTheme.typography.titleLarge)
-        Text("Timed, with negative marking. Full screen, and your blocked apps stay closed until you submit.", style = MaterialTheme.typography.bodyMedium)
+        Text("Full screen, with negative marking." + (if (com.upscpods.app.BuildConfig.FOCUS_GUARD) " Your blocked apps stay closed until you submit." else ""), style = MaterialTheme.typography.bodyMedium)
         if (active != null) {
             FlatCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

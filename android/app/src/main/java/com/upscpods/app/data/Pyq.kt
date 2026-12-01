@@ -79,8 +79,8 @@ object Pyqs {
         runCatching { JSON.decodeFromJsonElement<PyqPaper>(item.data) }.getOrNull()?.takeIf { !it.sample && it.questions.isNotEmpty() }
     }.sortedWith(compareByDescending<PyqPaper> { it.year }.thenBy { SYLLABUS.indexOfFirst { p -> p.id == it.paper } })
 
-    /** Every question, leaving out any CSAT question whose passage is missing (it can't be answered without it). */
-    fun all(papers: List<PyqPaper>): List<Pyq> = papers.flatMap { p -> p.questions.filter { it.passage == null || p.passageOf(it) != null }.map { Pyq(p, it) } }
+    /** Every question, leaving out any CSAT question whose passage is missing (it can't be answered without it). Ids are unique: the list is keyed by them. */
+    fun all(papers: List<PyqPaper>): List<Pyq> = papers.flatMap { p -> p.questions.filter { it.passage == null || p.passageOf(it) != null }.map { Pyq(p, it) } }.distinctBy { it.id }
 
     /** The questions under one syllabus topic: those whose nodes name it. */
     fun forTopic(all: List<Pyq>, paper: SyllabusPaper, topic: SyllabusTopic): List<Pyq> =
