@@ -10,7 +10,7 @@ You can launch publicly before this is finished: billing stays asleep until step
 
 **Not proven yet:** our code has never run a purchase against Google. Step 9 is the first real test, so don't skip it.
 
-Wait for Claude to say two things first: "version 20 is merged" and "the server is deployed". The server update makes a test
+Version 20 is merged (1 Dec). Wait for Claude to say "the server is deployed". The server update makes a test
 purchase give one day of Plus instead of a year. Without it, test buyers get a full year.
 
 ---

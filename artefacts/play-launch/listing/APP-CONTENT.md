@@ -1,4 +1,6 @@
-# App content answers for version 19 (0.7.0)
+# App content answers for version 20 (0.7.1)
+
+**Sections 2 to 6 are corrected for 20. Sections 0 and 1 are history: what was wrong in 19.** Order of steps: `../GO-LIVE.md`.
 
 1 Dec 2026. Checked against the Android code, the server code and the live `/config` and privacy page. Play Console →
 **Monitor and improve → Policy and programs → App content**. Paths below are under `android/app/src/main/java/com/upscpods/app/`.
@@ -37,7 +39,7 @@ not a visible label. Data safety and these answers still have to tell Google the
 ## 3. App access
 Choose **All or some functionality is restricted**, then add one instruction.
 
-- Before you start: install 19 on your phone, tap **Join free**, tick 18+, choose **Use username and password**, and make
+- Before you start: install 20 on your phone, tap **Join free**, tick 18+, choose **Use username and password**, and make
   a fresh account just for Google. Type its username and password into Console yourself. Don't save them in this folder
   or send them to Claude. Open the app once with that account and finish the last screen, so the reviewer lands in the app.
 - Name: `Reviewer sign-in`
@@ -49,7 +51,7 @@ Choose **All or some functionality is restricted**, then add one instruction.
 3. If a last screen asks for a name, type any name, tick the 18+ box and continue.
 4. Main areas are the five tabs: Adda, Pod, Chotu, Prep and Me.
 5. Chat with the study buddy: Chotu tab. Each reply has a Report button under it.
-6. Member chat: Pod tab. Press and hold a message to report it.
+6. Member chat: Pod tab. Tap the three dots by someone's message to report it or block the person.
 7. Need to talk (emergency number 112): the three-dot menu, top right, on every tab.
 8. Paid membership: the app shows "Plus" at Rs 3,999 a year on the tour and on locked Prep features, with a WhatsApp number to ask about it. Nothing is paid for inside this version, and Google Play Billing is not switched on yet. No Plus account is needed to review the rest.
 9. Account deletion: Me > My Path > Delete my account and data.
@@ -57,7 +59,7 @@ The Federalism topic on the first screen also opens without any account.
 Coaching centre screens need a code from a centre and are not needed for review.
 ```
 
-Change step 5 and 6 if the next build moves Report or adds Block.
+**If Play Billing is switched on before review, replace step 8 with:** `8. Paid membership: Plus, Rs 3,999 for one year, is bought with Google Play inside the app. It does not renew. No Plus account is needed to review the rest.`
 
 ## 4. Short answers
 
@@ -73,7 +75,7 @@ Change step 5 and 6 if the next build moves Report or adds Block.
 | Foreground service | Not asked: the permission is removed in 19 | Merged manifest |
 | Accessibility service | Not asked: the Play build removes it | `src/release/AndroidManifest.xml`. So the listing must not say Focus blocks apps on Android; it doesn't |
 | Camera, microphone, location, contacts | None asked for | Only internet and notifications. Photos come from the phone's own camera app or picker |
-| Account deletion URL | `https://app.aspiran.in/legal/privacy#delete` | Live, and has the steps |
+| Account deletion URL | `https://app.aspiran.in/legal/delete` | Only after Claude says it's live. The imported Data safety file fills in `/legal/privacy#delete`, which also works: change it on the form |
 | Delete some data without the account | **Yes**, same link, as in the v18 form. In 19 the app itself only deletes everything at once; part-deletion is by writing to hello@aspiran.in | `server/public/legal/privacy.html` |
 
 ## 5. Content rating (IARC questionnaire)
@@ -81,11 +83,11 @@ Category: **Reference, News or Educational** (or All other app types). Then:
 
 - Violence, sex, language, drugs, gambling: **No** to all.
 - Do users interact or exchange content? **Yes** (pods, rooms, centre chat; text and photos)
-- Can users block other users? **No** in 19. Change to Yes only after mismatch 2 is fixed
+- Can users block other users? **Yes** (20 has Block on pod, room, private note, Answer hour and centre messages)
 - Can users report users or content? **Yes**
 - Is chat moderated? **Yes** (reports go to the admin queue)
 - Shares the user's location with others? **No**
-- Digital purchases? **Yes.** Plus is a paid digital membership the app advertises (₹3,999 a year). Members ask for it on WhatsApp; there is no Play checkout while billing is off. Say exactly that if Google asks
+- Digital purchases? **Yes.** Plus is a paid digital membership the app advertises (₹3,999 a year). Members ask for it on WhatsApp; there is no Play checkout while billing is off. Say exactly that if Google asks. Once billing is on: bought through Google Play only
 - Cash rewards, unrestricted internet: **No**
 
 Distress wording exists, and Need to talk offers the emergency number 112 (no other helplines). If a question asks about self-harm: the app doesn't show or encourage it.

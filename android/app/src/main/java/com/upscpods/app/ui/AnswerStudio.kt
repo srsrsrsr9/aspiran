@@ -205,7 +205,8 @@ fun AnswerStudioScreen(
                             FilterChip(selected = words == w, onClick = { words = w }, label = { Text("$w words · ${minutesFor(w)} min") })
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // The Play build can't close apps, so it doesn't offer to.
+                    if (com.upscpods.app.BuildConfig.FOCUS_GUARD) Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text("Focus mode", style = MaterialTheme.typography.titleSmall)
                             Text("Blocks the apps you picked in Focus for the timer.", style = MaterialTheme.typography.bodySmall)

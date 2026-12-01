@@ -1,5 +1,7 @@
 # Android: first public Play release (1 Dec 2026)
 
+**Owner's order of steps: `GO-LIVE.md`.** For billing follow `artefacts/play-billing-runbook-2026-12-01.md`, not steps 8 to 10 below.
+
 ## Verdict: build version 20 (0.7.1). Don't ship 19.
 **Versions 18 and 19 crash on past papers** (Prep > Practice > PYQ), so 18 is not a safe fallback either. Version 19 also has: no way to block a member, no visible report button, privacy text that wasn't true, "checked by editors" claims, and account deletion that wiped the phone even when the server delete failed. Release lint also failed on it. Version 20 fixes these.
 
@@ -20,7 +22,7 @@ Owner's decisions, 1 Dec 2026: set it up; and once it's on, Android shows **only
 - **App killed mid-purchase:** it is picked up on the next open, without visiting the Plus page. The server's answer is tried 3 times at once, closing the purchase 3 times. A purchase never confirmed is refunded by Google (3 days; 3 minutes for a test purchase).
 - **Accounts:** signed out, nothing runs. After switching account, a purchase made for the other one is left alone and says which account to use.
 - **Know before switching on:** a running app reads the flags at its next cold start. Don't switch `play_billing` off while purchases are pending: they can't be confirmed and Google refunds them.
-- **Refunds:** the server's daily refund check ends all of a member's Play Plus when any one of their Play purchases is refunded. It matters only for someone who bought twice. Server work, not changed here.
+- **Refunds:** a refund takes back only that purchase's days (fixed on the server, merged 1 Dec).
 
 ## What was fixed in 20
 Report and block in pods, rooms, private notes, Answer hour and centre chat, with unblock in Me > Privacy; reports that really send; true privacy text with policy and terms links; consent wording; honest deletion; no editor or developer wording; two dead Need to talk buttons removed; 32-bit phones never offered the on-phone model; two lint errors; the tour's raw browser error when offline.
