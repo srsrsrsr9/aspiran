@@ -3,6 +3,14 @@
 1 Dec 2026. Checked against the Android code, the server code and the live `/config` and privacy page. Play Console →
 **Monitor and improve → Policy and programs → App content**. Paths below are under `android/app/src/main/java/com/upscpods/app/`.
 
+## 0. If you ship version 20 (0.7.1): what is still open
+Checked in the code on the Android branch (e21d65b) and server branch (89fc6df). Not merged or live when this was written.
+- **Still open, yours to decide: mismatch 1** (the price and WhatsApp number). Build 20 has a switch; the default still shows them. Recommended: hide them until Play Billing is on.
+- **Fixed in code, 20:** block and report for members (2); report on software replies (3); "Spot a mistake" sends (4); policy link in the app (5); privacy text (6).
+- **Fixed on the server branch, not deployed yet:** privacy page gaps (7) and `https://app.aspiran.in/legal/delete`. Deploy before review, then use that as the deletion link.
+- **Still wrong on screen in 20:** Mocks says blocked apps stay closed (`ui/MockScreens.kt:94`); Answer Studio says it blocks apps (`ui/AnswerStudio.kt:211`), which the Play build doesn't do; "Three short cards" (`data/Journey.kt:160`).
+- The Data safety CSV still holds for 20: turning analytics off stops only the outside analytics; our own usage counts still go.
+
 ## 1. Mismatches: fix or decide before you send 19 for review
 
 | # | What's wrong | Where | Who | How serious |
