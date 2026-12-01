@@ -1,4 +1,5 @@
 import { type Env, bad, istDay, json } from "./shared";
+import { playSource } from "./play-listing";
 import { ensureSchema } from "./staff";
 
 /**
@@ -171,6 +172,8 @@ export async function metricsRoute(req: Request, env: Env, path: string, { membe
       // One row per install. A second first_open (reinstall with the same id) changes nothing.
       const platform = ["android", "web"].includes(body.platform) ? body.platform : "unknown";
       if (!installId) continue;
+      // An install from Google Play says so in its source ("play:organic", "play:aspiran-hero"), whatever link led there.
+      if (platform === "android" && !props.source && props.referrer) props.source = playSource(String(props.referrer));
       const r = await env.DB.prepare("INSERT INTO installs (install_id, platform, source, invite_code, referrer, first_open_at, member_id) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(install_id) DO NOTHING")
         .bind(installId, platform, props.source ?? (props.referrer ? String(props.referrer).split("/")[0] || null : null), props.invite, props.referrer, new Date().toISOString(), memberId).run();
       if (!r.meta.changes) continue;

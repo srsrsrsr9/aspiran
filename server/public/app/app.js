@@ -28,6 +28,7 @@ import * as IT from "./interactives.js";
 import * as J from "./jeetu.js";
 import * as CO from "./coach.js";
 import * as V from "./voice.js";
+import * as GA from "./get-android.js";
 import * as INST from "./institute.js";
 // The app lives on app.aspiran.in. Old invite links copied on the staff address (admin.aspiran.in/app/#inst/…) move
 // there, keeping the #part. Static files are served before the server's own redirect can run, so it's done here.
@@ -531,6 +532,7 @@ function onboarding() {
           h("p.small", hi ? "Aspiran पर नए हैं? Google से आगे बढ़िए, बस। पहले से Aspiran इस्तेमाल करते हैं? हमेशा की तरह साइन इन कीजिए: आपका पॉड, नोट्स और प्रगति वैसे ही रहेंगे, और आपका कोचिंग सेंटर साथ जुड़ जाएगा।"
             : "New to Aspiran? Continue with Google and you're in. Already use Aspiran? Sign in the way you always do: your pod, notes and progress stay as they are, and your centre is added alongside."),
           enter),
+        GA.inviteLine(invite, hi, INST.previewInvite),
         h("p.small.muted.center", hi ? "आपका ईमेल सिर्फ़ साइन-इन के लिए है। सेंटर उसे कभी नहीं देखता।" : "Your email is only for signing in. Your centre never sees it.")];
     } else body = [
       h("div.row.between", h("strong", "Aspiran"), langPicker(() => o.lang, (v) => { o.lang = v; document.documentElement.lang = v; redraw(); })),
@@ -3144,6 +3146,7 @@ function viewMe() {
     link("#stamps", "Stamp book", `${Object.keys(s).length ? Object.keys(s).length + (Object.keys(s).length === 1 ? " stamp" : " stamps") + " so far" : "Stamps for showing up, helping and more"}. None can be lost.`),
     link("#privacy", "Privacy", "Pause, Smarter Chotu, result-day mode, download or delete"),
     INST.meCard(),
+    GA.meCard(lang() === "hi"),
     plusOn() && link("#plus", "Plus (test mode)", "Everything in the Adda, Pod and Chotu stays free"),
     link("#upgrade", "Plus", "Every mock, mock insights, the weekly test and revise my misses. Try them before deciding"),
     link("#routine", tr("routine.title"), tr("routine.lead")),
@@ -4311,6 +4314,8 @@ CO.init({ h, put, post, getJson, store, today, addDays, hindi, profile, memberLa
 IT.init({ h, put, store, bi, lang, libraryOf, shuffle, today, signedIn: () => Auth.signedIn() });
 // Coaching centres (institute.js): behind the `institutes` flag, off by default.
 INST.init({ h, put, store, lang, profile, toast, render: () => render(), config: () => config, careBox: () => careBox(false), onLeave: (f) => cleanup.push(f) });
+
+GA.init({ h, store, config: () => config });
 
 const VIEWS = {
   adda: viewAdda, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),

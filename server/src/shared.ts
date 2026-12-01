@@ -17,6 +17,10 @@ export interface Env {
   /** PostHog project key (public, starts phc_) for the public topic pages (learn.ts). Empty: no analytics script. */
   POSTHOG_KEY?: string;
   POSTHOG_HOST?: string;
+  /** "on" once the Google Play listing is public: the web app shows its Play links (play-listing.ts). Off by default. */
+  PLAY_LISTING?: string;
+  /** SHA-256 of Play's app-signing certificate, for /.well-known/assetlinks.json. Public, not a secret. Unset: a 404. */
+  PLAY_SIGNING_SHA256?: string;
   /** Optional: a PostHog personal API key (read-only, "query" scope) for Admin → Insights (insights.ts). A secret
    * (`wrangler secret put POSTHOG_PERSONAL_KEY`), typed by the owner. Unset: the PostHog cards say "not connected". */
   POSTHOG_PERSONAL_KEY?: string;
