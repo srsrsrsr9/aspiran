@@ -22,7 +22,7 @@ Checked against `content/` and a read-only look at production on 24 Nov 2026.
 | **Unverified facts: notes** | 131 → **86** left in `content/syllabus` | Claude | 45 done today. 42 were checked against UPSC's 2026 notice and our past-paper file; 3 against PIB. The rest need primary sources opened. |
 | **Unverified facts: topic paths** | 41 (Polity paths gs2-1, gs2-3 to gs2-7, pre-4) | Claude | Open |
 | **Unverified facts: live copies** | 190 marks in production (72 reads, 12 mocks, 7 paths) | Claude | Drops when the notes are re-imported |
-| **Past papers** | 84 papers in the file, all 84 live (2,689 questions). | Claude | GS4 2016–2023, Mains 2013–15 (all 15) and Prelims GS 2014, 2015 and 2016 with UPSC's keys **done** (25–26 Nov). CSAT 2016 and 2017 **done** (26 Nov); 2017's Q47–48 held for the owner (`artefacts/pyq-held/`). Still missing: CSAT 2014, 2015 and 2018–2026. UPSC's keys for Prelims 2014, 2015 and 2016 came from the Internet Archive (filed under odd names, e.g. `CSP_15_GS_I_AKy.pdf`). Mains has no answer key in any year: UPSC never publishes one. |
+| **Past papers** | 85 papers in the file, all 85 live (2,750 questions). | Claude | GS4 2016–2023, Mains 2013–15 (all 15) and Prelims GS 2014, 2015 and 2016 with UPSC's keys **done** (25–26 Nov). CSAT 2016 and 2017 (26 Nov) and 2018 (1 Dec) **done**; 2017's Q47–48 held for the owner (`artefacts/pyq-held/`). Still missing: CSAT 2014, 2015 and 2019–2026. UPSC's keys for Prelims 2014, 2015 and 2016 came from the Internet Archive (filed under odd names, e.g. `CSP_15_GS_I_AKy.pdf`). Mains has no answer key in any year: UPSC never publishes one. |
 | **Audio** | 33 recordings (about 3.3 hours) now read an older version of their note | Owner, when voice work resumes | Paused (wisdom shorts are paused over pronunciation) |
 | **Video captions** | Videos 143 (coastline 7,516.6 km, re-measured 11,098.81 km), 28 (RBI corridor rates), 24 (15th Finance Commission, no "as of" date), 25 (consent managers, in the future tense), 14 (Article 117(3) should be 117(1)) | Owner (re-render) | **Not changed, on purpose.** Each caption follows the spoken voice, so editing the caption alone would make it disagree with the audio. The fix is new narration plus a re-render, and then the captions follow. |
 | **Video facts not yet checked** | 10 dated claims in the 2026-45 and 2026-46 videos (for example GDP base year, Cheetahs, balance of payments) | Claude | Open |
@@ -130,6 +130,13 @@ Written straight to the database the same way as part 1 and approved as "Aspiran
   direction sets shared by their questions. Q47–48 (one passage on pesticides) held back at the owner's request after the
   chat app flagged a message; they sit in `artefacts/pyq-held/csat-2017-q47-48.tsv` for the owner to handle.
   - Undo point: bookmark `00000e82-00000000-0000512f-e746ed51c9398d22df92520e44aec2e7`.
-- **Live counts now:** 84 past papers (2,689 questions).
-- **Next:** CSAT 2018–2024 (UPSC's keys found in the Internet Archive), then 2014 and 2015. Keys for 2019, 2025 and 2026
+- **1 Dec correction to CSAT 2017:** Q65–76 had gone live read from OCR only, although the source note said they were
+  compared with the page images. All three pages are now compared; one mark was wrong (a comma for a full stop in the
+  Q65 passage) and is fixed live. The held Q47–48 now have UPSC's answers beside them (`csat-2017-q47-48.key.csv`).
+- **CSAT 2018 (GS Paper II), 1 Dec:** 61 of 80 questions, booklet series A, every page read from its image and cross-checked
+  with OCR. Left out (need a drawing or graph): 1, 5, 11–16, 61–67, 70, 71, 73 and 76.
+  Paper from upsc.gov.in; key `AnsKey-CSP-18-Paper-II.pdf` from the Internet Archive (capture 20200927150243), none dropped.
+  - Undo point: bookmark `00001385-00000000-00005134-fcb79d3cb72fb54d3fec5136d2af19e0` (before both changes).
+- **Live counts now:** 85 past papers (2,750 questions).
+- **Next:** CSAT 2019–2024 (UPSC's keys found in the Internet Archive), then 2014 and 2015. Keys for 2019, 2025 and 2026
   are still to find. Questions built on a figure will be left out and listed, never guessed.
