@@ -6713,7 +6713,8 @@
    ],
    "review": {
     "status": "draft"
-   }
+   },
+   "factsChecked": []
   },
   "pyq-counts": {
    "id": "wb-b1-pyq-counts",
@@ -7645,13 +7646,20 @@
     }
    ],
    "notes": "Counts computed with code from W/pyq/*.json (csp-2024/25/26-gs1, csm-2024/25/26 essay and gs1-gs4). Topic tags (nodes) come from those files.",
-   "factsToCheck": [
-    "Topic tags in the PYQ files were assigned during transcription; counts follow those tags and change if tags are revised.",
-    "GS IV files list 19 numbered items per year (sub-parts like 1(a), 1(b) counted separately; quotation sub-parts counted separately)."
-   ],
+   "factsToCheck": [],
    "review": {
     "status": "draft"
-   }
+   },
+   "factsChecked": [
+    {
+     "fact": "Topic tags in the PYQ files were assigned during transcription; counts follow those tags and change if tags are revised.",
+     "outcome": "checked 2 Dec 2026: a method note, true of the counts as printed"
+    },
+    {
+     "fact": "GS IV files list 19 numbered items per year (sub-parts like 1(a), 1(b) counted separately; quotation sub-parts counted separately).",
+     "outcome": "checked 2 Dec 2026: 19 items a year, except 2013, 2015 and 2016 (18); the note is internal and not printed"
+    }
+   ]
   },
   "mains-planning": {
    "id": "wb-b1-mains-planning",
@@ -8844,15 +8852,28 @@
      "writingLines": 34
     }
    ],
-   "factsToCheck": [
-    "Example prompts name things to recall, not facts we assert; where a prompt names a real item (Fiscal Health Index first report 2025; Supreme Court decisions and Presidential reference on Governor's assent timelines 2023-2025; 2026 amendment to the Transgender Persons Act; Public Examinations (Prevention of Unfair Means) Act 2024; green hydrogen and critical minerals missions; ITER-India contributions; Mission Karmayogi; GeM; data protection law and IT rules on deepfakes) confirm the name and year before print.",
-    "Body-head hints cite RPA 1951 Section 123 (corrupt practices) and Articles 153-163 and 200 (Governor): confirm.",
-    "Satyashodhak Samaj founded by Jotirao Phule (1873) and Savitribai Phule's role in girls' education: textbook-level, confirm wording.",
-    "Questions copied from W/pyq files; series-independent for Mains."
-   ],
+   "factsToCheck": [],
    "review": {
     "status": "draft"
-   }
+   },
+   "factsChecked": [
+    {
+     "fact": "Example prompts name things to recall, not facts we assert; where a prompt names a real item (Fiscal Health Index first report 2025; Supreme Court decisions and Presidential reference on Governor's assent timelines 2023-2025; 2026 amendment to the Transgender Persons Act; Public Examinations (Prevention of Unfair Means) Act 2024; green hydrogen and critical minerals missions; ITER-India contributions; Mission Karmayogi; GeM; data protection law and IT rules on deepfakes) confirm the name and year before print.",
+     "outcome": "checked 2 Dec 2026: all named items exist with the years given (FHI Jan 2025; TN v Governor Apr 2025 and the reference opinion Nov 2025; Transgender amendment Act Mar 2026; Public Examinations Act 2024; IT Rules on synthetic media notified 10 Feb 2026)"
+    },
+    {
+     "fact": "Body-head hints cite RPA 1951 Section 123 (corrupt practices) and Articles 153-163 and 200 (Governor): confirm.",
+     "outcome": "checked 2 Dec 2026: correct (Articles 153-162 Governor, 163 aid and advice, 200 assent; RPA s.123)"
+    },
+    {
+     "fact": "Satyashodhak Samaj founded by Jotirao Phule (1873) and Savitribai Phule's role in girls' education: textbook-level, confirm wording.",
+     "outcome": "checked 2 Dec 2026: correct (Satyashodhak Samaj, 24 Sep 1873)"
+    },
+    {
+     "fact": "Questions copied from W/pyq files; series-independent for Mains.",
+     "outcome": "checked 2 Dec 2026: questions match the PYQ file"
+    }
+   ]
   },
   "sections": {
    "id": "wb-b1-sections",
@@ -9408,12 +9429,16 @@
      "what": "Exam structure: Prelims two papers of 200 marks each, CSAT qualifying at 33%; Mains Papers A and B qualifying (300 marks, 25%), seven merit papers of 250 marks (1750), Personality Test 275, total 2025"
     }
    ],
-   "factsToCheck": [
-    "Prelims Paper I has 100 questions: not stated in the notice extract read; the how-to-use box avoids the number."
-   ],
+   "factsToCheck": [],
    "review": {
     "status": "draft"
-   }
+   },
+   "factsChecked": [
+    {
+     "fact": "Prelims Paper I has 100 questions: not stated in the notice extract read; the how-to-use box avoids the number.",
+     "outcome": "closed 23 Nov 2026: 100 questions confirmed"
+    }
+   ]
   }
  },
  "backMatter": {
@@ -12978,5 +13003,6 @@
   "review": {
    "status": "draft"
   }
- }
+ },
+ "factsChecked": []
 }
