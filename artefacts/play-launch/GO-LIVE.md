@@ -4,7 +4,7 @@ Start here. 1 Dec 2026. The app to publish is **20 (0.7.1)**. Don't publish 18 o
 Claude doesn't sign in, upload, publish, change switches or type passwords. Do the steps in order.
 
 ## A. Before you build
-**Done 1 Dec: 1 and 2.** The server is deployed (version c34036bf; the one to go back to is 232586b5, the same without the quiet-day Chai change).
+**Done: 1 and 2 (1 Dec), 4, 5 and the SHA-256 in 6 (2 Dec).** The server is deployed (version 07d31390, with the usage mail and the app-links file; the one to go back to is c34036bf).
 
 **1. Sign in to Cloudflare.** In Terminal:
 ```bash
@@ -21,8 +21,8 @@ npx wrangler login
 - Success: a page about deleting your account. Failure "Not found": don't send anything for review.
 
 **3. Four settings** (details: `server-readiness.md`, musts 2, 3, 4 and 6). Leave **password_login on**: Google's reviewer needs it.
-- Cloudflare → Plans says **Workers Paid**. If it says Free, buy it.
-- Groq: paid plan with a $50 monthly cap.
+- Cloudflare: staying on Free for now (owner, 2 Dec). Do `artefacts/usage-watch-runbook-2026-12-02.md` so you get a mail at 60% of any free limit; buy Workers Paid then.
+- Groq: staying free for now (owner, 2 Dec). Chotu falls back to slower providers when Groq's free allowance runs out.
 - Admin → Helpers and usage: 1,500 calls and 5,000,000 tokens a day. Success: the new numbers stay after a reload.
 - Admin → Staff has a moderator, and hello@aspiran.in receives your mail.
 
@@ -38,8 +38,9 @@ npx wrangler login
 - Warnings about a deobfuscation file or native symbols are harmless. "Version code already used": stop, tell Claude.
 
 **6. Signing key.** Play Console → Test and release → App integrity → App signing → "App signing key certificate" (not the upload key).
-- SHA-1 → Firebase → Project settings → Android app `in.aspiran.app` → Add fingerprint. Success: listed. Already there: skip.
-- SHA-256 → paste it to Claude. It's public, so chat is fine.
+- The page is now called **Protected with Play** → Play Store protection ⌄ → Play app signing.
+- SHA-1 and SHA-256 → Firebase → Project settings → Android app `in.aspiran.app` → Add fingerprint. Play's SHA-1 is `8A:41:F5:…:70:B4`; the two already in Firebase (cf:dc… and 1d:f7…) are a different key. Without Play's, Google sign-in fails on Play installs.
+- SHA-256 → Claude. Done 2 Dec: https://app.aspiran.in/.well-known/assetlinks.json is live.
 
 **7. Phone check.** Install from the internal testing link and do the 10-minute check in `android-release.md`.
 - All pass: go on. Anything fails: stop, send a screenshot.

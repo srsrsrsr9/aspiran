@@ -241,6 +241,7 @@ Cloudflare's free plan allows few cron strings, so one cron (`0,30 * * * *`) run
 | Fri 20:00      | Pod Quiz Night (5 MCQs from the week's Chai, one shared pod score) |
 | Sun 18:00      | Wins of the week |
 | every tick     | Welcome nudge if a newcomer waited 2 hours without a hello from the lead; one prompt after 5 quiet days |
+| every tick     | Operations mail to `SUPPORT_CONTACT` (`src/alerts.ts`): care alerts, reports, error bursts, model-call limit at 80% and 100%. With the secret `CF_ANALYTICS_TOKEN` (Account Analytics Read) and `WORKERS_PLAN` not `paid`, also today's Cloudflare free-plan usage (`src/usage-watch.ts`): one mail at 60% and one at 85% of any daily limit (requests, D1 rows read and written, Durable Object requests) |
 
 Every Chotu post in a pod goes through the pod's host gate: none from 23:30 to 07:00 IST, at most 2 a day,
 never about one member, and a ritual a member claimed is left to them. The old 13:00 / 18:00 / 21:30 daily

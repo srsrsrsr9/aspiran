@@ -6,14 +6,14 @@ import { readFileSync, readdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { build } from "esbuild";
 const step = (n) => console.log("✓", n);
-const out = await build({ stdin: { contents: `export * as play from "./src/play"; export * as alerts from "./src/alerts"; export * as plus from "./src/plus";
+const out = await build({ stdin: { contents: `export * as play from "./src/play"; export * as alerts from "./src/alerts"; export * as plus from "./src/plus"; export * as usage from "./src/usage-watch";
   export * as shared from "./src/shared"; export * as staff from "./src/staff"; export { default as worker } from "./src/index";`, resolveDir: new URL("..", import.meta.url).pathname, loader: "ts" },
   bundle: true, format: "esm", write: false, logLevel: "silent", loader: { ".html": "text", ".txt": "text", ".md": "text" },
   plugins: [{ name: "cf", setup(b) {
     b.onResolve({ filter: /^cloudflare:/ }, () => ({ path: "cf", namespace: "cf" }));
     b.onLoad({ filter: /.*/, namespace: "cf" }, () => ({ contents: "export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }" }));
   } }] });
-const { play, alerts, plus, shared, staff, worker } = await import("data:text/javascript;base64," + Buffer.from(out.outputFiles[0].contents).toString("base64"));
+const { play, alerts, plus, usage, shared, staff, worker } = await import("data:text/javascript;base64," + Buffer.from(out.outputFiles[0].contents).toString("base64"));
 
 const sql = new DatabaseSync(":memory:");
 const stmt = (q, binds = []) => ({
@@ -35,12 +35,14 @@ await staff.ensureSchema(env);
 await staff.setSetting(env, "flags", { ...staff.DEFAULT_FLAGS, plus: true, play_billing: true }, "test");
 
 const realFetch = globalThis.fetch;
-let google = {}, voided = [], mails = [], mailOk = true;
+let google = {}, voided = [], mails = [], mailOk = true, cf = { r: 0, w: 0 }, cfAuth = "";
 globalThis.fetch = async (u, o) => {
   const url = String(u), ok = (b, status = 200) => new Response(JSON.stringify(b), { status });
   if (url.includes("oauth2")) return ok({ access_token: "t", expires_in: 3600 });
   if (url.includes("voidedpurchases")) return ok({ voidedPurchases: voided });
   if (url.includes("/purchases/products/")) return ok(google);
+  if (url.includes("/graphql")) { if (cf === "fail") return ok({ errors: [{ message: "unknown field" }] }); cfAuth = o.headers.authorization;
+    return ok({ data: { viewer: { accounts: [{ d1: [{ sum: { rowsRead: cf.r, rowsWritten: 10 } }], w: [{ sum: { requests: cf.w } }, { sum: { requests: 1 } }], o: [] }] } } }); }
   if (url.includes("resend.com")) { if (mailOk) mails.push(JSON.parse(o.body)); return ok({}, mailOk ? 200 : 500); }
   throw new Error("unexpected call " + url);
 };
@@ -99,6 +101,31 @@ try {
   await alerts.opsAlerts(env); await alerts.opsAlerts(env); assert.equal(mails.length, 3, "the model cap is mailed once a day");
   assert.deepEqual(await alerts.opsAlerts({ ...env, RESEND_API_KEY: "" }), [], "no mail set up: nothing");
   step("operations mail: new care alerts, reports and the used-up cap, without a word of content");
+
+  // Cloudflare free-plan watch: once at 60% and once at 85% of a limit each day; a broken read is mailed once a day.
+  const D = "2026-12-02", U = (r, w = 0) => ({ workers: w, d1Read: r, d1Write: 0, rooms: 0 });
+  let s0 = usage.usageLines(U(0), usage.USAGE_START, D);
+  assert.match(s0.lines[0], /usage check is working/); assert.equal(usage.usageLines(U(0), s0.next, D).lines.length, 0, "said once");
+  let s1 = usage.usageLines(U(3_100_000), s0.next, D);
+  assert.match(s1.lines[0], /database rows read: 3.1 million of 5 million today \(62%\).*Workers Paid/);
+  assert.equal(usage.usageLines(U(3_500_000), s1.next, D).lines.length, 0, "60% only once a day");
+  const s2 = usage.usageLines(U(4_300_000, 90_000), s1.next, D);
+  assert.equal(s2.lines.length, 1); assert.match(s2.lines[0], /app and website requests: 90,000 of 1,00,000 today \(90%\).*rows read: 4.3 million.*86%/);
+  assert.equal(usage.usageLines(U(3_100_000), s2.next, "2026-12-03").lines.length, 1, "a new day starts again");
+  const e1 = usage.usageLines("Cloudflare answered 200: unknown field", s0.next, D);
+  assert.match(e1.lines[0], /couldn't read/); assert.equal(usage.usageLines("x", e1.next, D).lines.length, 0);
+  const at = new Date(D + "T10:00:00Z");
+  assert.equal(await usage.readUsage({}, at), "CF_ACCOUNT_ID is missing");
+  const cenv = { CF_ACCOUNT_ID: "a".repeat(32), CF_ANALYTICS_TOKEN: "tok" };
+  cf = { r: 123, w: 5 }; assert.deepEqual(await usage.readUsage(cenv, at), { workers: 6, d1Read: 123, d1Write: 10, rooms: 0 }); assert.equal(cfAuth, "Bearer tok");
+  cf = "fail"; assert.match(await usage.readUsage(cenv, at), /unknown field/);
+  // Through the operations mail: nothing without the token or once on the paid plan; the 60% mail goes once.
+  const n0 = mails.length; cf = { r: 0, w: 0 };
+  await alerts.opsAlerts({ ...env, ...cenv, WORKERS_PLAN: "paid" }); assert.equal(mails.length, n0, "paid plan: no check");
+  await alerts.opsAlerts({ ...env, ...cenv }); assert.match(mails.at(-1).text, /usage check is working/);
+  cf = { r: 3_200_000, w: 0 }; await alerts.opsAlerts({ ...env, ...cenv }); await alerts.opsAlerts({ ...env, ...cenv });
+  assert.equal(mails.length, n0 + 2); assert.match(mails.at(-1).text, /64%/);
+  step("free-plan watch: one mail at 60% and at 85% of a Cloudflare limit, a broken read said once a day, quiet on the paid plan");
 
   // Anything unexpected still answers in JSON the apps can read.
   const boom = await worker.fetch(new Request("http://x/rooms/leaderboard"), { ...env, POD: { idFromName: () => { throw new Error("secret detail"); } } }, { waitUntil() {}, passThroughOnException() {} });

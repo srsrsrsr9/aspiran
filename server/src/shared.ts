@@ -59,6 +59,10 @@ export interface Env {
   FIREBASE_WEB_APP_ID?: string;
   /** Shown on the "access switched off" screen, e.g. an email address. */
   SUPPORT_CONTACT?: string;
+  /** Free-plan usage watch (usage-watch.ts): the account id (public), the secret read-only analytics token, and "paid" to stop. */
+  CF_ACCOUNT_ID?: string;
+  CF_ANALYTICS_TOKEN?: string;
+  WORKERS_PLAN?: string;
   /** Cashfree payments (payments.ts). The keys are secrets (`wrangler secret put`), never in files or chat. */
   CASHFREE_APP_ID?: string;
   CASHFREE_SECRET_KEY?: string;
