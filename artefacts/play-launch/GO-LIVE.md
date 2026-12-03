@@ -88,7 +88,8 @@ Admin is https://admin.aspiran.in/admin.
 
 ## Part 5. Store listing (30 minutes)
 
-Play Console → **Grow users → Store presence → Main store listing** (default language English (India) – en-IN).
+Play Console → **Grow users → Store presence → Store listings** → on the "Default listing" card, **Edit default listing**
+(top right of the card). Its language should be English (India) – en-IN. Replace what is there with the text below.
 
 **App name**
 ```text
@@ -150,7 +151,9 @@ Contact: hello@aspiran.in
 - Feature graphic: `play-launch/listing/feature-graphic.png`
 - Phone screenshots: `play-launch/listing/screens/en-IN/`, files 1 to 8 in number order.
 
-**Save.** Then **Manage translations → Add your own translations → Hindi (hi-IN)**:
+**Save.** Then for Hindi: left menu **Store presence → Translations** (open its arrow) → **Manage translations** or
+**Add language** → **Hindi – hi-IN** → fill these in. If Translations offers only automatic translation, choose your own
+translation instead:
 
 **App name (Hindi)**
 ```text
@@ -208,7 +211,7 @@ Aspiran एक स्वतंत्र ऐप है। इसका UPSC य�
 ```
 Hindi screenshots: `play-launch/listing/screens/hi-IN/`, 1 to 8. **Save.**
 
-**Store settings** (Grow users → Store presence → Store settings): category **Education**. Contact email **hello@aspiran.in**.
+**Store settings** (left menu: Store presence → **Store settings**): category **Education**. Contact email **hello@aspiran.in**.
 Website **https://aspiran.in**.
 
 - Success: no red marks on the listing, 8 screenshots in each language.
