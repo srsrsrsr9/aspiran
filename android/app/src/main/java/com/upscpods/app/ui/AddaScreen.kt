@@ -159,6 +159,35 @@ fun AddaTab(
     }
 }
 
+/**
+ * The Adda's cards on the new Today tab (owner, 4 Dec 2026: study first, people right beside it). The top part sits
+ * under the greeting: the coaching centre, the first-week Next up, the day-7 and day-2 chats. The bottom part closes
+ * the day's screen: the pod questions and "something for today".
+ */
+@Composable
+fun AddaTopCards(persona: Persona?, pod: PodClient, staged: StagedProfile, onPodAnswers: () -> Unit, top: @Composable () -> Unit = {}, journey: @Composable () -> Unit = {}) {
+    top()
+    journey()
+    CheckinCard()
+    if (staged.dayTwoAskDue) when (staged.dayTwoStep) {
+        0 -> DayTwoRituals(staged, pod.podId != null, persona?.language == ReadingLanguage.HINDI)
+        1 -> DayTwoRubric(staged, persona?.language == ReadingLanguage.HINDI)
+        else -> DayTwoPersona(staged, persona?.language == ReadingLanguage.HINDI, onPodAnswers)
+    }
+}
+
+@Composable
+fun AddaBottomCards(persona: Persona?, pod: PodClient, community: Community, day: DayState, staged: StagedProfile, onOpenShelf: (ShelfTool) -> Unit, onPodAnswers: () -> Unit) {
+    var season by remember { mutableStateOf<Season?>(null) }
+    LaunchedEffect(Unit) {
+        community.podMe()?.let { pod.updateSummary(it) }
+        season = community.season()
+    }
+    // Today's pod strip already shows the pod; the questions that find one and the day's extra follow it.
+    ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
+    if (!staged.firstDay) SomethingForToday(persona, pod, season, onOpenShelf)
+}
+
 @Composable
 private fun DayTwoRituals(staged: StagedProfile, inPod: Boolean, hindi: Boolean) {
     val context = LocalContext.current

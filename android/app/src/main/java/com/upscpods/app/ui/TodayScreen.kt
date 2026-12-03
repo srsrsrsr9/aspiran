@@ -79,6 +79,9 @@ fun TodayScreen(
     onOpenMap: () -> Unit = {},
     /** The whole syllabus as a creeper garden (VineGarden.kt), shown in place of the map line when given. */
     vines: List<Vine>? = null,
+    /** The Adda's cards (ui/AddaScreen.kt): under the greeting, and at the end of the day's screen. */
+    top: @Composable () -> Unit = {},
+    bottom: @Composable () -> Unit = {},
 ) {
     val evening = now.hour >= 20
     var full by rememberSaveable { mutableStateOf(false) }
@@ -104,6 +107,8 @@ fun TodayScreen(
                 }
             }
         }
+        // The Adda's cards (first-week path, check-ins) follow the syllabus, so the whole of it is seen first.
+        top()
         PedagogyCard()
         WelcomeBackCard(PauseSource.library, PauseSource.hindi)
         weekly()
@@ -123,9 +128,12 @@ fun TodayScreen(
         }
         PodStrip(day, pod, onOpenPod)
         if (!evening) CloseTheDayBlock(day, primary = false, onOpenCloseDay, now)
+        bottom()
         if (brief.sample) {
             Text("Sample content: facts not yet checked", style = MaterialTheme.typography.labelSmall)
         }
+        // Room for Chotu's corner button, so it never sits on the last card.
+        androidx.compose.foundation.layout.Spacer(Modifier.height(88.dp))
     }
 }
 

@@ -44,7 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.upscpods.app.Brand
 
 /** The bottom bar's icons, drawn in code (no icon library): a cup for the Adda, a circle of people, a pencil, a person. */
-enum class TabGlyph { ADDA, POD, CHOTU, PREP, ME }
+enum class TabGlyph { ADDA, POD, CHOTU, PREP, ME, SYLLABUS }
 
 @Composable
 fun TabIcon(glyph: TabGlyph, selected: Boolean) {
@@ -75,6 +75,16 @@ fun TabIcon(glyph: TabGlyph, selected: Boolean) {
                 // A pencil on a line.
                 drawLine(c, Offset(w * 0.22f, w * 0.72f), Offset(w * 0.72f, w * 0.22f), w * 0.16f, StrokeCap.Round)
                 drawLine(c, Offset(w * 0.14f, w * 0.88f), Offset(w * 0.86f, w * 0.88f), s.width, StrokeCap.Round)
+            }
+            TabGlyph.SYLLABUS -> {
+                // An open book: two pages from a spine, with lines on them.
+                drawRoundRect(c, Offset(w * 0.08f, w * 0.2f), Size(w * 0.42f, w * 0.62f), CornerRadius(w * 0.06f), style = s)
+                drawRoundRect(c, Offset(w * 0.5f, w * 0.2f), Size(w * 0.42f, w * 0.62f), CornerRadius(w * 0.06f), style = s)
+                for (k in 0..1) {
+                    val y = w * (0.4f + 0.18f * k)
+                    drawLine(c, Offset(w * 0.18f, y), Offset(w * 0.4f, y), s.width, StrokeCap.Round)
+                    drawLine(c, Offset(w * 0.6f, y), Offset(w * 0.82f, y), s.width, StrokeCap.Round)
+                }
             }
             TabGlyph.ME -> {
                 drawCircle(c, w * 0.16f, Offset(w * 0.5f, w * 0.3f), style = s)

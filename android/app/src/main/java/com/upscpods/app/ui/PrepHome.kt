@@ -181,7 +181,18 @@ fun SyllabusTab(
     val shown = syllabusFor(optional).let { if (current in it) it else it + current }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("The whole syllabus. Every line of it.", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
+        // The depth, said up front every time (owner, 4 Dec 2026: "the value in prep is being hidden away").
+        val depths = remember(library.items, optional, pyqs) { paperDepths(library, prep, optional, pyqs) }
+        DepthLine(depths, hindi)
         PauseLine("syllabus-first-open")
+        // A topic picked elsewhere (the setup's "Start here", Chotu's pointer, a mock's revision list) opens right here,
+        // above the garden, instead of at the bottom of the page.
+        current.topics.firstOrNull { it.name == focus }?.let { topic ->
+            Text(if (hindi) "${current.short} · आपके लिए चुना" else "${current.short} · picked for you", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            TopicCard(topic, topicPieces(topic, pieces, subjectOf), topicPieces(topic, reads, subjectOf), learnt, gate.member, hindi, onOpenItem, onOpenRead,
+                startOpen = topic.name == focus, pyqs = pyqs[current.id to topic.name] ?: 0, onPyq = { onPyq(current.id, topic.name) },
+                node = map[current.nodeId(topic)], id = current.nodeId(topic), onMeet = onMeet, onUse = onUse, onReset = onReset, onOpenReview = onOpenReview)
+        }
         Text("Every paper and every topic, straight from the official notification. Tap a topic to learn it here. Each one moves from Not started to Met, then Can recall, then Can use. Only you see this.",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(SyllabusMap.line(map.values.groupingBy { it.state() }.eachCount()), style = MaterialTheme.typography.labelLarge)
@@ -200,7 +211,7 @@ fun SyllabusTab(
         }
         PaperHeader(current, pieces + reads, subjectOf, learnt, gate, onSeePlus)
         // A topic opened from the revision list (Mock Intelligence) comes first, already open.
-        current.topics.sortedBy { it.name != focus }.forEach { topic ->
+        current.topics.filter { it.name != focus }.forEach { topic ->
             TopicCard(topic, topicPieces(topic, pieces, subjectOf), topicPieces(topic, reads, subjectOf), learnt, gate.member, hindi, onOpenItem, onOpenRead,
                 startOpen = topic.name == focus, pyqs = pyqs[current.id to topic.name] ?: 0, onPyq = { onPyq(current.id, topic.name) },
                 node = map[current.nodeId(topic)], id = current.nodeId(topic), onMeet = onMeet, onUse = onUse, onReset = onReset, onOpenReview = onOpenReview)
@@ -321,4 +332,37 @@ private fun MapStep(
         }
         if (state != MapState.NONE) TextButton(onClick = { onReset(id) }) { Text("Start this topic again") }
     }
+}
+
+/** How deep one paper goes: its topics, the past UPSC questions under them, and the pieces and reads that teach them. */
+data class PaperDepth(val paper: SyllabusPaper, val topics: Int, val pyqs: Int, val pieces: Int)
+
+/** Every paper the member sees, with its depth, for the setup reveal and the Syllabus tab's opening line. */
+fun paperDepths(library: ContentLibrary, prep: Prep, optional: String?, pyqs: Map<Pair<String, String>, Int>): List<PaperDepth> {
+    val all = prep.pieces(library) + prep.reads(library).map { it.first to "read" }
+    val subjectOf = all.associate { (it, _) -> it.id to prep.subjectOf(it) }
+    return syllabusFor(optional).map { p ->
+        PaperDepth(
+            p, p.topics.size,
+            p.topics.sumOf { pyqs[p.id to it.name] ?: 0 },
+            all.count { (item, _) -> p.topics.any { it.matches(subjectOf[item.id] ?: "more", titleText(item)) } },
+        )
+    }
+}
+
+/** The Syllabus tab's opening line: the whole depth in one sentence. */
+@Composable
+fun DepthLine(depths: List<PaperDepth>, hindi: Boolean) {
+    if (depths.isEmpty()) return
+    val topics = depths.sumOf { it.topics }; val pyqs = depths.sumOf { it.pyqs }; val pieces = depths.sumOf { it.pieces }
+    // A count of nothing is left out (content still loading, or none yet), so it never reads as "0 questions".
+    Text(
+        listOfNotNull(
+            if (hindi) "${depths.size} पेपर" else "${depths.size} papers",
+            if (hindi) "$topics टॉपिक" else "$topics topics",
+            pyqs.takeIf { it > 0 }?.let { if (hindi) "$it पिछले UPSC सवाल" else "$it past UPSC questions" },
+            pieces.takeIf { it > 0 }?.let { if (hindi) "$it चीज़ें सीखने को" else "$it pieces to learn from" },
+        ).joinToString(" · "),
+        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary,
+    )
 }

@@ -235,7 +235,7 @@ class StagedProfile(context: Context) {
             "lang" to "Pod language", "stage" to "Stage", "attempt_band" to "Attempts", "time_band" to "Study time",
             "target_year" to "Target year", "medium" to "Mains medium", "working" to "Working", "optional_subject" to "Optional subject",
             "stop_attempt" to "When to look again", "main_goal" to "This year's goal", "hardest_part" to "Hardest part",
-            "weak_subject" to "Subject to work on", "strong_subject" to "Strongest subject", "rubric_weak" to "Answer part to work on",
+            "weak_subject" to "Subject to work on", "weak_paper" to "Paper that worries you", "strong_subject" to "Strongest subject", "rubric_weak" to "Answer part to work on",
         )
         val STAMPS = mapOf(
             "first_close" to StampInfo("showing", "First day closed", "You closed a day for the first time."),

@@ -55,7 +55,12 @@ import com.upscpods.app.data.Go
 import com.upscpods.app.data.Journey
 import com.upscpods.app.data.Memory
 import com.upscpods.app.data.Starter
-import com.upscpods.app.ui.FirstFiveMinutes
+import com.upscpods.app.ui.SetupChat
+import com.upscpods.app.ui.ChotuFab
+import com.upscpods.app.ui.AddaTopCards
+import com.upscpods.app.ui.AddaBottomCards
+import com.upscpods.app.ui.paperDepths
+import com.upscpods.app.ui.chotuHint
 import com.upscpods.app.ui.FrontDoor
 import com.upscpods.app.ui.TryDemoScreen
 import com.upscpods.app.ui.FirstWeekPath
@@ -265,17 +270,22 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
-// Community-first: Adda (people, warm) is home; Prep (study, cool) holds Today's 3, Practice and My Plan.
-private enum class Tab(val label: String, val glyph: TabGlyph) {
-    ADDA("Adda", TabGlyph.ADDA),
+// Study in view (owner, 4 Dec 2026: "the value in prep is being hidden away"): Today (the day, with the Adda's cards),
+// the whole Syllabus and Practice are the first three tabs; the Pod and Me follow. Chotu isn't a tab any more: the cup
+// in the corner of every study screen opens the chat (MASCOT stays as a screen, off the bar).
+private enum class Tab(val label: String, val glyph: TabGlyph, val inBar: Boolean = true) {
+    TODAY("Today", TabGlyph.ADDA),
+    SYLLABUS("Syllabus", TabGlyph.SYLLABUS),
+    PRACTICE("Practice", TabGlyph.PREP),
     POD("Pod", TabGlyph.POD),
-    MASCOT(Brand.MASCOT_SHORT, TabGlyph.CHOTU),
-    PREP("Prep", TabGlyph.PREP),
     ME("Me", TabGlyph.ME),
+    MASCOT(Brand.MASCOT_SHORT, TabGlyph.CHOTU, inBar = false),
 }
+private val STUDY_TABS = setOf(Tab.TODAY, Tab.SYLLABUS, Tab.PRACTICE)
+private fun tabOf(sub: PrepSub) = when (sub) { PrepSub.TODAY -> Tab.TODAY; PrepSub.SYLLABUS -> Tab.SYLLABUS; else -> Tab.PRACTICE }
 
 // Four chips (sell-first plan W2): Mocks sits inside "Practice & Mocks"; Plus opens from its banner and the locked layers.
-private enum class PrepSub(val label: String) { TODAY("Today"), SYLLABUS("Syllabus"), PRACTICE("Practice & Mocks"), MOCKS("Mocks"), PLAN("My Plan") }
+private enum class PrepSub(val label: String) { TODAY("Today"), SYLLABUS("Syllabus"), PRACTICE("Practice"), MOCKS("Mocks"), PLAN("My Plan") }
 
 private enum class Overlay { NONE, CHAI, CLOSE_DAY, PRELIMS, MAINS, ANSWER_STUDIO, CARDS, LIBRARY, LAMP, REVIEW, SHOULDERS, SHELF, FOCUS, TOOL, MOCK, MOCK_RESULT, LEARN, READS, READER, LISTEN, PREP_TOOL, PLUS_INFO, CA, PYQ, ESSAY, INTERVIEW, CASE_FILE, PROGRESS, JEETU, WALK, PRINT, OPTIONAL, TERMS, SKELETONS, ETHICS, CSAT, SHEETS, TALKS, CENTRE, FIRST_WEEK }
 
@@ -438,6 +448,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     }
     var brief by remember { mutableStateOf(bundled) }
     var loaded by remember { mutableStateOf(false) }
+    // Cards kept in the open demo that came in with this sign-in: the setup chat mentions them.
+    var demoCardsIn by remember { mutableStateOf(0) }
 
     // Today opens from the local cache; nothing here waits on the network.
     LaunchedEffect(Unit) {
@@ -446,7 +458,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         pod.latestBrief()?.let { raw -> runCatching { repo.cacheBrief(raw) }.getOrNull() }?.let { if (it.date >= brief.date || brief.sample) brief = it }
         repo.ensureCached(brief)
         // Cards kept in the open demo before joining go into Review first, so the day loads them as saved.
-        com.upscpods.app.data.DemoCards.take(context)?.let { raw -> repo.importDemoCards(raw).let { n -> if (n > 0) Metrics.track("demo_cards", JsonObject(mapOf("n" to JsonPrimitive(n)))) } }
+        com.upscpods.app.data.DemoCards.take(context)?.let { raw -> repo.importDemoCards(raw).let { n -> demoCardsIn = n; if (n > 0) Metrics.track("demo_cards", JsonObject(mapOf("n" to JsonPrimitive(n)))) } }
         repo.loadInto(day)
         loaded = true
         closedDays = repo.closedDays()
@@ -588,7 +600,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             if (!day.paused) { Week.minutesOf(it).let { (planned, done) -> week.logMinutes(planned, done) }; effort.logDay(it) }
         }
     }
-    var tab by rememberSaveable { mutableStateOf(when (ritual) { Ritual.QUIZ_NIGHT -> Tab.POD; Ritual.MONDAY_GOAL -> Tab.PREP; Ritual.CHECK_IN -> Tab.MASCOT; else -> Tab.ADDA }) }
+    var tab by rememberSaveable { mutableStateOf(when (ritual) { Ritual.QUIZ_NIGHT -> Tab.POD; Ritual.MONDAY_GOAL -> Tab.TODAY; Ritual.CHECK_IN -> Tab.MASCOT; else -> Tab.TODAY }) }
+    // Chotu's chat is a screen off the bar: its back arrow returns to the tab it was opened from.
+    var chotuFrom by rememberSaveable { mutableStateOf(Tab.TODAY) }
+    val openChotu = { if (tab != Tab.MASCOT) chotuFrom = tab; tab = Tab.MASCOT }
     // A tapped Chotu check-in opens the chat with that check-in's own line and facts.
     LaunchedEffect(Unit) { if (ritual == Ritual.CHECK_IN && result == null) chotu.startCheckIn(Rituals.lastCheckIn(context), hindi) }
     // Usage analytics: the screen's name only (Metrics.screen skips the private ones).
@@ -602,6 +617,15 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // Chotu's tour runs once, right after onboarding (and again after "Redo the first-run steps").
     var touring by rememberSaveable { mutableStateOf(!staged.toured) }
     var prepSub by rememberSaveable { mutableStateOf(PrepSub.TODAY) }
+    // Each study tab shows its own page, however it was reached (the bar, Back, a nudge, a link).
+    LaunchedEffect(tab) {
+        when (tab) {
+            Tab.TODAY -> prepSub = PrepSub.TODAY
+            Tab.SYLLABUS -> prepSub = PrepSub.SYLLABUS
+            Tab.PRACTICE -> if (prepSub !in setOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN)) prepSub = PrepSub.PRACTICE
+            else -> Unit
+        }
+    }
     var syllabusPaper by rememberSaveable { mutableStateOf<String?>(null) }
     var syllabusFocus by rememberSaveable { mutableStateOf<String?>(null) }
     // Practice → PYQ: past UPSC papers from the library, opened on a paper or one syllabus topic. A Mains one goes to
@@ -611,6 +635,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Pyqs.papers(library) }
     }
     val pyqCounts = remember(pyqPapers) { Pyqs.counts(Pyqs.all(pyqPapers)) }
+    // Chotu's pointer for today: one topic and its past questions, leaning to the paper the member worries about.
+    val chotuHintToday = remember(pyqCounts, LocalDate.now()) { chotuHint(staged.value("optional_subject"), staged.value("weak_paper"), pyqCounts) }
     var pyqPaper by rememberSaveable { mutableStateOf<String?>(null) }
     var pyqTopic by rememberSaveable { mutableStateOf<String?>(null) }
     var studioPyq by remember { mutableStateOf<MainsTask?>(null) }
@@ -619,7 +645,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     var plusPrice by remember { mutableStateOf<Int?>(null) }
     var jeetuTaste by remember { mutableStateOf(false) }
     LaunchedEffect(overlay, tab, touring) {
-        if (plusMember == null || tab == Tab.PREP || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
+        if (plusMember == null || tab in STUDY_TABS || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
             community.plusStatus()?.let {
                 plusMember = it.plan != null; plusPrice = it.yearlyInr()
                 // Chotu on the phone is Plus only; the answer is remembered so it works without internet too.
@@ -703,15 +729,15 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             Go.PRACTICE -> overlay = Overlay.PRELIMS
             Go.REVIEW -> overlay = Overlay.REVIEW
             Go.ANSWER -> { studioPyq = null; overlay = Overlay.ANSWER_STUDIO }
-            Go.MOCK -> mocks.quick(archive, bank)?.let { startMock(it) } ?: run { tab = Tab.PREP; prepSub = PrepSub.MOCKS }
+            Go.MOCK -> mocks.quick(archive, bank)?.let { startMock(it) } ?: run { prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }
             Go.WEEK -> overlay = Overlay.FIRST_WEEK
-            Go.PREP -> { tab = Tab.PREP; prepSub = PrepSub.TODAY }
+            Go.PREP -> { prepSub = PrepSub.TODAY; tab = tabOf(PrepSub.TODAY) }
             Go.NONE -> {}
         }
     }
 
     // Back from any tab goes home to the Adda first (Me's own pages step back to Me before that).
-    BackHandler(enabled = overlay == Overlay.NONE && tab != Tab.ADDA) { tab = Tab.ADDA }
+    BackHandler(enabled = overlay == Overlay.NONE && tab != Tab.TODAY) { tab = if (tab == Tab.MASCOT) chotuFrom else Tab.TODAY }
     BackHandler(enabled = overlay != Overlay.NONE) {
         overlay = when (overlay) {
             Overlay.SHOULDERS, Overlay.SHELF -> guideBack
@@ -859,7 +885,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         Overlay.MOCK -> activeMock?.let { m ->
             PrepSpace {
                 MockPaperScreen(m, onChange = { activeMock = it; mocks.save(it) }, onSubmit = submitMock,
-                    onLeave = { overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.MOCKS })
+                    onLeave = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) })
             }
         } ?: run { overlay = Overlay.NONE }
         Overlay.MOCK_RESULT -> {
@@ -868,7 +894,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             if (rec != null && last != null) PrepSpace {
                 MockResultScreen(rec, last, mockHistory, mocks.band(rec), resultWeek = result != null,
                     shareBand = { community.mockBand(rec.id, rec.pct)?.also { mocks.saveBand(rec, it) } },
-                    onClose = { overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.MOCKS },
+                    onClose = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) },
                     onSeePlus = if (plusMember == false && !plusQuiet) openPlusInfo else null)
             } else overlay = Overlay.NONE
         }
@@ -891,15 +917,15 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 PrepTool.COMPILE -> CompilationScreen(monthQs, plusGate, plusQuiet, onSeePlus = openPlusInfo, onClose = back)
                 PrepTool.REVISE -> ReviseScreen(misses, plusGate, plusQuiet, prepAnswer, onSeePlus = openPlusInfo, onPrelims = { overlay = Overlay.PRELIMS }, onClose = back)
                 PrepTool.INSIGHTS -> InsightsScreen(mockHistory, misses, plusGate, plusQuiet, onRevise = { openTool(PrepTool.REVISE) },
-                    onMocks = { overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.MOCKS }, onSeePlus = openPlusInfo,
-                    onOpenNode = { p, t -> syllabusPaper = p; syllabusFocus = t; overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.SYLLABUS }, onClose = back)
+                    onMocks = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }, onSeePlus = openPlusInfo,
+                    onOpenNode = { p, t -> syllabusPaper = p; syllabusFocus = t; overlay = Overlay.NONE; prepSub = PrepSub.SYLLABUS; tab = tabOf(PrepSub.SYLLABUS) }, onClose = back)
             }
         }
         // Reached from a preview's "See what Plus adds". In quiet times the pilot ask goes quiet; the page stays.
         Overlay.PLUS_INFO -> PlusInfoScreen(
             mocks.papers(library), weekQs, bankQs, misses, mockHistory, prep.pieces(library).size, prep.reads(library).size, plusWays(prep.pieces(library)),
             plusGate, plusQuiet, hindi, prepAnswer, onTool = openTool,
-            onMocks = { overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.MOCKS }, onClose = { overlay = prepBack },
+            onMocks = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }, onClose = { overlay = prepBack },
             play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
         )
         Overlay.ESSAY -> EssayScreen(library, hindi, onClose = { overlay = Overlay.NONE })
@@ -929,10 +955,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             onClose = { studioPyq = null; overlay = Overlay.NONE })
         Overlay.CA -> CaPlayerScreen(
             ca, caWeek, caScene, plusGate, plusQuiet, hindi,
-            onNode = { p, t -> syllabusPaper = p; syllabusFocus = t; overlay = Overlay.NONE; tab = Tab.PREP; prepSub = PrepSub.SYLLABUS },
+            onNode = { p, t -> syllabusPaper = p; syllabusFocus = t; overlay = Overlay.NONE; prepSub = PrepSub.SYLLABUS; tab = tabOf(PrepSub.SYLLABUS) },
             onSeePlus = openPlusInfo,
             onWeekDone = { ritualDone(Ritual.SUNDAY_CA) },
-            onClose = { if (arrived == Ritual.SUNDAY_CA) { tab = Tab.PREP; prepSub = PrepSub.TODAY }; overlay = Overlay.NONE; arrived = null },
+            onClose = { if (arrived == Ritual.SUNDAY_CA) { prepSub = PrepSub.TODAY; tab = tabOf(PrepSub.TODAY) }; overlay = Overlay.NONE; arrived = null },
             tryIt = library.interactives(),
         )
         Overlay.LAMP -> library.lampOff()?.let { w ->
@@ -944,7 +970,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 val inMePage = tab == Tab.ME && mePage != MePage.HOME
                 TopAppBar(
                     title = { Text(if (inMePage) mePage.title else tab.label) },
-                    navigationIcon = { if (inMePage) TextButton(onClick = { mePage = MePage.HOME }) { Text("←") } },
+                    navigationIcon = {
+                        if (inMePage) TextButton(onClick = { mePage = MePage.HOME }) { Text("←") }
+                        else if (tab == Tab.MASCOT) TextButton(onClick = { tab = chotuFrom }) { Text("←") }
+                    },
                     actions = {
                         // One quiet ⋮ menu on every tab (crisis protocol: "Need to talk" in the overflow menu on every
                         // screen). It used to be a text button that sat in the bar all day; owner, 25 Nov 2026.
@@ -981,10 +1010,21 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             },
             bottomBar = {
                 NavigationBar {
-                    Tab.entries.forEach { t ->
+                    Tab.entries.filter { it.inBar }.forEach { t ->
                         NavigationBarItem(
                             selected = tab == t,
-                            onClick = { tab = t },
+                            onClick = {
+                                // The bar opens Syllabus plain; a picked topic is only for the moment it was picked.
+                                if (t == Tab.SYLLABUS && tab != Tab.SYLLABUS) syllabusFocus = null
+                                tab = t
+                                // Each study tab opens on its own page; Practice remembers Practice, Mocks or My Plan.
+                                when (t) {
+                                    Tab.TODAY -> prepSub = PrepSub.TODAY
+                                    Tab.SYLLABUS -> prepSub = PrepSub.SYLLABUS
+                                    Tab.PRACTICE -> if (prepSub !in setOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN)) prepSub = PrepSub.PRACTICE
+                                    else -> Unit
+                                }
+                            },
                             alwaysShowLabel = true,
                             label = { Text(t.label) },
                             // New messages from others, in your rooms and your pod (sell-first plan W3).
@@ -997,24 +1037,18 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                     }
                 }
             },
+            floatingActionButton = {
+                if (tab in STUDY_TABS && result == null) ChotuFab(
+                    chotuHintToday, hindi, quiet = day.paused,
+                    onOpenChat = openChotu,
+                    onOpenTopic = { h -> syllabusPaper = h.paper.id; syllabusFocus = h.topic.name; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
+                )
+            },
         ) { padding ->
             val m = Modifier.padding(padding)
-            tabState.SaveableStateProvider(tab.name) {
-            when (tab) {
-                Tab.ADDA -> AddaTab(
-                    persona, pod, community, result, brief, day, staged,
-                    onOpenPod = { tab = Tab.POD },
-                    onOpenChotu = { talk -> if (talk) chotu.mode = "talk"; tab = Tab.MASCOT },
-                    onOpenChai = { overlay = Overlay.CHAI },
-                    onOpenTask = { overlay = if (it == TaskId.PRELIMS) Overlay.PRELIMS else Overlay.MAINS },
-                    onOpenPrep = { tab = Tab.PREP; prepSub = PrepSub.TODAY },
-                    onOpenShelf = { tool = it; overlay = Overlay.TOOL },
-                    onOpenNeedToTalk = openNeedToTalk,
-                    onSwitchOffMine = if (config.resultNow == null && staged.myResultMode) ({ staged.setMyResultMode(false) }) else null,
-                    onPodAnswers = { scope.launch { community.syncProfile(staged.synced()) } },
-                    modifier = m,
-                    top = { if (centresOn) com.upscpods.app.ui.CentreAddaCard(institute) { overlay = Overlay.CENTRE } },
-                    journey = {
+            // The Adda's cards, now on Today: the coaching centre's card and the first-week journey.
+            val addaTop: @Composable () -> Unit = { if (centresOn) com.upscpods.app.ui.CentreAddaCard(institute) { overlay = Overlay.CENTRE } }
+            val addaJourney: @Composable () -> Unit = {
                         val next = remember(memory, journey.tick, hindi) { journey.next(memory, hindi) }
                         val dayN = journey.dayNumber()
                         val firstWeek = !journey.finished()
@@ -1029,8 +1063,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                         )
                         MemoryTiles(memory, hindi)
                         if (firstWeek) FirstWeekPath(journey.done(), journey.skipped(), next.step, hindi) { s -> goTo(Journey.goOf(s)) }
-                    },
-                )
+                    }
+            val podAnswers = { scope.launch { community.syncProfile(staged.synced()) }; Unit }
+            tabState.SaveableStateProvider(tab.name) {
+            when (tab) {
                 Tab.POD -> if (showRooms || (pod.podId == null && config.podsOpen)) RoomsScreen(
                     rooms, persona, openNeedToTalk, onOpenSettings = { tab = Tab.ME; mePage = MePage.SETTINGS }, modifier = m, library = library,
                     onBackToPod = if (pod.podId != null) ({ showRooms = false }) else null,
@@ -1061,20 +1097,24 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                     resultQuiet = result?.let { "It's a result week, so I'm staying quiet. Whatever happened, you're more than a roll number. Your pod and Need to talk are here." },
                     onRemember = { staged.addNote(it) },
                     onOpenPod = { tab = Tab.POD },
-                    onOpenRoadmap = { tab = Tab.PREP; prepSub = PrepSub.PLAN },
+                    onOpenRoadmap = { prepSub = PrepSub.PLAN; tab = tabOf(PrepSub.PLAN) },
                 )
-                Tab.PREP -> PrepSpace {
+                Tab.TODAY, Tab.SYLLABUS, Tab.PRACTICE -> if (tab == Tab.TODAY && result != null) AddaTab(
+                    persona, pod, community, result, brief, day, staged,
+                    onOpenPod = { tab = Tab.POD }, onOpenChotu = { talk -> if (talk) chotu.mode = "talk"; openChotu() },
+                    onOpenChai = { overlay = Overlay.CHAI }, onOpenTask = { overlay = if (it == TaskId.PRELIMS) Overlay.PRELIMS else Overlay.MAINS },
+                    onOpenPrep = { prepSub = PrepSub.TODAY }, onOpenShelf = { tool = it; overlay = Overlay.TOOL }, onOpenNeedToTalk = openNeedToTalk,
+                    onSwitchOffMine = if (config.resultNow == null && staged.myResultMode) ({ staged.setMyResultMode(false) }) else null,
+                    onPodAnswers = podAnswers, modifier = m,
+                ) else PrepSpace {
                     Column(m) {
-                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PrepSub.entries.filter { it != PrepSub.MOCKS }.forEach { sub ->
-                                FilterChip(selected = prepSub == sub || (sub == PrepSub.PRACTICE && prepSub == PrepSub.MOCKS), onClick = { prepSub = sub }, label = { Text(sub.label) })
+                        // Practice holds three pages; Today and Syllabus are one page each.
+                        if (tab == Tab.PRACTICE) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN).forEach { sub ->
+                                FilterChip(selected = prepSub == sub, onClick = { prepSub = sub }, label = { Text(sub.label) })
                             }
                         }
-                        if (prepSub == PrepSub.TODAY) SyllabusStrip(staged.value("optional_subject")) { syllabusPaper = it; prepSub = PrepSub.SYLLABUS }
-                        if (prepSub in setOf(PrepSub.PRACTICE, PrepSub.MOCKS)) Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = prepSub == PrepSub.PRACTICE, onClick = { prepSub = PrepSub.PRACTICE }, label = { Text("Practice") })
-                            FilterChip(selected = prepSub == PrepSub.MOCKS, onClick = { prepSub = PrepSub.MOCKS }, label = { Text("Mocks") })
-                        }
+                        if (prepSub == PrepSub.TODAY) SyllabusStrip(staged.value("optional_subject")) { syllabusPaper = it; syllabusFocus = null; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }
                         // Members without Plus see one line about it on Today's 3 and Practice, never in quiet times.
                         if (prepSub in setOf(PrepSub.TODAY, PrepSub.PRACTICE) && plusMember == false && !plusQuiet) PlusBanner(hindi) { openPlusInfo() }
                         val inner = Modifier.weight(1f)
@@ -1102,7 +1142,9 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                 onOpenReview = { overlay = Overlay.REVIEW },
                                 mapLine = remember(mapTick) { SyllabusMap.line(syllabusMap.counts()) },
                                 vines = remember(mapTick) { staged.value("optional_subject").let { o -> vinesOf(syllabusFor(o), syllabusMap.nodes(), !o.isNullOrBlank()) } },
-                                onOpenMap = { prepSub = PrepSub.SYLLABUS },
+                                onOpenMap = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
+                                top = { AddaTopCards(persona, pod, staged, podAnswers, top = addaTop, journey = addaJourney) },
+                                bottom = { AddaBottomCards(persona, pod, community, day, staged, onOpenShelf = { tool = it; overlay = Overlay.TOOL }, onPodAnswers = podAnswers) },
                                 modifier = inner,
                                 pod = pod,
                                 mainsTopic = mains.topic,
@@ -1246,7 +1288,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 ) { inner ->
                     MyPathTab(
                         day, persona, openNeedToTalk,
-                        onRedoOnboarding = { staged.toured = false; touring = true; tab = Tab.ADDA; mePage = MePage.HOME; profile = profile.copy(onboarded = false) },
+                        onRedoOnboarding = { staged.toured = false; touring = true; tab = Tab.TODAY; mePage = MePage.HOME; profile = profile.copy(onboarded = false) },
                         onDeleteData = {
                             // The server's copy goes first (pod membership, messages, consent record, the sign-in account),
                             // then the Firebase user, while the phone still has the member id and the token.
@@ -1283,7 +1325,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
 
     // The five-minute pill floats over Today and the three tasks while it runs.
     val start = fiveAt
-    if (start != null && (overlay in setOf(Overlay.CHAI, Overlay.PRELIMS, Overlay.MAINS) || (overlay == Overlay.NONE && tab == Tab.PREP && prepSub == PrepSub.TODAY))) {
+    if (start != null && (overlay in setOf(Overlay.CHAI, Overlay.PRELIMS, Overlay.MAINS) || (overlay == Overlay.NONE && tab == Tab.TODAY))) {
         FiveMinutePill(
             start,
             onStop = { fiveAt = null; overlay = Overlay.NONE },
@@ -1304,7 +1346,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             Ritual.SUNDAY_CA -> Overlay.CA
             else -> Overlay.NONE
         }
-        tab = when (r) { Ritual.QUIZ_NIGHT -> Tab.POD; Ritual.MONDAY_GOAL -> Tab.PREP; Ritual.CHECK_IN -> Tab.MASCOT; else -> Tab.ADDA }
+        tab = when (r) { Ritual.QUIZ_NIGHT -> Tab.POD; Ritual.MONDAY_GOAL -> Tab.TODAY; Ritual.CHECK_IN -> Tab.MASCOT; else -> Tab.TODAY }
         if (r == Ritual.CHECK_IN && result == null) chotu.startCheckIn(Rituals.lastCheckIn(context), hindi)
         onNudged()
     }
@@ -1319,10 +1361,15 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // One-tap rating after a key moment; never during a result week.
     if (result == null) RatingSheet(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 88.dp))
     // Right after the welcome: the product itself, not a tour of the tabs (owner, 25 Nov 2026).
-    if (touring && overlay == Overlay.NONE && result == null) FirstFiveMinutes(
-        persona?.name, hindi, brief.items.size,
-        onStart = { staged.toured = true; touring = false; tab = Tab.ADDA; overlay = Overlay.CHAI },
-        onLater = { staged.toured = true; touring = false; tab = Tab.ADDA },
+    // Right after the welcome: Chotu's four questions, the syllabus revealed, and one topic to start on (owner, 4 Dec 2026).
+    if (touring && overlay == Overlay.NONE && result == null) SetupChat(
+        persona?.name, hindi, staged,
+        depthsFor = { o -> paperDepths(library, prep, o, pyqCounts) },
+        pyqs = pyqCounts, demoCards = demoCardsIn,
+        onSynced = { scope.launch { community.syncProfile(staged.synced()) } },
+        onStartTopic = { p, t -> staged.toured = true; touring = false; syllabusPaper = p; syllabusFocus = t; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
+        onChai = { staged.toured = true; touring = false; prepSub = PrepSub.TODAY; tab = Tab.TODAY; overlay = Overlay.CHAI },
+        onLater = { staged.toured = true; touring = false; prepSub = PrepSub.TODAY; tab = Tab.TODAY },
     )
     // A new version from Play: a small pop-over, never in the middle of something (data/Updates.kt). The step bar wins.
     if (overlay == Overlay.NONE && !touring && journey.justDone == null) UpdateBar(updates, hindi, onUpdate = { updates.start(updateLauncher) },
@@ -1354,7 +1401,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             confirmButton = { Button(onClick = { debrief = null }) { Text(if (hindi) "ठीक है" else "OK") } },
             // A pattern in the numbers: Jeetu's take, only on a tap, in Chotu's thread.
             dismissButton = if (f.jeetuPattern && jeetuFromChotu) ({
-                TextButton(onClick = { debrief = null; overlay = Overlay.NONE; tab = Tab.MASCOT; chotu.newChat(); chotu.askJeetu(jeetu, hindi) }) {
+                TextButton(onClick = { debrief = null; overlay = Overlay.NONE; openChotu(); chotu.newChat(); chotu.askJeetu(jeetu, hindi) }) {
                     Text(if (hindi) "Jeetu की राय चाहिए?" else "Want Jeetu's take?")
                 }
             }) else null,
