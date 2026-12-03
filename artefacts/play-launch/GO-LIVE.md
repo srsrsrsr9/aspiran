@@ -227,20 +227,10 @@ Play Console → **Monitor and improve → Policy and programs → App content**
 choose **Use username and password** and create a new account just for Google. Open the app once with it and finish the
 last screen. Then in Console choose **All or some functionality is restricted → Add instructions**:
 - Name: `Reviewer sign-in`. Username and password: type them yourself. Don't send them to Claude.
-- Instructions, paste:
+- Instructions (Play allows 500 characters; this is what's in Console since 3 Dec):
 
 ```text
-1. Open the app. On the first screen, tap "I already have an account".
-2. Tap "Use username and password" and enter the username and password given here. No email, phone number or one-time code is needed.
-3. If a last screen asks for a name, type any name, tick the 18+ box and continue.
-4. Main areas are the five tabs: Adda, Pod, Chotu, Prep and Me.
-5. Chat with the study buddy: Chotu tab. Each reply has a Report button under it.
-6. Member chat: Pod tab. Tap the three dots by someone's message to report it or block the person.
-7. Need to talk (emergency number 112): the three-dot menu, top right, on every tab.
-8. Paid membership: the app describes "Plus", but nothing can be bought in this version and no price or outside payment is shown. Google Play Billing will be used when Plus goes on sale. No Plus account is needed to review the rest.
-9. Account deletion: Me > My Path > Delete my account and data.
-The Federalism topic on the first screen also opens without any account.
-Coaching centre screens need a code from a centre and are not needed for review.
+Tap "I already have an account", then "Use username and password" and enter the details above. If asked, type any name and tick 18+. Tabs: Adda, Pod, Chotu, Prep, Me. Report: button under each Chotu reply; in Pod tap the dots by a message to report or block. Need to talk (112): three-dot menu, top right. Plus: nothing can be bought in this version; no price or outside payment is shown. Delete account: Me > My Path > Delete my account and data.
 ```
 
 **Short answers:**
