@@ -798,7 +798,7 @@ views.growth = async () => {
   const table = (head, rows) => h("div.card.scroll", {}, rows.length ? h("table", {}, h("tr", {}, head.map((x) => h("th", {}, x))), rows.map((r) => h("tr", {}, r.map((x) => h("td", {}, x))))) : h("p.muted", {}, "Nothing yet."));
   const t = d.podTest;
   const verdict = { stop: ["bad", "Stop: below 30% still active in week 4"], strong: ["ok", "Strong: above 50% still active in week 4"], keep_testing: ["warn", "Keep testing: between 30% and 50%"], too_few: ["", `Too few people yet (need ${t.thresholds.minSample})`] }[t.verdict];
-  const STEP = { onboarding_done: "Finished onboarding", pod_joined: "Joined a pod", first_chotu_chat: "First Chotu chat", ritual: "Did a ritual" };
+  const STEP = { onboarding_done: "Finished onboarding", setup_done: "Answered Chotu's 4 setup questions", start_topic: "Opened a first syllabus topic", pod_joined: "Joined a pod", first_chotu_chat: "First Chotu chat", ritual: "Did a ritual" };
   const MOMENT = { pod_joined: "After joining a pod", close_day: "After closing the day", chotu_chat: "After a Chotu chat", quiz: "After a quiz", roadmap: "After building a roadmap", chai: "After reading the Chai" };
   const f = d.paidFunnel;
   return [h("h2", {}, "Growth"), h("p.lead", {}, d.note), workedOut(d, "growth"),

@@ -60,6 +60,11 @@ const CLIENT_EVENTS: Record<string, (p: any) => Record<string, unknown> | null> 
   front_door: (p) => (code(p.pick, 12) ? { pick: code(p.pick, 12) } : null),
   journey_step: (p) => (code(p.step, 12) ? { step: code(p.step, 12), day: count(p.day, 60) } : null),
   roadmap_built: () => ({}),
+  // The first-run setup chat with Chotu (4 Dec 2026): codes only. Then the first syllabus topic opened, from where.
+  setup_done: (p) => ({ stage: code(p.stage, 12), weak: code(p.weak, 12), year: code(p.year, 8), optional: code(p.optional, 12), from: code(p.from, 12) }),
+  start_topic: (p) => (code(p.node, 64) ? { node: code(p.node, 64), from: code(p.from, 12) } : null),
+  // Chotu's one-line daily pointer into the syllabus (a topic and its past-question count): shown or tapped.
+  chotu_hint: (p) => (code(p.node, 64) ? { node: code(p.node, 64), act: code(p.act, 8) } : null),
   // The app says a Chotu chat happened (no text); only the first one per member is kept, as first_chotu_chat.
   chotu_chat: () => ({}),
 
@@ -223,7 +228,7 @@ export async function growthReport(env: Env, now = Date.now()) {
   const starts = await all<{ member_id: string; day: string }>(
     "SELECT member_id, MIN(day) AS day FROM events WHERE member_id IS NOT NULL AND name IN ('signup', 'onboarding_done') AND day >= ? GROUP BY member_id", since90);
   const firsts = await all<{ member_id: string; name: string; day: string }>(
-    "SELECT member_id, name, MIN(day) AS day FROM events WHERE member_id IS NOT NULL AND name IN ('onboarding_done', 'pod_joined', 'first_chotu_chat', 'ritual', 'paid') AND day >= ? GROUP BY member_id, name", since90);
+    "SELECT member_id, name, MIN(day) AS day FROM events WHERE member_id IS NOT NULL AND name IN ('onboarding_done', 'setup_done', 'start_topic', 'pod_joined', 'first_chotu_chat', 'ritual', 'paid') AND day >= ? GROUP BY member_id, name", since90);
   const active = await all<{ member_id: string; day: string }>(
     "SELECT DISTINCT member_id, day FROM events WHERE member_id IS NOT NULL AND day >= ?", since90);
   const activeDays = new Map<string, Set<string>>();
@@ -234,7 +239,7 @@ export async function growthReport(env: Env, now = Date.now()) {
   // Activation: of people who started in the last 30 days, how many reached each step within 7 days.
   const recent = starts.filter((s) => s.day >= since30);
   const within7 = (s: { member_id: string; day: string }, name: string) => { const d = firstOf.get(s.member_id)?.[name]; return !!d && d <= addDays(s.day, 7); };
-  const steps = ["onboarding_done", "pod_joined", "first_chotu_chat", "ritual"];
+  const steps = ["onboarding_done", "setup_done", "start_topic", "pod_joined", "first_chotu_chat", "ritual"];
   const activation = { started: recent.length, steps: steps.map((name) => { const n = recent.filter((s) => within7(s, name)).length; return { step: name, n, pct: pct(n, recent.length) }; }) };
 
   // Return by signup week: D1 = active the next day; D7 = active on day 7 to 13; D30 = active on day 30 to 36.
