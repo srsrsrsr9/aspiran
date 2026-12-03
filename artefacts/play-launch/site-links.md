@@ -77,7 +77,10 @@ prepares the ground; links open in the app only after a later Android build.
 - Not possible without a new Android build: passing a centre's invite code through Play. Android keeps only the utm part.
   So the invite page writes the code out to type in Me → Coaching centre, and the browser keeps it as before.
 
-## For the owner to decide: legal pages (not touched)
+## Legal pages: fixed 3 Dec 2026
+aspiran.in/privacy and /terms rewritten for today's site and app (aspiran-web 050ad08): no draft bar, no early access; they link the app's privacy policy, terms, refunds and deletion page. How-it-works is unchanged.
+
+## Before 3 Dec (history): legal pages
 - aspiran.in/privacy and /terms both show "Draft for legal review. Placeholders in [square brackets] must be filled before launch."
 - Privacy says "The Aspiran app will have its own privacy notice before it is released". Terms say the app and Plus will
   have their own terms. These read as untrue once the app is on Play. Check which address Play Console has as the privacy policy.
