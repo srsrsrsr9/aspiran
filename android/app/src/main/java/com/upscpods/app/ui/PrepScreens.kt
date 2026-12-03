@@ -820,9 +820,9 @@ private fun PlusSoon(hindi: Boolean, play: PlayBuy?) {
     Text(if (hindi) "Plus जल्द ही app में मिलेगा।" else "Plus is coming to the app soon.", color = Color(0xFFFFD08A), fontWeight = FontWeight.Bold, fontSize = 17.sp)
 }
 
-/** In place of the WhatsApp chat, only when [PlayBuy] is given. Play's own sheet takes the payment. */
+/** In place of the WhatsApp chat, only when [PlayBuy] is given. Play's own sheet takes the payment. Also on Me → Plus. */
 @Composable
-private fun PlayButton(play: PlayBuy, hindi: Boolean) {
+internal fun PlayButton(play: PlayBuy, hindi: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(
             Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(999.dp)).border(1.dp, GOLD, RoundedCornerShape(999.dp))

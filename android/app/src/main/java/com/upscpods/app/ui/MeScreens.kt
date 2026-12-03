@@ -77,6 +77,10 @@ fun MeTab(
     room: com.upscpods.app.data.RoomStore? = null,
     hindi: Boolean = false,
     onExportRoom: () -> Unit = {},
+    /** Me → Plus: the Google Play Buy button, when billing runs for a free member (same as Prep's Plus page). */
+    play: PlayBuy? = null,
+    /** Late at night, a paused day, result mode or a recent care moment: no Buy, as on Prep's Plus page. */
+    plusQuiet: Boolean = false,
     settings: @Composable (Modifier) -> Unit,
 ) {
     BackHandler(enabled = page != MePage.HOME) { onPage(MePage.HOME) }
@@ -100,6 +104,7 @@ fun MeTab(
                 MeRow("My Path", "Reminders, pause, focus, journal, delete my data") { onPage(MePage.SETTINGS) }
                 if (onSignOut != null) AccountCard(onSignOut, onDeleteAccount = { onPage(MePage.SETTINGS) }, server = community.serverUrl())
                 TextButton(onClick = onOpenNeedToTalk) { Text("Need to talk? · किसी से बात करनी है?") }
+                AppVersion()
             }
             MePage.PROFILE -> ProfilePage(staged, community)
             MePage.STAMPS -> StampsPage(staged)
@@ -109,7 +114,7 @@ fun MeTab(
                 OfflineChotuSettings(chotu)
             }
             MePage.ROOM -> room?.let { RoomPage(it, hindi, onOpenJournal = { onPage(MePage.SETTINGS) }, onExport = onExportRoom, onOpenNeedToTalk = onOpenNeedToTalk) }
-            MePage.PLUS -> PlusPage(community)
+            MePage.PLUS -> PlusPage(community, play, plusQuiet, hindi)
             MePage.LANGUAGES -> RequestLanguageCard(langRequests, community)
             MePage.SETTINGS -> Unit
         }
@@ -319,12 +324,25 @@ private fun BlockedPeople() {
 }
 
 @Composable
-private fun PlusPage(community: Community) {
+private fun PlusPage(community: Community, play: PlayBuy?, quiet: Boolean, hindi: Boolean) {
     var status by remember { mutableStateOf<PlusStatus?>(null) }
     LaunchedEffect(Unit) { Metrics.plusView(null, "me"); status = community.plusStatus() }
-    // Google Play's payments policy: no price, no payment wording and no pointer to the website here.
+    // Google Play's payments policy: no price, no payment wording and no pointer to the website here. The only way to
+    // buy is Google Play's own button, and only while billing runs (play != null).
     Text("Plus adds the weekly Chai test, the monthly compilation, revise my misses, mock insights and every mock paper. Everything in the Adda, your pod and the Free Shelf stays free.", style = MaterialTheme.typography.bodyMedium)
     status?.let { Text(if (it.plan != null) "You have Plus on this account." else "This account doesn't have Plus. Prep → What Plus adds shows what's inside.", style = MaterialTheme.typography.bodySmall) }
+    if (status?.plan == null && play != null) {
+        if (quiet) Text(if (hindi) "Plus सुबह 6 बजे से रात 10:30 बजे तक लिया जा सकता है।" else "Plus can be bought between 6 am and 10:30 pm.", style = MaterialTheme.typography.bodySmall)
+        else PlayButton(play, hindi)
+    }
+}
+
+/** The app's version, at the foot of Me, so anyone can say which build they have. */
+@Composable
+private fun AppVersion() {
+    Text("Aspiran ${com.upscpods.app.BuildConfig.VERSION_NAME} (version ${com.upscpods.app.BuildConfig.VERSION_CODE})",
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
 }
 
 /** A small "New stamp" line, shown once wherever the member is. */

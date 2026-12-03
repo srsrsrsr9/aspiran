@@ -961,6 +961,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                 androidx.compose.material3.DropdownMenuItem(
                                     text = { Text(if (darkNow) "☀ Light mode" else "☾ Dark mode") },
                                     onClick = { menu = false; ThemeChoice.set(context, if (darkNow) ThemeChoice.Mode.LIGHT else ThemeChoice.Mode.DARK) })
+                                // Which build this is, so anyone can tell (owner, 3 Dec 2026). Not a button.
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text("Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", style = MaterialTheme.typography.bodySmall) },
+                                    onClick = { menu = false }, enabled = false)
                             }
                         }
                     },
@@ -1230,6 +1234,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                     modifier = m,
                     room = room,
                     hindi = hindi,
+                    play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
+                    plusQuiet = plusQuiet,
                     onExportRoom = {
                         scope.launch {
                             val text = room.export() + "\n\nJOURNAL\n" + repo.exportJournal().ifBlank { "No entries yet." }
