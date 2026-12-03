@@ -24,6 +24,9 @@ const h = (...a) => X.h(...a);
 const put = (...a) => X.put(...a);
 const L = (v) => X.L(v);
 const hi = () => X.lang() === "hi";
+// Inside the Android app's demo screen (an Android WebView, "; wv)"), no price and no way to pay is shown: in the app,
+// Plus is sold only through Google Play (owner, 3 Dec 2026).
+const IN_APP = (() => { try { return /; wv\)/.test(navigator.userAgent); } catch { return false; } })();
 const RM = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 const later = (fn, ms) => { const id = setTimeout(fn, RM() ? 0 : ms); timers.push(id); return id; };
 let timers = [];
@@ -73,6 +76,7 @@ const W = {
     chotuNight: "I'm Chotu. It's late, so I'll stay quiet. Tap me at the bottom if you want a nudge.",
     notThat: "Not that one. One more try.", second: "On the second try.",
     plusLine: "Want your own page marked like this? Write by hand and snap it in the app. Plus marks every answer you send: ₹3,999 a year, about ₹11 a day.",
+    plusLineApp: "Want your own page marked like this? Write by hand and snap it in the app. Plus marks every answer you send.", plusNoteApp: "Start free.",
     finLead2: "Every line here is something you worked out in the last few minutes.", skippedSome: "You skipped:", keepGoing: "Carry on in the app",
     podLine: "In the app you study in a pod of 6 to 8 aspirants at your stage, not a group of 50,000.",
     coverKick: "Free demo · no account", coverSub: (n, m) => `${m} minutes. ${n} kinds of learning. One whole topic.`,
@@ -117,6 +121,7 @@ const W = {
     chotuNight: "मैं छोटू हूँ। रात हो गई है, इसलिए चुप रहूँगा। इशारा चाहिए तो नीचे मुझ पर टैप कीजिए।",
     notThat: "यह नहीं। एक बार और।", second: "दूसरी कोशिश में।",
     plusLine: "अपना पेज भी ऐसे जँचवाना है? हाथ से लिखिए और app में फ़ोटो लीजिए। Plus में हर उत्तर जाँचा जाता है: ₹3,999 साल का, लगभग ₹11 रोज़।",
+    plusLineApp: "अपना पेज भी ऐसे जँचवाना है? हाथ से लिखिए और app में फ़ोटो लीजिए। Plus में हर उत्तर जाँचा जाता है।", plusNoteApp: "मुफ़्त से शुरू कीजिए।",
     finLead2: "यहाँ की हर पंक्ति आपने पिछले कुछ मिनटों में ख़ुद समझी है।", skippedSome: "आपने छोड़ा:", keepGoing: "App में आगे बढ़िए",
     podLine: "App में आप अपने स्तर के 6 से 8 उम्मीदवारों के pod में पढ़ते हैं, 50,000 लोगों के group में नहीं।",
     coverKick: "मुफ़्त demo · बिना account", coverSub: (n, m) => `${m} मिनट। सीखने के ${n} तरीक़े। एक पूरा topic।`,
@@ -966,7 +971,7 @@ function howMarking(st) {
       h("div.sc-how-step.s2", h("div.sc-how-art", paper(sample, 0, { mini: true }), h("span.sc-scan")), h("b", h("span.sc-how-n", "2"), t("snap2"))),
       h("div.sc-how-step.s3", h("div.sc-how-art", paper(sample, sample.notes.length)), h("b", h("span.sc-how-n", "3"), t("snap3")))),
     h("p", t("snapHow")),
-    h("div.sc-plusline", h("span.sc-plus-tag", t("plus")), h("p", t("plusLine"))));
+    h("div.sc-plusline", h("span.sc-plus-tag", t("plus")), h("p", t(IN_APP ? "plusLineApp" : "plusLine"))));
 }
 
 // --- Keep it: the start's guesses come back, then the cards; then where each card goes in time ------------------------
@@ -1028,8 +1033,8 @@ function finale(st) {
     h("p.sc-pod", t("podLine")),
     h("div.sc-plans.compact",
       h("div.sc-planc", h("div.sc-plan-name", t("free")), h("div.sc-price", "₹0"), h("ul.sc-ticks", t("freeList").map((x) => h("li", icon("check", 16), x)))),
-      h("div.sc-planc.plus", h("div.sc-plan-name", t("plus")), h("div.sc-price", "₹3,999", h("small", t("perYear"))), h("div.sc-perday", t("perDay")),
-        h("ul.sc-ticks", t("plusList").map((x) => h("li", icon("check", 16), x))), h("small", t("plusNote")))),
+      h("div.sc-planc.plus", h("div.sc-plan-name", t("plus")), !IN_APP && h("div.sc-price", "₹3,999", h("small", t("perYear"))), !IN_APP && h("div.sc-perday", t("perDay")),
+        h("ul.sc-ticks", t("plusList").map((x) => h("li", icon("check", 16), x))), h("small", t(IN_APP ? "plusNoteApp" : "plusNote")))),
     X.day3Box("finish"),
     h("div.sc-cover-links", X.data().routes.full && h("button.sc-link", { type: "button", onclick: () => X.goFull() }, t("wholeTopic")), h("a.sc-link", { href: "#try" }, t("moreTopics"))),
   ];

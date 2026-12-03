@@ -1,4 +1,11 @@
-# App content answers for version 20 (0.7.1)
+# App content answers for version 20 (0.7.1), and 21 (0.7.2)
+
+## For version 21 (3 Dec 2026): use these two answers instead
+21 is 20 with the price, the free-trial offer and the WhatsApp number removed everywhere (owner, 3 Dec). The Plus page
+describes Plus and says "Plus is coming to the app soon"; locked items say "🔒 Plus". The in-app demo hides the price too.
+- **Reviewer instructions, step 8:** `8. Paid membership: the app describes "Plus", but nothing can be bought in this version and no price or outside payment is shown. Google Play Billing will be used when Plus goes on sale. No Plus account is needed to review the rest.`
+- **Content rating, digital purchases: No** for 21. When Play Billing is switched on, change it to Yes.
+- Everything else below holds for 21. Mismatch 1 is fixed in 21.
 
 **Sections 2 to 6 are corrected for 20. Sections 0 and 1 are history: what was wrong in 19.** Order of steps: `../GO-LIVE.md`.
 

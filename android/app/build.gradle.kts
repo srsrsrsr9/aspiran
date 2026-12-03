@@ -31,14 +31,14 @@ android {
         applicationId = "in.aspiran.app" // owner, 31 Oct 2026: set before the first Play upload; never change it after
         minSdk = 26
         targetSdk = 36
-        versionCode = 20
-        versionName = "0.7.1"
+        versionCode = 21
+        versionName = "0.7.2"
         // Sign-in (auth-build.md). No google-services.json: the four Firebase values come from local.properties
         // (firebase.apiKey, firebase.appId, firebase.projectId, firebase.webClientId), -Pupsc.firebase.<key>=..., or env.
         firebaseConfig.forEach { (field, value) -> buildConfigField("String", field, "\"$value\"") }
-        // The price, the free trial and its WhatsApp number on every Plus screen. The owner's call: build with
-        // -Pupsc.plusOffer=false (or change != to == here) to leave them all out while Play Billing is off.
-        buildConfigField("boolean", "PLUS_OFFER", (project.findProperty("upsc.plusOffer") != "false").toString())
+        // The price, the free trial and its WhatsApp number on every Plus screen. Off from version 21 (owner, 3 Dec 2026:
+        // in the app Plus is sold only through Google Play). -Pupsc.plusOffer=true puts them back, for a non-Play build only.
+        buildConfigField("boolean", "PLUS_OFFER", (project.findProperty("upsc.plusOffer") == "true").toString())
         // Google Play Billing for Plus (data/PlayBilling.kt), in every build and asleep until the server's plus and
         // play_billing flags are on and its Play check is set up. -Pupsc.playBilling=false leaves it out altogether.
         buildConfigField("boolean", "PLAY_BILLING", (project.findProperty("upsc.playBilling") != "false").toString())

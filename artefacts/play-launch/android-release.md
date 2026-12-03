@@ -6,7 +6,8 @@
 **Versions 18 and 19 crash on past papers** (Prep > Practice > PYQ), so 18 is not a safe fallback either. Version 19 also has: no way to block a member, no visible report button, privacy text that wasn't true, "checked by editors" claims, and account deletion that wiped the phone even when the server delete failed. Release lint also failed on it. Version 20 fixes these.
 
 ## Plus price while Play Billing is off: decided, shown
-Decided by the owner, 1 Dec 2026: keep it showing. Version 20 shows the ₹3,999 price, the free trial and the WhatsApp number.
+**Changed by the owner, 3 Dec 2026: version 21 (0.7.2) shows no price, no free trial and no WhatsApp anywhere** (`PLUS_OFFER` is now off unless built with `-Pupsc.plusOffer=true`), and the in-app demo hides the price. Publish 21, not 20.
+History: 1 Dec, keep it showing. Version 20 shows the ₹3,999 price, the free trial and the WhatsApp number.
 **Known risk:** Google can reject the app under its payments policy, which doesn't allow pointing people to pay outside Play.
 **Fallback if that happens:** in `android/app/build.gradle.kts` line 41 change `!=` to `==`, raise versionCode to 21 (or the next unused number), build and upload again.
 Where (in `ui/`): `PrepScreens.kt` `PlusOffer`, `PilotButton` and the "What does Plus cost?" answer; `Tour.kt` 171; `CurrentAffairsScreens.kt` 550, 556; `MockIntelScreen.kt` 253.

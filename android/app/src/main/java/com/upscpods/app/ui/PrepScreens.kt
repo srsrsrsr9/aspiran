@@ -810,6 +810,16 @@ private fun PilotButton(hindi: Boolean, modifier: Modifier = Modifier) {
  */
 class PlayBuy(val busy: Boolean, val note: String?, val onBuy: () -> Unit)
 
+/**
+ * Without the offer (the Play build, owner 3 Dec 2026) and before Play Billing is on, the Plus page has no price, no
+ * contact and no way to pay outside Google Play: one plain line instead.
+ */
+@Composable
+private fun PlusSoon(hindi: Boolean, play: PlayBuy?) {
+    if (BuildConfig.PLUS_OFFER || play != null) return
+    Text(if (hindi) "Plus जल्द ही app में मिलेगा।" else "Plus is coming to the app soon.", color = Color(0xFFFFD08A), fontWeight = FontWeight.Bold, fontSize = 17.sp)
+}
+
 /** In place of the WhatsApp chat, only when [PlayBuy] is given. Play's own sheet takes the payment. */
 @Composable
 private fun PlayButton(play: PlayBuy, hindi: Boolean) {
@@ -1079,6 +1089,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
         if (quiet) Text(quietLine, color = TX) else {
             PlusOffer(hindi, modifier = Modifier.padding(top = 4.dp))
             PilotButton(hindi)
+            PlusSoon(hindi, play)
             play?.let { PlayButton(it, hindi) }
         }
         HeroShot()
@@ -1222,6 +1233,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
                     Text(if (hindi) "एक साल का PLUS" else "ONE YEAR OF PLUS", color = GOLD, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, letterSpacing = 2.sp)
                     PlusOffer(hindi)
                     PilotButton(hindi)
+                    PlusSoon(hindi, play)
                     play?.let { PlayButton(it, hindi) }
                 }
             }
