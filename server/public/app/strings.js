@@ -10,7 +10,7 @@
 export const STRINGS = {
   en: {
     "nav.adda": "Adda", "nav.chotu": "Chotu", "nav.prep": "Prep", "nav.me": "Me", "nav.plan": "My Plan", "nav.mocks": "Mocks", "nav.today3": "Today's 3", "nav.plus": "Plus",
-    "nav.today": "Today", "nav.chai": "Chai", "nav.practice": "Practice", "nav.read": "Read", "nav.learn": "Learn", "nav.focus": "Focus",
+    "nav.today": "Today", "nav.syllabus": "Syllabus", "nav.chai": "Chai", "nav.practice": "Practice", "nav.read": "Read", "nav.learn": "Learn", "nav.focus": "Focus",
     "nav.pod": "Pod", "nav.path": "My Path", "nav.talk": "Need to talk?", "nav.calm": "Calm now",
     "care.title": "You don't have to carry this alone.",
     "care.body": "Talking to someone helps. These lines are free and open all day:",
@@ -128,7 +128,7 @@ export const STRINGS = {
   },
   hi: {
     "nav.adda": "अड्डा", "nav.chotu": "छोटू", "nav.prep": "तैयारी", "nav.me": "मैं", "nav.plan": "मेरा प्लान", "nav.mocks": "मॉक", "nav.today3": "आज के 3", "nav.plus": "प्लस",
-    "nav.today": "आज", "nav.chai": "चाय", "nav.practice": "अभ्यास", "nav.read": "पढ़ें", "nav.learn": "सीखें", "nav.focus": "फ़ोकस",
+    "nav.today": "आज", "nav.syllabus": "सिलेबस", "nav.chai": "चाय", "nav.practice": "अभ्यास", "nav.read": "पढ़ें", "nav.learn": "सीखें", "nav.focus": "फ़ोकस",
     "nav.pod": "पॉड", "nav.path": "मेरी राह", "nav.talk": "बात करनी है?", "nav.calm": "अभी शांत हों",
     "care.title": "यह बोझ आपको अकेले नहीं उठाना है।",
     "care.body": "किसी से बात करने से मदद मिलती है। ये लाइनें मुफ़्त हैं और पूरे दिन खुली रहती हैं:",
@@ -246,7 +246,7 @@ export const STRINGS = {
   },
   te: {
     "nav.adda": "అడ్డా", "nav.chotu": "చోటూ", "nav.prep": "ప్రిపరేషన్", "nav.me": "నేను", "nav.plan": "నా ప్లాన్", "nav.mocks": "మాక్", "nav.today3": "ఈరోజు 3", "nav.plus": "ప్లస్",
-    "nav.today": "ఈరోజు", "nav.chai": "చాయ్", "nav.practice": "సాధన", "nav.read": "చదవండి", "nav.learn": "నేర్చుకోండి", "nav.focus": "ఫోకస్",
+    "nav.today": "ఈరోజు", "nav.syllabus": "సిలబస్", "nav.chai": "చాయ్", "nav.practice": "సాధన", "nav.read": "చదవండి", "nav.learn": "నేర్చుకోండి", "nav.focus": "ఫోకస్",
     "nav.pod": "పాడ్", "nav.path": "నా దారి", "nav.talk": "మాట్లాడాలనుందా?", "nav.calm": "కాస్త ప్రశాంతంగా",
     "care.title": "ఈ బరువు మీరొక్కరే మోయక్కర్లేదు.",
     "care.body": "ఎవరితోనైనా మాట్లాడితే కాస్త తేలిక అవుతుంది. ఈ నంబర్లు ఫ్రీ, రోజంతా ఉంటాయి:",
