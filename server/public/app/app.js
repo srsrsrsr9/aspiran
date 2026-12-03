@@ -30,6 +30,7 @@ import * as CO from "./coach.js";
 import * as V from "./voice.js";
 import * as GA from "./get-android.js";
 import * as INST from "./institute.js";
+import * as FR from "./firstrun.js";
 // The app lives on app.aspiran.in. Old invite links copied on the staff address (admin.aspiran.in/app/#inst/…) move
 // there, keeping the #part. Static files are served before the server's own redirect can run, so it's done here.
 if (location.hostname === "admin.aspiran.in") location.replace("https://app.aspiran.in" + location.pathname + location.search + location.hash);
@@ -311,27 +312,33 @@ function chime() {
 
 // --- Routing and the shell ---------------------------------------------------------------------
 
-// Bottom nav and side rail, in this order. Prep's own sub-tabs show as a second rail inside Prep.
+// Bottom nav and side rail, in this order (owner, 4 Dec 2026: study first, so the depth shows every day). Chotu is no
+// longer a tab: a floating Chotu button on Today, Syllabus and Practice opens the chat (firstrun.js fab).
 const NAV = [
-  ["adda", "nav.adda", "☕"], ["pod", "nav.pod", "👥"], ["chotu", "nav.chotu", "◡"], ["prep", "nav.prep", "✎"], ["me", "nav.me", "☺"],
+  ["today", "nav.today", "☀"], ["map", "nav.syllabus", "❦"], ["practice", "nav.practice", "✎"], ["pod", "nav.pod", "👥"], ["me", "nav.me", "☺"],
 ];
-const PREP_TABS = [
-  ["upgrade", "nav.plus"], ["today", "nav.today3"], ["chai", "nav.chai"], ["practice", "nav.practice"], ["mock", "nav.mocks"], ["read", "nav.read"], ["learn", "nav.learn"], ["focus", "nav.focus"], ["plan", "nav.plan"],
-];
-// Which tab a route belongs to; anything not listed is Adda.
+// Practice's own sub-tabs, as a second rail inside Practice.
+const PRACTICE_TABS = [["practice", "nav.practice"], ["mock", "nav.mocks"], ["plan", "nav.plan"]];
+// Which tab a route belongs to; anything not listed is Today (the old Adda and Prep's Today, merged).
 const TAB_OF = {
   pod: "pod", rooms: "pod", chotu: "chotu", me: "me", inst: "me", room: "me", path: "me", profile: "me", rhythm: "me", stamps: "me", plus: "me", privacy: "me", gift: "me", paid: "me", receipts: "me",
-  prep: "prep", today: "prep", review: "prep", walk: "prep", print: "prep", optional: "prep", terms: "prep", map: "prep", vine: "prep", chai: "prep", practice: "prep", prelims: "prep", mains: "prep", essay: "prep", interview: "prep", casefile: "prep", progress: "prep", mock: "prep", read: "prep", focus: "prep", plan: "prep", routine: "prep", roadmap: "prep",
-  learn: "prep", try: "prep", upgrade: "prep", skeletons: "prep", cases: "prep", csat: "prep", ptest: "prep", pcompile: "prep", insights: "prep", revise: "prep",
+  map: "map", vine: "map", syllabus: "map",
+  practice: "practice", prelims: "practice", mains: "practice", essay: "practice", interview: "practice", casefile: "practice", progress: "practice", mock: "practice", read: "practice", focus: "practice", plan: "practice", routine: "practice", roadmap: "practice",
+  walk: "practice", print: "practice", optional: "practice", terms: "practice", learn: "practice", try: "practice", upgrade: "practice", skeletons: "practice", cases: "practice", csat: "practice", ptest: "practice", pcompile: "practice", insights: "practice", revise: "practice",
 };
-const PREP_OF = { try: "learn", skeletons: "practice", cases: "practice", csat: "practice", walk: "practice", print: "practice", optional: "practice", terms: "practice", review: "today", map: "plan", vine: "plan", ptest: "practice", pcompile: "practice", insights: "practice", revise: "practice", prelims: "practice", mains: "practice", essay: "practice", interview: "practice", casefile: "practice", progress: "practice", routine: "plan", roadmap: "plan", prep: "today" };
-const spaceOf = (name) => (TAB_OF[name] === "prep" ? "prep" : "adda");
+const PRACTICE_OF = { mock: "mock", plan: "plan", routine: "plan", roadmap: "plan" };
+// The study tabs wear Prep's study colours; Today, Pod and Me keep the Adda's.
+const spaceOf = (name) => (["map", "practice"].includes(TAB_OF[name]) ? "prep" : "adda");
+// Where the floating Chotu shows.
+const FAB_TABS = new Set(["today", "map", "practice"]);
+// The last place outside the chat, for the chat's back arrow.
+let lastPlace = "#today";
 // Honest tools and the shelf work without an account (spec §2.1, "free, no card needed").
 // "Try one topic" (try.js) too: one whole syllabus topic, open to anyone.
 const PUBLIC = new Set(["shelf", "compass", "cost", "maps", "thinker", "routine", "roadmap", "calm", "talk", "try", "tryback", "tryit", "tour"]);
 
 function route() {
-  const [name, ...rest] = (location.hash.slice(1) || "adda").split("/");
+  const [name, ...rest] = (location.hash.slice(1) || "today").split("/");
   return { name, arg: rest.join("/") };
 }
 // What the admins switched on, and live announcements. Cached, so the app works offline.
@@ -440,22 +447,25 @@ function render() {
   const isPaused = PAUSED[r.name] && !on(PAUSED[r.name]);
   const view = isPaused
     ? h("div.col", h("div.card", h("h2", { style: { marginTop: 0 } }, tr("paused.title")), h("p", tr("paused.body")), h("a", { href: "/status", target: "_blank" }, tr("paused.link"))))
-    : (VIEWS[r.name] ?? VIEWS.adda)(r.arg);
+    : (VIEWS[r.name] ?? VIEWS.today)(r.arg);
   const immersive = r.name === "mock" && store.get("mock:active");
   document.documentElement.classList.toggle("focus-shell", !!immersive);
-  const tab = TAB_OF[r.name] ?? "adda";
+  const tab = TAB_OF[r.name] ?? "today";
+  if (r.name !== "chotu" && !["setup", "reveal"].includes(r.name)) lastPlace = location.hash || "#today";
   const navLinks = () => NAV.map(([id, label, icon]) =>
     h("a.tab", { href: "#" + id, "aria-current": tab === id && !["calm", "talk"].includes(r.name) ? "page" : null },
-      id === "chotu" ? kulhad(toneNow({ result: !!resultMode() }), 22) : h("span", { "aria-hidden": "true" }, icon), tr(label)));
-  const sub = PREP_OF[r.name] ?? r.name;
-  const prepRail = space === "prep" && !immersive && h("nav.subrail", { "aria-label": "Prep" },
-    PREP_TABS.map(([id, label]) => h("a.subtab", { href: "#" + id, "aria-current": sub === id ? "page" : null }, tr(label))));
+      h("span", { "aria-hidden": "true" }, icon), tr(label)));
+  const sub = PRACTICE_OF[r.name] ?? "practice";
+  const practiceRail = tab === "practice" && !immersive && h("nav.subrail", { "aria-label": tr("nav.practice") },
+    PRACTICE_TABS.map(([id, label]) => h("a.subtab", { href: "#" + id, "aria-current": sub === id ? "page" : null }, tr(label))));
+  const fab = FAB_TABS.has(tab) && !immersive && !["setup", "reveal"].includes(r.name) ? FR.fab() : null;
   put(root, h("div.shell",
     h("nav.side", { "aria-label": "Main" }, INST.brandLine() ?? h("div.brand", "Aspiran"), navLinks(), h("div.spacer"), themeButton(),
       h("a.tab", { href: "#calm", "aria-current": r.name === "calm" ? "page" : null }, h("span", { "aria-hidden": "true" }, "◌"), tr("nav.calm")),
       h("a.tab", { href: "#talk", "aria-current": r.name === "talk" ? "page" : null }, h("span", { "aria-hidden": "true" }, "♡"), tr("nav.talk"))),
-    h("main", { id: "main" }, h("div.mobilebar", themeButton(true), h("a", { href: "#calm" }, "◌ " + tr("nav.calm")), h("a", { href: "#talk" }, "♡ " + tr("nav.talk"))), prepRail, offlineBanner(), on("announcements") && space === "adda" ? banner() : null, view),
+    h("main", { id: "main", class: fab ? "has-fab" : null }, h("div.mobilebar", themeButton(true), h("a", { href: "#calm" }, "◌ " + tr("nav.calm")), h("a", { href: "#talk" }, "♡ " + tr("nav.talk"))), practiceRail, offlineBanner(), on("announcements") && tab === "today" ? banner() : null, view),
     h("nav.bottom", { "aria-label": "Main" }, navLinks()),
+    fab,
   ));
   tick();
   window.scrollTo(0, 0);
@@ -591,10 +601,15 @@ function finishOnboarding() {
   const tj = fromTry();
   M.track("onboarding_done", tj ? { from: "try" } : {});
   store.del("try:joining");
-  // From the demo: back to the topic they finished, now as a member (Review, the syllabus map, the next topic).
-  // From a centre's invite: straight to joining it.
+  // Next: Chotu's four-tap setup, then the syllabus reveal (firstrun.js). From the demo, the reveal says their cards are
+  // in Review and starts them on the next topic of that paper. From a centre's invite: straight to joining it; the
+  // setup waits on Today as a card.
   const inv = INST.pendingInvite();
-  location.hash = tj?.path ? "#try/" + encodeURIComponent(tj.path) : inv ? "#inst/" + inv : "#adda"; render();
+  store.set("setup:from", { via: tj ? "try" : inv ? "inst" : "signup", path: tj?.path ?? null, title: tj?.title ?? null, n: tj?.n ?? 0,
+    node: tj?.path ? libraryOf("topic-path").find((i) => i.id === tj.path || i.data?.id === tj.path)?.data?.node ?? (/federal/i.test(tj.path) ? "gs2-2" : null) : null });
+  location.hash = inv ? "#inst/" + inv : "#setup"; render();
+  // Sign-up ran on the visitor's library (the Free Shelf's); the full one carries the past questions the reveal counts.
+  if (!libraryOf("pyq").length) loadAll().then(() => { const n = store.get("setup:from"); if (n?.path && !n.node) { n.node = libraryOf("topic-path").find((i) => i.id === n.path || i.data?.id === n.path)?.data?.node ?? null; store.set("setup:from", n); } render(); });
 }
 
 // --- Today -------------------------------------------------------------------------------------
@@ -605,13 +620,24 @@ function greeting() {
   return hr < 12 ? `Good morning, ${n}` : hr < 17 ? `Good afternoon, ${n}` : `Good evening, ${n}`;
 }
 
+/**
+ * Today: the old Adda home and Prep's Today in one (owner, 4 Dec 2026). The syllabus first, with its depth, then the next
+ * thing to do, then the pod and the day's small things. Chotu floats (firstrun.js fab), so no host card for him here.
+ */
 function viewToday() {
   const s = dayState();
   const plan = store.get("plan");
   const firstStep = plan && plan.madeOn < today() && plan.madeOn >= addDays(today(), -1) ? plan : null;
   const rm = resultMode();
-  // Result-day mode: Prep shrinks too. Nothing to do today unless you want to.
-  if (rm) return h("div.col", h("h1", "Today's 3"), h("div.card.soft", h("p", "Whatever happened, you're more than a roll number."), h("p.small.muted", "Nothing here needs doing today. It'll all be here when you want it.")));
+  // Result-day mode: Today shrinks to one card. Nothing to do today unless you want to.
+  if (rm) return h("div.col", h("h1", "Today"),
+    h("div.card.soft", h("div.center", kulhad("quiet", 72)),
+      h("p", "Whatever happened, you're more than a roll number."),
+      h("p.small.muted", rm.label ?? "It's a result week. No wins posts, no offers, and Chotu stays quiet."),
+      h("p.small.muted", "Nothing here needs doing today. It'll all be here when you want it."),
+      h("div.row", h("a.btn", { href: "#calm" }, tr("nav.calm")), h("a.btn", { href: "#talk" }, tr("nav.talk")), h("a.btn", { href: "#pod" }, "Your pod")),
+      rm.mine && h("p.small", h("button.ghost.small", { onclick: () => { store.del("resultMode"); render(); } }, "Switch off result-day mode"))));
+  podPeek();
   // One step at a time (teaching plan, build step 3): the next thing to do, big; the full list one tap away.
   const due = reviewItems().length;
   const steps = [
@@ -632,8 +658,9 @@ function viewToday() {
     : h("div.card", h("h2", { style: { marginTop: 0 } }, "You're done for today. Really."), h("p.muted", "The rest of the day is yours. Close the Day tonight if you like."));
   // The garden and the method come first (owner, 4 Nov 2026); the day's work follows.
   const syllabus = h("div.card", { style: { padding: "14px" } },
-    h("div.row.between", h("strong", { style: { fontFamily: "var(--head-font)", fontSize: "18px" } }, "Your syllabus"), h("a", { href: "#map" }, "All of it →")),
-    gardenSection({ height: 340, hero: true, note: false }));
+    h("div.row.between", h("strong", { style: { fontFamily: "var(--head-font)", fontSize: "18px" } }, hindi() ? "आपका syllabus" : "Your syllabus"), h("a", { href: "#map" }, hindi() ? "पूरा देखें →" : "All of it →")),
+    FR.depthLine(),
+    gardenSection({ height: 300, hero: false, note: false }));
   const tasks = h("div.card",
     h("h2", { style: { marginTop: 0 } }, "Today's 3"),
     (due > 0 || s.reviewed) && h("div.task",
@@ -655,24 +682,47 @@ function viewToday() {
     s.done.length === 0 && s.started.length > 0 && h("p.small.muted", "Started counts. Five minutes is a real start."),
   );
   const fm = focus.minutesOn(today());
+  const g = greetingOfTheDay(), th = HT.thinkerOfWeek();
+  const commons = h("span.small.muted", "Quiet rooms to study in alongside others."), season = h("div");
+  getJson("/commons", "commons").then((c) => c?.label && put(commons, c.label));
+  getJson("/season", "season").then((x) => {
+    if (!x) return;
+    const pct = Math.min(100, (x.done / Math.max(1, x.goal)) * 100);
+    put(season, h("div.row.between", h("strong", x.title), h("span.small.muted", `${x.done.toLocaleString("en-IN")} of ${x.goal.toLocaleString("en-IN")} ${x.unit}`)),
+      h("div.bar", { role: "img", "aria-label": `Season ${Math.round(pct)} percent` }, h("i", { style: { width: Math.max(pct, 0.5) + "%" } })),
+      h("p.small.muted", { style: { margin: "6px 0 0" } }, "Everyone's practice questions, added together. No ranks, just one counter."));
+  });
+  const firstWeek = (profile().createdOn ?? today()) >= addDays(today(), -6);
   return h("div.col", X.plusBanner(),
+    // A different one of the eleven greetings each day (needs native-speaker check, see welcome.js).
+    h("p.small.muted.daily-hello", g.code === "en" ? "Today's hello: " : `Today's hello, in ${g.name}: `, h("span.word", { lang: g.tag, style: { fontFamily: fontFor(g.code) } }, g.word), ". ",
+      h("a", { href: "#me", onclick: () => setTimeout(() => document.getElementById("lang-request")?.scrollIntoView(), 50) }, "Want the app in your language?")),
     h("h1", greeting()),
+    INST.addaCard(),
+    FR.setupCard(),
     syllabus,
-    pitchCard({ open: (profile().createdOn ?? today()) >= addDays(today(), -6) }),
-    h("p.muted", data.brief?.date ? `Chai for ${data.brief.date}` : "Today's Chai isn't out yet."),
-    h("p.small", h("a", { href: "#pod" }, podLine())),
+    nextCard,
+    h("details", h("summary", "Today's full list"), tasks),
     BR.welcomeBack(gapAtOpen),
+    M.checkinCard(h, profile()?.createdOn),
+    h("a.card.link", { href: "#pod" }, h("div.row.between", h("strong", "Your pod"), h("span", "→")), h("p.small", { style: { margin: "4px 0" } }, pod.summary ? podLine().replace(" →", "") : "Not in a pod yet. Open it to join 6 to 8 people at your stage, in your language."), goalBar(true),
+      h("p.small.muted", { style: { margin: "4px 0 0" } }, hostLine())),
+    h("a.card.link", { href: "#chai" }, h("div.row.between", h("div", h("strong", hindi() ? "आज की चाय" : "Today's Chai"),
+      h("div.small.muted", data.brief?.date ? `Current affairs for ${data.brief.date}, each card tied to its syllabus line.` : "Today's Chai isn't out yet.")), h("span", "→"))),
     profileAsk("today"),
     routineCard(),
     sundayWeek(),
-    nextCard,
-    h("details", h("summary", "Today's full list"), tasks),
+    pitchCard({ open: firstWeek }),
+    h("h2", { style: { margin: "8px 0 0" } }, "Something for today"),
+    h("a.card.link", { href: "#thinker" }, h("div.small.muted", "Thinker of the week"), h("strong", th.name), h("p.small", { style: { margin: "4px 0 0" } }, th.idea)),
     h("div.card", h("div.row.between",
       h("div", h("strong", "Long session?"), h("div.small.muted", fm ? `${fm} focused minutes today.` : "Start a focus block. Distracting sites stay closed until it ends.")),
       h("a.btn", { href: "#focus" }, "Focus"))),
-    h("div.card", h("div.row.between",
-      h("div", h("strong", "Mock papers"), h("div.small.muted", "Timed, with negative marking, scored as a range.")),
-      h("a.btn", { href: "#mock" }, "Open"))),
+    h("a.card.link", { href: "#commons" }, h("div.row.between", h("strong", "The Commons"), h("span", "→")), commons),
+    h("div.card", season),
+    firstWeek && rapCard(),
+    h("div.card", h("div.row.between", h("strong", "Free Shelf"), h("a.small", { href: "#shelf" }, "All tools →")),
+      h("div.chips", [["#compass", "Attempt Compass"], ["#cost", "Cost of a Year"], ["#maps", "5-source maps"], ["#routine", "Routine builder"]].map(([href, l]) => h("a.chip", { href }, l)))),
   );
 }
 
@@ -686,7 +736,7 @@ function viewClose() {
     const plan = store.get("plan");
     return h("div.col", h("h1", slipped ? "Slipped today. Most people do some days." : "Day closed. You showed up. That counts."),
       h("p", plan?.madeOn === day ? "Tomorrow's first step is ready: " + plan.line : "Tomorrow starts fresh."),
-      h("p", "Good night."), rhythmDots(true), h("a.btn", { href: "#adda" }, "Back to the Adda"));
+      h("p", "Good night."), rhythmDots(true), h("a.btn", { href: "#today" }, "Back to Today"));
   }
   const s = dayState();
   const memory = h("textarea", { placeholder: "In your own words, without looking.", rows: 3 });
@@ -1116,7 +1166,9 @@ function viewMap(arg) {
   const papers = SY.papersFor(P.value("optional_subject"));
   const cur = papers.find((p) => p.id === store.get("mapPaper")) ?? papers[0];
   return h("div.col",
-    h("h1", { style: { marginBottom: 0 } }, "The whole syllabus"),
+    h("h1", { style: { marginBottom: 0 } }, hindi() ? "पूरा syllabus" : "The whole syllabus"),
+    // The depth, said up front every time (owner, 4 Dec 2026), as on Android's Syllabus tab.
+    FR.depthLine(),
     pauseLine("syllabus-first-open"),
     gardenSection({ hero: false }),
     h("h2", "Topic by topic"),
@@ -1134,7 +1186,8 @@ function viewMap(arg) {
 function viewNode(id) {
   const day = today(), nd = SY.nodeById(id), n = nodes()[id], st = MP.stateOf(n, day);
   const back = h("a.btn", { href: "#map" }, "← Your syllabus map");
-  const head = [h("div.small.muted", `${nd.paper.name}`), h("h1", nd.name), h("p", h("strong", `${STATE_DOT[st]} ${MP.LABEL[st]}`))];
+  // The past questions come right under the name: what UPSC asks is the best reason to study a topic (firstrun.js).
+  const head = [h("div.small.muted", `${nd.paper.name}`), h("h1", nd.name), h("p", h("strong", `${STATE_DOT[st]} ${MP.LABEL[st]}`)), FR.pyqCard(id)];
   if (st === MP.NONE) {
     const memory = h("textarea", { rows: 8, placeholder: "Without looking: the main points, in your own words." });
     return h("div.col", ...head,
@@ -2916,47 +2969,6 @@ function hostLine() {
   return (hr < 12 ? "Morning. Chai's ready. " : hr < 18 ? "" : "Evening. ") + day;
 }
 
-function viewAdda() {
-  const rm = resultMode();
-  if (rm) return h("div.col", h("h1", "The Adda"),
-    h("div.card.soft", h("div.center", kulhad("quiet", 72)),
-      h("p", "Whatever happened, you're more than a roll number."),
-      h("p.small.muted", rm.label ?? "It's a result week. No wins posts, no offers, and Chotu stays quiet."),
-      h("div.row", h("a.btn", { href: "#calm" }, tr("nav.calm")), h("a.btn", { href: "#talk" }, tr("nav.talk")), h("a.btn", { href: "#pod" }, "Your pod")),
-      rm.mine && h("p.small", h("button.ghost.small", { onclick: () => { store.del("resultMode"); render(); } }, "Switch off result-day mode"))));
-  podPeek();
-  const commons = h("p.small.muted", "Checking who's in…"), season = h("div");
-  getJson("/commons", "commons").then((c) => put(commons, c?.label ?? "The Commons is open."));
-  getJson("/season", "season").then((s) => {
-    if (!s) return;
-    const pct = Math.min(100, (s.done / Math.max(1, s.goal)) * 100);
-    put(season, h("div.row.between", h("strong", s.title), h("span.small.muted", `${s.done.toLocaleString("en-IN")} of ${s.goal.toLocaleString("en-IN")} ${s.unit}`)),
-      h("div.bar", { role: "img", "aria-label": `Season ${Math.round(pct)} percent` }, h("i", { style: { width: Math.max(pct, 0.5) + "%" } })),
-      h("p.small.muted", { style: { margin: "6px 0 0" } }, "Everyone's practice questions, added together. No ranks, just one counter."));
-  });
-  const th = HT.thinkerOfWeek();
-  const g = greetingOfTheDay();
-  return h("div.col",
-    // A different one of the eleven greetings each day (needs native-speaker check, see welcome.js).
-    // Worded as a greeting, not a setting: "Odia" alone read as if the app had picked Odia for you (owner, 21 Nov 2026).
-    h("p.small.muted.daily-hello", g.code === "en" ? "Today's hello: " : `Today's hello, in ${g.name}: `, h("span.word", { lang: g.tag, style: { fontFamily: fontFor(g.code) } }, g.word), ". ",
-      h("a", { href: "#me", onclick: () => setTimeout(() => document.getElementById("lang-request")?.scrollIntoView(), 50) }, "Want the app in your language?")),
-    h("h1", greeting()),
-    INST.addaCard(),
-    sundayWeek(),
-    h("div.card.host", h("div.row", chotuLabel(null, 36), h("p.grow", { style: { margin: 0 } }, hostLine()))),
-    M.checkinCard(h, profile()?.createdOn),
-    rapCard(),
-    h("a.card.link", { href: "#pod" }, h("div.row.between", h("strong", "Your pod"), h("span", "→")), h("p.small", { style: { margin: "4px 0" } }, pod.summary ? podLine().replace(" →", "") : "Not in a pod yet. Open it to join 6 to 8 people at your stage, in your language."), goalBar(true)),
-    h("a.card.link", { href: "#commons" }, h("div.row.between", h("strong", "The Commons"), h("span", "→")), commons),
-    h("div.card", season),
-    h("a.card.link", { href: "#today" }, h("div.row.between", h("div", h("strong", "Today's 3"), h("div.small.muted", "Prep: Chai, practice and an answer. Small is fine.")), h("span", "→"))),
-    h("div.card", h("div.row.between", h("strong", "Free Shelf"), h("a.small", { href: "#shelf" }, "All tools →")),
-      h("p.small.muted", "Free, no card needed. Honest numbers and maps, no sign-up required."),
-      h("div.chips", [["#compass", "Attempt Compass"], ["#cost", "Cost of a Year"], ["#maps", "5-source maps"], ["#routine", "Routine builder"]].map(([href, l]) => h("a.chip", { href }, l)))),
-    h("a.card.link", { href: "#thinker" }, h("div.small.muted", "Thinker of the week"), h("strong", th.name), h("p.small", { style: { margin: "4px 0 0" } }, th.idea)),
-  );
-}
 /**
  * "Watch in your language": the Akela Nahi rap in the member's language (see videos.js). Never autoplays; on
  * mobile data nothing loads until play. Lyrics are on screen in the video. They still need a native-speaker check.
@@ -3048,10 +3060,11 @@ const CHOTU_HINT = { talk: "Say anything. I'm a good listener.", prep: "Ask abou
 
 function viewChotu() {
   const rm = resultMode();
-  if (rm) return h("div.col", h("div.center", kulhad("quiet", 96)), h("p.center", h("span.ai-tag", "Chotu")),
+  if (rm) return h("div.col", h("a.btn.ghost.small", { href: lastPlace, style: { alignSelf: "flex-start" } }, "← " + (hindi() ? "वापस" : "Back")), h("div.center", kulhad("quiet", 96)), h("p.center", h("span.ai-tag", "Chotu")),
     h("div.card.soft", h("p", "I'm staying quiet this week. Whatever happened, you're more than a roll number."),
       h("div.row", h("a.btn", { href: "#calm" }, tr("nav.calm")), h("a.btn", { href: "#talk" }, tr("nav.talk")))));
   const box = h("div");
+  const back = h("a.btn.ghost.small", { href: lastPlace, style: { alignSelf: "flex-start" } }, "← " + (hindi() ? "वापस" : "Back"));
   const input = h("textarea", { rows: 2, maxLength: 1500, placeholder: CHOTU_HINT[chotu.mode] });
   const draw = () => {
     const talkTurns = chotu.turns.filter((t) => t.role === "user" && chotu.mode === "talk").length;
@@ -3109,7 +3122,7 @@ function viewChotu() {
   }
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
   draw();
-  return h("div.col", box);
+  return h("div.col", back, box);
 }
 /** Reports one Chotu reply to the safety queue: its id, your reason and that reply only, never the chat. */
 function reportChotu(t) {
@@ -3155,7 +3168,7 @@ function viewMe() {
       h("p.small.muted", Auth.session()?.provider === "password" ? "Only you see this. Your pod sees your nickname, never your username." : "Only you see this. Your pod sees your nickname, never your email."),
       Auth.session()?.provider === "password" ? h("details", h("summary", "Change password"), newPasswordForm(false)) : null,
       Auth.session()?.provider === "password" && Auth.recoveryOn() ? h("details", h("summary", "Recovery email"), recoveryEmailForm()) : null,
-      h("div.row", h("button", { onclick: async () => { if (!confirm("Sign out? Everything saved in this browser stays here; sign in again to use your pod and Chotu.")) return; pod.ws?.close(); commonsLeave(); await Auth.signOut(); location.hash = "#adda"; render(); } }, "Sign out"),
+      h("div.row", h("button", { onclick: async () => { if (!confirm("Sign out? Everything saved in this browser stays here; sign in again to use your pod and Chotu.")) return; pod.ws?.close(); commonsLeave(); await Auth.signOut(); location.hash = "#today"; render(); } }, "Sign out"),
         h("button", { onclick: deleteData }, "Delete my account"))),
     h("div.card", h("h3", { style: { marginTop: 0 } }, tr("path.name")), name,
       h("h3", tr("lang.label")),
@@ -3334,7 +3347,7 @@ function viewPrivacy() {
     h("div.card", h("h3", { style: { marginTop: 0 } }, "Result-day mode"),
       h("p.small", "For 72 hours: the Adda shrinks to one card, Chotu stays quiet, no wins posts and no offers. It turns on by itself on UPSC result days."),
       rm && rm.until > Date.now() ? h("button", { onclick: () => { store.del("resultMode"); render(); } }, "Switch it off")
-        : h("button", { onclick: () => { store.set("resultMode", { until: Date.now() + 72 * 3600_000 }); location.hash = "#adda"; render(); } }, "Switch it on for 72 hours")),
+        : h("button", { onclick: () => { store.set("resultMode", { until: Date.now() + 72 * 3600_000 }); location.hash = "#today"; render(); } }, "Switch it on for 72 hours")),
     h("div.card", h("h3", { style: { marginTop: 0 } }, "Your data"),
       h("p.small", "Your journal, answers, profile, mock results and focus log stay in this browser. The journal is encrypted. Your pod messages go to the pod server."),
       h("p.small", "Your sign-in (your Google email) is kept only to sign you in and, if ever needed, to switch an account off. Other members never see it, and it's never sent to Chotu or any outside service."),
@@ -3508,12 +3521,12 @@ function resetForm(code, done) {
 function resetScreen(code) {
   const finish = (d) => {
     // The code is used: replace() takes it out of the address and the history.
-    if (d.status === "suspended") { location.replace("#adda"); return; }
+    if (d.status === "suspended") { location.replace("#today"); return; }
     access.state = "ok";
     // Like signing in: an account used on another device brings its pod here.
     const p = profile();
     if (p && d.memberId && d.memberId !== p.memberId) { store.set("profile", { ...p, memberId: d.memberId }); store.del("podSummary"); pod.summary = null; }
-    setTimeout(() => location.replace("#adda"), 1200);
+    setTimeout(() => location.replace("#today"), 1200);
   };
   return h("main", h("div.col", { style: { maxWidth: "560px", margin: "8vh auto" } },
     h("div.center", kulhad("calm", 72)),
@@ -4316,9 +4329,10 @@ IT.init({ h, put, store, bi, lang, libraryOf, shuffle, today, signedIn: () => Au
 INST.init({ h, put, store, lang, profile, toast, render: () => render(), config: () => config, careBox: () => careBox(false), onLeave: (f) => cleanup.push(f) });
 
 GA.init({ h, store, config: () => config });
+FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
 
 const VIEWS = {
-  adda: viewAdda, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),
+  adda: viewToday, setup: FR.viewSetup, reveal: FR.viewReveal, syllabus: viewMap, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),
   prep: viewToday, today: viewToday, review: viewReview, map: viewMap, vine: viewVine, close: viewClose, chai: viewChai, practice: viewPractice, prelims: viewPrelims, mains: viewMains, essay: viewEssay, interview: viewInterview, walk: viewWalk, print: viewPrint, optional: viewOptional, terms: viewTerms, room: viewRoom, casefile: viewCaseFile, progress: viewProgress,
   skeletons: BR.viewSkeletons, cases: BR.viewCases, csat: BR.viewCsat, sheets: BR.viewSheets, talks: BR.viewTalks, watch: BR.viewWatch, tryit: IT.viewTryIt, listen: viewListen,
   learn: X.viewLearn, try: TRY.viewTry, tour: TRY.viewTour, tryback: TRY.viewTryBack, upgrade: X.viewUpgrade, ptest: X.viewWeeklyTest, pcompile: X.viewCompilation, insights: X.viewInsights, revise: X.viewRevise,
