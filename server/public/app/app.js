@@ -1240,6 +1240,35 @@ function weakestPart(w) {
   return (by(ai) ?? by(w.self))?.[1] ?? null;
 }
 
+const fmtMarks = (n) => String(Math.round(Number(n || 0) * 2) / 2);
+const lostMarks = (r) => Math.max(0, (r.outOf ?? 0) - (r.score ?? 0));
+
+/** A photo of the answer sheet: JPEG, PNG or WebP up to 4 MB, read in the browser and sent once. */
+function photoPicker(done, label = "Send a photo of the sheet") {
+  const out = h("span.small.muted");
+  const input = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", style: { display: "none" }, onchange: () => {
+    const f = input.files?.[0]; if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { out.textContent = "Use a JPEG, PNG or WebP photo."; return; }
+    if (f.size > 4_000_000) { out.textContent = "That photo is over 4 MB. Take it again at a lower size."; return; }
+    const rd = new FileReader();
+    rd.onload = () => done({ mime: f.type, data: String(rd.result).split(",")[1] ?? "" });
+    rd.onerror = () => { out.textContent = "Couldn't read that photo."; };
+    rd.readAsDataURL(f);
+  } });
+  return h("div.row", h("button", { onclick: () => input.click() }, label), input, out);
+}
+
+/** Two quick checks on what the answer missed, before the rewrite (Marks Back). */
+function checkCard(check) {
+  return h("div.card", h("strong", "Two quick checks before you rewrite"), check.map((c) => {
+    const res = h("div.small");
+    return h("div", { style: { marginTop: "10px" } }, h("p", { style: { margin: "0 0 4px" } }, c.q),
+      h("div.row", c.options.map((o, j) => h("button.small.ghost", { onclick: () => {
+        res.textContent = j === c.answer ? "Right." : `Not quite: ${c.options[c.answer]}.`;
+        res.style.color = j === c.answer ? "var(--good, #1f7a45)" : "var(--bad, #b3261e)"; } }, o))), res);
+  }));
+}
+
 function viewMains() {
   const day = today();
   const fromCard = (data.brief?.items ?? []).map(cardText).find((t) => t.mains);
@@ -1285,16 +1314,19 @@ function viewMains() {
 
   function second() {
     const text = store.get(key, "");
-    if (!w.ai && words(text) < 20) return [
-      h("p", "The second opinion reads a typed answer. Type what you wrote (even roughly), or skip it and go to the rewrite. On the Android app you can send a photo of the sheet."),
+    if (!w.ai && words(text) < 20 && !w.photo) return [
+      h("p", "The second opinion reads your handwritten sheet or a typed answer. Send a photo of the sheet (up to 4 MB), type what you wrote, or skip it."),
+      photoPicker((img) => { w.photo = img; draw(); }),
       h("div.row", h("button", { onclick: () => go("write") }, "← Type it"), h("button.primary", { onclick: () => go("rewrite") }, "Rewrite without it")),
     ];
     if (!w.ai) {
-      const note = h("p.muted", "Reading your answer…");
-      post("/answers/evaluate", { memberId: profile().memberId, question, words: w.target, text, lang: lang() }).then((r) => {
+      const note = h("p.muted", w.photo ? "Reading your handwriting…" : "Reading your answer…");
+      const img = w.photo; w.photo = null; // the photo is sent once and never kept in the browser
+      post("/answers/evaluate", { memberId: profile().memberId, question, words: w.target, ...(img ? { image: img } : { text }), lang: lang() }).then((r) => {
         if (r?.care) { pod.care = true; put(note, careBox()); return; }
         if (!r || r.error) { put(note, h("p", r?.error ?? "Couldn't reach the reviewer. Check your connection."), h("button", { onclick: () => go("rewrite") }, "Go to the rewrite")); return; }
-        w.ai = { areas: r.areas ?? {}, summary: r.summary ?? "", wordCount: r.wordCount ?? 0, skeleton: r.skeleton ?? null, left: r.left ?? null };
+        w.ai = { areas: r.areas ?? {}, summary: r.summary ?? "", wordCount: r.wordCount ?? 0, skeleton: r.skeleton ?? null, left: r.left ?? null,
+          score: r.score ?? null, outOf: r.outOf ?? null, check: r.check ?? [], photo: !!img };
         save(); draw();
       });
       return [note];
@@ -1303,12 +1335,18 @@ function viewMains() {
     return [
       J.say("second"),
       h("p", w.ai.summary),
+      w.ai.score != null && h("div.marks-big", h("strong", fmtMarks(w.ai.score)), h("span", ` / ${w.ai.outOf}`),
+        h("span.small.muted", ` · ${fmtMarks(lostMarks(w.ai))} marks you can win back`)),
       h("p.small.muted", [w.ai.wordCount ? `${w.ai.wordCount} words of ${w.target}` : null, w.ai.left != null ? `${w.ai.left} free review${w.ai.left === 1 ? "" : "s"} left this week` : null].filter(Boolean).join(" · ")),
-      h("div.tbl", h("table", h("thead", h("tr", h("th", "Part"), h("th", "You"), h("th", "Second opinion"))),
+      h("div.tbl", h("table", h("thead", h("tr", h("th", "Part"), h("th", "You"), h("th", "Second opinion"), w.ai.score != null && h("th", "Marks"))),
         h("tbody", AREAS.map(([k, name]) => { const a = w.ai.areas[k] ?? {}; return [
-          h("tr", h("td", h("strong", name)), h("td", BANDS.find(([b]) => b === w.self[k])?.[1] ?? "–"), h("td", BANDS.find(([b]) => b === a.band)?.[1] ?? "–")),
-          (a.note || a.fix) && h("tr", h("td", { colSpan: 3 }, h("span.small", a.note ?? ""), a.fix && h("div.small", h("strong", "One fix: "), a.fix))),
+          h("tr", h("td", h("strong", name)), h("td", BANDS.find(([b]) => b === w.self[k])?.[1] ?? "–"), h("td", BANDS.find(([b]) => b === a.band)?.[1] ?? "–"),
+            w.ai.score != null && h("td", { style: { whiteSpace: "nowrap" } }, a.max ? `${fmtMarks(a.marks)} / ${fmtMarks(a.max)}` : "–")),
+          (a.note || a.fix || a.lab) && h("tr", h("td", { colSpan: w.ai.score != null ? 4 : 3 }, h("span.small", a.note ?? ""), a.fix && h("div.small", h("strong", "One fix: "), a.fix),
+            a.lab && /^https:\/\/aspiran\.in\//.test(a.lab.url) && h("div", { style: { marginTop: "6px" } },
+              h("a.btn.small", { href: a.lab.url, target: "_blank", rel: "noopener", onclick: () => M.track("marksback_lab", { lab: a.lab.slug, part: k }) }, `Win it back: play the ${a.lab.title} lab ↗`)))),
         ]; })))),
+      w.ai.check?.length > 0 && checkCard(w.ai.check),
       h("p", agree === 5 ? "You and the second opinion agree on all five parts." : `You and the second opinion agree on ${agree} of 5. Where you differ, look again: neither is always right.`),
       w.ai.skeleton?.body?.length > 0 && h("details.card", h("summary", "A model answer's skeleton"),
         w.ai.skeleton.intro && h("p", h("strong", "Intro: "), w.ai.skeleton.intro), h("ul", w.ai.skeleton.body.map((b) => h("li", b))), w.ai.skeleton.conclusion && h("p", h("strong", "Conclusion: "), w.ai.skeleton.conclusion)),
@@ -1343,8 +1381,32 @@ function viewMains() {
     ];
   }
 
+  function remark() {
+    // Marks Back: the rewrite gets its own second opinion, free once for each review this week. Shows marks won back.
+    if (!w.ai || w.ai.score == null) return null;
+    if (w.v2ai) return h("div.card", h("div.marks-big", h("strong", fmtMarks(w.v2ai.score)), h("span", ` / ${w.v2ai.outOf}`),
+        w.v2ai.gained != null && h("span.gain", w.v2ai.gained > 0 ? ` +${fmtMarks(w.v2ai.gained)} marks won back` : w.v2ai.gained === 0 ? " Same marks: try the fix again" : ` ${fmtMarks(w.v2ai.gained)}: the first version scored higher`)),
+      h("p.small.muted", `First version ${fmtMarks(w.ai.score)} / ${w.ai.outOf}, rewrite ${fmtMarks(w.v2ai.score)} / ${w.v2ai.outOf}.`),
+      h("ul.small", AREAS.map(([k, name]) => { const a = w.ai.areas[k] ?? {}, b = w.v2ai.areas?.[k] ?? {}; return a.max ? h("li", `${name}: ${fmtMarks(a.marks)} → ${fmtMarks(b.marks)}`) : null; })),
+      w.v2ai.summary && h("p", w.v2ai.summary));
+    const note = h("div");
+    const send = (body) => { put(note, h("p.muted", "Marking the rewrite…"));
+      post("/answers/evaluate", { memberId: profile().memberId, question, words: w.target, lang: lang(), ...body,
+        rewriteOf: { ...Object.fromEntries(AREAS.map(([k]) => [k, w.ai.areas[k]?.band ?? null])), score: w.ai.score } }).then((r) => {
+        if (r?.care) { pod.care = true; put(note, careBox()); return; }
+        if (!r || r.error) { put(note, h("p", r?.error ?? "Couldn't reach the reviewer. Check your connection.")); return; }
+        w.v2ai = { score: r.score, outOf: r.outOf, gained: r.gained, areas: r.areas ?? {}, summary: r.summary ?? "" };
+        M.track("marksback_rewrite", { gained: r.gained ?? 0 }); save(); draw();
+      }); };
+    put(note, h("p.small.muted", "See how many marks the rewrite won back. Free once for each answer reviewed this week."),
+      h("div.row", words(w.v2) >= 20 && h("button.primary", { onclick: () => send({ text: w.v2 }) }, "Mark the rewrite"),
+        w.ai.photo && photoPicker((img) => send({ image: img }), "Send a photo of the rewrite")));
+    return h("div.card", note);
+  }
+
   function done() {
     return [
+      remark(),
       h("div.card.soft", h("strong", "Done for today: written, marked and rewritten."), h("p.small", { style: { margin: "4px 0 0" } }, `First version ${words(store.get(key, ""))} words, rewrite ${words(w.v2)} words. Both stay in this browser.`)),
       h("div.row", h("a.btn.primary", { href: "#today" }, "Back to Today"), h("a.btn", { href: "#essay" }, "Essays in three snaps"),
         h("button.ghost", { onclick: () => { if (confirm("Start today's answer again? This clears your marks and the rewrite.")) { store.del("write:" + day); render(); } } }, "Start again")),
