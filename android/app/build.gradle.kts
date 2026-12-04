@@ -89,7 +89,10 @@ android {
             buildConfigField("String", "DEFAULT_SERVER", "\"\"")
         }
         release {
-            isMinifyEnabled = false
+            // R8 shrinks and obfuscates (Play asks for it from Feb 2027); rules in proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // The pod server release builds talk to (the live workers.dev address; change this line for a custom domain).
             // Release builds accept https only (see data/ServerPolicy.kt).
             buildConfigField("String", "DEFAULT_SERVER", "\"https://app.aspiran.in\"")
