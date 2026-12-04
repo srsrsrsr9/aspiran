@@ -193,7 +193,8 @@ private fun Greeting(now: LocalTime, day: DayState, persona: Persona?) {
     val hello = when (now.hour) {
         in 4..11 -> "Good morning"
         in 12..16 -> "Good afternoon"
-        else -> "Good evening"
+        in 17..22 -> "Good evening"
+        else -> "Late night" // 23:00 to 03:59: not "evening" at 1:42 am
     }
     Column {
         // The name is already on the Adda; here the day itself is the point.

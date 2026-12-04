@@ -242,7 +242,12 @@ try { var t = JSON.parse(localStorage.getItem("upsc:theme") || '"dark"'); if (t 
   ol.pitch li strong { display: block; }
   @media (min-width: 720px) { ol.pitch { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
   .garden-hero { font-family: var(--head-font, serif); font-weight: 800; font-size: clamp(26px, 7vw, 34px); line-height: 1.12; margin: 0; text-wrap: balance; }
-  .garden-count { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
+  /* Equal cells that break only between words, never letter by letter; 2 per row when 4 won't fit (bug, 4 Dec 2026). */
+  .garden { container-type: inline-size; }
+  .garden-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 18px; margin: 0; }
+  @container (max-width: 330px) { .garden-count { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .garden-count > div { min-width: 0; }
+  .garden-count span { display: block; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
   .garden-count b { font-family: var(--head-font, serif); font-size: 26px; line-height: 1; display: block; }
   .card .garden-count { gap: 4px 14px; }
   .card .garden-count b { font-size: 21px; }

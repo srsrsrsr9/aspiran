@@ -617,7 +617,7 @@ function finishOnboarding() {
 function greeting() {
   const hr = new Date().getHours();
   const n = profile().name;
-  return hr < 12 ? `Good morning, ${n}` : hr < 17 ? `Good afternoon, ${n}` : `Good evening, ${n}`;
+  return hr < 4 || hr >= 23 ? `Late night, ${n}` : hr < 12 ? `Good morning, ${n}` : hr < 17 ? `Good afternoon, ${n}` : `Good evening, ${n}`;
 }
 
 /**
