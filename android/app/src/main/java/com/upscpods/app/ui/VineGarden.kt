@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -38,6 +39,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -318,14 +320,42 @@ fun VineGarden(vines: List<Vine>, modifier: Modifier = Modifier, height: Float =
     }
 }
 
-/** The counts above the garden, in words: papers, topics, lines to learn, leaves lit. */
+/**
+ * The counts above the garden, in words: papers, topics, lines to learn, leaves lit.
+ * Every cell gets an equal share of the width, and labels only ever break between words. Before laying out, the
+ * row measures its longest single word and number at the current font size: if four cells can't each hold them,
+ * it drops to two rows of two. So "LEAVES LIT" can never be squeezed into a letter-by-letter column again,
+ * whatever the screen width or the phone's font scale (bug seen on a 360dp phone, 4 Dec 2026).
+ */
 @Composable
 fun GardenCountsRow(c: GardenCounts, small: Boolean = false) {
-    Row(horizontalArrangement = Arrangement.spacedBy(if (small) 14.dp else 18.dp)) {
-        listOf(c.papers to "papers", c.topics to "topics", c.lines to "lines to learn", c.lit to if (c.lit == 1) "leaf lit" else "leaves lit").forEach { (n, l) ->
-            Column {
-                Text("$n", fontFamily = ReadingFont, fontWeight = FontWeight.Bold, style = if (small) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall)
-                Text(l.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val cells = listOf(c.papers to "papers", c.topics to "topics", c.lines to "lines to learn", c.lit to if (c.lit == 1) "leaf lit" else "leaves lit")
+    val gap = if (small) 12.dp else 16.dp
+    val numStyle = (if (small) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall).copy(fontFamily = ReadingFont, fontWeight = FontWeight.Bold)
+    val labelStyle = MaterialTheme.typography.labelSmall
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // The widest thing a cell must hold without breaking: its longest word, or its number.
+        val need = with(density) {
+            cells.maxOf { (n, l) ->
+                maxOf(
+                    l.uppercase().split(' ').maxOf { w -> measurer.measure(w, labelStyle, softWrap = false).size.width },
+                    measurer.measure("$n", numStyle, softWrap = false).size.width,
+                )
+            }.toDp()
+        }
+        val perRow = if ((maxWidth - gap * 3) / 4 >= need) 4 else 2
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            cells.chunked(perRow).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    row.forEach { (n, l) ->
+                        Column(Modifier.weight(1f)) {
+                            Text("$n", style = numStyle, maxLines = 1, softWrap = false)
+                            Text(l.uppercase(), style = labelStyle, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                        }
+                    }
+                }
             }
         }
     }
