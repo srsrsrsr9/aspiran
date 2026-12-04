@@ -49,6 +49,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import com.upscpods.app.data.AnswerCheck
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -408,6 +410,16 @@ private fun FeedbackView(fb: AnswerFeedback, words: Int, focusArea: String? = nu
             style = MaterialTheme.typography.bodyMedium)
     }
     if (fb.summary.isNotBlank()) Text(fb.summary, style = MaterialTheme.typography.bodyLarge)
+    val uri = LocalUriHandler.current
+    fb.score?.let { score ->
+        val outOf = fb.outOf ?: 10
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(marksText(score), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            Text(" / $outOf", style = MaterialTheme.typography.titleLarge)
+        }
+        val back = (outOf - score).coerceAtLeast(0.0)
+        if (back > 0) Text("${marksText(back)} marks you can win back", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    }
     Text(
         listOfNotNull(
             if (fb.wordCount > 0) "${fb.wordCount} words of $words" else null,
@@ -423,6 +435,7 @@ private fun FeedbackView(fb: AnswerFeedback, words: Int, focusArea: String? = nu
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    if (a.marks != null && a.max != null) Text("${marksText(a.marks)} / ${marksText(a.max)}  ", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                     Text(
                         when (a.band) { "above" -> "Above a typical scoring answer"; "below" -> "Below a typical scoring answer"; else -> "At a typical scoring answer" },
                         style = MaterialTheme.typography.labelMedium,
@@ -433,8 +446,15 @@ private fun FeedbackView(fb: AnswerFeedback, words: Int, focusArea: String? = nu
                 if (key == focusArea) Text("The part you said you'd watch", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 if (a.note.isNotBlank()) Text(a.note, style = MaterialTheme.typography.bodyMedium)
                 if (a.fix.isNotBlank()) Text("One fix: ${a.fix}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                a.lab?.takeIf { it.url.startsWith("https://aspiran.in/") }?.let { lab ->
+                    OutlinedButton(onClick = { runCatching { uri.openUri(lab.url) } }) { Text("Win it back: play the ${lab.title} lab") }
+                }
             }
         }
+    }
+    if (fb.check.isNotEmpty()) {
+        Text("Two quick checks before you rewrite", style = MaterialTheme.typography.titleMedium)
+        fb.check.forEach { c -> QuickCheck(c) }
     }
     val sk = fb.skeleton
     if (sk.intro.isNotBlank() || sk.body.isNotEmpty()) {
@@ -445,6 +465,27 @@ private fun FeedbackView(fb: AnswerFeedback, words: Int, focusArea: String? = nu
     }
     Text("A second opinion, next to your own marks. It can be wrong; your pod and your own judgement come first.", style = MaterialTheme.typography.bodySmall)
     ReportReply(listOf(fb.summary, fb.areas.values.joinToString("\n") { it.note + " " + it.fix }).joinToString("\n").trim(), where = "answer feedback")
+}
+
+private fun marksText(n: Double): String { val h = Math.round(n * 2) / 2.0; return if (h % 1.0 == 0.0) h.toInt().toString() else h.toString() }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuickCheck(c: AnswerCheck) {
+    var picked by remember(c.q) { mutableStateOf<Int?>(null) }
+    FlatCard(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(c.q, style = MaterialTheme.typography.bodyMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                c.options.forEachIndexed { i, o -> FilterChip(selected = picked == i, onClick = { picked = i }, label = { Text(o) }) }
+            }
+            picked?.let { p ->
+                Text(if (p == c.answer) "Right." else "Not quite: ${c.options.getOrNull(c.answer) ?: ""}.",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (p == c.answer) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
+            }
+        }
+    }
 }
 
 /** Where "Send to pod" posts: one of your open rooms (Mains answer writing first), or your matched pod. */

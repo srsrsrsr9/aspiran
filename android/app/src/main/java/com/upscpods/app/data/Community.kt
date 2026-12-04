@@ -83,7 +83,16 @@ data class BoardRoom(val rank: Int = 0, val id: String, val name: String = "", v
 data class RoomBoard(val week: String = "", val minAnswers: Int = 10, val rooms: List<BoardRoom> = emptyList())
 
 @Serializable
-data class RubricArea(val band: String = "at", val note: String = "", val fix: String = "")
+data class RubricArea(val band: String = "at", val note: String = "", val fix: String = "",
+    /** Marks Back (server, 4 Dec 2026): this part's marks and its maximum; the lab that wins them back, if any. */
+    val marks: Double? = null, val max: Double? = null, val lab: AnswerLab? = null)
+
+@Serializable
+data class AnswerLab(val slug: String = "", val title: String = "", val url: String = "")
+
+/** A quick multiple-choice check on what the answer missed; [answer] is the index of the right option. */
+@Serializable
+data class AnswerCheck(val q: String = "", val options: List<String> = emptyList(), val answer: Int = 0)
 
 @Serializable
 data class AnswerSkeleton(val intro: String = "", val body: List<String> = emptyList(), val conclusion: String = "")
@@ -101,6 +110,10 @@ data class AnswerFeedback(
     val areas: Map<String, RubricArea> = emptyMap(),
     val skeleton: AnswerSkeleton = AnswerSkeleton(),
     val summary: String = "",
+    /** Marks out of [outOf] (10, or 15 for 250 words); null from an older server. */
+    val score: Double? = null,
+    val outOf: Int? = null,
+    val check: List<AnswerCheck> = emptyList(),
     /** Free reviews left this week; null on Plus. */
     val left: Int? = null,
     val care: Boolean = false,
