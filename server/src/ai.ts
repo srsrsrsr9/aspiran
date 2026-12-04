@@ -26,6 +26,7 @@ export const PRICES: Record<string, [number, number]> = {
   "qwen/qwen3.8-27b": [0.8, 4.0],
   "openai/gpt-oss-120b": [0.15, 0.6],
   "openai/gpt-oss-20b": [0.075, 0.3],
+  "subq-savant-1.4": [0.1, 0.5], // docs.subq.ai/using-the-api/models, 4 Dec 2026
 };
 const costOf = (model: string, tin: number | null, tout: number | null) => {
   const p = PRICES[model];
@@ -40,7 +41,7 @@ const logger = (env: Env, purpose: Purpose, model: string, provider: string | nu
     const day = istDay();
     const row = env.DB.prepare("INSERT INTO llm_calls (at, day, purpose, model, status, ms, tokens_in, tokens_out, error, provider, who, cost_usd, member) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
       .bind(new Date().toISOString(), day, purpose, model, status, ms, tin, tout, error?.slice(0, 200) ?? null, provider, who,
-        provider === "groq" ? costOf(model, tin, tout) : null, member);
+        provider === "groq" || provider === "subq" ? costOf(model, tin, tout) : null, member);
     const add = (metric: string, n: number) => env.DB.prepare("INSERT INTO daily_counts (day, metric, n) VALUES (?, ?, ?) ON CONFLICT(day, metric) DO UPDATE SET n = n + excluded.n").bind(day, metric, n);
     return env.DB.batch(status === "ok" ? [row, add(CALLS_OK, 1), add(TOKENS_OK, (tin ?? 0) + (tout ?? 0))] : [row]).then(() => {}).catch(() => {});
   };
@@ -143,13 +144,16 @@ export interface ChatTurn { role: "system" | "user" | "assistant"; content: stri
 export interface VisionTurn { role: "user"; content: ({ type: "text"; text: string } | { type: "image_url"; image_url: { url: string } })[] }
 
 /** The keys are typed by the owner into .dev.vars (local) or `wrangler secret put` (deployed); never logged. */
-type ChatEnv = Env & { GOOGLE_AI_API_KEY?: string; NVIDIA_API_KEY?: string };
-type Provider = "groq" | "google" | "nvidia";
+type ChatEnv = Env & { GOOGLE_AI_API_KEY?: string; NVIDIA_API_KEY?: string; SUBQ_API_KEY?: string };
+type Provider = "groq" | "google" | "nvidia" | "subq";
 
 const PROVIDERS: Record<Provider, { name: string; url: string; key: (env: ChatEnv) => string | undefined; keyName: string }> = {
   groq: { name: "Groq", url: "https://api.groq.com/openai/v1/chat/completions", key: (e) => e.GROQ_API_KEY, keyName: "GROQ_API_KEY" },
   google: { name: "Google", url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: (e) => e.GOOGLE_AI_API_KEY, keyName: "GOOGLE_AI_API_KEY" },
   nvidia: { name: "NVIDIA", url: "https://integrate.api.nvidia.com/v1/chat/completions", key: (e) => e.NVIDIA_API_KEY, keyName: "NVIDIA_API_KEY" },
+  // SubQ (owner's pick for Answer Studio marking, 4 Dec 2026): OpenAI-compatible, reads photos as base64 data URIs only.
+  // Takes max_tokens (not max_completion_tokens), temperature 1 or none (the default 0.6 is refused), reasoning_effort low|high|max (docs.subq.ai, 4 Dec 2026).
+  subq: { name: "SubQ", url: "https://api.subq.ai/v1/chat/completions", key: (e) => e.SUBQ_API_KEY, keyName: "SUBQ_API_KEY" },
 };
 
 /** One model to try: where it runs, its id there, extra request fields, and how long to wait for it. */
@@ -350,7 +354,7 @@ async function markUp(env: Env, provider: Provider) {
 }
 
 /** One tiny call per set-aside provider: the cheapest way to see if its billing or key is fixed. */
-const PROBE: Record<Provider, string> = { google: "gemini-3.5-flash-lite", groq: "openai/gpt-oss-20b", nvidia: "google/gemma-4-31b-it" };
+const PROBE: Record<Provider, string> = { google: "gemini-3.5-flash-lite", groq: "openai/gpt-oss-20b", nvidia: "google/gemma-4-31b-it", subq: "subq-savant-1.4" };
 
 /**
  * The 05:00 health check: asks each set-aside provider for a one-word reply. If it answers, it is back in every
@@ -370,7 +374,7 @@ export async function checkProviders(env: ChatEnv): Promise<Record<string, "back
       const res = await fetch(p.url, {
         method: "POST",
         headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-        body: JSON.stringify({ model: PROBE[provider], messages: [{ role: "user", content: "Reply with the word OK." }], max_tokens: 5, temperature: 0 }),
+        body: JSON.stringify({ model: PROBE[provider], messages: [{ role: "user", content: "Reply with the word OK." }], ...(provider === "subq" ? { max_tokens: 300, temperature: 1, reasoning_effort: "low" } : { max_tokens: 5, temperature: 0 }) }),
         signal: AbortSignal.timeout(15_000),
       });
       ok = res.ok;

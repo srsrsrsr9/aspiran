@@ -166,8 +166,20 @@ export async function checkFeedback(env: Env, memberId: string): Promise<{ ok: b
   const limit = LIMITS.free.feedbackPerWeek;
   return { ok: n < limit, left: Math.max(0, limit - n), limit, plus: false };
 }
-export async function recordFeedback(env: Env, memberId: string) {
-  await env.DB.prepare("INSERT INTO usage (member_id, day, kind, n) VALUES (?, ?, 'feedback', 1) ON CONFLICT(member_id, day, kind) DO UPDATE SET n = n + 1").bind(memberId, istDay()).run();
+export async function recordFeedback(env: Env, memberId: string, kind: "feedback" | "rewrite" = "feedback") {
+  await env.DB.prepare("INSERT INTO usage (member_id, day, kind, n) VALUES (?, ?, ?, 1) ON CONFLICT(member_id, day, kind) DO UPDATE SET n = n + 1").bind(memberId, istDay(), kind).run();
+}
+
+/**
+ * Marks Back: the second look at a rewrite is free, once for each review counted this week. So a free member gets
+ * 3 reviews and 3 rewrite checks a week, and the rewrite loop never eats into the reviews. Plus is unlimited.
+ */
+export async function checkRewrite(env: Env, memberId: string): Promise<{ ok: boolean; plus: boolean }> {
+  await ensureSchema(env);
+  if (await entitlement(env, memberId)) return { ok: true, plus: true };
+  const from = weekStart(istDay());
+  const sum = async (kind: string) => (await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM usage WHERE member_id = ? AND kind = ? AND day >= ?").bind(memberId, kind, from).first<{ n: number }>())?.n ?? 0;
+  return { ok: (await sum("rewrite")) < (await sum("feedback")), plus: false };
 }
 
 /**

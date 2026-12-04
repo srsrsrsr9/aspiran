@@ -4,7 +4,7 @@
 // It changes the sign-up threshold and the "evaluate" AI switch (and puts both back), so use a local database.
 // No model is called: the evaluate checks run with that switch off.
 import assert from "node:assert/strict";
-import { readFeedback } from "../src/rubric.ts";
+import { moved, readFeedback } from "../src/rubric.ts";
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:8787";
 const TOKEN = process.env.EDITOR_TOKEN;
@@ -45,6 +45,29 @@ assert.equal(readFeedback('{"wordCount": 3, "areas": {}}', null), null, "no note
 assert.equal(readFeedback("not json", null), null);
 assert.equal(readFeedback('{"wordCount": 999, "areas": {"structure": {"note": "n"}}}', 120).wordCount, 120, "a typed answer's count is ours");
 step("rubric feedback is read leniently and every band is one of below, at, above");
+
+// --- Marks Back: marks per part, a lab only where known and needed, checks, and the rewrite's movement ------------
+const labs = { floor: { slug: "floor", title: "Floor Test", url: "https://aspiran.in/labs/floor/" } };
+const mb = readFeedback(JSON.stringify({ wordCount: 120, areas: {
+  directive: { band: "at", marks: 1.3, note: "n", fix: "f", lab: "" },
+  structure: { band: "below", marks: 9, note: "n", fix: "f", lab: "FLOOR" },
+  content: { band: "below", note: "n", fix: "f", lab: "made-up-lab" },
+  examples: { band: "above", marks: -2, note: "n", fix: "f", lab: "floor" },
+  conclusion: { band: "at", marks: "1", note: "n", fix: "f" } },
+  check: [{ q: "Which article?", options: ["163", "356", "21", "14"], answer: 0 }, { q: "bad", options: ["a"], answer: 3 }, { q: "c", options: ["x", "y"], answer: 5 }] }), null, (s) => labs[s], 10);
+assert.equal(mb.areas.directive.marks, 1.5, "marks round to halves");
+assert.equal(mb.areas.structure.marks, 1.5, "marks never pass a part's maximum");
+assert.equal(mb.areas.content.marks, 1, "no mark from the model: one from the band (30% of 3, to the half)");
+assert.equal(mb.areas.examples.marks, 0, "marks never go below zero");
+assert.equal(mb.score, 1.5 + 1.5 + 1 + 0 + 1);
+assert.equal(mb.outOf, 10);
+assert.equal(mb.areas.structure.lab?.slug, "floor", "a known lab is kept, whatever its case");
+assert.equal(mb.areas.content.lab, null, "a lab the site doesn't have is dropped");
+assert.equal(mb.areas.examples.lab, null, "a part above the mark gets no lab");
+assert.equal(mb.check.length, 1, "malformed checks are dropped");
+assert.equal(readFeedback(JSON.stringify({ areas: { content: { band: "at", marks: 4, note: "n" } } }), null, undefined, 15).areas.content.max, 4.5, "250 words: parts scale to 15");
+assert.deepEqual(moved({ directive: "below", structure: "at", content: "above" }, mb.areas), { directive: "up", structure: "down", content: "down", examples: null, conclusion: null });
+step("Marks Back: marks out of 10, known labs only, two clean checks, and band movement on a rewrite");
 
 const before = (await admin("growth/threshold")).data;
 try {
