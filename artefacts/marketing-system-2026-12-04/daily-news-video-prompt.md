@@ -5,12 +5,17 @@ YouTube, Instagram and Telegram, a quiz question, and a fact table so each fact 
 
 **How it runs, every day (about 30 minutes of your time):**
 
-1. Open today's Chai (Telegram post or Desk → Chai). Copy the 3 cards, with their source lines.
+1. Open today's Chai (Telegram post or Desk → Chai). Copy the 3 cards, with their source lines, into
+   `content/news-video/<date>/cards.txt`.
 2. Open free ChatGPT (or Gemini, or Claude). Paste the whole prompt below, then paste the 3 cards where it says.
-3. Save what it returns as `today.json` in `content/news-video/` (Claude sets up the folder and the maker).
-4. Run the maker (Claude builds it in week 1). It reads `today.json`, checks every fact in the fact table against the
-   cards, records the voice with the accounts we already have (ElevenLabs "Sumeet", then Fish "Shilpa"; Sarvam as a
-   Hindi backup), draws the cards, and writes a finished video with Hindi captions. Then you watch it once and post.
+3. Save what it returns as `today.json` in the same folder.
+4. Run the maker: `python3 content/tools/news/aaj-ki-chai.py content/news-video/<date>` (built 4 Dec; steps in
+   `content/news-video/README.md`). It checks:
+   - every fact and number against the cards;
+   - the banned words;
+   - that serious stories are plain.
+   Then it records the voice, with every number written out as words. It hears each part back, compares every number,
+   draws the cards and writes a 90-second video with Hindi captions, plus `posts.md`. Watch it once, then post.
 
 **Why not just free ChatGPT for the voice too:** the free chat tools write a good script, but they don't give back
 a voice file you can put in a video. So the script comes from a free tool, and the voice and video come from our
@@ -20,8 +25,11 @@ own maker. Cost is a few rupees a day. The maker says nothing about the voice, a
 are already drafted from named sources (RBI, PIB, PRS, ISRO and others) and checked. The prompt only allows facts that
 are in the cards. That keeps the video true and neutral, and keeps it in step with the app.
 
-**Before day 1:** pick the voice. Wisdom shorts were paused over pronunciation, so Claude makes three 30-second
-samples of the same script (Sumeet, Shilpa, a Sarvam Hindi voice) and you choose one.
+**Before day 1:** pick the voice. Three samples of the same script are in `content/news-video/voice-samples/`, made
+4 Dec: Sumeet (ElevenLabs), Shilpa (Fish) and the story narrator (Fish). Sarvam had no credits left. Once every
+number was written out as words, all three read every date and number correctly. Before that, Sumeet misread "42वें"
+and the narrator said "23 अगस्त 2023" as "24 August 1994". Sumeet's monthly allowance is too small for a daily video,
+so the maker falls back to Shilpa when it runs out.
 
 ---
 
@@ -86,7 +94,7 @@ Return **only one JSON code block**, nothing before or after it, in exactly this
 {
   "date": "YYYY-MM-DD",
   "title_options_hi": ["3 titles, each under 60 characters, no clickbait, no exclamation marks"],
-  "cold_open": {"hi": "...", "en": "...", "big_text": "the number or 3–5 words"},
+  "cold_open": {"hi": "...", "en": "...", "big_text_hi": "the number or 3–5 words", "big_text_en": "the same in English"},
   "yesterday_answer": {"hi": "... or empty", "en": "... or empty"},
   "stories": [
     {
