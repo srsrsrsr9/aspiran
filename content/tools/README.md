@@ -9,3 +9,6 @@ The motion workstream's tools, kept with the content: `build-ca-week.cjs` voices
 - `player.html` loads `vendor/d3-array.min.js`, `vendor/d3-geo.min.js` and `vendor/topojson-client.min.js`, which are not
   in this folder. Copy them from the motion workstream's vendor folder before rendering.
 - Keys are typed into the shell by the owner, never into files.
+- Re-voicing a finished short (`story/revoice.py`): gives a short in `content/motion/shorts/<pack>/` a new ElevenLabs voice
+  from its MP4 and captions alone, re-timing the pictures to the new voice. Caches every answer, checks credits before each
+  video, and keeps the old files in `content/motion/shorts-fish/`.
