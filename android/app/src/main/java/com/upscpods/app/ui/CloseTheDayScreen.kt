@@ -65,6 +65,8 @@ fun CloseTheDayScreen(
     /** The night or if-then quote, when one is approved and today is a quote day. */
     quote: ((night: Boolean) -> Quote?)? = null,
     onReadMore: ((String) -> Unit)? = null,
+    /** One optional guess at tomorrow's first win (ui/QuickWin.kt), after "Anything get in the way?". */
+    guess: @Composable () -> Unit = {},
 ) {
     var got by rememberSaveable { mutableStateOf(day.done.map { it.title }.toSet()) }
     var inTheWay by rememberSaveable { mutableStateOf(setOf<String>()) }
@@ -165,6 +167,8 @@ fun CloseTheDayScreen(
                     }
                 }
             }
+
+            guess()
 
             Section("Mood") {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

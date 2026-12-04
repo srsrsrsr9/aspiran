@@ -82,6 +82,8 @@ fun TodayScreen(
     /** The Adda's cards (ui/AddaScreen.kt): under the greeting, and at the end of the day's screen. */
     top: @Composable () -> Unit = {},
     bottom: @Composable () -> Unit = {},
+    /** The 60-second win (ui/QuickWin.kt): first thing under the greeting. */
+    win: @Composable () -> Unit = {},
 ) {
     val evening = now.hour >= 20
     var full by rememberSaveable { mutableStateOf(false) }
@@ -90,6 +92,8 @@ fun TodayScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Greeting(now, day, persona)
+        // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden below.
+        win()
         // The garden and the method come first (owner, 4 Nov 2026); the day's work follows.
         if (vines != null) FlatCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

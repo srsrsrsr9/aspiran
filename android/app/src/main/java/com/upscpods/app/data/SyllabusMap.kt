@@ -72,6 +72,9 @@ class SyllabusMap(context: Context) {
     fun nodes(): Map<String, MapNode> = prefs.getString("nodes", null)
         ?.let { runCatching { json.decodeFromString<Map<String, MapNode>>(it) }.getOrNull() } ?: emptyMap()
 
+    /** Write one topic as given (the 60-second win builds its own first state, ui/QuickWin.kt). */
+    fun putNode(id: String, node: MapNode) = put(id, node)
+
     private fun put(id: String, node: MapNode?) {
         val next = nodes().toMutableMap().apply { if (node == null) remove(id) else put(id, node) }
         prefs.edit().putString("nodes", json.encodeToString(next)).apply()

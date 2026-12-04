@@ -635,6 +635,9 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Pyqs.papers(library) }
     }
     val pyqCounts = remember(pyqPapers) { Pyqs.counts(Pyqs.all(pyqPapers)) }
+    // The 60-second win on Today and its guess in Close the Day (ui/QuickWin.kt).
+    val quickWins = remember { com.upscpods.app.ui.QuickWins(context, syllabusMap) }
+    val winBank = remember(pyqPapers) { com.upscpods.app.ui.WinBank(Pyqs.all(pyqPapers)) }
     // Chotu's pointer for today: one topic and its past questions, leaning to the paper the member worries about.
     val chotuHintToday = remember(pyqCounts, LocalDate.now()) { chotuHint(staged.value("optional_subject"), staged.value("weak_paper"), pyqCounts) }
     var pyqPaper by rememberSaveable { mutableStateOf<String?>(null) }
@@ -871,6 +874,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             onClose = { overlay = Overlay.NONE },
             onLampOff = if (library.lampOff() != null) ({ overlay = Overlay.LAMP }) else null,
             onWhy = { openWhy(Guide.WHY_CLOSE) },
+            guess = { com.upscpods.app.ui.WinGuessSection(winBank, quickWins) },
             quote = { night -> library.quoteFor(if (night) "night" else "if-then") },
             onReadMore = { openShelf(it) },
         )
@@ -1145,6 +1149,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                 onOpenMap = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
                                 top = { AddaTopCards(persona, pod, staged, podAnswers, top = addaTop, journey = addaJourney) },
                                 bottom = { AddaBottomCards(persona, pod, community, day, staged, onOpenShelf = { tool = it; overlay = Overlay.TOOL }, onPodAnswers = podAnswers) },
+                                win = { com.upscpods.app.ui.QuickWinCard(winBank, quickWins, onLit = { mapTick++ }, onOpenTopic = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }) },
                                 modifier = inner,
                                 pod = pod,
                                 mainsTopic = mains.topic,

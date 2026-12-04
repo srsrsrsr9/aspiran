@@ -42,7 +42,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -329,6 +332,14 @@ fun VineGarden(vines: List<Vine>, modifier: Modifier = Modifier, height: Float =
  */
 @Composable
 fun GardenCountsRow(c: GardenCounts, small: Boolean = false) {
+    // Never a bare "0" (UX research 2.6): before the first leaf, an invitation instead of the count.
+    if (c.lit == 0) {
+        Text(buildAnnotatedString {
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) { append("Light your first leaf. ") }
+            append("Every leaf is one line of UPSC's syllabus. ${c.lines} of them, across ${c.papers} papers.")
+        }, style = MaterialTheme.typography.bodyMedium)
+        return
+    }
     val cells = listOf(c.papers to "papers", c.topics to "topics", c.lines to "lines to learn", c.lit to if (c.lit == 1) "leaf lit" else "leaves lit")
     val gap = if (small) 12.dp else 16.dp
     val numStyle = (if (small) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall).copy(fontFamily = ReadingFont, fontWeight = FontWeight.Bold)

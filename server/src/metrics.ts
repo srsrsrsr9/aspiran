@@ -65,6 +65,10 @@ const CLIENT_EVENTS: Record<string, (p: any) => Record<string, unknown> | null> 
   start_topic: (p) => (code(p.node, 64) ? { node: code(p.node, 64), from: code(p.from, 12) } : null),
   // Chotu's one-line daily pointer into the syllabus (a topic and its past-question count): shown or tapped.
   chotu_hint: (p) => (code(p.node, 64) ? { node: code(p.node, 64), act: code(p.act, 8) } : null),
+  // The 60-second win on Today (win.js, QuickWin.kt): which topic, right or not, which reveal, why it was picked. Then
+  // the topic picked for tomorrow. Codes and 0/1 only.
+  quick_win: (p) => (code(p.node, 64) ? { node: code(p.node, 64), right: p.right ? 1 : 0, kind: code(p.kind, 12), why: code(p.why, 12) } : null),
+  quick_win_pick: (p) => (code(p.node, 64) ? { node: code(p.node, 64) } : null),
   // The app says a Chotu chat happened (no text); only the first one per member is kept, as first_chotu_chat.
   chotu_chat: () => ({}),
 
