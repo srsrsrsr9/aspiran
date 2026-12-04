@@ -1,7 +1,8 @@
 # Aspiran (formerly UPSC Pods; Chotu): instructions for Claude
 
-Start with `artefacts/handover/SESSION-2026-10-31.md` (latest decisions and the pending list). Older context is in
-`artefacts/handover/HANDOVER.md`; read it only when you need history. The brand is now **Aspiran** (https://aspiran.in);
+Start with `artefacts/handover/SESSION-2026-12-04.md` (all owner decisions to date, what's live, the pending list).
+Older context is in `SESSION-2026-10-31.md` and `HANDOVER.md` in the same folder; read them only when you need history.
+GitHub has only `main`: push with `git push origin master:main`, pull with `git pull origin main`. The brand is now **Aspiran** (https://aspiran.in);
 code and older docs still say "UPSC Pods" until the rename lands. The project lives on the owner's Mac.
 
 ## What this is
