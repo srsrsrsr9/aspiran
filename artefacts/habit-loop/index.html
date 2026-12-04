@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspiran habit loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Martel:wght@700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and calm: a study companion, not a casino
+   IDEA the syllabus garden itself: every right (or wrong) tap lights a real leaf
+   PICTURE a working phone running the new Today loop, beside the plan that explains it
+   COLOUR warm night brown ground, navy card, chai amber accent, leaf green and lit gold
+   TYPE Martel for headings (the app's reading face), Mukta for UI
+   LAYOUT phone left and plan right on a laptop; phone first then plan on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff8f3,#140e0a);--ink:light-dark(#201b17,#ede4dc);--mut:light-dark(#6b5d52,#b3a497);--amb:light-dark(#8d4f01,#ffb876);--line:light-dark(#ead9c8,#33261c);--panel:light-dark(#fff,#1d1510)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Martel,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+h2{font-size:22px;margin:28px 0 8px}
+h3{font-size:17px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 56px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}
+.lede{color:var(--mut);margin:10px 0 0;max-width:62ch}
+.stick{position:sticky;top:16px}
+/* phone */
+.phone{width:min(380px,100%);margin:0 auto;background:#18120d;color:#ede4dc;border-radius:40px;border:10px solid #2a211b;box-shadow:0 0 0 1px #000;overflow:hidden;height:780px;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:13px;color:#cbbcae}
+.scr{flex:1;overflow-y:auto;padding:6px 16px 16px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid #2c221a;background:#211812;padding:8px 0 10px;font-size:12px;color:#b7a89b}
+.tabs span.on{color:#ffb876;font-weight:700}
+.hi{font-family:Martel,serif;font-size:24px;margin:6px 0 2px}
+.sub{color:#b3a497;font-size:14px;margin:0 0 12px}
+.card{background:#161c38;border-radius:14px;padding:14px;margin-bottom:12px}
+.card.warm{background:#2a1d12}
+.k{font-size:12px;font-weight:700;color:#ffb876;letter-spacing:.02em}
+.q{font-family:Martel,serif;font-size:17px;line-height:1.35;margin:6px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{all:unset;box-sizing:border-box;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #39406a;background:#1c2346;color:#ede4dc;cursor:pointer;font-size:15px}
+.opt:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid #ffb876;outline-offset:2px}
+.opt.right{background:#17402c;border-color:#5fbf7f}
+.opt.wrong{background:#3a1f1f;border-color:#a06060;opacity:.85}
+.opt[disabled]{cursor:default}
+.reward{margin-top:10px;padding:10px 12px;border-radius:10px;background:#221a0e;border:1px solid #5a4320;animation:pop .45s ease-out}
+.reward b{color:#ffd166}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:24px;background:#ffb876;color:#2a1600;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.ghost{background:transparent;color:#ffb876;border:1px solid #6b4a2a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{all:unset;box-sizing:border-box;padding:8px 14px;min-height:40px;border-radius:20px;border:1px solid #4a3a2c;cursor:pointer;font-size:14px}
+.chip.on{background:#ffb876;color:#2a1600;border-color:#ffb876;font-weight:700}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;margin:8px 0}
+.counts b{font-family:Martel,serif;font-size:20px;display:block;line-height:1.1}
+.counts span{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#a79a8d;display:block;word-break:keep-all}
+.garden{width:100%;height:150px;display:block;border-radius:10px;background:linear-gradient(#0d1128,#141a35)}
+.leaf{fill:#3e4b7a;transition:fill .3s}
+.leaf.met{fill:#6fbf86}
+.leaf.lit{fill:#ffd166}
+.leaf.new{animation:bloom .6s ease-out}
+.pod{font-size:14px;color:#cbbcae;display:flex;gap:10px;align-items:center}
+.dots{display:flex}
+.dots i{width:24px;height:24px;border-radius:50%;border:2px solid #161c38;margin-left:-6px;display:block}
+.prog{display:flex;gap:4px;margin:4px 0 8px}
+.prog i{flex:1;height:5px;border-radius:3px;background:#39406a}
+.prog i.on{background:#ffb876}
+.done{text-align:center;padding:18px 8px}
+.done h3{font-size:22px;margin:8px 0}
+.tease{border:1px dashed #6b4a2a;border-radius:12px;padding:12px;margin-top:12px;text-align:left}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+.reset{all:unset;cursor:pointer;color:var(--amb);text-decoration:underline;font-size:14px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@keyframes bloom{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+.leaf{transform-box:fill-box;transform-origin:center}
+/* plan */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:22px 0 6px;border-radius:14px;overflow:hidden}
+.loop div{background:var(--panel);border:1px solid var(--line);padding:14px}
+.loop div:nth-child(1){border-radius:14px 0 0 14px}.loop div:nth-child(4){border-radius:0 14px 14px 0}
+.loop h3{color:var(--amb);margin-bottom:4px}
+.loop p{margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mut);font-size:13px}
+.flag{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amb);border-radius:10px;padding:12px 14px;margin:10px 0}
+.flag p{margin:4px 0 0}
+ol,ul{padding-left:20px}
+li{margin:4px 0}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.stick{position:static}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop div{border-radius:0!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}.phone{height:720px}}
+@media(prefers-reduced-motion:reduce){.reward,.leaf.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stick">
+    <div class="phone" aria-label="Clickable preview of the new Today screen">
+      <div class="bar"><span>07:42</span><span>Aspiran</span></div>
+      <div class="scr" id="scr"></div>
+      <div class="tabs"><span class="on">Today</span><span>Syllabus</span><span>Practice</span><span>Pod</span><span>Me</span></div>
+    </div>
+    <p class="note">Tap through it. Sample questions; real ones come from the PYQ bank. <button class="reset" id="reset">Start over</button></p>
+  </div>
+
+  <div>
+    <h1>Make every open end with a leaf lit</h1>
+    <p class="lede">Today opens on a garden showing 0 leaves, with nothing to tap above the fold. The fix is to lead with a 60-second win: one real past UPSC question that lights a leaf in under 10 seconds. Each answer is followed by a short reveal that's different every time. Leaves only turn deep green when you actually remember the topic later. The day ends with picking tomorrow's topic and making a guess at tomorrow's question. This is now built in the web app and Android (revised after a psychology review), and nothing is live yet. All inside the rules: no streaks, timers, public scores or "AI" labels.</p>
+
+    <div class="loop" aria-label="The hook loop">
+      <div><h3>Trigger</h3><p>Last night's guess, waiting to be answered. A topic due a recall check. The topic you picked yesterday.</p></div>
+      <div><h3>Action</h3><p>One real UPSC Prelims question, one tap, at the top of Today. Three a day at most, then it ends.</p></div>
+      <div><h3>Variable reward</h3><p>The leaf blooms. Then a reveal that changes each time and is always an exam fact: when UPSC asked it, the same topic in another year, or how far into the paper you are.</p></div>
+      <div><h3>Investment</h3><p>The leaves are honest. A new topic you answer turns light green (Met). It goes deep green only when you recall it a week or more later. You pick tomorrow's topic and guess its question tonight.</p></div>
+    </div>
+
+    <h2>What changes on Today</h2>
+    <table class="stack">
+      <thead><tr><th>Now</th><th>New</th><th>Why it works</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Now">Garden card first, "0 leaves lit"</td><td data-l="New">"Your 60-second win" card first. At zero the garden says "Light your first leaf", never "0"</td><td data-l="Why">Fogg: shrink the action until it's easy. First screen has one thing to tap</td></tr>
+        <tr><td data-l="Now">Tap a task, read, come back</td><td data-l="New">Answer a PYQ-style question in one tap; the matching syllabus leaf blooms in the mini garden right away</td><td data-l="Why">Instant feedback tied to real progress, not points</td></tr>
+        <tr><td data-l="Now">Same "Done" tick every time</td><td data-l="New">A reveal picked from several kinds; sometimes a branch completes and flowers</td><td data-l="Why">Eyal's variable reward, in content only: no loot, no prizes, no randomness in what you earn</td></tr>
+        <tr><td data-l="Now">"Then 2 more."</td><td data-l="New">"2 more lines and the Preamble branch flowers" with a 3-step bar</td><td data-l="Why">Goal gradient and endowed progress: the first step is already done</td></tr>
+        <tr><td data-l="Now">Day ends on a text line</td><td data-l="New">After three wins: pick tomorrow's topic. In Close the Day: one optional guess at tomorrow's first question, answered in the morning</td><td data-l="Why">Pretesting: a guess before you learn makes the answer stick, and it's a reason to open tomorrow. Close the Day still ends on "You showed up"</td></tr>
+        <tr><td data-l="Now">Pod strip below the fold</td><td data-l="New">"Aman and 3 others in your pod lit leaves today" under the win</td><td data-l="Why">Relatedness without ranking: presence, never counts per person</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What the psychology review changed</h2>
+    <div class="flag"><h3>Leaves have to be honest</h3><p>If any answer lights a leaf, the garden stops meaning anything. A new topic turns light green (Met) whether you got the question right or wrong, which is true: you've now met it. A wrong answer comes back tomorrow. A topic only turns deep green when you get it right again a week or more later.</p></div>
+    <div class="flag"><h3>Recall first</h3><p>A topic due a recall check takes the first spot. "I have leaves ready to turn deep green" is a stronger reason to open the app than a trivia question.</p></div>
+    <div class="flag"><h3>Guess tonight, learn tomorrow</h3><p>The night-time teaser became an optional guess in Close the Day. You find out the answer in the morning, so it doesn't leave an unanswered question hanging at night.</p></div>
+    <div class="flag"><h3>Your three calls</h3><p>The 0.6-second bloom and the varied reveals are in: the bloom is skipped when the phone's animations are off, and every reveal is an exam fact. The share card waits until a topic is fully learned, and it shows no numbers.</p></div>
+
+    <h2>Build order</h2>
+    <ol>
+      <li><b>Built, not live (pull request 2):</b> the 60-second win card in the web app and Android, using 1,500 real Prelims questions from 2013-2026 with UPSC's own answers. It includes the leaf bloom, the varied reveals, honest leaf states, picking tomorrow's topic, the guess in Close the Day and the "Light your first leaf" start.</li>
+      <li><b>Next:</b> Marks Back marks won back turn that topic gold. Then the Sunday "Your week" replay ("6 leaves turned deep green"), the pod presence line, and an Android "I have 2 minutes" shortcut.</li>
+      <li><b>Later:</b> a share card for a fully learned topic, with no numbers on it.</li>
+    </ol>
+    <p>One number to watch: the share of people who answer a win on day 3, when the first recall check comes back. Alongside the existing target of 3 or more days closed a week.</p>
+    <p class="lede">The "0 LEAVES LIT" wrapping bug is fixed in Android and the web app (pull request 1): the four counts get equal columns and drop to two rows when four won't fit, at any font size. Not live yet.</p>
+  </div>
+</div>
+<script>
+{
+const Q=[
+ {vine:"Polity · Preamble",q:"'Socialist' and 'Secular' entered the Preamble through which amendment?",o:["24th, 1971","42nd, 1976","44th, 1978","52nd, 1985"],a:1,
+  r:["Bonus fact","The same 1976 amendment also added Fundamental Duties (Article 51A). Two lines for the price of one."]},
+ {vine:"Geography · India",q:"How many Indian states does the Tropic of Cancer pass through?",o:["6","7","8","9"],a:2,
+  r:["Map moment","Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram. West to east, in that order."]},
+ {vine:"Economy · Money",q:"The repo rate is the rate at which…",o:["banks lend to the public","the RBI lends to banks","banks park money with the RBI","the government borrows abroad"],a:1,
+  r:["Chotu says","Flip it and you get the reverse repo: banks lending to the RBI. Learn them as a pair."]}];
+const podC=["#e07a5f","#81b29a","#f2cc8f","#7aa2e0"];
+let s={i:0,picked:null,lit:[],met:[],stage:"win",vine:"Geography",fresh:-1};
+const scr=document.getElementById("scr");
+const leaves=(()=>{let out=[],k=0;for(let v=0;v<3;v++){const x=60+v*110;for(let j=0;j<8;j++){const y=135-j*15,side=j%2?1:-1;out.push({x:x+side*8,y,rot:side*30,k:k++});}}return out;})();
+function garden(){
+  const stems=[0,1,2].map(v=>{const x=60+v*110;return `<path d="M${x} 150 L ${x} 18" stroke="#4f7a5a" stroke-width="2.2" fill="none"/>`}).join("");
+  const ls=leaves.map(l=>{const c=s.lit.includes(l.k)?"lit":s.met.includes(l.k)?"met":"";const nw=l.k===s.fresh?" new":"";
+   return `<g transform="rotate(${l.rot} ${l.x} ${l.y})"><ellipse class="leaf ${c}${nw}" cx="${l.x}" cy="${l.y}" rx="9" ry="4.5"/></g>`}).join("");
+  return `<svg class="garden" viewBox="0 0 340 150" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mini garden, ${s.lit.length+s.met.length} leaves lit">${stems}${ls}</svg>`;
+}
+function counts(){const n=s.lit.length+s.met.length;
+  if(!n)return `<p style="margin:8px 0;font-size:15px"><b style="color:#ffd166">Light your first leaf.</b> Every leaf is one line of the UPSC syllabus. 297 of them.</p>`;
+  return `<div class="counts"><div><b>9</b><span>papers</span></div><div><b>59</b><span>topics</span></div><div><b>297</b><span>lines</span></div><div><b>${n}</b><span>${n===1?"leaf lit":"leaves lit"}</span></div></div>`;}
+function prog(){return `<div class="prog">${Q.map((_,k)=>`<i class="${k<s.i+(s.picked!==null?1:0)?"on":""}"></i>`).join("")}</div>`;}
+function pod(){return `<div class="card warm pod"><span class="dots">${podC.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span>Aman and 3 others in your pod lit leaves today</span></div>`;}
+function render(){
+  let h=`<p class="hi">Good morning, Riya</p>`;
+  if(s.stage==="win"){
+    const q=Q[s.i];h+=`<p class="sub">${s.i===0?"One minute. One leaf.":"One more line, about 40 seconds."}</p>`;
+    h+=`<div class="card"><div class="k">Your 60-second win · ${q.vine}</div>${prog()}<p class="q">${q.q}</p><div class="opts">`+
+     q.o.map((o,k)=>{let c="";if(s.picked!==null){if(k===q.a)c=" right";else if(k===s.picked)c=" wrong";}
+       return `<button class="opt${c}" data-k="${k}" ${s.picked!==null?"disabled":""}>${o}</button>`}).join("")+`</div>`;
+    if(s.picked!==null){const ok=s.picked===q.a;
+      h+=`<div class="reward"><div class="k">${ok?"Right. Lit: Met. It comes back in 3 days for a recall check.":"It's "+q.o[q.a]+". You've met this topic now, so it's light green. It comes back tomorrow."}</div><p style="margin:6px 0 0"><b>${q.r[0]}:</b> ${q.r[1]}</p></div>`;
+      h+= s.i<Q.length-1?`<div class="row"><button class="btn" id="next">One more</button><span style="font-size:13px;color:#b3a497">${Q.length-1-s.i} more and today's set is done</span></div>`
+                        :`<button class="btn" id="next">See today's garden</button>`;}
+    h+=`</div>`;
+    h+=`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-family:Martel,serif">Your syllabus</b><span style="color:#ffb876;font-size:14px">All of it →</span></div>${counts()}${garden()}</div>`;
+    h+=pod();
+  } else if(s.stage==="pick"){
+    h+=`<div class="card"><div class="k">Today's set is done</div>${garden()}${counts()}<p class="q" style="margin-top:12px">Which vine should tomorrow grow?</p><div class="row">`+
+      ["Polity","Geography","Economy","History"].map(v=>`<button class="chip${v===s.vine?" on":""}" data-v="${v}">${v}</button>`).join("")+
+      `</div><p style="font-size:14px;color:#b3a497;margin:10px 0 0">Tomorrow's Chai at <b style="color:#ede4dc">7:00</b> · change</p><button class="btn" id="close">Close the day</button></div>`;
+  } else {
+    h+=`<div class="card done">${garden()}<h3>Day closed. You showed up.</h3><p style="margin:0;color:#cbbcae">${s.lit.length+s.met.length} topics lit today. Each comes back just before you'd forget it, and turns deep green when you recall it.</p>
+      <div class="tease"><div class="k">A guess for tomorrow · ${s.vine}</div><p class="q" style="margin:6px 0 8px">${s.vine==="Geography"?"Which river crosses the Tropic of Cancer twice?":s.vine==="Polity"?"Which Article lets Parliament change a state's name by a simple majority?":s.vine==="Economy"?"A weaker rupee usually makes India's oil import bill…":"The two Home Rule Leagues of 1916 were led by…"}</p><div class="row">${(s.vine==="Geography"?["Narmada","Mahi","Tapi","Sabarmati"]:s.vine==="Polity"?["Article 2","Article 3","Article 4","Article 368"]:s.vine==="Economy"?["larger","smaller","unchanged","zero"]:["Tilak and Besant","Gandhi and Nehru","Gokhale and Tilak","Besant and Gandhi"]).map((o,k)=>`<button class="chip${s.guess===k?" on":""}" data-g="${k}">${o}</button>`).join("")}</div><p style="font-size:13px;color:#b3a497;margin:8px 0 0">${s.guess==null?"Optional. Guess now, find out in the morning.":"Saved. The answer's in tomorrow's first win."}</p></div></div>`;
+    h+=pod();
+  }
+  scr.innerHTML=h;
+}
+scr.addEventListener("click",e=>{
+  const o=e.target.closest(".opt");
+  if(o&&s.picked===null){s.picked=+o.dataset.k;const ok=s.picked===Q[s.i].a;    const free=leaves.find(l=>Math.floor(l.k/8)===s.i&&!s.lit.includes(l.k)&&!s.met.includes(l.k));
+    if(free){(ok?s.lit:s.met).push(free.k);s.fresh=free.k;}
+    try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+    render();return;}
+  if(e.target.id==="next"){s.fresh=-1;if(s.i<Q.length-1){s.i++;s.picked=null;}else s.stage="pick";render();scr.scrollTop=0;return;}
+  const c=e.target.closest(".chip");if(c){if(c.dataset.g!=null)s.guess=+c.dataset.g;else{s.vine=c.dataset.v;s.guess=null;}render();return;}
+  if(e.target.id==="close"){s.stage="done";s.fresh=-1;render();scr.scrollTop=0;}
+});
+document.getElementById("reset").addEventListener("click",()=>{s={i:0,picked:null,lit:[],met:[],stage:"win",vine:"Geography",fresh:-1};render();});
+render();
+}
+</script>
+</body>
+</html>

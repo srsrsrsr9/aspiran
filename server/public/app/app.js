@@ -31,6 +31,7 @@ import * as V from "./voice.js";
 import * as GA from "./get-android.js";
 import * as INST from "./institute.js";
 import * as FR from "./firstrun.js";
+import * as WIN from "./win.js";
 // The app lives on app.aspiran.in. Old invite links copied on the staff address (admin.aspiran.in/app/#inst/…) move
 // there, keeping the #part. Static files are served before the server's own redirect can run, so it's done here.
 if (location.hostname === "admin.aspiran.in") location.replace("https://app.aspiran.in" + location.pathname + location.search + location.hash);
@@ -700,6 +701,8 @@ function viewToday() {
     h("h1", greeting()),
     INST.addaCard(),
     FR.setupCard(),
+    // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden below.
+    WIN.card(),
     syllabus,
     nextCard,
     h("details", h("summary", "Today's full list"), tasks),
@@ -770,6 +773,7 @@ function viewClose() {
       h("div.chips", { style: { margin: "6px 0" } }, CUES.map((c) => h("button.chip", { onclick: () => { after.value = c; } }, c))),
       h("div.row", h("span", "I'll"), h("div.grow", step), h("span", "for 5 minutes.")),
       h("h3", "Anything get in the way?"), block,
+      WIN.guessBlock(),
       h("h3", "How was today?"),
       h("div.chips", moods.map(([v, l]) => { const b = h("button.chip", { "aria-pressed": "false", onclick: () => { mood = v; b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); checkCare(); } }, l); return b; })),
       care, h("div", { style: { marginTop: "16px" } }, save)));
@@ -1118,7 +1122,10 @@ function gardenSection({ height = 430, hero = true, note = true } = {}) {
   const vines = syllabusVines(), c = VINE.countsOf(vines);
   return h("section.garden", { "aria-label": "The whole syllabus, as a creeper garden" },
     hero && h("p.garden-hero", "The whole syllabus. Every line of it."),
-    h("div.garden-count", [[c.papers, "papers"], [c.topics, "topics"], [c.lines, "lines to learn"], [c.lit, c.lit === 1 ? "leaf lit" : "leaves lit"]]
+    // Never a bare "0" (UX research 2.6): before the first leaf, an invitation instead of the count.
+    c.lit === 0 ? h("p.garden-first", h("strong", hindi() ? "अपनी पहली पत्ती जलाइए।" : "Light your first leaf."), " ",
+      hindi() ? `हर पत्ती UPSC syllabus की एक line है। कुल ${c.lines}।` : `Every leaf is one line of UPSC's syllabus. ${c.lines} of them, across ${c.papers} papers.`)
+    : h("div.garden-count", [[c.papers, "papers"], [c.topics, "topics"], [c.lines, "lines to learn"], [c.lit, c.lit === 1 ? "leaf lit" : "leaves lit"]]
       .map(([n, l]) => h("div", h("b", String(n)), h("span", l)))),
     h("div.garden-frame", VINE.garden(vines, { height, onVine: (id) => { location.hash = "#vine/" + id; } })),
     note && h("p.small.muted", c.lit
@@ -4392,6 +4399,7 @@ INST.init({ h, put, store, lang, profile, toast, render: () => render(), config:
 
 GA.init({ h, store, config: () => config });
 FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
+WIN.init({ h, put, store, lang, today, addDays, nodes, putNode, addMiss, gotRight, library: () => data.library, render: () => render(), weakPaper: () => FR.weakPaper() });
 
 const VIEWS = {
   adda: viewToday, setup: FR.viewSetup, reveal: FR.viewReveal, syllabus: viewMap, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),
