@@ -32,8 +32,8 @@ One folder per day, named by the date: `content/news-video/2026-12-05/`.
 
 ## Voice
 
-The voice is set in `voice.json`. The samples are in `voice-samples/`, all reading the same script.
-ElevenLabs (Sumeet) has 40,000 characters a month, shared with the explainers. A daily video needs about 1,300 a day,
-so the maker switches to Shilpa when the month runs out. Fish (Shilpa and the narrator) costs about ₹5 a day.
+Your pick (4 Dec): **Sumeet** (ElevenLabs) first, then the **story narrator** (Fish), then Shilpa. This is set in `voice.json`;
+the samples are in `voice-samples/`. ElevenLabs has 40,000 characters a month, shared with the explainers. A daily
+video needs about 1,300 a day, so on days when the month runs out the maker uses the story narrator (about ₹5 a day).
 
 Output (`out/`) isn't kept in git. `test/2026-12-04/` is a worked example made from settled facts, not real news.

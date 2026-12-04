@@ -14,7 +14,7 @@ written out as words first, each take heard back and every number compared; up t
 Hindi letters join properly) -> out/<lang>/aaj-ki-chai-<date>.<lang>.mp4 (1080x1920, captions burned in), .srt, poster,
 posts.md and report.md. Stops before any voice is recorded if a check fails.
 
-Voice: content/news-video/voice.json {"hi": "shilpa", "en": "fish-en"} (the owner's pick), or --voice. Keys come from the
+Voice: content/news-video/voice.json (owner, 4 Dec 2026: Sumeet, then the story narrator when ElevenLabs runs out), or --voice. Keys come from the
 macOS Keychain (account aspiran) inside the provider helpers and are never printed.
 """
 import argparse, difflib, json, re, shutil, subprocess, sys, urllib.request
@@ -575,18 +575,18 @@ def main():
     print("  all checks passed")
     (folder / "posts.md").write_text(posts_md(d, date))
     if a.check_only: return
-    pick = json.loads((NEWS / "voice.json").read_text()) if (NEWS / "voice.json").exists() else {"hi": "shilpa", "en": "fish-en"}
+    pick = json.loads((NEWS / "voice.json").read_text()) if (NEWS / "voice.json").exists() else {"hi": "sumeet", "hi_fallback": "narrator", "en": "fish-en"}
     report = [f"# आज की चाय, {date}: report\n"]
     for L in langs:
-        v = VOICES[a.voice or pick.get(L, "shilpa" if L == "hi" else "fish-en")]
+        v = VOICES[a.voice or pick.get(L, "sumeet" if L == "hi" else "fish-en")]
         parts = spoken_parts(d, L); prons = d.get("pronunciation") or []
         if v["provider"] == "eleven":
             need = sum(len(spoken(t, L, prons)) for _, t, _ in parts) * 1.6
             try: left = eleven_left()
             except Exception: left = 0
             if left < need:
-                print(f"  ElevenLabs has {left} characters left this month (need about {int(need)}); using Shilpa instead.")
-                v = VOICES["shilpa" if L == "hi" else "fish-en"]
+                v = VOICES[pick.get(f"{L}_fallback", "narrator" if L == "hi" else "fish-en")]
+                print(f"  ElevenLabs has {left} characters left this month (need about {int(need)}); using {v['name']} instead.")
         print(f"Recording {L} with {v['name']}")
         out = folder / "out" / L
         check = record(parts, L, v, out / "audio", prons)

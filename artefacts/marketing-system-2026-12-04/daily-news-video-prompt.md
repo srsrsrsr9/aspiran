@@ -28,8 +28,8 @@ are in the cards. That keeps the video true and neutral, and keeps it in step wi
 **Before day 1:** pick the voice. Three samples of the same script are in `content/news-video/voice-samples/`, made
 4 Dec: Sumeet (ElevenLabs), Shilpa (Fish) and the story narrator (Fish). Sarvam had no credits left. Once every
 number was written out as words, all three read every date and number correctly. Before that, Sumeet misread "42वें"
-and the narrator said "23 अगस्त 2023" as "24 August 1994". Sumeet's monthly allowance is too small for a daily video,
-so the maker falls back to Shilpa when it runs out.
+and the narrator said "23 अगस्त 2023" as "24 August 1994". **Your pick (4 Dec): Sumeet, then the story narrator, then Shilpa.**
+Sumeet's monthly allowance may not cover every day, so the maker uses the story narrator when it runs out.
 
 ---
 
