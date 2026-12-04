@@ -1,0 +1,421 @@
+<title>Aspiran 100 Days</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan the owner runs every day and reviews on Sundays
+   IDEA the kulhad brand: clay field up top, a 100-day band like a printed wall planner
+   PICTURE the 100-day band with phases, moments, targets and today; then the loop drawing
+   COLOUR white ground, clay #C8693A field, chai-brown ink, tea-leaf green, saffron accent
+   TYPE Mukta 800 display + Mukta text (Hindi and English in one family)
+   LAYOUT laptop: title + today card over the full-width band; phone: title, band, today */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a120d);--ink:light-dark(#2A1B12,#f3e7da);--muted:light-dark(#6b5a4e,#b9a798);--line:light-dark(#ead9cb,#3a2a20);--soft:light-dark(#faf3ec,#241912);--field:light-dark(#C8693A,#7a3a1c);--on:#fffaf5;--leaf:light-dark(#2F6B4F,#7cc3a0);--saff:light-dark(#E08A55,#f0a070);--p1:#E9A574;--p2:#C8693A;--p3:#2F6B4F;--p4:#4a3326}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Telugu",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--field);color:var(--on);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-weight:800;font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:62ch;opacity:.95}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.today{background:var(--bg);color:var(--ink);border-radius:14px;padding:18px 20px}
+.today b{font-size:28px;font-weight:800;display:block;line-height:1.1}
+.today small{color:var(--muted);font-size:14px}
+.today ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.tl{margin-top:30px;position:relative;padding-top:58px;padding-bottom:64px}
+.ph{display:flex;height:64px;border-radius:10px;overflow:hidden}
+.ph div{padding:8px 10px;font-size:14px;line-height:1.2;color:#fff;font-weight:600}
+.ph div span{display:block;font-weight:400;opacity:.9;font-size:13px}
+.pin{position:absolute;top:0;transform:translateX(-50%);font-size:13px;line-height:1.15;text-align:center;width:92px;color:var(--on)}
+.pin::after{content:"";display:block;width:2px;height:22px;background:var(--on);margin:4px auto 0;opacity:.7}
+.tg{position:absolute;bottom:0;transform:translateX(-100%);text-align:right;font-size:13px;line-height:1.2;width:140px;color:var(--on)}
+.tg b{font-size:16px;display:block}
+.now{position:absolute;top:46px;bottom:52px;width:3px;background:var(--on);border-radius:2px}
+.now span{position:absolute;bottom:-20px;left:6px;font-size:13px;font-weight:800;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.loops{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.loops li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--field);color:var(--on);display:grid;place-items:center;font-weight:800}
+.alt{background:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:800;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.hi{font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.25;color:var(--field)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.week .card{padding:12px}
+.week .card b{display:block;font-size:13px;color:var(--muted)}
+.mix div{display:grid;grid-template-columns:12em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--field)}
+.say{display:flex;flex-wrap:wrap;gap:6px}
+.say span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+.no span{text-decoration:line-through;color:var(--muted)}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(20em,1fr));gap:12px}
+.rules li{border-left:3px solid var(--leaf);padding:4px 0 4px 12px;font-size:15px}
+.rules b{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.day .dt{font-weight:800;font-size:20px;line-height:1.1}
+.day .dt small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.day.is-today{background:color-mix(in srgb,var(--saff) 14%,transparent);border-radius:10px;padding-inline:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin:0 6px 4px 0;color:#fff}
+.mo{background:var(--ink);color:var(--bg)}
+.goal{font-weight:600;color:var(--leaf);margin-bottom:6px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px 18px;font-size:15px;margin-top:6px}
+.who b{display:block;font-size:13px;color:var(--muted)}
+.who ul{margin:0;padding-left:16px}
+.ph-h{margin:28px 0 0;padding:10px 14px;border-radius:8px;color:#fff;font-weight:800}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:800;flex:0 0 7.5em}.ph div span{display:none}.pin{width:64px;font-size:11px}.tg{width:96px;font-size:11px}.tg b{font-size:13px}.mix div{grid-template-columns:8em minmax(0,1fr) 3em}.day{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+
+<section class="band hero">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h1>Aspiran: the 100-day marketing system</h1>
+    <p class="lead">Version 2. Aspirants hear us in <b>Hindi</b>, centres in <b>English</b>. A <b>daily Hindi news video</b> brings people in, and <b>X</b> is a main channel. Pods are a <b>test we measure</b>, not the thing we depend on. The one number is <b>weekly learners</b>. Runs 5 Dec 2026 to 14 Mar 2027.</p>
+   </div>
+   <div class="today" id="today"></div>
+  </div>
+  <div class="tl" id="tl">
+   <div class="ph">
+    <div style="flex:14;background:var(--p1);color:#2A1B12">Set up<span>Days 1–14</span></div>
+    <div style="flex:28;background:var(--p2)">The daily habit<span>Days 15–42</span></div>
+    <div style="flex:30;background:var(--p3)">Convert, and the Budget<span>Days 43–72</span></div>
+    <div style="flex:28;background:var(--p4)">Compound, seed 2028<span>Days 73–100</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in cols">
+  <div>
+   <h2>The driver: news every morning, then 3 questions</h2>
+   <p>Aspirants already look for current affairs every day. We meet them there with one short, neutral, enjoyable Hindi video at 8 am. It sends them to 3 free questions in the app. Coming back every day is the habit, and Plus is sold at the moment the habit pays off.</p>
+   <ol class="loops">
+    <li><span class="num">1</span><div><b>The news video brings people in.</b> 75–90 seconds, Hindi, three stories from that day’s Chai, posted on YouTube Shorts, Reels, X, Telegram and WhatsApp. It ends with “आज के 3 सवाल ऐप में हैं, मुफ़्त।”</div></li>
+    <li><span class="num">2</span><div><b>Three questions a day become a habit.</b> Tomorrow’s video opens with the answer to today’s quiz. The Sunday quiz covers the week’s news. On day 10 the app shows what they still remember.</div></li>
+    <li><span class="num">3</span><div><b>The habit pays for itself.</b> The Plus ask comes after the day-10 recall moment. Centres (pitched in English) pay for whole batches and post the daily video in their batch groups.</div></li>
+    <li><span class="num">4</span><div><b>Numbers and voice build trust.</b> Weekly counts, the owner’s posts on X, and the English teachers’ thread make the next video, and the next centre call, easier.</div></li>
+   </ol>
+   <p style="margin-top:14px"><b>Pods are a test.</b> From day 35, people who have been around a week are asked “पढ़ाई साथ करें?”. We compare week-4 return for pod members against people studying alone. On day 73 we decide: push pods, keep them as an option, or park them.</p>
+  </div>
+  <div class="fig" id="loop" role="img" aria-label="Loop: news video to daily questions to Plus and centres to trust, back to the news video, with weekly learners in the middle"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="in">
+  <h2>What we say: Hindi for aspirants, English for centres</h2>
+  <div class="cols">
+   <div>
+    <p style="color:var(--muted);margin:0">To aspirants (Hindi first: 80% of pieces lead in Hindi)</p>
+    <p class="big" style="margin:4px 0" lang="hi">आज की ख़बर, UPSC की नज़र से।</p>
+    <p class="hi" lang="hi">जो पढ़ा, वो याद रहे। अकेले नहीं।</p>
+    <p style="font-size:15px">Today’s news, the way UPSC asks it. Remember what you study. Not alone.</p>
+   </div>
+   <div>
+    <p style="color:var(--muted);margin:0">To centres and teachers (English)</p>
+    <p class="big" style="margin:4px 0;font-size:clamp(24px,3vw,32px)">Your students forget. We bring it back.</p>
+    <p style="font-size:16px">Keep your students revising after the course ends, under your name. A daily news video for your batch group. A free 30-day pilot, then ₹1,200 a student a year.</p>
+   </div>
+  </div>
+  <h3 style="margin-top:24px">Five proofs, in this order</h3>
+  <ol style="margin:0;padding-left:20px">
+   <li><b>Every morning, on time:</b> the 8 am video, 3 questions, and the answer the next day.</li>
+   <li><b>PYQs:</b> what UPSC actually asks, topic by topic.</li>
+   <li><b>Recall:</b> you still remember it on day 10.</li>
+   <li><b>Hindi that reads like people talk</b>, with English beside it.</li>
+   <li><b>Calm and neutral:</b> no opinions, no ranks, no streaks, no countdowns.</li>
+  </ol>
+  <h3 style="margin-top:26px">The line changes with the season</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>When</th><th>To aspirants (Hindi)</th><th>English (X thread, centres)</th></tr></thead>
+   <tbody>
+    <tr><td data-l="When">Dec to mid-Jan</td><td data-l="Hindi" lang="hi">कोचिंग ख़त्म? अब रोज़ की दोहराई। सुबह 8 बजे, आज की चाय।</td><td data-l="English">Coaching’s over. Revision starts now, every morning at 8.</td></tr>
+    <tr><td data-l="When">1 January</td><td data-l="Hindi" lang="hi">हर सुबह 8 बजे, आज की ख़बर, UPSC की नज़र से।</td><td data-l="English">Every morning at 8: today’s news, the way UPSC asks it.</td></tr>
+    <tr><td data-l="When">Budget, 1 Feb</td><td data-l="Hindi" lang="hi">बजट 10 कार्ड में। मई में भी याद।</td><td data-l="English">The Budget in 10 cards. Still remembered in May.</td></tr>
+    <tr><td data-l="When">Mid-Feb to Mar</td><td data-l="Hindi" lang="hi">दोहराई का मौसम। रोज़ 3 सवाल, बस।</td><td data-l="English">Revision season: three questions a day.</td></tr>
+    <tr><td data-l="When">2028 beginners</td><td data-l="Hindi" lang="hi">UPSC शुरू कर रहे हैं? रोज़ की चाय से शुरू करें।</td><td data-l="English">Starting UPSC? Start with the morning news.</td></tr>
+   </tbody>
+  </table></div>
+  <h3 style="margin-top:26px">Who we talk to</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Who</th><th>Language</th><th>Where</th><th>What we say</th><th>What we ask</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Who"><b>Hindi-medium aspirants</b> (the main group)</td><td data-l="Language">Hindi</td><td data-l="Where">YouTube, X, Telegram, WhatsApp</td><td data-l="Say" lang="hi">आज की ख़बर, UPSC की नज़र से।</td><td data-l="Ask">Today’s 3 questions, free</td></tr>
+    <tr><td data-l="Who"><b>Just finished coaching</b></td><td data-l="Language">Hindi</td><td data-l="Where">Batch groups, Telegram</td><td data-l="Say" lang="hi">कोचिंग ख़त्म? अब रोज़ की दोहराई।</td><td data-l="Ask">Follow the 8 am video</td></tr>
+    <tr><td data-l="Who"><b>Working, preparing alongside</b></td><td data-l="Language">Hindi, some English</td><td data-l="Where">X, YouTube at night</td><td data-l="Say">90 seconds of news, 3 questions, every day.</td><td data-l="Ask">Sign up free</td></tr>
+    <tr><td data-l="Who"><b>Centre owners and teachers</b></td><td data-l="Language">English</td><td data-l="Where">Phone, LinkedIn, X</td><td data-l="Say">Your students forget. We bring it back, under your name.</td><td data-l="Ask">A 30-day free pilot</td></tr>
+    <tr><td data-l="Who"><b>College students (2028)</b></td><td data-l="Language">Hindi</td><td data-l="Where">Instagram, campus clubs</td><td data-l="Say" lang="hi">रोज़ की चाय से शुरू करें।</td><td data-l="Ask">Follow, then sign up</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:22px">
+   <div><h3>Words we use</h3><div class="say"><span>आज की चाय</span><span>रोज़ 3 सवाल</span><span>PYQs</span><span>याद रहे</span><span>दोहराई</span><span>मुफ़्त</span><span>revise</span><span>your batch</span></div></div>
+   <div><h3>Words we never use</h3><div class="say no"><span>AI</span><span>topper</span><span>rank</span><span>crack it</span><span>guaranteed</span><span>last chance</span><span>दिन बाकी</span><span>opinions on news</span></div><p style="font-size:14px;color:var(--muted);margin-top:8px">No price inside the Android app (Play-only payment). On results days, say nothing about results.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>The daily news video: “आज की चाय”</h2>
+  <div class="cols">
+   <div>
+    <p><b>What it is:</b> 75–90 seconds, 9:16, in Hindi with Hindi captions, plus an English cut for X. A cold open with a number, three stories (what happened, why it matters, the UPSC link, one thing to remember), a quiz, and the same sign-off every day. Neutral, every time. Serious stories are told plainly, with no jokes, sound effects or motion.</p>
+    <p><b>How it’s made (about 30 minutes of your time):</b> paste today’s 3 Chai cards into the mega prompt on free ChatGPT. Save the answer. The maker Claude builds in week 1 checks every fact against the cards, records the voice (ElevenLabs Sumeet, then Fish Shilpa, Sarvam as a backup), draws the cards and writes the video. You watch it once and post.</p>
+    <p><b>Why the facts come from Chai:</b> free chat tools make up news when asked to find it. Chai is already sourced and checked, and the prompt forbids any fact not in the cards. The maker stops on any fact it can’t find in the cards, and on banned words.</p>
+   </div>
+   <div>
+    <h3>Rules the prompt enforces</h3>
+    <ul style="margin:0;padding-left:20px">
+     <li>Only facts from the pasted cards, each listed with its source line.</li>
+     <li>No opinions, praise or blame; views always say whose they are.</li>
+     <li>Serious stories: plain words, no humour.</li>
+     <li>No pressure words, countdowns, ranks or toppers.</li>
+     <li>Never “AI”, never who or what is speaking.</li>
+     <li>Everyday Hindi; maps are schematic with no borders.</li>
+    </ul>
+    <p style="margin-top:12px;font-size:15px">The prompt and the daily steps: <b>artefacts/marketing-system-2026-12-04/daily-news-video-prompt.md</b>. Free tools give a script, not a voice file you can use, so the voice and the video come from our maker for a few rupees a day.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="in">
+  <h2>Where we say it: X joins the main channels</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Place</th><th>Its job</th><th>Language</th><th>How often</th><th>Owner time</th><th>Judged by</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Place"><b>X</b></td><td data-l="Job">Live, every day: the news video and a 3-post thread at 8 am, 10 useful replies under UPSC posts, live threads on Budget, RBI and notification days, and the owner’s own voice</td><td data-l="Lang">Hindi; English thread on Fridays for teachers</td><td data-l="Often">Daily</td><td data-l="Owner">20 min a day</td><td data-l="Judge">Followers, impressions, link clicks</td></tr>
+    <tr><td data-l="Place"><b>YouTube</b></td><td data-l="Job">The news video as a Short every day; explainers; the Hindi Thursday video; builds up for 2028</td><td data-l="Lang">Hindi</td><td data-l="Often">7 Shorts and 1 long a week</td><td data-l="Owner">45 min Thursday</td><td data-l="Judge">% watched, subscribers, clicks</td></tr>
+    <tr><td data-l="Place"><b>Telegram channel</b></td><td data-l="Job">The daily home: Chai, the video, the poll, the pack</td><td data-l="Lang">Hindi</td><td data-l="Often">Daily, mostly automatic</td><td data-l="Owner">0</td><td data-l="Judge">Subscribers, clicks</td></tr>
+    <tr><td data-l="Place"><b>WhatsApp</b></td><td data-l="Job">Forwarding into groups; centres’ batch groups get the video</td><td data-l="Lang">Hindi</td><td data-l="Often">Daily</td><td data-l="Owner">10 min a day</td><td data-l="Judge">Sign-ups from WhatsApp links</td></tr>
+    <tr><td data-l="Place"><b>Instagram</b></td><td data-l="Job">The same video as a Reel, for college students</td><td data-l="Lang">Hindi</td><td data-l="Often">Daily, cross-posted</td><td data-l="Owner">5 min</td><td data-l="Judge">Follows, link taps</td></tr>
+    <tr><td data-l="Place"><b>LinkedIn</b></td><td data-l="Job">Centres and teachers only</td><td data-l="Lang">English</td><td data-l="Often">Friday thread, Sunday note</td><td data-l="Owner">20 min, twice a week</td><td data-l="Judge">Centre leads</td></tr>
+    <tr><td data-l="Place"><b>aspiran.in free pages</b></td><td data-l="Job">Google: PYQ topic and explainer pages; slow and steady, toward 2028</td><td data-l="Lang">Hindi and English</td><td data-l="Often">2 a week</td><td data-l="Owner">0</td><td data-l="Judge">Seen → signed up</td></tr>
+    <tr><td data-l="Place"><b>Coaching centres</b></td><td data-l="Job">Revenue, and a batch that hears from us every day</td><td data-l="Lang">English</td><td data-l="Often">3 calls each weekday</td><td data-l="Owner">30 min a day</td><td data-l="Judge">Calls → pilots → paying</td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:14px"><b>Not now:</b> paid ads, Facebook, Reddit (read it to learn what worries aspirants; no promotion), Quora.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>The content week: the video every day, one topic for the week</h2>
+  <p style="max-width:70ch">The news video goes out daily from day 6. Around it, each Monday sets a PYQ topic that the rest of the week reuses. The owner makes the content; Claude checks facts, formats, captions in both languages, tags links and schedules.</p>
+  <div class="week" id="week"></div>
+  <div class="cols" style="margin-top:26px">
+   <div>
+    <h3>Mix of pieces</h3>
+    <div class="mix" id="mix"></div>
+    <p style="font-size:15px;color:var(--muted);margin-top:8px">Language: 80% of pieces for aspirants lead in Hindi. Everything for centres is in English.</p>
+   </div>
+   <div>
+    <h3>Every piece for aspirants ends the same way</h3>
+    <ul style="margin:0;padding-left:20px">
+     <li>One thing worth remembering.</li>
+     <li lang="hi">“आज के 3 सवाल ऐप में हैं, मुफ़्त।”</li>
+     <li>A tagged link to today’s questions (sign-up after the first answer).</li>
+     <li>Never a countdown, a rank, or an opinion.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="in">
+  <h2>What we measure, and what each number decides</h2>
+  <div class="cols">
+   <div>
+    <p style="color:var(--muted);margin:0">The one number</p>
+    <p class="big" style="margin:2px 0 6px">Weekly learners</p>
+    <p>People who studied on 3 or more days this week. It rises only when the video brings people, the questions keep them and the app is worth coming back to. Active pods are watched as part of the pods test, not as the goal.</p>
+   </div>
+   <div>
+    <h3>The weekly review, Sunday, 30 minutes</h3>
+    <ol style="margin:0;padding-left:20px;font-size:15px">
+     <li>Weekly learners against the target.</li>
+     <li>The news video: % watched, best and worst story types.</li>
+     <li>Sign-ups per owner-hour, by channel (X counted separately).</li>
+     <li>The biggest drop in the funnel.</li>
+     <li>Centre pipeline.</li>
+     <li>Decide one fix, one double-down, one stop. Claude updates this page.</li>
+    </ol>
+   </div>
+  </div>
+  <p style="margin-top:18px;font-size:15px"><b>Realistic targets.</b> These start from close to zero and assume no ad spend. They are first guesses and get reset at days 14, 30 and 60.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Stage</th><th>Number</th><th>Day 30</th><th>Day 60</th><th>Day 100</th><th>Where to read it</th></tr></thead>
+   <tbody id="kpi"></tbody>
+  </table></div>
+  <h3 style="margin-top:28px">Decision rules: if this happens, we do that</h3>
+  <ul class="rules" id="rules"></ul>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>What Claude builds first</h2>
+  <div class="grid3" id="builds"></div>
+ </div>
+</section>
+
+<section class="band alt" id="days">
+ <div class="in">
+  <h2>The 100 days</h2>
+  <p><b>Every day from day 6, about 60 minutes of owner time:</b> the news video (30 min), X: the thread and 10 useful replies (20), and forwarding to 3 WhatsApp groups (10). The days below list what comes on top of that. Dates marked “expected” move to the real date when it’s announced.</p>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">Version 2, 4 Dec 2026, after the owner’s feedback (Hindi for aspirants, English for centres, X, the daily news video, pods as a test, realistic targets). Local copy: artefacts/marketing-system-2026-12-04/.</div></footer>
+
+<script>
+{
+const DAYS = /*DAYS*/[];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PC = {1:'var(--p1)',2:'var(--p2)',3:'var(--p3)',4:'var(--p4)'};
+const PN = {1:'Set up the engine',2:'The daily habit',3:'Convert, and the Budget',4:'Compound, seed 2028'};
+const todayISO = (() => { const t = new Date(Date.now() + 5.5*3600e3); return t.toISOString().slice(0,10); })();
+const idx = DAYS.findIndex(x => x.date === todayISO);
+const before = todayISO < DAYS[0].date;
+
+const tc = document.getElementById('today');
+const td = idx >= 0 ? DAYS[idx] : (before ? DAYS[0] : DAYS[DAYS.length-1]);
+tc.innerHTML = `<small>${before ? 'Starts tomorrow' : idx >= 0 ? 'Today' : 'Plan finished'}</small><b>Day ${td.d} · ${esc(td.label)}</b><small>${esc(PN[td.p])} · ${esc(td.slot)}</small><ul>${td.owner.slice(0,3).map(o=>`<li>${esc(o)}</li>`).join('')}</ul><a href="#d${td.d}" style="color:var(--field);font-weight:600;font-size:15px">See the whole day</a>`;
+
+const tl = document.getElementById('tl');
+const pins = [[6,'First news video'],[15,'Pilot starts'],[28,'1 Jan launch'],[35,'Pods test'],[53,'Republic Day'],[59,'Budget'],[68,'UPSC notice (exp.)'],[100,'Review']];
+const tg = [[30,'60 sign-ups','25 learners'],[60,'4 Plus','70 learners'],[100,'10 Plus','150 learners']];
+const pos = d => `${((d-0.5)/100*100).toFixed(2)}%`;
+function drawTl(){
+  tl.querySelectorAll('.pin,.tg,.now').forEach(e=>e.remove());
+  const ps = tl.clientWidth < 620 ? pins.filter((_,i)=>i%2===0 || i===pins.length-1) : pins;
+  ps.forEach(([d,t])=>tl.insertAdjacentHTML('beforeend',`<div class="pin" style="left:${pos(d)}">${esc(t)}</div>`));
+  tg.forEach(([d,a,b])=>tl.insertAdjacentHTML('beforeend',`<div class="tg" style="left:${pos(d)}"><b>${esc(a)}</b>${esc(b)} · day ${d}</div>`));
+  const nd = idx >= 0 ? idx+1 : before ? 0.5 : 100;
+  tl.insertAdjacentHTML('beforeend',`<div class="now" style="left:${pos(nd)}"><span>${before?'Start':'Today'}</span></div>`);
+}
+drawTl(); const tlro = new ResizeObserver(drawTl); tlro.observe(tl);
+
+const lp = document.getElementById('loop');
+function drawLoop(){
+  const W = lp.clientWidth, H = lp.clientHeight, cx = W/2, cy = H/2;
+  const r = Math.min(W, H)/2 - 46, bw = Math.min(150, W*0.36), bh = 54, sx = W>H?1.15:1;
+  const N = [['News video','Hindi, 8 am'],['3 questions','daily habit'],['Plus and centres','money'],['Trust','X, counts, threads']];
+  const ang = [-90, 0, 90, 180].map(a=>a*Math.PI/180);
+  const P = ang.map(a=>[cx + r*Math.cos(a)*sx, cy + r*Math.sin(a)]);
+  let s = `<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--field)"/></marker></defs>`;
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${r*sx}" ry="${r}" fill="none" stroke="var(--line)" stroke-width="18"/>`;
+  for (let i=0;i<4;i++){
+    const a0 = ang[i] + 0.42, a1 = ang[i] + Math.PI/2 - 0.42;
+    s += `<path d="M${cx + r*Math.cos(a0)*sx} ${cy + r*Math.sin(a0)} A${r*sx} ${r} 0 0 1 ${cx + r*Math.cos(a1)*sx} ${cy + r*Math.sin(a1)}" fill="none" stroke="var(--field)" stroke-width="4" marker-end="url(#ar)"/>`;
+    const am = ang[i] + Math.PI/4, mx = cx + r*Math.cos(am)*sx, my = cy + r*Math.sin(am);
+    s += `<circle cx="${mx}" cy="${my}" r="15" fill="var(--field)"/><text x="${mx}" y="${my+5}" text-anchor="middle" font-weight="800" font-size="15" fill="var(--on)" style="stroke:none">${i+1}</text>`;
+  }
+  P.forEach(([x,y],i)=>{
+    s += `<rect x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+    s += `<text x="${x}" y="${y-2}" text-anchor="middle" font-weight="800" font-size="${bw<130?13:15}" fill="var(--ink)" style="stroke:none">${N[i][0]}</text><text x="${x}" y="${y+16}" text-anchor="middle" font-size="13" fill="var(--muted)" style="stroke:none">${N[i][1]}</text>`;
+  });
+  const cr = Math.min(70, r*0.55);
+  s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="var(--field)"/><text x="${cx}" y="${cy-4}" text-anchor="middle" font-weight="800" font-size="${cr<60?13:16}" fill="var(--on)" style="stroke:none">Weekly</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on)" style="stroke:none">learners</text>`;
+  lp.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+drawLoop(); const lro = new ResizeObserver(drawLoop); lro.observe(lp);
+
+const WK = [['Mon','PYQ Monday','The week’s topic in Hindi: what UPSC asked, year by year.'],['Tue','Explainer Tuesday','A library explainer, Hindi first.'],['Wed','याद है?','Poll on last week’s videos, then the answer.'],['Thu','Hindi Thursday','5–8 min Hindi video on the topic (skip in a heavy week).'],['Fri','For teachers','English thread on X and LinkedIn for centres.'],['Sat','हफ़्ते की चाय','The week’s 21 news items as a 10-card Hindi pack.'],['Sun','Sunday quiz','The week’s news in 10 questions; weekly note; review.']];
+document.getElementById('week').innerHTML = WK.map(([d,t,x])=>`<div class="card"><b>${d} · + news video</b><h3 style="font-size:16px">${t}</h3><div style="font-size:14px">${x}</div></div>`).join('');
+const MIX = [['Daily news video',45],['PYQ patterns',20],['Explainers',15],['Recall quizzes',10],['For centres (English)',10]];
+document.getElementById('mix').innerHTML = MIX.map(([n,v])=>`<div><span>${n}</span><span class="bar"><i style="width:${v/45*100}%"></i></span><span>${v}%</span></div>`).join('');
+
+const K = [
+ ['Reach','Average views per news video (all platforms)','1,000','4,000','10,000','YouTube Studio, X, Instagram'],
+ ['Reach','X followers','300','1,000','2,500','X analytics'],
+ ['Reach','Telegram subscribers','200','700','1,500','Telegram stats'],
+ ['Capture','Sign-ups (total)','60','200','450','Admin → Marketing → sign-ups by source'],
+ ['Capture','Share of sign-ups from the news video links','30%','40%','50%','Admin → Marketing (utm_campaign=chai-video)'],
+ ['Capture','Centres: talked to / in pilot / paying','20 / 1 / 0','40 / 2 / 1','60 / 3 / 2','Centre pipeline sheet'],
+ ['Activation','Did the 3 questions on day 1','50%','55%','60%','Admin → Growth (week-1 steps)'],
+ ['Habit','Weekly learners (3+ days)','25','70','150','Admin → Home “How it’s going”'],
+ ['Habit','Back in week 2','25%','30%','35%','Admin → Home'],
+ ['Value','Reached the day-10 recall moment','15%','20%','25%','Admin → Growth'],
+ ['Money','Plus sales (total)','0–1','4','10','Admin → Growth (paid funnel)'],
+ ['Test','Pods: week-4 return, pod against solo','–','first read','decided','Admin → Growth (return by week)'],
+];
+document.getElementById('kpi').innerHTML = K.map(r=>`<tr${r[1].startsWith('Weekly learners')?' style="font-weight:800"':''}><td data-l="Stage">${r[0]}</td><td data-l="Number">${r[1]}</td><td data-l="Day 30" style="white-space:nowrap">${r[2]}</td><td data-l="Day 60" style="white-space:nowrap">${r[3]}</td><td data-l="Day 100" style="white-space:nowrap">${r[4]}</td><td data-l="Where">${r[5]}</td></tr>`).join('');
+
+const R = [
+ ['The video loses people early','Average % watched under 35% for a week: cut to 60 seconds, open on the number, drop the weakest story type.'],
+ ['A story type wins','A type (economy, space, polity…) at 2× the median views: lead with that type for a week.'],
+ ['X stays quiet','Impressions flat for 2 weeks: more replies under bigger UPSC accounts, move the post time, add a poll.'],
+ ['A channel underdelivers','Every 2 weeks, rank channels by sign-ups per owner-hour; the bottom one, under 3 sign-ups, stops.'],
+ ['Viewers don’t sign up','Over 1,000 average views and under 1% sign-up: change the ending line and put today’s questions one tap away.'],
+ ['People don’t come back','Week-2 return under 25% for two weeks: fix the first week before more reach.'],
+ ['Plus is seen but not bought','Over 50 Plus page views and no sale in a fortnight: change the ask moment and copy; check payment.'],
+ ['Calls don’t turn into pilots','Under 1 pilot per 15 conversations by day 30: change the towns or the pitch.'],
+ ['Pods test','At day 72, if pod members return in week 4 at 1.5× the solo rate or better, push pods; if not, keep them as a quiet option.'],
+ ['Hindi against English','Retail stays at least 80% Hindi-first unless English pieces bring 2× the sign-ups for a month.'],
+ ['Something works','Feed it before adding any new channel.'],
+ ['Results days','Say nothing about results; the news video skips them.'],
+];
+document.getElementById('rules').innerHTML = R.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+
+const B = [
+ ['Day 1','Voice samples','The same Hindi script in three voices; you pick one.'],
+ ['Days 2–5','News video maker','today.json → fact check against the cards → voice → 9:16 video with Hindi captions, one command.'],
+ ['Day 2','X set-up','Runbook and profile text; you make the account.'],
+ ['Day 3','Centre kit (English)','One page, call script, pilot letter, demo login.'],
+ ['Days 1–2','Tracker and tagged links','Every link tagged, so every sign-up has a source.'],
+ ['Days 10–13','Play listing, recall moment, page views','Hindi store listing (runbook); the day-10 Plus ask checked; page-view key runbook.'],
+ ['Day 24','1 January kit','News video trailer, banner, pinned posts.'],
+ ['Days 35, 56','Pods test, Budget kit','Opt-in pods with a measured comparison; Budget threads and cards.'],
+];
+document.getElementById('builds').innerHTML = B.map(([d,t,x])=>`<div class="card"><b style="color:var(--muted);font-size:13px">${d}</b><h3>${t}</h3><div style="font-size:15px">${x}</div></div>`).join('');
+
+const chips = document.getElementById('chips'), list = document.getElementById('list');
+let f = 0; try { f = +(localStorage.getItem('asp100-f') || 0); } catch(e) {}
+const CH = [[0,'All 100 days'],[1,'Phase 1'],[2,'Phase 2'],[3,'Phase 3'],[4,'Phase 4'],[9,'Key moments only']];
+function render(){
+  chips.innerHTML = CH.map(([v,t])=>`<button type="button" data-f="${v}" aria-pressed="${f===v}">${t}</button>`).join('') + (idx>=0||before?`<button type="button" data-go="1">Jump to ${before?'day 1':'today'}</button>`:'');
+  let cur = 0, h = '';
+  DAYS.filter(x => f===0 || (f===9 ? (x.moment||x.goal) : x.p===f)).forEach(x => {
+    if (x.p !== cur) { cur = x.p; h += `<div class="ph-h" style="background:${PC[cur]};${cur===1?'color:#2A1B12':''}">Phase ${cur} · ${PN[cur]}</div>`; }
+    h += `<article class="day${x.date===todayISO?' is-today':''}" id="d${x.d}"><div class="dt">Day ${x.d}<small>${esc(x.label)}</small></div><div>`
+      + (x.moment?`<span class="tag mo">${esc(x.moment)}</span>`:'') + `<span class="tag" style="background:${PC[x.p]};${x.p===1?'color:#2A1B12':''}">${esc(x.slot)}</span>`
+      + (x.goal?`<div class="goal">${esc(x.goal)}</div>`:'')
+      + `<div>${esc(x.post)} <span style="color:var(--muted);font-size:14px">· ${esc(x.where)}</span></div>`
+      + `<div class="who"><div><b>Owner (on top of the daily hour)</b><ul>${x.owner.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div><div><b>Claude</b><ul>${x.claude.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div><div><b>Look at</b>${esc(x.check)}</div></div></div></article>`;
+  });
+  list.innerHTML = h;
+}
+chips.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) { f = 0; render(); const el = document.getElementById('d'+(before?1:idx+1)); if (el) el.scrollIntoView({behavior:'smooth'}); return; }
+  f = +b.dataset.f; try { localStorage.setItem('asp100-f', f); } catch(e) {} render();
+});
+render();
+if (location.hash && /^#d\d+$/.test(location.hash)) { f = 0; render(); const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+}
+</script>
