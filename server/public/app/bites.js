@@ -409,6 +409,24 @@ function viewSubject(sid) {
 }
 const KIND_SHORT = { tf: "swipe", mcq: "tap", match: "match", sort: "sort", order: "order", fill: "fill", spot: "spot", flip: "flip" };
 
+/** "Revise this in a minute": on a syllabus topic page, when a bite covers it. */
+export function nodeCard(node) {
+  if (!index() || !node) return null;
+  const b = forNode(node) ?? INDEX.bites.find((x) => x.n === node);
+  return b ? h("a.card.link.bite-today", { href: "#bites/" + b.id }, h("div.row.between", h("div", h("span.win-k", L("Revise this in a minute", "इसे एक मिनट में दोहराइए")), h("div", h("strong", b.t))), h("span.bite-play", "▶"))) : null;
+}
+/** On an optional's page: its bites. With no subject, the door to every optional's bites. */
+export function optionalCard(sid) {
+  if (!index()) return null;
+  const s = sid ? subjectOf(sid) : null;
+  if (sid && !s) return null;
+  const n = sid ? INDEX.bites.filter((b) => b.s === sid).length : INDEX.subjects.filter((x) => x.group !== "gs").length;
+  return h("a.card.link.bite-today", { href: sid ? "#bites/s/" + sid : "#bites" },
+    h("div.row.between", h("div", h("span.win-k", sid ? L("Revise it in a minute", "एक मिनट में दोहराइए") : L("Every optional, in one-minute bites", "हर optional, एक-मिनट की बाइट्स में")),
+      h("div.small.muted", sid ? L(`${n} ${n === 1 ? "bite" : "bites"}: swipe, match, spot the error`, `${n} बाइट्स: स्वाइप, मिलान, ग़लती पकड़िए`) : L(`${n} optionals, literature included`, `${n} optionals, साहित्य सहित`))),
+      h("span.bite-play", "▶")));
+}
+
 /** The card on Today: one bite, a tap away. Signed-in or not. */
 export function todayCard() {
   if (!index()) return null;
