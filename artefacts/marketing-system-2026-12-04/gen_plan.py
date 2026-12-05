@@ -37,6 +37,9 @@ CAMPAIGNS = [
   dict(id="launch-1-jan", name="1 January launch", aim="\"हर सुबह 8 बजे, आज की चाय\": the trailer and the day's video, pinned everywhere.", target=SITE + "/hi/", starts="2027-01-01", ends="2027-01-07"),
   dict(id="republic-day", name="Republic Day", aim="A calm news video and the Preamble explainer.", target=SITE + "/hi/binge/", starts="2027-01-26", ends="2027-01-26"),
   dict(id="budget-2027", name="Budget 2027", aim="Live Hindi thread, an English one for teachers, and \"बजट 10 कार्ड में\".", target=SITE + "/hi/current-affairs/", starts="2027-02-01", ends="2027-02-03"),
+  dict(id="quora", name="Quora answers", aim="Three real answers a week on Hindi and English Quora, as ourselves (each says it's from the Aspiran team). Search traffic that lasts for years.", target=SITE + "/hi/pyq/", starts="2026-12-07", ends="2027-03-14"),
+  dict(id="reddit", name="Reddit (r/UPSC and others)", aim="One useful text post a week, as ourselves, following each subreddit's self-promotion rule. Ask the mods first; the link only at the end.", target=SITE + "/pyq/", starts="2026-12-09", ends="2027-03-14"),
+  dict(id="hindi-belt-video", name="ShareChat, Moj, Josh and Facebook", aim="The same Hindi videos where the Hindi belt already watches: ShareChat, Moj, Josh and Facebook Reels and groups.", target=SITE + "/hi/current-affairs/", magnet="chai", starts="2026-12-10", ends="2027-03-14"),
   dict(id="binge", name="YouTube library (Binge videos)", aim="Every video in the Binge library on YouTube, its description linking back to its page on aspiran.in. utm_content is the video's slug.", target=SITE + "/hi/binge/", starts="2026-12-05"),
   dict(id="free-picks", name="Free picks (social, daily)", aim="One free video a day from the free picks: 40 two-minute stories, then the 24 \"Not alone\" shorts. Instagram first; use \"Same post elsewhere\" for YouTube, Facebook or X.", target=SITE + "/hi/binge/", starts="2026-12-07", ends="2027-02-08"),
 ]
@@ -63,6 +66,7 @@ def add(day, campaign, slot, channel, fmt, lang, title, body, target=None, notes
                     title=f"Day {day['d']} · {title}", body=body.strip(), target=target, notes=notes))
 
 HASH_HI = "#UPSC #UPSCHindi #IAS #करंटअफ़ेयर्स"
+CH_NAME = {"quora": "Quora", "reddit": "Reddit", "sharechat": "ShareChat", "moj": "Moj", "facebook": "Facebook", "pinterest": "Pinterest", "josh": "Josh", "threads": "Threads"}
 
 for x in days:
   d = x["d"]
@@ -84,6 +88,15 @@ for x in days:
         "चैनल विवरण:\nAspiran: हर सुबह 8 बजे UPSC के लिए आज की ख़बरें, हिंदी में। फ़ॉरवर्ड नहीं, असली तैयारी।\nमुफ़्त PYQs और नोट्स: {link}")
     add(x, "setup", "bio", "linkedin", "bio", "en", "LinkedIn page: about and link",
         "About:\nAspiran helps UPSC aspirants remember what they study: a daily current-affairs video in Hindi, past questions (PYQs) with UPSC's keys, notes, and three recall questions a day from what they read before. For coaching centres and study libraries, a batch can revise together and teachers see where students slip.\n\nWebsite link: {link}", target=SITE + "/for-coaching/")
+    for ch, fmt, body in [
+      ("quora", "bio", "Profile credential: Aspiran टीम · UPSC हिंदी में (PYQs, करंट अफ़ेयर्स)\nBio: हम UPSC की तैयारी हिंदी और अंग्रेज़ी में आसान बनाते हैं: रोज़ की ख़बरें UPSC की नज़र से, PYQs उत्तर-कुंजी के साथ। यहाँ जवाब हमारी टीम लिखती है, और हर जवाब में यह बताया जाता है।\nWebsite: {link}\n\nएक Space भी बनाइए: 'UPSC हिंदी में: PYQ और करंट अफ़ेयर्स'।"),
+      ("reddit", "bio", "Username: u/aspiran_team (or the closest free one)\nAbout: The team behind Aspiran, a free UPSC study app in Hindi and English. We post as ourselves and say so.\nLink: {link}\n\nBefore the first post: read r/UPSC and r/UPSCHindi rules, and message the mods to ask what they allow."),
+      ("sharechat", "bio", "प्रोफ़ाइल: Aspiran · UPSC हिंदी में\nहर सुबह 8 बजे आज की चाय: UPSC की नज़र से आज की ख़बरें। PYQs और नोट्स मुफ़्त: {link}"),
+      ("moj", "bio", "बायो: UPSC हिंदी में ☕ हर सुबह 8 बजे आज की ख़बरें, 90 सेकंड में। मुफ़्त PYQs: {link}"),
+      ("facebook", "bio", "Page name: Aspiran · UPSC हिंदी में\nAbout: हर सुबह 8 बजे आज की चाय: UPSC की नज़र से आज की ख़बरें, हिंदी में। PYQs, नोट्स और रोज़ के सवाल, मुफ़्त।\nWebsite button: {link}\n\nJoin 5 active Hindi UPSC groups as the page; read each group's rules before posting."),
+      ("pinterest", "bio", "Profile: Aspiran · UPSC हिंदी में\nAbout: UPSC के लिए PYQ कार्ड, नक़्शे और रिवीज़न शीट, हिंदी में।\nWebsite: {link}\nBoards: PYQ सोमवार · हफ़्ते की चाय · इतिहास · भूगोल · राजव्यवस्था"),
+    ]:
+      add(x, "setup", "bio", ch, fmt, "hi", f"{CH_NAME[ch]} profile", body)
   if d == 2:
     add(x, "setup", "first-script", "x", "thread", "hi", "First script as a Hindi X thread",
         "आज की चाय, " + date_hi + ": UPSC की नज़र से आज की 3 ख़बरें 🧵\n\n1/ [ख़बर 1: एक लाइन में क्या हुआ]\nUPSC के लिए क्यों: [सिलेबस का हिस्सा, जैसे GS2: संघवाद]\n\n2/ [ख़बर 2]\nUPSC के लिए क्यों: [...]\n\n3/ [ख़बर 3]\nUPSC के लिए क्यों: [...]\n\n4/ आज का सवाल: [एक लाइन का प्रश्न]. जवाब रिप्लाई में लिखिए, सही उत्तर रात 9 बजे।\n\n5/ रोज़ के करंट अफ़ेयर्स कार्ड, हिंदी में, मुफ़्त: {link}\nकल सुबह 8 बजे फिर।")
@@ -104,6 +117,35 @@ for x in days:
     add(x, "aaj-ki-chai", "chai", "whatsapp", "channel", "hi", f"आज की चाय, {date_hi} · WhatsApp Channel",
         f"☕ आज की चाय, {date_hi}\n[वीडियो]\nUPSC की नज़र से आज की 3 ख़बरें, अंत में एक सवाल।\n\nकिसी पढ़ने वाले दोस्त को भेजिए 🙏\nरोज़ के कार्ड, मुफ़्त: {{link}}")
 
+  if d >= 6:
+    add(x, "hindi-belt-video", "chai", "sharechat", "video", "hi", f"आज की चाय, {date_hi} · ShareChat",
+        f"☕ आज की चाय, {date_hi}\nUPSC की नज़र से आज की 3 ख़बरें, 90 सेकंड में। अंत में सवाल: कमेंट में जवाब दीजिए।\nरोज़ के कार्ड, मुफ़्त: {{link}}\n#UPSC #IAS #करंटअफ़ेयर्स #सरकारीनौकरी")
+    add(x, "hindi-belt-video", "chai", "moj", "short", "hi", f"आज की चाय, {date_hi} · Moj",
+        f"आज की चाय ☕ {date_hi} · UPSC की 3 ख़बरें, 90 सेकंड में। सवाल अंत में!\nप्रोफ़ाइल के लिंक पर रोज़ के कार्ड।\n#UPSC #IAS #करंटअफ़ेयर्स",
+        notes="Moj captions don't make links clickable: the profile link (setup) counts these.")
+    add(x, "hindi-belt-video", "chai", "facebook", "reel", "hi", f"आज की चाय, {date_hi} · Facebook Reel",
+        f"☕ आज की चाय, {date_hi}\nUPSC की नज़र से आज की 3 ख़बरें। अंत में एक सवाल है, जवाब कमेंट में।\n\nरोज़ के करंट अफ़ेयर्स कार्ड, हिंदी में, मुफ़्त: {{link}}")
+
+  # --- Quora: Mon, Wed, Fri; Reddit: Wed ---
+  wd = x["wd"]
+  qtopic = topic_of(x) or "मौलिक अधिकार और पाँच रिट"
+  if d >= 3 and wd == "Mon":
+    add(x, "quora", "quora", "quora", "answer", "hi", f"Quora (हिंदी): {qtopic}",
+        f"खोजिए: “UPSC के लिए {qtopic} कैसे तैयार करें” या “{qtopic} UPSC में कितना पूछा जाता है”. ऐसे सवाल चुनिए जिनके 1,000+ views हों और अच्छा जवाब न हो।\n\nजवाब:\n{qtopic} पर UPSC का पैटर्न साफ़ है, अगर पिछले वर्षों के प्रश्न साथ रखकर देखें।\n\n1. पहले PYQs देखिए, किताब बाद में। [2-3 प्रश्न, साल के साथ]. इससे पता चलता है कि किस हिस्से पर कितना समय देना है।\n2. जो बार-बार आया: [एक लाइन]. जो कभी नहीं आया: [एक लाइन].\n3. पढ़ने के बाद दोबारा पढ़िए मत, ख़ुद से पूछिए। अगले दिन 3 सवाल, फिर 3 दिन बाद, फिर एक हफ़्ते बाद। यही चीज़ परीक्षा तक याद रखती है।\n4. मेन्स के लिए: [एक प्रश्न] पर 150 शब्द लिखकर देखिए।\n\nइस विषय के सारे PYQs उत्तर-कुंजी के साथ यहाँ एक जगह हैं (मुफ़्त): {{link}}\n\n(खुलासा: यह जवाब Aspiran की टीम से है।)",
+        notes="Answer as the Aspiran account, and keep the disclosure line. Fill the brackets from the PYQ Monday cards. One link only, at the end.")
+  if d >= 3 and wd == "Wed":
+    add(x, "quora", "quora", "quora", "answer", "en", f"Quora (English): how to remember {qtopic}",
+        f"Search for: “How do I remember what I study for UPSC?”, “How to revise current affairs for UPSC”, “Is re-reading NCERTs enough?”. Pick questions with 1,000+ views and weak answers.\n\nAnswer:\nMost of what we read is gone within a few days. Not because we're careless: that's how memory works. Re-reading feels like progress because the page looks familiar, but familiar isn't the same as being able to recall it in an exam hall.\n\nTwo things fix it:\n1. Recall, don't re-read. Close the book and answer three questions on what you just read. The effort of pulling it out is what makes it stay.\n2. Space it out. Ask again after a day, then three days, then a week. Each time the gap can grow.\n\nExample with this week's topic: [3 recall questions on the topic].\n\nFor current affairs: one short look each morning, three questions the next day, and a 10-question recap on Sunday.\n\nIf you want this done for you, in Hindi or English, it's free here: {{link}}\n\n(Disclosure: I'm part of the team behind Aspiran.)",
+        notes="Answer as the Aspiran account. Keep the disclosure. One link, at the end.")
+  if d >= 3 and wd == "Fri":
+    add(x, "quora", "quora", "quora", "answer", "hi", "Quora (हिंदी): करंट अफ़ेयर्स कैसे याद रखें",
+        "खोजिए: “UPSC के लिए करंट अफ़ेयर्स कैसे पढ़ें”, “अख़बार पढ़ने में कितना समय दें”, “करंट अफ़ेयर्स याद नहीं रहते”.\n\nजवाब:\nकरंट अफ़ेयर्स में दिक़्क़त पढ़ने की नहीं, याद रखने की है। रोज़ 2 घंटे अख़बार पढ़कर भी महीने के अंत में ज़्यादा कुछ हाथ नहीं आता।\n\nजो काम करता है:\n1. हर ख़बर को सिलेबस से जोड़िए: यह GS के किस हिस्से में बैठती है? नहीं बैठती, तो छोड़िए।\n2. रोज़ बस 3 ख़बरें गहराई से, 20 ख़बरें सतह पर नहीं।\n3. अगले दिन उन्हीं 3 पर ख़ुद से एक-एक सवाल। रविवार को पूरे हफ़्ते पर 10 सवाल।\n4. महीने के अंत में नोट्स नहीं, सवाल दोहराइए।\n\nइस हफ़्ते का उदाहरण: [इस हफ़्ते की एक ख़बर, और उस पर एक प्रश्न].\n\nहम रोज़ सुबह 8 बजे यही करते हैं, हिंदी में, मुफ़्त: {link}\n\n(खुलासा: यह जवाब Aspiran की टीम से है।)",
+        notes="Answer as the Aspiran account and keep the disclosure. Change the example each week.")
+  if d >= 5 and wd == "Wed":
+    add(x, "reddit", "reddit", "reddit", "post", "en", f"Reddit r/UPSC: PYQ pattern, {qtopic}",
+        f"Subreddit: r/UPSC (check the rules first; if self-promotion needs a mod's OK, ask before posting). Flair: Prelims / Resources.\n\nTitle: What UPSC actually asked on “{qtopic}”, year by year (Prelims + Mains PYQs in one place)\n\nBody:\nI put every past question on this topic side by side to see the pattern. Short version:\n- Asked most: [the part asked most, with years]\n- Asked in Mains: [1-2 questions with years]\n- Never asked so far: [one line]\n- Trap that keeps coming back: [one line]\n\nHow I'd spend time on it: [2 lines]\n\nFull list with UPSC's answer keys, in English and Hindi (free, no sign-up): {{link}}\n\nDisclosure: I'm on the team that makes Aspiran. Happy to take corrections on any of the above.",
+        notes="Post as yourself on the Aspiran account. Reply to every comment for the first two hours. If a subreddit says no links, post without it.")
+
   # --- Weekly slots ---
   if slot == "PYQ Monday":
     t = thi or "मौलिक अधिकार"
@@ -122,6 +164,10 @@ for x in days:
         f"शीर्षक: {name} | आसान भाषा में, UPSC के लिए #shorts\n\nविवरण:\n60 सेकंड में बात। पूरा वीडियो, नोट्स और इससे जुड़े PYQs, मुफ़्त: {{link}}\n{HASH_HI}")
     add(x, "explainer-tuesday", "explainer", "instagram", "reel", "hi", f"Explainer {num}: {name} · Reel",
         f"{name}: एक मिनट में, आसान भाषा में।\nUPSC में यह कैसे पूछा जाता है, वीडियो के अंत में।\n\nपूरा वीडियो: बायो में लिंक\n{HASH_HI}")
+    add(x, "explainer-tuesday", "explainer", "moj", "short", "hi", f"Explainer {num}: {name} · Moj",
+        f"{name}: एक मिनट में, आसान भाषा में 📚 UPSC के लिए।\nपूरा वीडियो: प्रोफ़ाइल का लिंक\n#UPSC #IAS #UPSCHindi")
+    add(x, "explainer-tuesday", "explainer", "josh", "short", "hi", f"Explainer {num}: {name} · Josh",
+        f"{name}: एक मिनट में, UPSC के लिए 📚\nपूरा वीडियो: प्रोफ़ाइल का लिंक\n#UPSC #IAS")
     add(x, "explainer-tuesday", "explainer", "x", "post", "hi", f"Explainer {num}: {name} · X",
         f"आज का एक्सप्लेनर: {name} [वीडियो]\n\nपहले एक मिनट का वीडियो, फिर पूरा पेज: नोट्स और इससे जुड़े PYQs। मुफ़्त: {{link}}")
   elif slot == "Remember Wednesday":
@@ -131,11 +177,15 @@ for x in days:
         f"याद है? 🤔 (बिना गूगल किए)\n[प्रश्न]\n\nउत्तर और कारण रात 9 बजे, इसी थ्रेड में।\nऐसे और सवाल, मुफ़्त: {{link}}")
     add(x, "yaad-hai", "yaad", "whatsapp", "story", "hi", f"याद है? ({prev_hi}) · WhatsApp status",
         f"याद है? 🤔\n[प्रश्न, एक लाइन में]\nजवाब मुझे भेजिए। सही उत्तर शाम को।\n\nरोज़ के 3 सवाल, मुफ़्त: {{link}}")
+    add(x, "yaad-hai", "yaad", "youtube", "community", "hi", f"याद है? ({prev_hi}) · YouTube community poll",
+        f"याद है? 🤔 बिना देखे जवाब दीजिए:\n[प्रश्न]\nA) [ ] B) [ ] C) [ ] D) [ ]\n\nसही उत्तर कल के वीडियो में। ऐसे और सवाल, मुफ़्त: {{link}}")
   elif slot == "Hindi Thursday":
     add(x, "hindi-thursday", "long", "youtube", "video", "hi", f"Hindi Thursday: {thi} · YouTube video",
         f"शीर्षक: {thi} | पूरी बात, PYQs के साथ | UPSC हिंदी\n\nविवरण:\nइस वीडियो में: [3 बातें, एक-एक लाइन में]\nस्क्रीन पर UPSC के पिछले प्रश्न, साल के साथ।\n\n00:00 शुरुआत\n[00:00 हिस्से]\n\nनोट्स और सारे PYQs, मुफ़्त: {{link}}\n{HASH_HI}")
     add(x, "hindi-thursday", "long", "instagram", "carousel", "hi", f"Hindi Thursday: {thi} · Instagram carousel",
         f"{thi}: 8 स्लाइड में पूरी बात 📚\nआख़िरी स्लाइड पर UPSC का एक पुराना प्रश्न है: कमेंट में जवाब दीजिए।\n\nपूरा वीडियो YouTube पर, नोट्स: बायो में लिंक\n{HASH_HI}")
+    add(x, "hindi-thursday", "long", "pinterest", "pin", "hi", f"Hindi Thursday: {thi} · Pinterest pins",
+        f"हर स्लाइड एक पिन (बोर्ड: विषय के हिसाब से)।\nशीर्षक: {thi} | UPSC रिवीज़न कार्ड (हिंदी)\nविवरण: {thi} की पूरी बात एक कार्ड में, UPSC PYQs के साथ। पूरा वीडियो और नोट्स: {{link}}")
   elif slot == "For teachers (English)":
     add(x, "for-teachers", "teachers", "x", "thread", "en", f"For teachers: {ten} · X thread (English)",
         f"For teachers and coaching centres: your batch studied “{ten}”. How much of it will they remember in a month? 🧵\n\n1/ Most of what students read is gone within days. Not carelessness: that is how memory works. Re-reading feels like learning, but it isn't.\n\n2/ What works is recall, spaced out: close the book, answer, and come back after a day, a few days, a week.\n\n3/ For “{ten}” that means [3 questions a teacher can ask on day 1, day 3 and day 7].\n\n4/ Doing this by hand for a whole batch is a lot of bookkeeping. Aspiran does it in Hindi and English, and the teacher sees which topics the batch is losing.\n\n5/ We're starting pilots with a few centres and libraries this term: {{link}}")
@@ -148,6 +198,14 @@ for x in days:
         "☕ हफ़्ते की चाय: इस हफ़्ते की 21 ख़बरें, 10 कार्ड में।\n[कार्ड]\n\nसेव कीजिए, और किसी पढ़ने वाले दोस्त को भेजिए।\nरोज़ के कार्ड: {link}")
     add(x, "hafte-ki-chai", "week", "x", "post", "hi", "हफ़्ते की चाय · X",
         "हफ़्ते की चाय ☕ इस हफ़्ते की 21 ख़बरें, 10 कार्ड में, हिंदी में। [4 कार्ड की तस्वीरें]\n\nबाक़ी कार्ड और रोज़ की चाय, मुफ़्त: {link}")
+    add(x, "hafte-ki-chai", "weekgroup", "facebook", "group", "hi", "हफ़्ते की चाय · Facebook groups",
+        "☕ हफ़्ते की चाय: इस हफ़्ते की 21 ख़बरें, 10 कार्ड में, हिंदी में।\n[कार्ड]\nरविवार को एक बार पलट लीजिए। ग्रुप के साथियों के काम आए तो शेयर कीजिए।\nबाक़ी कार्ड, मुफ़्त: {link}",
+        notes="Post from the Aspiran page in groups that allow it (read each group's rules). Same text in each group is fine; use \"Same post elsewhere\" if you want each group counted separately.")
+    add(x, "hafte-ki-chai", "weekgroup", "telegram", "group", "hi", "हफ़्ते की चाय · Telegram study groups",
+        "☕ हफ़्ते की चाय: इस हफ़्ते की 21 ख़बरें, 10 कार्ड में।\n[कार्ड या PDF]\nकाम आए तो सेव कर लीजिए। रोज़ के कार्ड: {link}",
+        notes="Only in groups where the admins allow it; ask first.")
+    add(x, "hafte-ki-chai", "week", "pinterest", "pin", "hi", "हफ़्ते की चाय · Pinterest",
+        "हर कार्ड एक पिन (बोर्ड: हफ़्ते की चाय)।\nशीर्षक: हफ़्ते की चाय: UPSC करंट अफ़ेयर्स, [तारीख़] वाला हफ़्ता\nविवरण: इस हफ़्ते की ख़बरें 10 कार्ड में, हिंदी में। रोज़ के कार्ड: {link}")
   elif slot == "Sunday quiz":
     add(x, "sunday-quiz", "quiz", "x", "post", "hi", "रविवार क्विज़ · X",
         "रविवार क्विज़ 📝 इस हफ़्ते की ख़बरें, 10 सवालों में।\nकोई स्कोर नहीं दिखेगा, किसी से तुलना नहीं। बस देखिए क्या याद रहा।\n\nऐप में, मुफ़्त: {link}")

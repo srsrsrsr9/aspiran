@@ -1,7 +1,7 @@
 import { type Env, bad, istDay, json } from "./shared";
 import { type Staff, getSetting, label, setSetting, sha256Hex } from "./staff";
 import { ensureMarketingSchema } from "./marketing";
-import { PLAN_CAMPAIGNS, planPostsFor } from "./campaign-plan";
+import { PLAN_CAMPAIGNS, PLAN_POST_COUNT, planPostsFor } from "./campaign-plan";
 
 /**
  * Campaigns (admin → Marketing → Campaigns and Results). Owner's brief, 5 Dec 2026: make the marketing plan's posts
@@ -53,11 +53,13 @@ export async function ensureCampaignSchema(env: Env) {
 
 export const CHANNELS: Record<string, string> = {
   x: "X", telegram: "Telegram", whatsapp: "WhatsApp", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn",
-  facebook: "Facebook", reddit: "Reddit", quora: "Quora", email: "Email", print: "Print / QR", sms: "SMS", other: "Other",
+  facebook: "Facebook", reddit: "Reddit", quora: "Quora", sharechat: "ShareChat", moj: "Moj", josh: "Josh", threads: "Threads",
+  pinterest: "Pinterest", podcast: "Podcast", email: "Email", print: "Print / QR", sms: "SMS", other: "Other",
 };
 export const FORMATS: Record<string, string> = {
   thread: "Thread", post: "Post", short: "Short", reel: "Reel", video: "Video", poll: "Poll", carousel: "Carousel", story: "Story / status",
-  forward: "Forward to groups", channel: "Channel post", bio: "Bio / pinned link", message: "Message", poster: "Poster", other: "Other",
+  forward: "Forward to groups", channel: "Channel post", bio: "Bio / pinned link", message: "Message", poster: "Poster",
+  answer: "Answer", group: "Group post", community: "Community post", pin: "Pin", episode: "Episode", other: "Other",
 };
 export const TOUCH_STEPS = ["click", "land", "visit", "lead", "signup", "plus"] as const;
 const LIVE_STEPS = ["click", "land"];
@@ -230,6 +232,8 @@ export async function preparePlan(env: Env, s: Staff | null, from: number, to: n
     added += res.reduce((a, r) => a + (r.meta?.changes ?? 0), 0);
   }
   await setSetting(env, "campaign_plan_prepared", Math.max(to, await getSetting<number>(env, "campaign_plan_prepared", 0)), s ? label(s) : "plan");
+  // The plan grows (new channels, 5 Dec 2026): remember which version of it was loaded, so the page can offer the new posts.
+  await setSetting(env, "campaign_plan_version", PLAN_POST_COUNT, s ? label(s) : "plan");
   return { added, planned: posts.length };
 }
 
@@ -268,6 +272,7 @@ export async function listPosts(env: Env, url: URL, origin: string) {
     posts: all.map((p) => ({ ...p, short: shortLink(origin, p.id), long: longLink(p), results: { ...zero(), ...(totals.get(p.id) ?? {}) } })),
     campaigns, channels: CHANNELS, formats: FORMATS,
     planPrepared: await getSetting<number>(env, "campaign_plan_prepared", 0),
+    planNew: (await getSetting<number>(env, "campaign_plan_prepared", 0)) > 0 && (await getSetting<number>(env, "campaign_plan_version", 0)) < PLAN_POST_COUNT,
     planDay: planDayOf(today),
   };
 }
@@ -308,7 +313,7 @@ export async function copyPost(env: Env, s: Staff, id: string, body: any, origin
   if (!p) return bad("No such post.", 404);
   const channel = String(body?.channel ?? ""), format = String(body?.format ?? p.format);
   if (!(channel in CHANNELS) || !(format in FORMATS)) return bad("Pick a channel and a format.");
-  const nid = await newPostId(env, `${p.id.replace(/-(x|telegram|whatsapp|youtube|instagram|linkedin|facebook|reddit|quora|email|print|sms|other)(-\d+)?$/, "")}-${channel}`);
+  const nid = await newPostId(env, `${p.id.replace(new RegExp(`-(${Object.keys(CHANNELS).join("|")})(-en)?(-\\d+)?$`), "")}-${channel}`);
   const t = now();
   await env.DB.prepare(`INSERT INTO mkt_posts (id, campaign, plan_day, title, channel, format, lang, body, target, due, status, notes, created_by, created_at, updated_at)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?)`).bind(nid, p.campaign, p.plan_day, p.title, channel, format, p.lang, p.body, p.target, p.due ?? istDay(), p.notes, label(s), t, t).run();
