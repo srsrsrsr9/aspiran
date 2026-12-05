@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaigns preview</title>
+<style>
+/* VOICE: plain working preview for the owner, decisions first
+   IDEA: a printed review sheet clipped to the real admin screens
+   PICTURE: the three real admin screenshots, large
+   COLOUR and TYPE: the admin's own warm paper and brown, Libre Franklin
+   LAYOUT: one column, tabs to flip between screens */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#17120d);--ink:light-dark(#2a1d12,#f3e9dc);--mute:light-dark(#6f5d4c,#bfae9a);--brand:#9a4a12;--card:light-dark(#fff,#221a13);--line:light-dark(#eadfce,#3a2e23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:28px 0 8px}
+p{max-width:70ch}.mute{color:var(--mute);font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 10px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(60,30,0,.12)}
+.shot img{display:block;width:100%;height:auto}
+.cap{margin:10px 2px 0}
+ul{padding-left:20px}li{margin:4px 0;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card b{display:block;margin-bottom:4px}
+</style></head><body>
+<div class="band">
+<h1>Campaigns and Results: what's built, ready for your go</h1>
+<p>Every post in the 100-day plan is now in the admin, written and ready, each with its own tagged short link. You (or Pooja) copy it, post it, press <b>Posted</b>. <b>Results</b> then shows what each post brought in and says, in plain words, what is working and what to fix. Not live yet.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-k="week">This week's posts</button>
+<button role="tab" aria-selected="false" data-k="campaigns">A past week, with results</button>
+<button role="tab" aria-selected="false" data-k="results">Results and insights</button>
+</div>
+<div class="shot"><img id="img" src="week.jpg" alt="Admin, Campaigns: next week's planned posts with their words and links"></div>
+<p class="cap mute" id="cap">Next week (7 to 13 Dec), straight from the plan. Day 1's bios show as not posted yet. Open "Words and links" to see the ready text with its short link.</p>
+<p class="mute">Results and the past week use made-up sample numbers on a test copy, to show the screens filled in. The plan's posts and their words are real.</p>
+
+<h2>What you do each day</h2>
+<div class="grid">
+<div class="card"><b>1. Copy</b>Admin → Marketing → Campaigns shows the day's posts. "Copy post" copies the words with that post's own link.</div>
+<div class="card"><b>2. Post, then press Posted</b>Paste it on X, Telegram, WhatsApp, YouTube or Instagram. Press Posted (add the post's address if you like).</div>
+<div class="card"><b>3. Add views later</b>A day or two on, "Numbers" takes the views from X, YouTube Studio or Instagram, so Results can show sign-ups per 1,000 views.</div>
+</div>
+
+<h2>What's in it</h2>
+<ul>
+<li><b>815 posts in 14 campaigns</b>, all 100 days: the daily आज की चाय video (5 channels a day), PYQ Monday, Explainer Tuesday, याद है?, Hindi Thursday, For teachers (English), हफ़्ते की चाय, Sunday quiz, 1 January launch, Republic Day, Budget 2027, and the day-1 bios. Hindi for aspirants, English for teachers, as the plan says. Square brackets mark what can only be filled on the day (today's three stories).</li>
+<li><b>A daily free pick for social</b>: 40 two-minute stories, then the 24 "Not alone" shorts, one a day from 7 Dec, with the Hindi caption and the question to post. "Same post elsewhere" puts it on another channel with its own link.</li>
+<li><b>Short links</b> like app.aspiran.in/go/d010-pyq-x count each real click (WhatsApp and X link previews aren't counted) and open the page with the post's tags.</li>
+<li><b>The website remembers the tags</b> for 30 days, so if someone reads a page today and signs up on Thursday, the sign-up still counts for that post. Contacts left on aspiran.in carry the tags too.</li>
+<li><b>Results</b>: per post, campaign, channel, format and weekday; a day-by-day table of what went out against what came in, with "against a usual day"; planned posts that were missed; and insights such as "Only 40% of sign-ups can be traced to a post: use the short link in every bio".</li>
+<li><b>A Marketer role</b>, so Pooja can get a staff key that can make and mark posts and see results, but not contacts, payments or settings.</li>
+</ul>
+<p class="mute">Changes are on two draft pull requests (aspiran #5 and aspiran-web #2). Tests pass. Nothing is deployed.</p>
+</div>
+<script>{
+const cap={week:"Next week (7 to 13 Dec), straight from the plan. Day 1's bios show as not posted yet. Open \"Words and links\" to see the ready text with its short link.",
+campaigns:"A past week with sample results under each post: clicks, landed on the website, opened the app, left a contact, signed up, views.",
+results:"Results: the six numbers up top, then what's working, what to fix and worth knowing, sign-ups a day, and the day-by-day table of what went out and what happened."};
+const alt={week:"Admin, Campaigns: next week's planned posts",campaigns:"Admin, Campaigns: a past week with results per post",results:"Admin, Results: numbers, insights and the day-by-day table"};
+const img=document.getElementById('img'),c=document.getElementById('cap'),tabs=[...document.querySelectorAll('.tabs button')];
+const pick=(k)=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.k===k)));img.src=k+'.jpg';img.alt=alt[k];c.textContent=cap[k];};
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t.dataset.k);t.onkeydown=(e)=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();pick(n.dataset.k);}};});
+}</script>
+</body></html>

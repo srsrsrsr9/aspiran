@@ -119,7 +119,9 @@ export function referrer(raw: unknown): string | null {
   if (typeof raw !== "string" || !raw) return null;
   let q: URLSearchParams;
   try { q = new URLSearchParams(decodeURIComponent(raw.slice(0, 500))); } catch { return null; }
-  const parts = ["utm_source", "utm_medium", "utm_campaign"].map((k) => code(q.get(k), 40)).map((v) => v ?? "");
+  // utm_content names the post (admin → Marketing → Campaigns); kept fourth so older readers of source/medium/campaign still work.
+  const parts = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].map((k) => code(q.get(k), 40)).map((v) => v ?? "");
+  if (!parts[3]) parts.pop();
   return parts.some(Boolean) ? parts.join("/") : null;
 }
 

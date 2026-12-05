@@ -1,5 +1,6 @@
 import { AiBlocked, CHAT_ROUTES, type ChatTurn, callChat, chatLang } from "./ai";
 import { webHit } from "./marketing";
+import { webLand } from "./campaigns";
 import { extraDistress } from "./langs";
 import { type Env, HELPLINES, bad, distress, istDay, istNow, json } from "./shared";
 import { ensureSchema, sha256Hex } from "./staff";
@@ -117,6 +118,7 @@ export async function webRoute(req: Request, env: Env, path: string): Promise<Re
   if (path === "/web/lead" && req.method === "POST") return webLead(req, env);
   if (path === "/web/site-content" && req.method === "GET") return siteContent(env);
   if (path === "/web/hit" && req.method === "POST") return webHit(req, env);
+  if (path === "/web/land" && req.method === "POST") return webLand(req, env);
   return null;
 }
 
@@ -215,6 +217,9 @@ async function webLead(req: Request, env: Env): Promise<Response> {
   const net = "lead:" + (await sha256Hex((req.headers.get("cf-connecting-ip") ?? "local") + ":" + istDay())).slice(0, 24);
   if (!(await takeTurn(env, net, PER_NETWORK_LEADS))) return json({ error: "That's a lot from one place today. Try again tomorrow, or WhatsApp us." }, 429);
   const details = cleanDetails(b.details);
+  // The campaign the visitor arrived on (source/medium/campaign/content), from the website's tagged-link memory.
+  const utm = str(b.utm, 170).replace(/[^\w.:/-]/g, "");
+  if (utm.replace(/\//g, "")) details.utm = utm;
   let contact = str(b.contact, 80);
   let kind = "";
   if (contact) {

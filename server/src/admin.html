@@ -163,7 +163,7 @@ const GROUPS = [
   ["Look after people", [["safety", "Safety queue", "shield", "safety"], ["moderation", "Moderation", "flag", "moderate"], ["members", "Members", "users", "members"], ["privacy", "Data requests", "lock", "privacy"]]],
   ["Content", [["content", "Content", "book", "content"], ["coverage", "Coverage and review", "check", "content"], ["announcements", "Announcements", "megaphone", "announce"], ["languages", "Languages", "globe", "staff"]]],
   ["Growth", [["insights", "Insights", "spark", "analytics"], ["analytics", "Daily counts", "chart", "analytics"], ["growth", "Growth", "growth", "analytics"], ["leads", "Website leads", "inbox", "analytics"], ["trytopic", "Try one topic", "target", "analytics"], ["posts", "Daily posts", "calendar", "flags"], ["institutes", "Coaching centres", "building", "staff"]]],
-  ["Marketing", [["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
+  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
   ["Money", [["payments", "Payments", "coin", "flags"]]],
   ["Running Aspiran", [["flags", "Feature flags", "layers", "flags"], ["llm", "Helpers and usage", "activity", "llm:view"], ["incidents", "Status and incidents", "alert", "incidents"], ["backups", "Backups", "database", "backups"]]],
   ["Team", [["staff", "Staff and roles", "key", "staff"], ["audit", "Audit log", "list", "audit"]]],
@@ -1046,6 +1046,259 @@ views.signups = async () => {
       { key: "rate", label: "Sign-ups per visit", num: true, value: (r) => (r.visit ? r.signup / r.visit : null), render: (r) => mktPct(r.signup, r.visit) },
     ], { rows: d.bySource, state: views.signups.st2, search: (r) => r.source, searchLabel: "Search sources", noun: "sources", csv: `signups-by-source-${mktDays()}-days.csv`,
       empty: { icon: "growth", title: "Nothing counted yet", text: "Press Count now, or wait for tonight's count." } }),
+  ];
+};
+
+// --- Campaigns and Results (campaigns.ts): posts with tagged links, marked as they go out, and what each brought in --
+// Every post has a short link (app.aspiran.in/go/<post id>) that counts clicks and forwards to the tagged long link.
+// {link} in a post's words becomes that short link when copied. Making and marking posts needs the "campaigns"
+// permission (admins and the Marketer role); everyone with "analytics" can look.
+const CMP_STATUS = { draft: ["Draft", ""], ready: ["Ready", "info"], posted: ["Posted", "ok"], skipped: ["Skipped", "warn"] };
+const CMP_CH = { x: "X", telegram: "Telegram", whatsapp: "WhatsApp", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", quora: "Quora", email: "Email", print: "Print / QR", sms: "SMS", other: "Other" };
+Object.assign(MKT_CHANNEL, { x: "X", linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", quora: "Quora", email: "Email", print: "Print / QR" });
+const cmpToday = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const cmpAdd = (day, n) => new Date(Date.parse(day + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const cmpMonday = (day) => { const d = new Date(day + "T00:00:00Z").getUTCDay(); return cmpAdd(day, -((d + 6) % 7)); };
+const cmpDayLabel = (day) => new Date(day + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const cmpText = (p) => { const b = p.body || p.title; return b.includes("{link}") ? b.split("{link}").join(p.short) : b + "\n\n" + p.short; };
+const cmpResults = (r) => {
+  const bits = [["click", "clicks"], ["land", "landed"], ["visit", "opened the app"], ["lead", "left a contact"], ["signup", "signed up"], ["plus", "Plus"]].filter(([k]) => r[k]).map(([k, w]) => `${num(r[k])} ${w}`);
+  return bits.length ? bits.join(" · ") : null;
+};
+const cmpCan = () => can("campaigns");
+
+function cmpPostForm(p, d, onSaved) {
+  const K = Kit, f = { ...p };
+  const out = h("div.small.mono", { style: "word-break:break-all" });
+  const sel = (key, opts) => h("select", { onchange: (e) => { f[key] = e.target.value; preview(); } }, Object.entries(opts).map(([v, l]) => h("option", { value: v, selected: v === f[key] }, l)));
+  const inp = (key, attrs = {}) => h("input", { value: f[key] || "", oninput: (e) => { f[key] = e.target.value; preview(); }, ...attrs });
+  const posted = p.status === "posted";
+  const preview = () => {
+    if (!f.campaign || !f.channel || !f.format) return put(out, "");
+    const u = new URL(f.target || (d.campaigns.find((c) => c.id === f.campaign) || {}).target || "https://aspiran.in/");
+    u.searchParams.set("utm_source", f.channel); u.searchParams.set("utm_medium", f.format); u.searchParams.set("utm_campaign", f.campaign); u.searchParams.set("utm_content", p.id || "(made when you save)");
+    put(out, u.toString());
+  };
+  const body = h("div", {},
+    posted ? h("div.banner.info", {}, "This post is out, so its link stays as it is. You can still change the words, title and notes.") : null,
+    h("div.row", {},
+      h("label.field", {}, h("span", {}, "Campaign"), sel("campaign", Object.fromEntries(d.campaigns.map((c) => [c.id, c.name])))),
+      h("label.field", {}, h("span", {}, "Channel"), sel("channel", d.channels)),
+      h("label.field", {}, h("span", {}, "Format"), sel("format", d.formats)),
+      h("label.field", {}, h("span", {}, "Language"), sel("lang", { hi: "Hindi", en: "English", both: "Both" }))),
+    h("label.field", {}, h("span", {}, "Title (only staff see it)"), inp("title", { maxlength: 140, style: "width:100%" })),
+    h("div.row", {},
+      h("label.field", { style: "flex:1" }, h("span", {}, "Where the link goes"), inp("target", { maxlength: 400, placeholder: "the campaign's page", style: "width:100%" })),
+      h("label.field", {}, h("span", {}, "Day"), inp("due", { type: "date" }))),
+    h("label.field", {}, h("span", {}, "The words to post. {link} becomes this post's short link."), h("textarea", { rows: 12, style: "width:100%", oninput: (e) => (f.body = e.target.value) }, f.body || "")),
+    h("label.field", {}, h("span", {}, "Notes (files, tips)"), h("textarea", { rows: 2, style: "width:100%", oninput: (e) => (f.notes = e.target.value) }, f.notes || "")),
+    h("p.small.muted", {}, "The tagged link:"), out);
+  preview();
+  K.modal(p.id ? "Edit post" : "New post", body, cmpCan() ? [(close) => h("button.primary", { onclick: K.busy(async () => {
+    const r = await api("campaigns/posts", { body: f }); close(); toast(p.id ? "Saved." : "Made. Its short link is ready to copy.", "ok"); onSaved && onSaved(r);
+  }) }, "Save")] : []);
+}
+
+function cmpMark(p, onDone) {
+  const K = Kit;
+  const url = h("input", { type: "url", placeholder: "https://x.com/… (optional: where the post is)", style: "width:100%", value: p.post_url || "" });
+  const when = h("input", { type: "datetime-local", value: new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 16) });
+  K.modal("Mark as posted", h("div", {},
+    h("p", {}, h("b", {}, p.title)),
+    h("label.field", {}, h("span", {}, "Link to the post"), url),
+    h("label.field", {}, h("span", {}, "When it went out (India time)"), when),
+    h("p.small.muted", {}, "This is what Results uses for \"what we did\" on each day.")),
+  [(close) => h("button.primary", { onclick: K.busy(async () => {
+    await api(`campaigns/posts/${p.id}/mark`, { body: { status: "posted", post_url: url.value.trim(), posted_at: when.value ? when.value + ":00+05:30" : "" } });
+    close(); toast("Marked as posted.", "ok"); onDone();
+  }) }, "Posted")]);
+}
+
+function cmpNumbers(p, onDone) {
+  const K = Kit, f = {};
+  const box = (k, l) => h("label.field", {}, h("span", {}, l), h("input", { type: "number", min: 0, value: p[k] ?? "", style: "width:110px", oninput: (e) => (f[k] = e.target.value) }));
+  ["views", "likes", "shares", "comments", "followers"].forEach((k) => (f[k] = p[k] ?? ""));
+  K.modal("The platform's numbers", h("div", {},
+    h("p.muted", {}, "From X analytics, YouTube Studio, Instagram insights or the Telegram view count, a day or two after posting. Leave a box empty if you don't know."),
+    h("div.row", {}, box("views", "Views"), box("likes", "Likes"), box("shares", "Shares / forwards"), box("comments", "Comments"), box("followers", "New followers"))),
+  [(close) => h("button.primary", { onclick: K.busy(async () => { await api(`campaigns/posts/${p.id}/numbers`, { body: f }); close(); toast("Saved.", "ok"); onDone(); }) }, "Save")]);
+}
+
+function cmpCopyTo(p, d, onDone) {
+  const K = Kit;
+  const ch = h("select", {}, Object.entries(d.channels).filter(([c]) => c !== p.channel).map(([c, l]) => h("option", { value: c }, l)));
+  const fm = h("select", {}, Object.entries(d.formats).map(([c, l]) => h("option", { value: c, selected: c === p.format }, l)));
+  K.modal("Same post elsewhere", h("div", {}, h("p.muted", {}, "Makes a copy with its own link, so you can see which channel did better."), h("div.row", {}, h("label.field", {}, h("span", {}, "Channel"), ch), h("label.field", {}, h("span", {}, "Format"), fm))),
+    [(close) => h("button.primary", { onclick: K.busy(async () => { await api(`campaigns/posts/${p.id}/copy`, { body: { channel: ch.value, format: fm.value } }); close(); toast("Copied with a new link.", "ok"); onDone(); }) }, "Make the copy")]);
+}
+
+function cmpPostRow(p, d, redraw) {
+  const K = Kit, [stLabel, stTone] = CMP_STATUS[p.status] || [p.status, ""];
+  const res = cmpResults(p.results);
+  const views = p.views != null ? `${num(p.views)} views` : null;
+  const more = h("details", {}, h("summary.small.muted", {}, "Words and links"),
+    h("pre", { style: "white-space:pre-wrap;font-family:inherit;margin:6px 0;padding:8px;background:var(--soft, rgba(0,0,0,.03));border-radius:8px" }, cmpText(p)),
+    h("div.small", {}, "Short link: ", h("span.mono", {}, p.short)),
+    h("div.small", { style: "word-break:break-all" }, "Long link: ", h("span.mono", {}, p.long)),
+    p.notes ? h("p.small.muted", {}, p.notes) : null,
+    p.post_url ? h("div.small", {}, "Posted at: ", h("a", { href: p.post_url, target: "_blank", rel: "noopener" }, p.post_url)) : null);
+  return h("div.card", { style: "margin:6px 0;padding:10px 12px" },
+    h("div.row", { style: "justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap" },
+      h("div", { style: "flex:1;min-width:240px" },
+        h("div", {}, h("span.chip.brand", {}, CMP_CH[p.channel] || p.channel), " ", h("span.chip", {}, d.formats[p.format] || p.format), " ",
+          h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null, " ", h("b", {}, p.title)),
+        h("div.small.muted", {}, (d.campaigns.find((c) => c.id === p.campaign) || {}).name || p.campaign, res || views ? " · " : "", res ? h("b", {}, res) : null, res && views ? " · " : "", views)),
+      h("div.row", { style: "gap:4px;flex-wrap:wrap" },
+        h("button.sm", { onclick: () => K.copy(cmpText(p), "Words and link copied") }, K.icon("copy"), "Copy post"),
+        h("button.sm.ghost", { onclick: () => K.copy(p.short, "Link copied") }, K.icon("link"), "Link"),
+        cmpCan() && p.status !== "posted" ? h("button.sm.primary", { onclick: () => cmpMark(p, redraw) }, K.icon("check"), "Posted") : null,
+        cmpCan() && p.status === "posted" ? h("button.sm.ghost", { onclick: () => cmpNumbers(p, redraw) }, K.icon("chart"), "Numbers") : null,
+        h("button.sm.ghost", { onclick: () => cmpPostForm(p, d, redraw) }, K.icon("edit"), cmpCan() ? "Edit" : "Open"),
+        cmpCan() ? h("button.sm.ghost", { title: "Same post elsewhere", onclick: () => cmpCopyTo(p, d, redraw) }, K.icon("plus"), "Elsewhere") : null,
+        cmpCan() && p.status !== "posted" && p.status !== "skipped" ? h("button.sm.ghost", { onclick: K.busy(async () => { await api(`campaigns/posts/${p.id}/mark`, { body: { status: "skipped" } }); toast("Skipped.", "ok"); redraw(); }) }, "Skip") : null,
+        cmpCan() && p.status !== "draft" ? h("button.sm.ghost", { onclick: K.busy(async () => { if (p.status === "posted" && !(await K.confirmBox({ title: "Back to draft?", text: "It will no longer count as posted on " + (p.posted_at || "").slice(0, 10) + "." }))) return; await api(`campaigns/posts/${p.id}/mark`, { body: { status: "draft" } }); redraw(); }) }, "Undo") : null)),
+    more);
+}
+
+function cmpCampaignForm(c, onDone) {
+  const K = Kit, f = { ...c }, isNew = !c.id;
+  const inp = (k, a = {}) => h("input", { value: f[k] || "", oninput: (e) => (f[k] = e.target.value), ...a });
+  K.modal(isNew ? "New campaign" : "Edit campaign", h("div", {},
+    h("div.row", {}, h("label.field", {}, h("span", {}, "Name"), inp("name", { maxlength: 80 })),
+      h("label.field", {}, h("span", {}, "Short name (utm_campaign)"), inp("id", { maxlength: 40, disabled: !isNew, placeholder: "e.g. diwali-offer" }))),
+    h("label.field", {}, h("span", {}, "Aim: what it's for and what counts as working"), h("textarea", { rows: 3, style: "width:100%", oninput: (e) => (f.aim = e.target.value) }, f.aim || "")),
+    h("label.field", {}, h("span", {}, "Default page for its links"), inp("target", { maxlength: 300, placeholder: "https://aspiran.in/…", style: "width:100%" })),
+    h("div.row", {}, h("label.field", {}, h("span", {}, "Starts"), inp("starts", { type: "date" })), h("label.field", {}, h("span", {}, "Ends"), inp("ends", { type: "date" })),
+      h("label.field", {}, h("span", {}, "Status"), h("select", { onchange: (e) => (f.status = e.target.value) }, [["on", "On"], ["paused", "Paused"], ["done", "Done"]].map(([v, l]) => h("option", { value: v, selected: (f.status || "on") === v }, l))))),
+    h("label.field", {}, h("span", {}, "Notes"), h("textarea", { rows: 2, style: "width:100%", oninput: (e) => (f.notes = e.target.value) }, f.notes || ""))),
+  [(close) => h("button.primary", { onclick: K.busy(async () => { await api("campaigns", { body: { ...f, isNew } }); close(); toast("Saved.", "ok"); onDone(); }) }, "Save")]);
+}
+
+views.campaigns = async () => {
+  const K = Kit, st = (views.campaigns.st ??= { view: "week", week: cmpMonday(cmpToday()), campaign: "", channel: "", tst: {} });
+  const redraw = () => show("campaigns");
+  const from = st.view === "week" ? st.week : cmpAdd(cmpToday(), -45), to = st.view === "week" ? cmpAdd(st.week, 6) : cmpAdd(cmpToday(), 14);
+  const d = await api(`campaigns/posts?from=${from}&to=${to}`);
+  const posts = d.posts.filter((p) => (!st.campaign || p.campaign === st.campaign) && (!st.channel || p.channel === st.channel));
+  const loadPlan = (a, b) => K.busy(async () => { const r = await api("campaigns/plan", { body: { from: a, to: b } }); toast(`${num(r.added)} posts from the plan are on the list.`, "ok"); redraw(); });
+  const planNote = d.planPrepared >= 100 ? null : h("div.banner.info", {},
+    h("b", {}, "The 100-day plan has its posts written and ready. "),
+    d.planPrepared ? `Loaded up to day ${d.planPrepared}. ` : "None loaded yet. ",
+    cmpCan() ? [h("button.sm.primary", { onclick: loadPlan(1, Math.min(100, Math.max(d.planPrepared, (d.planDay || 1)) + 13)) }, "Load the next two weeks"), " ", h("button.sm", { onclick: loadPlan(1, 100) }, "Load all 100 days")] : "Ask an admin to load them.");
+  const filters = h("div.row", {},
+    h("select", { "aria-label": "Campaign", onchange: (e) => { st.campaign = e.target.value; redraw(); } }, h("option", { value: "" }, "All campaigns"), d.campaigns.map((c) => h("option", { value: c.id, selected: c.id === st.campaign }, c.name))),
+    h("select", { "aria-label": "Channel", onchange: (e) => { st.channel = e.target.value; redraw(); } }, h("option", { value: "" }, "All channels"), Object.entries(d.channels).map(([c, l]) => h("option", { value: c, selected: c === st.channel }, l))));
+  const head = K.pageHead("Campaigns", "The posts to put out, each with its own tagged link. Copy, post, press Posted. Results shows what each one brought in.",
+    K.seg([["week", "Week"], ["list", "All posts"], ["campaigns", "Campaigns"]], st.view, (v) => { st.view = v; redraw(); }),
+    cmpCan() && d.campaigns.length ? h("button.primary", { onclick: () => cmpPostForm({ campaign: st.campaign || d.campaigns[0].id, channel: "x", format: "post", lang: "hi", due: cmpToday() }, d, redraw) }, K.icon("plus"), "New post") : null);
+
+  if (st.view === "campaigns") {
+    const r = await api("campaigns");
+    return [head, planNote,
+      cmpCan() ? h("p", {}, h("button", { onclick: () => cmpCampaignForm({}, redraw) }, K.icon("plus"), "New campaign")) : null,
+      K.table([
+        { key: "name", label: "Campaign", render: (c) => h("div", {}, h("b", {}, c.name), h("div.small.muted", {}, c.aim || "")) },
+        { key: "id", label: "utm_campaign", render: (c) => h("span.mono", {}, c.id) },
+        { key: "starts", label: "Runs", value: (c) => [c.starts, c.ends].filter(Boolean).join(" to ") },
+        { key: "status", label: "Status", render: (c) => h("span.chip" + (c.status === "on" ? ".ok" : ".warn"), {}, { on: "On", paused: "Paused", done: "Done" }[c.status] || c.status) },
+        { key: "edit", label: "", render: (c) => (cmpCan() ? h("button.sm.ghost", { onclick: () => cmpCampaignForm(c, redraw) }, K.icon("edit"), "Edit") : null) },
+      ], { rows: r.campaigns, state: st.tst, noun: "campaigns", empty: { icon: "megaphone", title: "No campaigns yet", text: "Load the 100-day plan, or make one." } })];
+  }
+
+  if (st.view === "list") {
+    return [head, planNote, filters,
+      K.table([
+        { key: "due", label: "Day", render: (p) => (p.due ? cmpDayLabel(p.due) : "–") },
+        { key: "title", label: "Post", render: (p) => h("div", {}, h("b", {}, p.title), h("div.small.muted", {}, CMP_CH[p.channel] || p.channel, " · ", d.formats[p.format] || p.format)) },
+        { key: "status", label: "Status", value: (p) => (CMP_STATUS[p.status] || [p.status])[0] },
+        ...["click", "visit", "lead", "signup"].map((k) => ({ key: k, label: { click: "Clicks", visit: "App visits", lead: "Contacts", signup: "Sign-ups" }[k], num: true, value: (p) => p.results[k] })),
+        { key: "views", label: "Views", num: true, value: (p) => p.views },
+        { key: "copy", label: "", render: (p) => h("button.sm.ghost", { onclick: () => K.copy(cmpText(p), "Words and link copied") }, K.icon("copy")) },
+      ], { rows: posts, state: st.tst, search: (p) => p.title + " " + p.id, searchLabel: "Search posts", noun: "posts", csv: `posts-${from}-to-${to}.csv`, pageSize: 50,
+        empty: { icon: "calendar", title: "No posts in these dates", text: "Load the plan or make a post." } })];
+  }
+
+  // Week view: day by day.
+  const days = Array.from({ length: 7 }, (_, i) => cmpAdd(st.week, i));
+  const overdue = posts.filter((p) => p.overdue);
+  return [head, planNote,
+    h("div.row", { style: "justify-content:space-between;flex-wrap:wrap" },
+      h("div.row", {}, h("button.sm", { onclick: () => { st.week = cmpAdd(st.week, -7); redraw(); } }, "‹ Week before"),
+        h("button.sm", { onclick: () => { st.week = cmpMonday(cmpToday()); redraw(); } }, "This week"),
+        h("button.sm", { onclick: () => { st.week = cmpAdd(st.week, 7); redraw(); } }, "Week after ›"),
+        h("b", {}, " ", cmpDayLabel(days[0]), " to ", cmpDayLabel(days[6]))),
+      filters),
+    overdue.length ? h("div", {}, h("h3", {}, `Not posted yet from earlier (${overdue.length})`), h("p.small.muted", {}, "Post them late, or Skip so the plan count stays honest."), overdue.slice(0, 12).map((p) => cmpPostRow(p, d, redraw))) : null,
+    days.map((day) => {
+      const own = posts.filter((p) => p.due === day && !p.overdue);
+      const out = own.filter((p) => p.status === "posted").length;
+      const pd = Math.round((Date.parse(day) - Date.parse("2026-12-05")) / 864e5) + 1;
+      return h("div", { style: "margin-top:14px" },
+        h("h3", { style: day === cmpToday() ? "color:var(--brand)" : "" }, cmpDayLabel(day), day === cmpToday() ? " · today" : "", pd >= 1 && pd <= 100 ? h("span.muted", {}, ` · day ${pd} of the plan`) : null,
+          own.length ? h("span.muted", {}, ` · ${out} of ${own.length} posted`) : null),
+        own.length ? own.map((p) => cmpPostRow(p, d, redraw)) : h("p.small.muted", {}, "Nothing planned."));
+    })];
+};
+
+views.results = async () => {
+  const K = Kit, st = (views.results.st ??= { days: 30, t1: {}, t2: {}, t3: {}, t4: {} });
+  const d = await api("campaigns/insights?days=" + st.days), k = d.kpis;
+  const TONE = { good: ["ok", "What's working"], fix: ["warn", "What to fix"], try: ["info", "What to try"], info: ["", "Worth knowing"] };
+  const groups = ["good", "fix", "try", "info"].map((t) => [t, d.insights.filter((i) => i.tone === t)]).filter(([, l]) => l.length);
+  const traced = k.allSignups ? Math.round((k.signup / k.allSignups) * 100) + "% of all " + num(k.allSignups) : "no sign-ups yet";
+  const res = (r) => cmpResults(r) || h("span.muted", {}, "nothing yet");
+  const delta = (t) => { const x = Math.round((t.all.signup - t.usual) * 10) / 10; return t.usual || t.all.signup ? h("span" + (x > 0.5 ? ".chip.ok" : x < -0.5 ? ".chip.warn" : ".muted"), {}, (x > 0 ? "+" : "") + x) : h("span.muted", {}, "–"); };
+  return [
+    K.pageHead("Results", "What we did, and what it brought in: clicks, visits, contacts, sign-ups and Plus, per post, campaign and channel.",
+      K.seg([[7, "7 days"], [30, "30 days"], [90, "90 days"]], st.days, (v) => { st.days = v; show("results"); }), mktRefresh("results")),
+    mktRefreshed(d.refreshed),
+    h("div.tiles", {},
+      K.kpi({ label: "Posts out", value: num(k.posts), sub: k.planDue ? `${num(k.planDone)} of ${num(k.planDue)} planned` : "marked as posted" }),
+      K.kpi({ label: "Clicks", value: num(k.click), sub: `${num(k.land)} landed on aspiran.in` }),
+      K.kpi({ label: "Opened the app", value: num(k.visit), sub: `of ${num(k.allVisits)} from anywhere` }),
+      K.kpi({ label: "Left a contact", value: num(k.lead), sub: `of ${num(k.allLeads)} from anywhere` }),
+      K.kpi({ label: "Signed up", value: num(k.signup), sub: traced, trend: d.timeline.map((t) => t.all.signup) }),
+      K.kpi({ label: "Bought Plus", value: num(k.plus), sub: `of ${num(k.allPlus)} from anywhere` })),
+    groups.length ? h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0" },
+      groups.map(([t, list]) => K.card({ title: TONE[t][1] }, list.map((i) => h("div", { style: "margin:8px 0" },
+        h("div", {}, TONE[t][0] ? h("span.chip." + TONE[t][0], {}, "●") : null, " ", h("b", {}, i.title)), h("div.small", {}, i.text)))))) : null,
+    bars("Sign-ups a day, from anywhere", d.timeline.map((t) => ({ label: K.day(t.day), v: t.all.signup })), num, { sub: "The day-by-day table below says what went out on each day." }),
+    h("h3", {}, "Day by day: what we did, what happened"),
+    h("p.small.muted", {}, "\"Against a usual day\" compares the day's sign-ups (from anywhere) with the average of the 7 days before. Rough: a post can work for days, and small numbers move a lot."),
+    K.table([
+      { key: "day", label: "Day", render: (t) => K.day(t.day) },
+      { key: "posted", label: "What went out", value: (t) => t.posted.length, render: (t) => t.posted.length ? h("div", {}, t.posted.slice(0, 6).map((p) => h("div.small", {}, h("span.chip.brand", {}, CMP_CH[p.channel] || p.channel), " ", p.title.replace(/^Day \d+ · /, ""))), t.posted.length > 6 ? h("div.small.muted", {}, `and ${t.posted.length - 6} more`) : null) : h("span.muted", {}, "nothing marked") },
+      { key: "click", label: "Clicks", num: true, value: (t) => t.tagged.click },
+      { key: "visit", label: "App visits", num: true, value: (t) => t.all.visit, render: (t) => h("span", {}, num(t.all.visit), t.tagged.visit ? h("span.small.muted", {}, ` (${num(t.tagged.visit)} via posts)`) : null) },
+      { key: "lead", label: "Contacts", num: true, value: (t) => t.all.lead },
+      { key: "signup", label: "Sign-ups", num: true, value: (t) => t.all.signup, render: (t) => h("span", {}, num(t.all.signup), t.tagged.signup ? h("span.small.muted", {}, ` (${num(t.tagged.signup)} via posts)`) : null) },
+      { key: "usual", label: "Against a usual day", num: true, value: (t) => t.all.signup - t.usual, render: delta },
+      { key: "plus", label: "Plus", num: true, value: (t) => t.all.plus },
+    ], { rows: [...d.timeline].reverse(), state: st.t1, noun: "days", csv: `results-by-day-${st.days}-days.csv`, pageSize: 31 }),
+    h("h3", {}, "Each post"),
+    K.table([
+      { key: "title", label: "Post", render: (p) => h("div", {}, h("b", {}, p.title), h("div.small.muted", {}, CMP_CH[p.channel] || p.channel, " · ", p.campaignName, " · ", p.posted_day || "", p.earlier ? " (posted earlier)" : ""), p.post_url ? h("a.small", { href: p.post_url, target: "_blank", rel: "noopener" }, "open the post") : null) },
+      { key: "views", label: "Views", num: true },
+      { key: "click", label: "Clicks", num: true }, { key: "land", label: "Landed", num: true }, { key: "visit", label: "App visits", num: true },
+      { key: "lead", label: "Contacts", num: true }, { key: "signup", label: "Sign-ups", num: true }, { key: "plus", label: "Plus", num: true },
+      { key: "per1k", label: "Sign-ups per 1,000 views", num: true, value: (p) => (p.views ? (p.signup / p.views) * 1000 : null), render: (p) => (p.views ? (Math.round((p.signup / p.views) * 10000) / 10).toString() : "–") },
+      { key: "lift", label: "Day's lift", num: true, render: (p) => (p.lift == null ? "–" : (p.lift > 0 ? "+" : "") + p.lift) },
+    ], { rows: d.posts, state: st.t2, search: (p) => p.title + " " + p.id, searchLabel: "Search posts", noun: "posts", csv: `results-by-post-${st.days}-days.csv`, sort: ["signup", "desc"],
+      empty: { icon: "megaphone", title: "No posts marked as posted in these days", text: "Press Posted on a post in Campaigns as it goes out." } }),
+    h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:12px" },
+      K.card({ title: "By campaign" }, h("table", {}, h("tr", {}, h("th", {}, "Campaign"), h("th.n", {}, "Posts"), h("th.n", {}, "Clicks"), h("th.n", {}, "App visits"), h("th.n", {}, "Sign-ups"), h("th.n", {}, "Plus")),
+        d.campaigns.map((c) => h("tr", {}, h("td", {}, c.name, c.due ? h("div.small.muted", {}, `${c.done} of ${c.due} planned posts out`) : null), h("td.n", {}, num(c.posts)), h("td.n", {}, num(c.click)), h("td.n", {}, num(c.visit)), h("td.n", {}, num(c.signup)), h("td.n", {}, num(c.plus)))))),
+      K.card({ title: "By channel" }, h("table", {}, h("tr", {}, h("th", {}, "Channel"), h("th.n", {}, "Posts"), h("th.n", {}, "Views"), h("th.n", {}, "Clicks"), h("th.n", {}, "App visits"), h("th.n", {}, "Sign-ups"), h("th.n", {}, "A post")),
+        d.channels.map((c) => h("tr", {}, h("td", {}, CMP_CH[c.id] || c.id), h("td.n", {}, num(c.posts)), h("td.n", {}, c.withViews ? num(c.views) : "–"), h("td.n", {}, num(c.click)), h("td.n", {}, num(c.visit)), h("td.n", {}, num(c.signup)), h("td.n", {}, c.perPost))))),
+      K.card({ title: "By format" }, h("table", {}, h("tr", {}, h("th", {}, "Format"), h("th.n", {}, "Posts"), h("th.n", {}, "Clicks"), h("th.n", {}, "App visits"), h("th.n", {}, "Sign-ups")),
+        d.formats.map((c) => h("tr", {}, h("td", {}, c.id), h("td.n", {}, num(c.posts)), h("td.n", {}, num(c.click)), h("td.n", {}, num(c.visit)), h("td.n", {}, num(c.signup)))))),
+      K.card({ title: "By weekday posted" }, h("table", {}, h("tr", {}, h("th", {}, "Day"), h("th.n", {}, "Posts"), h("th.n", {}, "App visits"), h("th.n", {}, "Sign-ups")),
+        d.weekdays.map((c) => h("tr", {}, h("td", {}, c.id), h("td.n", {}, num(c.posts)), h("td.n", {}, num(c.visit)), h("td.n", {}, num(c.signup))))))),
+    d.missed.length ? K.card({ title: `Planned but not posted (${d.missed.length})`, sub: "Post late or mark Skip in Campaigns." }, d.missed.map((p) => h("div.small", {}, p.due, " · ", p.title))) : null,
+    d.strays.length ? K.card({ title: "Tags that aren't a campaign here", sub: "Links someone tagged by hand. Make a campaign with the same short name to fold them in." },
+      h("table", {}, h("tr", {}, h("th", {}, "utm_campaign"), h("th.n", {}, "App visits"), h("th.n", {}, "Contacts"), h("th.n", {}, "Sign-ups")), d.strays.map((s) => h("tr", {}, h("td.mono", {}, s.id), h("td.n", {}, num(s.visit)), h("td.n", {}, num(s.lead)), h("td.n", {}, num(s.signup)))))) : null,
+    K.card({ title: "How a result reaches a post" },
+      h("p.small", {}, "Each post's short link (app.aspiran.in/go/…) counts the click and opens the page with the post's tags. aspiran.in remembers the tags for 30 days in that browser, adds them to every button into the app and to any form the visitor fills, so the first app visit, a contact left, the sign-up and Plus all count for that post. Clicks and website landings count at once; app visits, contacts, sign-ups and Plus count in the nightly count (Count now adds today). Link previews from WhatsApp, X and others are not counted as clicks.")),
   ];
 };
 
