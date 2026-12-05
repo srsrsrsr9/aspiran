@@ -125,6 +125,7 @@ export function viewLearn(arg) {
       ? `${plural(items.length, "piece")}, ${total} questions and cards in all. Free, no card needed. Every piece plays to an end.`
       : "Pieces appear here once an editor approves them on the desk."),
     toolsStrip(),
+    gameCard(),
     items.length > 0 && h("div.chips", { style: { marginBottom: "6px" } },
       subjects.map(([k, name]) => h("button.chip", { "aria-pressed": String(f.subject === k), onclick: () => setF("subject", k) }, name))),
     items.length > 0 && h("div.chips", FAMILIES.filter(([fam]) => items.some((i) => i.data.play.engine === fam))
@@ -134,6 +135,18 @@ export function viewLearn(arg) {
       h("p.small.muted", { style: { marginTop: 0 } }, lead),
       h("div.learn-grid", list.map(tile)))),
     items.length > 0 && shown.length === 0 && h("p", "Nothing matches both filters. Tap a chip again to clear it."));
+}
+
+/** District Dispatch (5 Dec 2026): the UPSC strategy game on aspiran.in. Opens in a new tab; sound starts off from the app. */
+export function gameCard() {
+  const hi = C.lang() === "hi";
+  const href = `https://aspiran.in/dispatch/?from=app${hi ? "&lang=hi" : ""}`;
+  return h("a.card.link.game-card", { href, target: "_blank", rel: "noopener" },
+    h("div.small", { style: { fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: "#f6c343" } }, hi ? "नया · गेम" : "New · Game"),
+    h("strong", { style: { display: "block", fontSize: "19px", margin: "4px 0" } }, hi ? "डिस्ट्रिक्ट डिस्पैच: ज़िलाधिकारी का पहला हफ़्ता" : "District Dispatch: your first week as DM"),
+    h("div.small", hi ? "IAS या IPS चुनिए, पाँच दिन ज़िला चलाइए। टीमें भेजिए, सही क़ानून से मास्टरस्ट्रोक, शाम का इंटरव्यू। लगभग 15 मिनट।"
+      : "Pick IAS or IPS and run a district for five days. Send teams, recall the law for a masterstroke, face the evening interview. About 15 min."),
+    h("div", { style: { marginTop: "8px", fontWeight: 700 } }, hi ? "खेलिए →" : "Play →"));
 }
 
 /** The four Plus tools, as a strip on Learn and Practice. */
@@ -553,6 +566,8 @@ function injectStyles() {
   s.textContent = `
   .learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 12px; }
   .learn-tile strong { display: block; margin: 2px 0; }
+  .game-card { display: block; background: #1b2238; color: #fff; border-radius: 16px; padding: 14px 16px; margin: 10px 0 14px; text-decoration: none; }
+  .game-card .small { color: #d6d9e4; }
   .tools-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 12px; margin-bottom: 8px; }
   .tools-strip .tool { padding: 12px 14px; }
   .row.wrap { flex-wrap: wrap; gap: 8px; }

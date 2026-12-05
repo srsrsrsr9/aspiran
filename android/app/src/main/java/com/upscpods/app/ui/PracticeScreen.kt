@@ -129,6 +129,15 @@ fun PracticeTab(
                 onStart = it,
             )
         }
+        // District Dispatch (5 Dec 2026): the UPSC strategy game on aspiran.in, opened in the browser. Sound starts off.
+        val gameUri = androidx.compose.ui.platform.LocalUriHandler.current
+        PracticeCard(
+            title = "District Dispatch: the UPSC game",
+            detail = "Pick IAS or IPS and run a district for five days. Send teams, recall the law for a masterstroke, face the evening interview. About 15 min.",
+            done = false,
+            filled = false,
+            onStart = { runCatching { gameUri.openUri("https://aspiran.in/dispatch/?from=app") } },
+        )
 
         PracticeCard(
             title = "Answer skeletons",
