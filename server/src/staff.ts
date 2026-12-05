@@ -15,6 +15,7 @@ export const ROLES = {
   hindi_editor: "Hindi editor: edits content and approves the Hindi",
   language_editor: "Language editor: edits content and approves the languages picked for them (Telugu and others)",
   moderator: "Moderator: reports, the safety queue and members",
+  marketer: "Marketer: campaigns and posts (makes tagged links, marks posts as posted, sees the results)",
 } as const;
 export type Role = keyof typeof ROLES;
 
@@ -26,7 +27,8 @@ const PERMS: Record<string, Role[]> = {
   moderate: ["admin", "moderator"],
   safety: ["admin", "moderator"],
   members: ["admin", "moderator"],
-  analytics: ["admin", "editor", "hindi_editor", "language_editor", "moderator"],
+  analytics: ["admin", "editor", "hindi_editor", "language_editor", "moderator", "marketer"],
+  campaigns: ["admin", "marketer"],
   "llm:view": ["admin", "editor"],
   "llm:control": ["admin"],
   announce: ["admin", "editor"],

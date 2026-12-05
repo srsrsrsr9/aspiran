@@ -1,5 +1,6 @@
 import { type Env, bad, istDay, json, newId } from "./shared";
 import { type Staff, ensureSchema, getSetting, label, setSetting, sha256Hex } from "./staff";
+import { tagsOf, touchCollector } from "./campaigns";
 
 /**
  * Marketing (admin → Marketing): lead magnets, sign-ups by where people came from, and a light list of people to
@@ -132,6 +133,8 @@ export async function rollupDay(env: Env, day: string) {
   const counts = new Map<string, number>();
   const add = (magnet: string, src: string, step: string, n = 1) => { if (n) { const k = `${magnet}\t${src}\t${step}`; counts.set(k, (counts.get(k) ?? 0) + n); } };
   const [from, to] = istBounds(day);
+  // The same reads also say which campaign post each result came through (campaigns.ts, mkt_touch).
+  const touch = touchCollector(day);
 
   // Visits: browsers and phones opening the app for the first time, by the link that brought them.
   for (const r of await all<{ props: string | null }>("SELECT props FROM events WHERE name = 'first_open' AND day = ?", day)) {
@@ -139,6 +142,7 @@ export async function rollupDay(env: Env, day: string) {
     try { p = JSON.parse(r.props || "{}"); } catch { /* keep {} */ }
     const src = short(p.source || (p.invite ? "invite" : "direct"));
     add(magnetFor(magnets, src, p.referrer), src, "visit");
+    touch.add(tagsOf(p.referrer), "visit");
   }
   // Views of the open demo (in the app; website page views come from /web/hit).
   const tries = (await all<{ n: number }>("SELECT COUNT(DISTINCT install_id) AS n FROM events WHERE name = 'try_open' AND day = ?", day))[0]?.n ?? 0;
@@ -151,6 +155,7 @@ export async function rollupDay(env: Env, day: string) {
     try { d = JSON.parse(r.details || "{}"); } catch { /* keep {} */ }
     const m = d.centre ? "coaching" : d.path ? "try" : magnetFor(magnets.filter((x) => x.id !== "try"), r.source);
     add(m === "other" ? "chotu" : m, short(r.source || "site"), "lead");
+    touch.add(tagsOf(d.utm), "lead");
   }
   const tryContacts = (await all<{ n: number }>("SELECT COUNT(*) AS n FROM try_contacts WHERE at >= ? AND at < ?", from, to))[0]?.n ?? 0;
   add("try", "try", "lead", tryContacts);
@@ -168,6 +173,7 @@ export async function rollupDay(env: Env, day: string) {
       seen.add(r.member_id);
       const src = short(r.source || (r.invite_code ? "invite" : "direct"));
       add(magnetFor(magnets, src, r.referrer), src, step);
+      touch.add(tagsOf(r.referrer), step);
     }
   }
 
@@ -177,7 +183,8 @@ export async function rollupDay(env: Env, day: string) {
     stmts.push(env.DB.prepare("INSERT INTO mkt_daily (day, magnet, src, step, n) VALUES (?, ?, ?, ?, ?)").bind(day, magnet, src, step, n));
   }
   await env.DB.batch(stmts);
-  return { day, rows: counts.size };
+  const touched = await touch.write(env).catch(() => 0);
+  return { day, rows: counts.size, touched };
 }
 
 /** Nightly (00:30 IST): yesterday's numbers, then the people list. */
