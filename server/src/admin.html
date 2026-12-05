@@ -256,7 +256,7 @@ views.overview = async () => {
 // on the server, so opening Home stays cheap. Loads after the rest of Home. Counts only, never who.
 const FEATURE_SHORT = { pod_session: "Pod", pod_message: "Pod chat", chai_read: "Chai", practice_answer: "Practice", mock_start: "Mocks", mock_done: "Mocks finished",
   audio_play: "Listen", note_open: "Notes", video_play: "Videos", review_done: "Daily review", flashcard_session: "Flashcards", answer_submit: "Mains writing",
-  pyq_open: "Past papers", prep_minutes: "Focus time", roadmap_built: "Study plan", search: "Search", share: "Sharing" };
+  pyq_open: "Past papers", prep_minutes: "Focus time", roadmap_built: "Study plan", search: "Search", share: "Sharing", bite_done: "Bites" };
 const MOMENT_SHORT = { pod_joined: "Joining a pod", close_day: "Closing the day", chotu_chat: "Chotu chat", quiz: "Quiz", roadmap: "Study plan", chai: "Chai" };
 function glanceSection(P) {
   const box = h("div.section", {}, h("h3", {}, "How it's going"), Kit.loading());
@@ -318,7 +318,8 @@ const FEATURE = { note_open: "Opened a note", note_done: "Finished a note", audi
   video_play: "Played a video", video_done: "Finished a video", practice_answer: "Answered a question", practice_piece: "Finished a practice piece",
   flashcard_session: "Finished flashcards", review_done: "Did the daily review", mock_start: "Started a mock", mock_done: "Finished a mock",
   pyq_open: "Opened past papers", answer_submit: "Wrote a Mains answer", answer_rewrite: "Rewrote an answer", prep_minutes: "Focus time",
-  pod_session: "Spent time in the pod", pod_message: "Wrote in the pod", search: "Searched", share: "Shared something" };
+  pod_session: "Spent time in the pod", pod_message: "Wrote in the pod", search: "Searched", share: "Shared something",
+  bite_start: "Started a bite", bite_done: "Finished a bite" };
 // Insights and Growth are worked out at most once an hour on the server (they count over every event); this says when.
 function workedOut(d, id) {
   return d.at ? h("p.muted", {}, `Worked out ${Kit.ago(d.at)}; kept for an hour so the database isn't counted again on every visit. `,
@@ -362,6 +363,21 @@ views.insights = async () => {
       tbl([{ key: "name", label: "Feature", value: (r) => FEATURE[r.name] || r.name }, { key: "people", label: "People", num: true }, { key: "n", label: "Times", num: true }], C.used.features, { noun: "features" }),
       trend(C.used.trend),
       h("div.grid2", { style: "margin-top:12px" }, pieces("Notes", C.used.notes), pieces("Audio", C.used.audio)), pieces("Videos", C.used.videos)),
+    C.bites ? card(C.bites,
+      h("div.tiles", {},
+        K.kpi({ label: "Bites finished", value: n(C.bites.done), sub: `${n(C.bites.started)} started · ${p(C.bites.finishedPct)} finished` }),
+        K.kpi({ label: "People doing bites", value: n(C.bites.finishers), sub: `${C.bites.perPerson ?? "–"} bites each · ${n(C.bites.repeats)} repeats` }),
+        K.kpi({ label: "Right first time", value: p(C.bites.rightPct), sub: C.bites.avgSecs ? `about ${C.bites.avgSecs} seconds a bite` : "no finished bites yet" }),
+        K.kpi({ label: "Back next day after a bite", value: p(C.bites.nextDay.withBite),
+          sub: `${p(C.bites.nextDay.without)} on active days without one (${n(C.bites.nextDay.withBiteDays)} vs ${n(C.bites.nextDay.withoutDays)} days)`,
+          tone: C.bites.nextDay.withBite != null && C.bites.nextDay.without != null && C.bites.nextDay.withBite < C.bites.nextDay.without ? "warn" : null })),
+      trend(C.bites.trend),
+      h("p.muted", { style: "margin:8px 0" }, "The next-day number compares days, not causes: people who do a bite may be keener anyway. Watch the gap over weeks."),
+      h("div.grid2", { style: "margin-top:12px" },
+        h("div", {}, h("h4", {}, "By subject"), tbl([{ key: "s", label: "Subject" }, { key: "people", label: "People", num: true }, { key: "started", label: "Started", num: true },
+          { key: "finishedPct", label: "Finished", num: true, render: (r) => p(r.finishedPct) }, { key: "rightPct", label: "Right", num: true, render: (r) => p(r.rightPct) }], C.bites.subjects, { noun: "subjects", csv: "bites-subjects.csv" })),
+        h("div", {}, h("h4", {}, "Round kinds that slip most"), tbl([{ key: "kind", label: "Kind", value: (r) => ({ tf: "Swipe true/false", mcq: "One tap", match: "Match", sort: "Sort", order: "Tap in order", fill: "Fill the gap", spot: "Spot the error", flip: "Flip card" })[r.kind] || r.kind },
+          { key: "n", label: "Bites with a slip", num: true }], C.bites.slips, { noun: "kinds" })))) : null,
     card(C.health,
       h("div.tiles", {},
         K.kpi({ label: "Questions per active member", value: C.health.answersPerActive ?? "–", sub: `${num(C.health.answers)} answered · ${p(C.health.rightPct)} right` }),

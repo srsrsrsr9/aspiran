@@ -69,6 +69,11 @@ const CLIENT_EVENTS: Record<string, (p: any) => Record<string, unknown> | null> 
   // the topic picked for tomorrow. Codes and 0/1 only.
   quick_win: (p) => (code(p.node, 64) ? { node: code(p.node, 64), right: p.right ? 1 : 0, kind: code(p.kind, 12), why: code(p.why, 12) } : null),
   quick_win_pick: (p) => (code(p.node, 64) ? { node: code(p.node, 64) } : null),
+  // One-minute revision bites (bites.js, 5 Dec 2026): which bite and subject, why it was offered, and at the end how many
+  // rounds were right first time, how long it took, and which round kinds slipped. Codes and counts only.
+  bite_start: (p) => (code(p.id, 64) ? { id: code(p.id, 64), s: code(p.s, 40), why: code(p.why, 12) } : null),
+  bite_done: (p) => { const of = count(p.of, 12); return code(p.id, 64) && of ? { id: code(p.id, 64), s: code(p.s, 40), right: Math.min(count(p.right, 12) ?? 0, of), of,
+    secs: count(p.secs, 3600), miss: code(p.miss, 60), again: choice(p.again, 0, 1) ?? 0 } : null; },
   // The app says a Chotu chat happened (no text); only the first one per member is kept, as first_chotu_chat.
   chotu_chat: () => ({}),
 
