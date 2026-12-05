@@ -75,7 +75,8 @@ fun MockIntelligenceSection(
     val open = gate.open
     // 3. Negative marking is the free reading: shown in full to everyone.
     if (open) {
-        LuckyCard(intel); StuckCard(intel); NegativeCard(intel); RevisionCard(intel, onOpenNode); BandCard(intel)
+        // Members see a gold Plus tag on the four readings Plus opened for them.
+        LuckyCard(intel, true); StuckCard(intel, true); NegativeCard(intel); RevisionCard(intel, onOpenNode, true); BandCard(intel, true)
     } else {
         NegativeCard(intel)
         Locked("Where you're getting lucky", "Right answers that were guesses or quick second tries, by topic", AMBER, quiet, onSeePlus)
@@ -108,12 +109,15 @@ private fun IntelHeader(intel: MockIntel, sample: Boolean) {
 
 /** One reading: a coloured edge, a number, a title. */
 @Composable
-private fun IntelCard(n: Int, title: String, accent: Color, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+private fun IntelCard(n: Int, title: String, accent: Color, modifier: Modifier = Modifier, plus: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     FlatCard(modifier) {
         Row(Modifier.height(IntrinsicSize.Min)) {
             Box(Modifier.width(5.dp).fillMaxHeight().background(accent))
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("0$n", color = accent, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, letterSpacing = 1.sp)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("0$n", color = accent, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, letterSpacing = 1.sp)
+                    if (plus) PlusGoldTag()
+                }
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 content()
             }
@@ -125,7 +129,7 @@ private fun IntelCard(n: Int, title: String, accent: Color, modifier: Modifier =
 private fun Note(text: String) = Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 @Composable
-private fun LuckyCard(intel: MockIntel) = IntelCard(1, "Where you're getting lucky", AMBER) {
+private fun LuckyCard(intel: MockIntel, plus: Boolean = false) = IntelCard(1, "Where you're getting lucky", AMBER, plus = plus) {
     if (intel.lucky.isEmpty()) Note("No lucky streaks: your right answers look solid. Keep ticking \"Not sure\" when you guess, so this stays true.")
     else {
         intel.lucky.forEach { l ->
@@ -142,7 +146,7 @@ private fun LuckyCard(intel: MockIntel) = IntelCard(1, "Where you're getting luc
 }
 
 @Composable
-private fun StuckCard(intel: MockIntel) = IntelCard(2, "Where you're stuck", CORAL) {
+private fun StuckCard(intel: MockIntel, plus: Boolean = false) = IntelCard(2, "Where you're stuck", CORAL, plus = plus) {
     if (intel.stuck.isEmpty()) Note(if (intel.papers < 3) "Shows after 3 papers with the same topic." else "Nothing stuck: every topic you've seen 3 or more times is moving up.")
     else {
         intel.stuck.forEach { s ->
@@ -185,7 +189,7 @@ private fun NegativeCard(intel: MockIntel) = IntelCard(3, "Marks lost to negativ
 }
 
 @Composable
-private fun RevisionCard(intel: MockIntel, onOpenNode: (String, String) -> Unit) = IntelCard(4, "Your surgical revision list", MINT) {
+private fun RevisionCard(intel: MockIntel, onOpenNode: (String, String) -> Unit, plus: Boolean = false) = IntelCard(4, "Your surgical revision list", MINT, plus = plus) {
     if (intel.revision.isEmpty()) Note("Shows once you've missed or skipped a question in a paper.")
     else {
         Note("The ${if (intel.revision.size == 10) "10 " else ""}syllabus topics that would move your score most this week. Tap one to study it.")
@@ -207,7 +211,7 @@ private fun RevisionCard(intel: MockIntel, onOpenNode: (String, String) -> Unit)
 }
 
 @Composable
-private fun BandCard(intel: MockIntel) = IntelCard(5, "Your progress band", SKY) {
+private fun BandCard(intel: MockIntel, plus: Boolean = false) = IntelCard(5, "Your progress band", SKY, plus = plus) {
     val b = intel.band ?: return@IntelCard Note("Shows after your first paper.")
     if (b.pcts.size < 2) { Note("Your band forms after your second paper. This one: ${b.pcts.first()}%."); return@IntelCard }
     Text("You're scoring ${b.low}–${b.high}% (average ${b.mean}%) over your last ${minOf(5, b.pcts.size)} papers.", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)

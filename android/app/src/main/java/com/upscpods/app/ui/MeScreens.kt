@@ -81,6 +81,12 @@ fun MeTab(
     play: PlayBuy? = null,
     /** Late at night, a paused day, result mode or a recent care moment: no Buy, as on Prep's Plus page. */
     plusQuiet: Boolean = false,
+    /** This account has Plus: the gold Me card and the member's Plus page (ui/PlusWelcome.kt). */
+    member: Boolean = false,
+    plusEnds: LocalDate? = null,
+    plusSource: String? = null,
+    perks: List<PlusPerk> = emptyList(),
+    onPerk: (PlusPerk) -> Unit = {},
     settings: @Composable (Modifier) -> Unit,
 ) {
     BackHandler(enabled = page != MePage.HOME) { onPage(MePage.HOME) }
@@ -98,7 +104,8 @@ fun MeTab(
                 if (room != null) MeRow("Your room", "Sleep, notes, to-dos and your journal. Private, never scored, yours to export") { onPage(MePage.ROOM) }
                 MeRow("Rhythm", "The days you closed, as dots. Not a streak") { onPage(MePage.RHYTHM) }
                 MeRow("Privacy", "Smarter ${Brand.MASCOT_SHORT}, ${Brand.MASCOT_SHORT} without internet, result-day mode, what leaves the phone") { onPage(MePage.PRIVACY) }
-                if (plusOn) MeRow("Plus", "Your plan") { onPage(MePage.PLUS) }
+                if (member) PlusMeCard(plusEnds, hindi) { onPage(MePage.PLUS) }
+                else if (plusOn) MeRow("Plus", "Your plan") { onPage(MePage.PLUS) }
                 centre?.let { (title, sub) -> MeRow(title, sub, onCentre) }
                 MeRow("Request your language", if (langRequests.asked.isEmpty()) "The app is in English, with Hindi where it's ready. Ask for yours" else "You asked for ${LanguageRequests.REQUESTABLE.filter { it.code in langRequests.asked }.joinToString(", ") { it.name }}") { onPage(MePage.LANGUAGES) }
                 MeRow("My Path", "Reminders, pause, focus, journal, delete my data") { onPage(MePage.SETTINGS) }
@@ -114,7 +121,7 @@ fun MeTab(
                 OfflineChotuSettings(chotu)
             }
             MePage.ROOM -> room?.let { RoomPage(it, hindi, onOpenJournal = { onPage(MePage.SETTINGS) }, onExport = onExportRoom, onOpenNeedToTalk = onOpenNeedToTalk) }
-            MePage.PLUS -> PlusPage(community, play, plusQuiet, hindi)
+            MePage.PLUS -> if (member) PlusMemberPage(plusEnds, plusSource, hindi, perks, onPerk) else PlusPage(community, play, plusQuiet, hindi)
             MePage.LANGUAGES -> RequestLanguageCard(langRequests, community)
             MePage.SETTINGS -> Unit
         }

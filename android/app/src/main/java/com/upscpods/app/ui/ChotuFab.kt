@@ -2,6 +2,7 @@ package com.upscpods.app.ui
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,10 +63,10 @@ private fun hintPrefs(context: Context) = context.getSharedPreferences("chotu_hi
 /**
  * Chotu, on every study screen: the cup in the corner opens the chat. Once a day a bubble beside it names a topic and
  * its past questions; tapping it opens that topic. Gone for the day once tapped or closed. Never from 23:30 to 07:00
- * (Chotu's quiet hours) and never when [quiet] (result days, paused days).
+ * (Chotu's quiet hours) and never when [quiet] (result days, paused days). A Plus member's cup has a gold rim.
  */
 @Composable
-fun ChotuFab(hint: ChotuHint?, hindi: Boolean, quiet: Boolean, onOpenChat: () -> Unit, onOpenTopic: (ChotuHint) -> Unit) {
+fun ChotuFab(hint: ChotuHint?, hindi: Boolean, quiet: Boolean, onOpenChat: () -> Unit, onOpenTopic: (ChotuHint) -> Unit, plus: Boolean = false) {
     val context = LocalContext.current
     val today = LocalDate.now().toString()
     var closed by remember(today) { mutableStateOf(hintPrefs(context).getString("closed", null) == today) }
@@ -96,10 +97,12 @@ fun ChotuFab(hint: ChotuHint?, hindi: Boolean, quiet: Boolean, onOpenChat: () ->
                 TextButton(onClick = { close() }, modifier = Modifier.semantics { contentDescription = if (hindi) "बंद करें" else "Close" }) { Text("✕") }
             }
         }
+        val gold = plusGold()
         Box(
             Modifier.size(60.dp).shadow(6.dp, CircleShape).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer)
+                .then(if (plus) Modifier.border(2.5.dp, gold.rim, CircleShape) else Modifier)
                 .clickable(onClick = onOpenChat).semantics { contentDescription = if (hindi) "${Brand.MASCOT_SHORT} से बात करें" else "Talk to ${Brand.MASCOT_SHORT}" },
             contentAlignment = Alignment.Center,
-        ) { Kulhad(ChotuMood.HAPPY, 44.dp) }
+        ) { Kulhad(ChotuMood.HAPPY, 44.dp, rimColor = if (plus) gold.rim else null) }
     }
 }

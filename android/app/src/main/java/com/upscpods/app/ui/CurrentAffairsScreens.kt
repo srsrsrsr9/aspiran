@@ -172,6 +172,8 @@ fun CaWeekCard(ca: CurrentAffairs, gate: PlusGate, quiet: Boolean, hindi: Boolea
                     if (BuildConfig.DEBUG && e.draft) DraftTag(Modifier.align(Alignment.TopEnd).padding(6.dp))
                     Text(e.title, Modifier.align(Alignment.BottomStart).padding(8.dp), color = Color.White, fontSize = 11.sp, lineHeight = 13.sp,
                         maxLines = 3, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold)
+                    // A scene Plus opened for a member carries the gold tag, so they can see what Plus added.
+                    if (!locked && !e.free && gate.member) PlusGoldTag(Modifier.align(Alignment.TopEnd).padding(6.dp))
                     when {
                         locked -> Text(if (quiet) "🔒" else "🔒 Plus", Modifier.align(Alignment.Center).clip(RoundedCornerShape(999.dp))
                             .background(Color(0xE6141C34)).padding(horizontal = 10.dp, vertical = 4.dp), color = CA_GOLD, fontWeight = FontWeight.Bold, fontSize = 12.sp)

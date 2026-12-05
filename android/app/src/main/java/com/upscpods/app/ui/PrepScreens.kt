@@ -180,21 +180,22 @@ private fun PlusNote(what: String, quiet: Boolean, onSeePlus: () -> Unit, onNotN
 @Composable
 fun PrepEntries(pieces: Int, questions: Int, reads: Int, plusOn: Boolean, showPlusInfo: Boolean,
                 onLearn: () -> Unit, onReads: () -> Unit, onTool: (PrepTool) -> Unit, onPlusInfo: () -> Unit,
-                listen: String? = null, onListen: () -> Unit = {}) {
+                listen: String? = null, onListen: () -> Unit = {}, member: Boolean = false) {
     Text("Learn and play", style = MaterialTheme.typography.titleLarge)
     EntryCard("Learn and play", if (pieces > 0) "${plural(pieces, "piece")}, $questions questions and cards, by format and subject. Free." else "Pieces appear here soon.", onLearn)
     EntryCard("Long reads", if (reads > 0) "${plural(reads, "read")} for a proper sit-down session. Free." else "Long reads appear here soon.", onReads)
     if (listen != null) EntryCard("Listen", listen, onListen)
     Text("Revision tools", style = MaterialTheme.typography.titleMedium)
-    PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }, tag = plusOn) }
+    // Free members see the plain "Plus" tag on the previews; members see it in gold, as theirs.
+    PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }, tag = plusOn && !member, goldTag = member) }
     if (showPlusInfo) TextButton(onClick = onPlusInfo) { Text("What Plus adds →") }
 }
 
 @Composable
-private fun EntryCard(title: String, lead: String, onClick: () -> Unit, tag: Boolean = false) {
+private fun EntryCard(title: String, lead: String, onClick: () -> Unit, tag: Boolean = false, goldTag: Boolean = false) {
     FlatCard(Modifier.clickable(onClick = onClick)) {
         Column(Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) { Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)); if (tag) PlusTag() }
+            Row(verticalAlignment = Alignment.CenterVertically) { Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)); if (tag) PlusTag() else if (goldTag) PlusGoldTag() }
             Muted(lead)
         }
     }
@@ -237,7 +238,7 @@ fun LearnHubScreen(library: ContentLibrary, prep: Prep, hindi: Boolean, plusOn: 
             list.forEach { (item, eng) -> PieceTile(item, eng, subjectName(subjectOf[item.id] ?: "more"), prep.sizeOf(item), learnt[item.id], hindi) { onOpen(item.id) } }
         }
         Text("Revision tools", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-        PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }, tag = plusOn) }
+        PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }, tag = plusOn, goldTag = !plusOn) }
     }
 }
 
@@ -885,8 +886,8 @@ private fun ColumnScope.PlusHub(hindi: Boolean, onTool: (PrepTool) -> Unit, onMo
         GradText(if (hindi) "आपके Plus टूल" else "Your Plus tools", TextStyle(fontSize = 34.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 38.sp), colors = listOf(Color.White, Color(0xFFFFE2B8)))
         Text(if (hindi) "नीचे सब कुछ आपके लिए खुला है।" else "You have Plus. Everything below is open.", color = TX2, fontSize = 16.sp)
     }
-    PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }) }
-    EntryCard("Every mock paper", "Full-length and sectional, with a review of every answer.", onMocks)
+    PrepTool.entries.forEach { t -> EntryCard(t.title, t.lead, { onTool(t) }, goldTag = true) }
+    EntryCard("Every mock paper", "Full-length and sectional, with a review of every answer.", onMocks, goldTag = true)
 }
 
 /** The hero's product shot: a sample insights screen whose bars and trend line build in. */

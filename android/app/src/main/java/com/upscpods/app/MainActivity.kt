@@ -19,6 +19,13 @@ import com.upscpods.app.ui.InsightsScreen
 import com.upscpods.app.ui.LearnHubScreen
 import com.upscpods.app.ui.LongReadsScreen
 import com.upscpods.app.ui.PlusInfoScreen
+import com.upscpods.app.ui.PerkGo
+import com.upscpods.app.ui.PlusPerk
+import com.upscpods.app.ui.PlusPill
+import com.upscpods.app.ui.PlusWelcome
+import com.upscpods.app.ui.PlusWelcomeScreen
+import com.upscpods.app.ui.plusEndDate
+import com.upscpods.app.ui.plusSource
 import com.upscpods.app.ui.PlayBuy
 import com.upscpods.app.data.PlayBilling
 import com.upscpods.app.data.PlayRules
@@ -287,7 +294,7 @@ private fun tabOf(sub: PrepSub) = when (sub) { PrepSub.TODAY -> Tab.TODAY; PrepS
 // Four chips (sell-first plan W2): Mocks sits inside "Practice & Mocks"; Plus opens from its banner and the locked layers.
 private enum class PrepSub(val label: String) { TODAY("Today"), SYLLABUS("Syllabus"), PRACTICE("Practice"), MOCKS("Mocks"), PLAN("My Plan") }
 
-private enum class Overlay { NONE, CHAI, CLOSE_DAY, PRELIMS, MAINS, ANSWER_STUDIO, CARDS, LIBRARY, LAMP, REVIEW, SHOULDERS, SHELF, FOCUS, TOOL, MOCK, MOCK_RESULT, LEARN, READS, READER, LISTEN, PREP_TOOL, PLUS_INFO, CA, PYQ, ESSAY, INTERVIEW, CASE_FILE, PROGRESS, JEETU, WALK, PRINT, OPTIONAL, TERMS, SKELETONS, ETHICS, CSAT, SHEETS, TALKS, CENTRE, FIRST_WEEK }
+private enum class Overlay { NONE, CHAI, CLOSE_DAY, PRELIMS, MAINS, ANSWER_STUDIO, CARDS, LIBRARY, LAMP, REVIEW, SHOULDERS, SHELF, FOCUS, TOOL, MOCK, MOCK_RESULT, LEARN, READS, READER, LISTEN, PREP_TOOL, PLUS_INFO, PLUS_WELCOME, CA, PYQ, ESSAY, INTERVIEW, CASE_FILE, PROGRESS, JEETU, WALK, PRINT, OPTIONAL, TERMS, SKELETONS, ETHICS, CSAT, SHEETS, TALKS, CENTRE, FIRST_WEEK }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -576,6 +583,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     val openTool = { t: PrepTool -> if (overlay != Overlay.PREP_TOOL) prepBack = overlay; prepTool = t; overlay = Overlay.PREP_TOOL }
     val openPlusInfo = { if (overlay != Overlay.PLUS_INFO) prepBack = overlay; overlay = Overlay.PLUS_INFO }
     var plusMember by remember { mutableStateOf<Boolean?>(null) }
+    // The member's plan from /plus/status (its end date and how it came), for the gold Plus pieces (ui/PlusWelcome.kt).
+    var plusPlan by remember { mutableStateOf<JsonObject?>(null) }
     // Debug builds only: a "plus" switch in the "debug" prefs opens the Plus tools for demos and screenshots.
     val debugPlus = remember { BuildConfig.DEBUG && context.getSharedPreferences("debug", Context.MODE_PRIVATE).getBoolean("plus", false) }
     val plusGate = if (debugPlus) PlusGate(member = true) else PlusGate(member = plusMember == true, loading = plusMember == null)
@@ -650,7 +659,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     LaunchedEffect(overlay, tab, touring) {
         if (plusMember == null || tab in STUDY_TABS || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
             community.plusStatus()?.let {
-                plusMember = it.plan != null; plusPrice = it.yearlyInr()
+                plusMember = it.plan != null; plusPrice = it.yearlyInr(); plusPlan = it.plan
                 // Chotu on the phone is Plus only; the answer is remembered so it works without internet too.
                 if (!debugPlus) chotu.plusAnswered(it.plan != null)
                 // Jeetu: Plus, or a free member's first-14-days taste. An older server sends nothing: Plus only.
@@ -675,7 +684,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // nothing here runs. It also runs for members, to finish a purchase that was granted but not yet closed with Google.
     val playAccount = { Auth.session?.let { it.memberId.ifBlank { pod.memberId } } }
     val playBilling = remember { if (PlayBilling.built) PlayBilling(context, community, playAccount) else null }
-    playBilling?.onGranted = { plusMember = true; chotu.plusAnswered(true) }
+    // A granted purchase: Plus at once, then the plan's end date for the welcome and the Me card.
+    playBilling?.onGranted = { plusMember = true; chotu.plusAnswered(true); scope.launch { community.plusStatus()?.plan?.let { plusPlan = it } } }
     val playRuns = PlayRules.mayRun(PlayBilling.built, config.plus, config.playBilling, PlayBilling.serverReady == true, playAccount())
     val playOn = playBilling != null && PlayRules.mayBuy(playRuns, plusMember)
     // On switching on, on a changed account, and each time the app comes back (a pending payment may have gone through).
@@ -685,6 +695,37 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         onPauseOrDispose { }
     }
     DisposableEffect(playBilling) { onDispose { playBilling?.close() } }
+    // Plus that feels like Plus (ui/PlusWelcome.kt): the end date, what Plus adds, and where each one opens.
+    // Debug Plus has no plan on the server, so it shows a year from today.
+    val plusEnds = plusEndDate(plusPlan) ?: if (debugPlus) LocalDate.now().plusYears(1) else null
+    val plusSrc = plusSource(plusPlan) ?: if (debugPlus) "play" else null
+    val perks = PlusPerk.shown(jeetu.available)
+    var jeetuBack by rememberSaveable { mutableStateOf(Overlay.PROGRESS) }
+    val openPerk = { p: PlusPerk ->
+        overlay = Overlay.NONE
+        when (p.go) {
+            PerkGo.MOCKS -> { prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }
+            PerkGo.INSIGHTS -> openTool(PrepTool.INSIGHTS)
+            PerkGo.REVISE -> openTool(PrepTool.REVISE)
+            PerkGo.WEEKLY -> openTool(PrepTool.WEEKLY)
+            PerkGo.COMPILE -> openTool(PrepTool.COMPILE)
+            PerkGo.STUDIO -> { studioPyq = null; overlay = Overlay.ANSWER_STUDIO }
+            PerkGo.CHOTU -> openChotu()
+            PerkGo.JEETU -> { jeetuBack = Overlay.NONE; overlay = Overlay.JEETU }
+            PerkGo.CA -> { caWeek = null; caScene = 0; overlay = Overlay.CA }
+            PerkGo.NONE -> Unit
+        }
+    }
+    // "Welcome to Plus", once per account: right after a purchase, or the first open of this version for a member.
+    // The account it's kept under: the signed-in member, or this phone's pod id where sign-in isn't in use.
+    val welcomeAccount = playAccount() ?: pod.memberId.ifBlank { null }
+    var welcomeSeen by remember(welcomeAccount) { mutableStateOf(welcomeAccount?.let { PlusWelcome.seen(context, it) } ?: true) }
+    LaunchedEffect(plusGate.member, plusGate.loading, welcomeSeen, touring, result, overlay) {
+        val account = welcomeAccount
+        if (PlusWelcome.due(plusGate.member, plusGate.loading, welcomeSeen, touring, result != null, account) && overlay in setOf(Overlay.NONE, Overlay.PLUS_INFO)) {
+            overlay = Overlay.PLUS_WELCOME
+        }
+    }
     var tool by rememberSaveable { mutableStateOf(ShelfTool.COMPASS) }
     LaunchedEffect(day.dayClosed) { if (loaded) { closedDays = repo.closedDays(); staged.checkStamps(closedDays, pod.joinedOn) } }
     // One practice set's topic scores, for the season counter, mastery stamps and the app's guesses.
@@ -906,7 +947,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         Overlay.LIBRARY -> library.items.firstOrNull { it.id == libraryItem }?.let { item ->
             LibraryScreen(item, library, hindi, onClose = { if (item.data["play"] != null) prep.markLearnt(item.id); overlay = libraryBack })
         } ?: run { overlay = Overlay.NONE }
-        Overlay.LEARN -> LearnHubScreen(library, prep, hindi, plusMember != true, onOpen = openItem, onTool = openTool, onClose = { overlay = Overlay.NONE })
+        Overlay.LEARN -> LearnHubScreen(library, prep, hindi, !plusGate.member, onOpen = openItem, onTool = openTool, onClose = { overlay = Overlay.NONE })
         Overlay.CENTRE -> com.upscpods.app.ui.InstituteScreen(institute, hindi, persona?.name, onNeedToTalk = openNeedToTalk, onClose = { overlay = Overlay.NONE })
         Overlay.LISTEN -> com.upscpods.app.ui.ListenScreen(prep.reads(library), library.items.filter { it.kind == "walk-script" || it.kind == "audio-lecture" }, hindi, library::url,
             onOpenRead = { readId = it; overlay = Overlay.READER }, onClose = { overlay = Overlay.NONE })
@@ -942,8 +983,16 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         }
         Overlay.CASE_FILE -> com.upscpods.app.ui.CaseFileScreen(caseFile, onClose = { overlay = Overlay.NONE })
         Overlay.PROGRESS -> com.upscpods.app.ui.ProgressScreen(answerLog, mocks, syllabusMap, caseFile, staged.value("target_year"), onClose = { overlay = Overlay.NONE },
-            rightDays = room.rightDays(), onAskJeetu = { overlay = Overlay.JEETU })
-        Overlay.JEETU -> com.upscpods.app.ui.AskJeetuScreen(jeetu, onOpenChotu = null, onClose = { overlay = Overlay.PROGRESS })
+            rightDays = room.rightDays(), onAskJeetu = { jeetuBack = Overlay.PROGRESS; overlay = Overlay.JEETU })
+        Overlay.JEETU -> com.upscpods.app.ui.AskJeetuScreen(jeetu, onOpenChotu = null, onClose = { overlay = jeetuBack })
+        Overlay.PLUS_WELCOME -> {
+            // Counted as seen once it's actually on screen (the root can be rebuilt behind the greeting at launch).
+            LaunchedEffect(Unit) { welcomeAccount?.let { PlusWelcome.markSeen(context, it) }; welcomeSeen = true }
+            PlusWelcomeScreen(plusEnds, hindi, perks,
+            onStart = { overlay = Overlay.NONE; prepSub = PrepSub.TODAY; tab = Tab.TODAY },
+            onSeeAll = { overlay = Overlay.NONE; mePage = MePage.PLUS; tab = Tab.ME },
+            onPerk = openPerk)
+        }
         Overlay.WALK -> com.upscpods.app.ui.WalkScreen(reviewTopics.map { it.id to it.name }, brief.items, hindi, library, onClose = { overlay = Overlay.NONE })
         Overlay.PRINT -> com.upscpods.app.ui.PrintScreen(syllabusMap, reviewQs.map { it.mcq.question }, mocks.papers(library), hindi, library, onClose = { overlay = Overlay.NONE })
         Overlay.OPTIONAL -> com.upscpods.app.ui.OptionalScreen(library, hindi, onClose = { overlay = Overlay.NONE })
@@ -973,7 +1022,13 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 Column {
                 val inMePage = tab == Tab.ME && mePage != MePage.HOME
                 TopAppBar(
-                    title = { Text(if (inMePage) mePage.title else tab.label) },
+                    title = {
+                        // Plus members carry a small gold PLUS beside the title; it opens Me → Plus.
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(if (inMePage) mePage.title else tab.label)
+                            if (plusGate.member && !(tab == Tab.ME && mePage == MePage.PLUS)) PlusPill(hindi) { tab = Tab.ME; mePage = MePage.PLUS }
+                        }
+                    },
                     navigationIcon = {
                         if (inMePage) TextButton(onClick = { mePage = MePage.HOME }) { Text("←") }
                         else if (tab == Tab.MASCOT) TextButton(onClick = { tab = chotuFrom }) { Text("←") }
@@ -1046,6 +1101,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                     chotuHintToday, hindi, quiet = day.paused,
                     onOpenChat = openChotu,
                     onOpenTopic = { h -> syllabusPaper = h.paper.id; syllabusFocus = h.topic.name; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
+                    plus = plusGate.member,
                 )
             },
         ) { padding ->
@@ -1120,7 +1176,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                         }
                         if (prepSub == PrepSub.TODAY) SyllabusStrip(staged.value("optional_subject")) { syllabusPaper = it; syllabusFocus = null; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }
                         // Members without Plus see one line about it on Today's 3 and Practice, never in quiet times.
-                        if (prepSub in setOf(PrepSub.TODAY, PrepSub.PRACTICE) && plusMember == false && !plusQuiet) PlusBanner(hindi) { openPlusInfo() }
+                        if (prepSub in setOf(PrepSub.TODAY, PrepSub.PRACTICE) && plusMember == false && !plusGate.member && !plusQuiet) PlusBanner(hindi) { openPlusInfo() }
                         val inner = Modifier.weight(1f)
                         when (prepSub) {
                             PrepSub.SYLLABUS -> SyllabusTab(
@@ -1230,6 +1286,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                         onTool = openTool, onPlusInfo = openPlusInfo,
                                         listen = com.upscpods.app.ui.listenLine(prep.reads(library), library.items.filter { it.kind == "walk-script" || it.kind == "audio-lecture" }),
                                         onListen = { overlay = Overlay.LISTEN },
+                                        member = plusGate.member,
                                     )
                                 },
                             )
@@ -1270,6 +1327,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 Tab.ME -> MeTab(
                     persona, staged, community, langRequests, closedDays,
                     plusOn = config.plus,
+                    member = plusGate.member, plusEnds = plusEnds, plusSource = plusSrc, perks = perks, onPerk = openPerk,
                     centre = if (centresOn) com.upscpods.app.ui.centreMeLine(institute) else null,
                     onCentre = { overlay = Overlay.CENTRE },
                     adminResult = config.resultNow != null,
