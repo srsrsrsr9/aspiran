@@ -1054,8 +1054,8 @@ views.signups = async () => {
 // {link} in a post's words becomes that short link when copied. Making and marking posts needs the "campaigns"
 // permission (admins and the Marketer role); everyone with "analytics" can look.
 const CMP_STATUS = { draft: ["Draft", ""], ready: ["Ready", "info"], posted: ["Posted", "ok"], skipped: ["Skipped", "warn"] };
-const CMP_CH = { x: "X", telegram: "Telegram", whatsapp: "WhatsApp", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", quora: "Quora", email: "Email", print: "Print / QR", sms: "SMS", other: "Other" };
-Object.assign(MKT_CHANNEL, { x: "X", linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", quora: "Quora", email: "Email", print: "Print / QR" });
+const CMP_CH = { x: "X", telegram: "Telegram", whatsapp: "WhatsApp", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", quora: "Quora", sharechat: "ShareChat", moj: "Moj", josh: "Josh", threads: "Threads", pinterest: "Pinterest", podcast: "Podcast", email: "Email", print: "Print / QR", sms: "SMS", other: "Other" };
+Object.assign(MKT_CHANNEL, { x: "X", linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", quora: "Quora", sharechat: "ShareChat", moj: "Moj", josh: "Josh", threads: "Threads", pinterest: "Pinterest", podcast: "Podcast", email: "Email", print: "Print / QR" });
 const cmpToday = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 const cmpAdd = (day, n) => new Date(Date.parse(day + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const cmpMonday = (day) => { const d = new Date(day + "T00:00:00Z").getUTCDay(); return cmpAdd(day, -((d + 6) % 7)); };
@@ -1181,7 +1181,9 @@ views.campaigns = async () => {
   const d = await api(`campaigns/posts?from=${from}&to=${to}`);
   const posts = d.posts.filter((p) => (!st.campaign || p.campaign === st.campaign) && (!st.channel || p.channel === st.channel));
   const loadPlan = (a, b) => K.busy(async () => { const r = await api("campaigns/plan", { body: { from: a, to: b } }); toast(`${num(r.added)} posts from the plan are on the list.`, "ok"); redraw(); });
-  const planNote = d.planPrepared >= 100 ? null : h("div.banner.info", {},
+  const planNote = d.planNew ? h("div.banner.info", {}, h("b", {}, "New posts were added to the plan (more channels). "),
+      cmpCan() ? h("button.sm.primary", { onclick: loadPlan(1, d.planPrepared) }, `Add them to days 1 to ${d.planPrepared}`) : "Ask an admin to load them.")
+    : d.planPrepared >= 100 ? null : h("div.banner.info", {},
     h("b", {}, "The 100-day plan has its posts written and ready. "),
     d.planPrepared ? `Loaded up to day ${d.planPrepared}. ` : "None loaded yet. ",
     cmpCan() ? [h("button.sm.primary", { onclick: loadPlan(1, Math.min(100, Math.max(d.planPrepared, (d.planDay || 1)) + 13)) }, "Load the next two weeks"), " ", h("button.sm", { onclick: loadPlan(1, 100) }, "Load all 100 days")] : "Ask an admin to load them.");
