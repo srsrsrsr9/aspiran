@@ -967,7 +967,7 @@ function viewPractice() {
     libraryOf("audio-lecture").length > 0 && h("a.card.link", { href: "#talks" }, h("div.row.between", h("div", h("strong", "Audio lectures"), h("div.small.muted", `${libraryOf("audio-lecture").length} talks of 10 to 15 minutes, each with three quick checks.`)), h("span", "→"))),
     libraryOf("printable").length > 0 && h("a.card.link", { href: "#sheets" }, h("div.row.between", h("div", h("strong", "Printable sheets"), h("div.small.muted", `${libraryOf("printable").length} one-page tables, timelines and lists to print and pin up.`)), h("span", "→"))),
     h("h2", "Optional and terms"),
-    h("a.card.link", { href: "#optional" }, h("div.row.between", h("div", h("strong", "Optional subject"), h("div.small.muted", libraryOf("optional-node").length ? `${[...new Set(libraryOf("optional-node").map((i) => i.data.optional))].map(optName).join(", ")}: topic by topic.` : "Opens once optional topics are approved.")), h("span", "→"))),
+    h("a.card.link", { href: "#optional" }, h("div.row.between", h("div", h("strong", "Optional subject"), h("div.small.muted", libraryOf("optional-node").length ? `${[...new Set(libraryOf("optional-node").map((i) => i.data.optional))].map(optName).join(", ")}: topic by topic. All ${Object.keys(OPTIONAL_NAMES).length} optionals listed.` : `All ${Object.keys(OPTIONAL_NAMES).length} optionals: syllabus and where to start.`)), h("span", "→"))),
     h("a.card.link", { href: "#terms" }, h("div.row.between", h("div", h("strong", "English–Hindi terms"), h("div.small.muted", libraryOf("terms").length ? `${libraryOf("terms").reduce((n, i) => n + (i.data.terms?.length ?? 0), 0)} terms with meanings.` : "Opens once the term lists are approved.")), h("span", "→"))),
     h("h2", "Go deeper"), X.toolsStrip(),
     h("p.small", h("a", { href: "#upgrade" }, "See everything in Plus →")));
@@ -1690,20 +1690,29 @@ function viewPrint() {
 
 // --- Optional subjects (content kind "optional-node") and term lists ("terms") -------------------------------
 
-const OPTIONAL_NAMES = { geography: "Geography", sociology: "Sociology", anthropology: "Anthropology", psir: "Political Science and IR", history: "History", "public-administration": "Public Administration" };
+// All 48 UPSC optionals (5 Dec 2026). Keys match the bites (bites.js) and the content packs; literatures are lit-<language>.
+const OPTIONAL_NAMES = {"geography": "Geography", "sociology": "Sociology", "anthropology": "Anthropology", "psir": "Political Science and IR", "history": "History", "public-administration": "Public Administration", "economics": "Economics", "law": "Law", "philosophy": "Philosophy", "psychology": "Psychology", "management": "Management", "commerce": "Commerce and Accountancy", "agriculture": "Agriculture", "animal-husbandry": "Animal Husbandry and Veterinary Science", "statistics": "Statistics", "mathematics": "Mathematics", "physics": "Physics", "chemistry": "Chemistry", "botany": "Botany", "zoology": "Zoology", "geology": "Geology", "medical-science": "Medical Science", "civil-engineering": "Civil Engineering", "mechanical-engineering": "Mechanical Engineering", "electrical-engineering": "Electrical Engineering", "lit-assamese": "Assamese literature", "lit-bengali": "Bengali literature", "lit-bodo": "Bodo literature", "lit-dogri": "Dogri literature", "lit-gujarati": "Gujarati literature", "lit-hindi": "Hindi literature", "lit-kannada": "Kannada literature", "lit-kashmiri": "Kashmiri literature", "lit-konkani": "Konkani literature", "lit-maithili": "Maithili literature", "lit-malayalam": "Malayalam literature", "lit-manipuri": "Manipuri literature", "lit-marathi": "Marathi literature", "lit-nepali": "Nepali literature", "lit-odia": "Odia literature", "lit-punjabi": "Punjabi literature", "lit-sanskrit": "Sanskrit literature", "lit-santhali": "Santhali literature", "lit-sindhi": "Sindhi literature", "lit-tamil": "Tamil literature", "lit-telugu": "Telugu literature", "lit-urdu": "Urdu literature", "lit-english": "English literature"};
+/** The optional's page on aspiran.in: both papers, where to start, books and questions. */
+const optionalSite = (k) => `https://aspiran.in/optionals/${k.startsWith("lit-") ? k.slice(4) + "-literature" : k}/?from=app`;
 const optName = (k) => OPTIONAL_NAMES[k] ?? k.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 function viewOptional(arg) {
   const all = libraryOf("optional-node").map((i) => i.data).filter((d) => d.optional);
   const [subject, nodeId] = String(arg ?? "").split("/");
-  const subjects = [...new Set(all.map((d) => d.optional))].sort();
+  const withNotes = [...new Set(all.map((d) => d.optional))].sort();
+  const others = Object.keys(OPTIONAL_NAMES).filter((k) => !withNotes.includes(k)).sort((a, b) => optName(a).localeCompare(optName(b)));
+  const subjects = withNotes;
   const back = (href, label) => h("a", { href }, "← " + label);
   if (!subject) return h("div.col", back("#practice", "Practice"), h("h1", "Optional subject"),
     h("p.muted", "Topic by topic: why it matters, a note to read, questions to write, and things to recall. The same order as the GS topics."),
     subjects.length ? subjects.map((k) => h("a.card.link", { href: "#optional/" + k }, h("div.row.between", h("div", h("strong", optName(k)), h("div.small.muted", `${all.filter((d) => d.optional === k).length} topics so far`)), h("span", "→"))))
-      : h("p", "Optional topics appear here once an editor approves them."));
+      : h("p", "Optional topics appear here once an editor approves them."),
+    h("h2", `All ${Object.keys(OPTIONAL_NAMES).length} optionals`),
+    h("p.small.muted", "Both papers unit by unit, where to start, standard books and questions to write. Topic notes for these come next."),
+    others.map((k) => h("a.card.link", { href: optionalSite(k), target: "_blank", rel: "noopener" }, h("div.row.between", h("div", h("strong", optName(k)), h("div.small.muted", "Syllabus and where to start, on aspiran.in")), h("span", "↗")))));
   const mine = all.filter((d) => d.optional === subject).sort((a, b) => (a.paper - b.paper) || a.id.localeCompare(b.id));
   const titleOf = (d) => bi(d.title) || bi(d.onePagerPrompts)?.[0]?.replace(/\.$/, "") || d.id;
   if (!nodeId) return h("div.col", back("#optional", "Optional subject"), h("h1", optName(subject)),
+    h("a.small", { href: optionalSite(subject), target: "_blank", rel: "noopener" }, "Both papers, books and where to start ↗"),
     BR.optionalOrder(subject, new Set(mine.map((d) => d.id))),
     [1, 2].map((p) => mine.some((d) => d.paper === p) && h("div", h("h2", `Paper ${p}`),
       mine.filter((d) => d.paper === p).map((d) => h("a.card.link", { href: `#optional/${subject}/${d.id}` }, h("div.row.between", h("div", h("strong", titleOf(d)), h("div.small.muted", `${d.practiceQuestions?.length ?? 0} questions · ${d.recall?.length ?? 0} to recall`)), h("span", "→")))))));

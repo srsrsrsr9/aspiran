@@ -42,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
@@ -279,7 +280,52 @@ fun PrintScreen(syllabusMap: SyllabusMap, missed: List<String>, papers: List<Moc
 // --- Optional subjects (content kind "optional-node") and English–Hindi terms ("terms") -----------------------------
 
 private val OPTIONAL_NAMES = mapOf("geography" to "Geography", "sociology" to "Sociology", "anthropology" to "Anthropology",
-    "psir" to "Political Science and IR", "history" to "History", "public-administration" to "Public Administration")
+    "psir" to "Political Science and IR", "history" to "History", "public-administration" to "Public Administration",
+    // All 48 optionals (5 Dec 2026); keys match the web app and bites. Literatures are lit-<language>.
+    "economics" to "Economics",
+    "law" to "Law",
+    "philosophy" to "Philosophy",
+    "psychology" to "Psychology",
+    "management" to "Management",
+    "commerce" to "Commerce and Accountancy",
+    "agriculture" to "Agriculture",
+    "animal-husbandry" to "Animal Husbandry and Veterinary Science",
+    "statistics" to "Statistics",
+    "mathematics" to "Mathematics",
+    "physics" to "Physics",
+    "chemistry" to "Chemistry",
+    "botany" to "Botany",
+    "zoology" to "Zoology",
+    "geology" to "Geology",
+    "medical-science" to "Medical Science",
+    "civil-engineering" to "Civil Engineering",
+    "mechanical-engineering" to "Mechanical Engineering",
+    "electrical-engineering" to "Electrical Engineering",
+    "lit-assamese" to "Assamese literature",
+    "lit-bengali" to "Bengali literature",
+    "lit-bodo" to "Bodo literature",
+    "lit-dogri" to "Dogri literature",
+    "lit-gujarati" to "Gujarati literature",
+    "lit-hindi" to "Hindi literature",
+    "lit-kannada" to "Kannada literature",
+    "lit-kashmiri" to "Kashmiri literature",
+    "lit-konkani" to "Konkani literature",
+    "lit-maithili" to "Maithili literature",
+    "lit-malayalam" to "Malayalam literature",
+    "lit-manipuri" to "Manipuri literature",
+    "lit-marathi" to "Marathi literature",
+    "lit-nepali" to "Nepali literature",
+    "lit-odia" to "Odia literature",
+    "lit-punjabi" to "Punjabi literature",
+    "lit-sanskrit" to "Sanskrit literature",
+    "lit-santhali" to "Santhali literature",
+    "lit-sindhi" to "Sindhi literature",
+    "lit-tamil" to "Tamil literature",
+    "lit-telugu" to "Telugu literature",
+    "lit-urdu" to "Urdu literature",
+    "lit-english" to "English literature")
+/** The optional's page on aspiran.in: both papers, where to start, books and questions. */
+private fun optionalSite(k: String) = "https://aspiran.in/optionals/${if (k.startsWith("lit-")) k.removePrefix("lit-") + "-literature" else k}/?from=app"
 private fun optName(k: String) = OPTIONAL_NAMES[k] ?: k.replace('-', ' ').replaceFirstChar { it.uppercase() }
 
 /** Optional subject: subjects, then each paper's topics, then a topic page. The web copy is viewOptional in app.js. */
@@ -289,6 +335,7 @@ fun OptionalScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit)
     var subject by rememberSaveable { mutableStateOf<String?>(null) }
     var nodeId by rememberSaveable { mutableStateOf<String?>(null) }
     val back = { if (nodeId != null) nodeId = null else if (subject != null) subject = null else onClose() }
+    val uri = LocalUriHandler.current
     fun titleOf(d: JsonObject) = d["title"].biText(hindi) ?: d["onePagerPrompts"].biList(hindi).firstOrNull()?.removeSuffix(".") ?: d.str("id") ?: ""
     val sub = subject
     val d = nodeId?.let { id -> all.firstOrNull { it.str("id") == id } }
@@ -306,8 +353,20 @@ fun OptionalScreen(library: ContentLibrary, hindi: Boolean, onClose: () -> Unit)
                         }
                     }
                 }
+                val others = OPTIONAL_NAMES.keys.filter { it !in subjects }.sortedBy { optName(it) }
+                Text("All ${OPTIONAL_NAMES.size} optionals", style = MaterialTheme.typography.titleMedium)
+                Text("Both papers unit by unit, where to start, standard books and questions to write. Topic notes for these come next.", style = MaterialTheme.typography.bodySmall)
+                others.forEach { k ->
+                    FlatCard(Modifier.fillMaxWidth().clickable { uri.openUri(optionalSite(k)) }) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(optName(k) + " ↗", style = MaterialTheme.typography.titleSmall)
+                            Text("Syllabus and where to start, on aspiran.in", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
             }
             d == null -> {
+                TextButton(onClick = { uri.openUri(optionalSite(sub)) }) { Text("Both papers, books and where to start ↗") }
                 val mine = all.filter { it.str("optional") == sub }.sortedWith(compareBy({ (it["paper"] as? JsonPrimitive)?.intOrNull ?: 0 }, { it.str("id") }))
                 OptionalOrder(library, hindi, sub, mine.mapNotNull { it.str("id") }.toSet()) { nodeId = it }
                 listOf(1, 2).forEach { p ->

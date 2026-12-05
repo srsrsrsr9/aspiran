@@ -64,7 +64,7 @@ const QUESTIONS = [
   { key: "optional", field: "optional_subject",
     q: { en: "Your Mains optional?", hi: "Mains में आपका optional?" },
     opts: [["PSIR", "PSIR"], ["Sociology", { en: "Sociology", hi: "समाजशास्त्र" }], ["Geography", { en: "Geography", hi: "भूगोल" }], ["Anthropology", { en: "Anthropology", hi: "मानवशास्त्र" }],
-      ["History", { en: "History", hi: "इतिहास" }], ["other", { en: "Another one", hi: "कोई और" }], ["none", { en: "Not yet", hi: "अभी नहीं" }]] },
+      ["History", { en: "History", hi: "इतिहास" }], ["Public Administration", { en: "Public Administration", hi: "लोक प्रशासन" }], ["other", { en: "Another one", hi: "कोई और" }], ["none", { en: "Not yet", hi: "अभी नहीं" }]] },
   { key: "weak", field: "weak_subject",
     q: { en: "Which paper feels weakest?", hi: "कौन-सा पेपर सबसे कमज़ोर लगता है?" },
     opts: [["prelims", "Prelims"], ["csat", "CSAT"], ["gs1", "GS1"], ["gs2", "GS2"], ["gs3", "GS3"], ["gs4", "GS4"], ["essay", { en: "Essay", hi: "निबंध" }], ["unsure", { en: "Not sure", hi: "पता नहीं" }]] },
