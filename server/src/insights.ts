@@ -27,7 +27,7 @@ const REPLAY = (env: Env) => `https://us.posthog.com/project/${PROJECT(env)}/rep
 /** The studying events (part 1). Counted in "What gets used". */
 export const STUDY_EVENTS = ["note_open", "note_done", "audio_play", "audio_done", "video_play", "video_done", "practice_answer", "practice_piece",
   "mock_start", "mock_done", "pyq_open", "answer_submit", "answer_rewrite", "answer_evaluated", "review_done", "flashcard_session", "chai_read",
-  "pod_session", "pod_message", "prep_minutes", "roadmap_built", "search", "share"] as const;
+  "pod_session", "pod_message", "prep_minutes", "roadmap_built", "search", "share", "bite_start", "bite_done"] as const;
 
 // --- PostHog, read-only, cached an hour -------------------------------------------------------------------------
 
@@ -200,6 +200,48 @@ export async function insightsReport(env: Env, now = Date.now()) {
     trend: { what: "Members who studied a day", values: series(studyDaily) },
   };
 
+  // 5b. Bites (bites.js): one-minute revision. Use, completion, accuracy by subject and round kind, and the impact
+  // question: on days someone did a bite, how often did they come back the next day, against active days without one.
+  const biteRows = await all<{ name: string; n: number; people: number }>(
+    "SELECT name, COUNT(*) AS n, COUNT(DISTINCT COALESCE(member_id, install_id)) AS people FROM events WHERE day >= ? AND name IN ('bite_start', 'bite_done') GROUP BY name", since30);
+  const bn = (k: string) => biteRows.find((r) => r.name === k) ?? { n: 0, people: 0 };
+  const biteAcc = await one<{ right: number; of: number; secs: number; again: number }>(
+    `SELECT SUM(CAST(json_extract(props, '$.right') AS INTEGER)) AS right, SUM(CAST(json_extract(props, '$.of') AS INTEGER)) AS of,
+       AVG(CAST(json_extract(props, '$.secs') AS INTEGER)) AS secs, SUM(CAST(json_extract(props, '$.again') AS INTEGER)) AS again
+     FROM events WHERE name = 'bite_done' AND day >= ?`, since30);
+  const biteSubjects = await all<{ s: string; started: number; done: number; people: number; right: number; of: number }>(
+    `SELECT json_extract(props, '$.s') AS s, SUM(name = 'bite_start') AS started, SUM(name = 'bite_done') AS done,
+       COUNT(DISTINCT COALESCE(member_id, install_id)) AS people,
+       SUM(CASE WHEN name = 'bite_done' THEN CAST(json_extract(props, '$.right') AS INTEGER) ELSE 0 END) AS right,
+       SUM(CASE WHEN name = 'bite_done' THEN CAST(json_extract(props, '$.of') AS INTEGER) ELSE 0 END) AS of
+     FROM events WHERE day >= ? AND name IN ('bite_start', 'bite_done') GROUP BY 1 ORDER BY started DESC LIMIT 60`, since30);
+  const biteKinds = await all<{ miss: string; n: number }>(
+    "SELECT json_extract(props, '$.miss') AS miss, COUNT(*) AS n FROM events WHERE name = 'bite_done' AND day >= ? AND json_extract(props, '$.miss') IS NOT NULL GROUP BY 1", since30);
+  const kindMiss: Record<string, number> = {};
+  for (const r of biteKinds) for (const k of String(r.miss).split(".")) if (k) kindMiss[k] = (kindMiss[k] ?? 0) + r.n;
+  const biteDaily = await all<{ day: string; n: number }>(
+    "SELECT day, COUNT(*) AS n FROM events WHERE name = 'bite_done' AND day >= ? GROUP BY day", since30);
+  // Next-day return: person-days in the window (not today), split by whether a bite was finished that day.
+  const ret = await one<{ biteDays: number; biteBack: number; otherDays: number; otherBack: number }>(
+    `WITH d AS (SELECT COALESCE(member_id, install_id) AS who, day, MAX(name = 'bite_done') AS bit FROM events
+                WHERE day >= ? AND day < ? AND COALESCE(member_id, install_id) IS NOT NULL GROUP BY 1, 2),
+          nx AS (SELECT DISTINCT COALESCE(member_id, install_id) AS who, day FROM events WHERE day > ? AND COALESCE(member_id, install_id) IS NOT NULL)
+     SELECT SUM(d.bit = 1) AS biteDays, SUM(d.bit = 1 AND nx.who IS NOT NULL) AS biteBack, SUM(d.bit = 0) AS otherDays, SUM(d.bit = 0 AND nx.who IS NOT NULL) AS otherBack
+     FROM d LEFT JOIN nx ON nx.who = d.who AND nx.day = date(d.day, '+1 day')`, since30, today, since30);
+  const bitesCard = {
+    title: "Bites",
+    says: "Last 30 days of the one-minute revision bites: how many people start and finish them, how much they get right first time, which subjects and round kinds people use or slip on, and whether a bite day brings people back the next day.",
+    started: bn("bite_start").n, done: bn("bite_done").n, people: bn("bite_start").people, finishers: bn("bite_done").people,
+    finishedPct: pct(bn("bite_done").n, bn("bite_start").n),
+    perPerson: bn("bite_done").people ? Math.round((bn("bite_done").n / bn("bite_done").people) * 10) / 10 : null,
+    rightPct: pct(biteAcc?.right ?? 0, biteAcc?.of ?? 0), avgSecs: biteAcc?.secs ? Math.round(biteAcc.secs) : null,
+    repeats: biteAcc?.again ?? 0,
+    nextDay: { withBite: pct(ret?.biteBack ?? 0, ret?.biteDays ?? 0), withBiteDays: ret?.biteDays ?? 0, without: pct(ret?.otherBack ?? 0, ret?.otherDays ?? 0), withoutDays: ret?.otherDays ?? 0 },
+    subjects: biteSubjects.map((r) => ({ s: r.s, started: r.started, done: r.done, people: r.people, finishedPct: pct(Math.min(r.done, r.started), r.started), rightPct: pct(r.right, r.of) })),
+    slips: Object.entries(kindMiss).map(([kind, n]) => ({ kind, n })).sort((a, b) => b.n - a.n),
+    trend: { what: "Bites finished a day", values: series(biteDaily) },
+  };
+
   // 6. Learning health.
   const answers = await one<{ n: number; people: number; right: number }>(
     "SELECT COUNT(*) AS n, COUNT(DISTINCT COALESCE(member_id, install_id)) AS people, SUM(CAST(json_extract(props, '$.right') AS INTEGER)) AS right FROM events WHERE name = 'practice_answer' AND day >= ?", since30);
@@ -266,7 +308,7 @@ export async function insightsReport(env: Env, now = Date.now()) {
 
   return {
     today, posthogConnected: !!env.POSTHOG_PERSONAL_KEY,
-    cards: { today: todayCard, funnel, sources: sourcesCard, return: returnCard, used: usedCard, health: healthCard, breaks: breaksCard, organisations: orgCard },
+    cards: { today: todayCard, funnel, sources: sourcesCard, return: returnCard, used: usedCard, bites: bitesCard, health: healthCard, breaks: breaksCard, organisations: orgCard },
     note: "Our own database for members, pods, centres and payments; PostHog for the website, screens and errors, fetched at most once an hour. No text anyone wrote is in either.",
   };
 }

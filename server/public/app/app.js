@@ -32,6 +32,7 @@ import * as GA from "./get-android.js";
 import * as INST from "./institute.js";
 import * as FR from "./firstrun.js";
 import * as WIN from "./win.js";
+import * as BITES from "./bites.js";
 // The app lives on app.aspiran.in. Old invite links copied on the staff address (admin.aspiran.in/app/#inst/…) move
 // there, keeping the #part. Static files are served before the server's own redirect can run, so it's done here.
 if (location.hostname === "admin.aspiran.in") location.replace("https://app.aspiran.in" + location.pathname + location.search + location.hash);
@@ -336,7 +337,7 @@ const FAB_TABS = new Set(["today", "map", "practice"]);
 let lastPlace = "#today";
 // Honest tools and the shelf work without an account (spec §2.1, "free, no card needed").
 // "Try one topic" (try.js) too: one whole syllabus topic, open to anyone.
-const PUBLIC = new Set(["shelf", "compass", "cost", "maps", "thinker", "routine", "roadmap", "calm", "talk", "try", "tryback", "tryit", "tour"]);
+const PUBLIC = new Set(["shelf", "compass", "cost", "maps", "thinker", "routine", "roadmap", "calm", "talk", "try", "tryback", "tryit", "tour", "bites"]);
 
 function route() {
   const [name, ...rest] = (location.hash.slice(1) || "today").split("/");
@@ -703,6 +704,8 @@ function viewToday() {
     FR.setupCard(),
     // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden below.
     WIN.card(),
+    // One-minute revision bites (bites.js, 5 Dec 2026): right under the win, one tap to start.
+    BITES.todayCard(),
     syllabus,
     nextCard,
     h("details", h("summary", "Today's full list"), tasks),
@@ -922,6 +925,7 @@ function contentsCard() {
     n("read") && ["#read", "Notes and long reads", n("read")],
     (en.length || hi.length) && ["#listen", "Listen", hoursText(audioSeconds(en) + audioSeconds(hi))],
     ["#watch", "Videos", null],
+    ["#bites", "Bites: one-minute revision", null],
     n("interactive") && ["#tryit", "Try it yourself", n("interactive")],
     n("mains-skeleton") && ["#skeletons", "Answer skeletons", n("mains-skeleton")],
     n("gs4-case") && ["#cases", "Ethics cases", n("gs4-case")],
@@ -943,6 +947,7 @@ function viewPractice() {
   const hist = store.get("mockHistory", []);
   return h("div.col", X.plusBanner(), h("h1", "Practice"),
     h("div.card", { style: { padding: "14px" } }, gardenSection({ height: 360, hero: true, note: false }), h("a.btn", { href: "#map" }, "Open the whole garden →")),
+    BITES.todayCard(),
     pitchCard(),
     contentsCard(),
     h("div.card", h("div.row.between", h("div", h("strong", "Prelims: 5 questions"), h("div.small.muted", s.done.includes("PRELIMS") ? "Done today." : "About 5 minutes. Today's new questions.")), h("a.btn.primary", { href: "#prelims" }, "Start"))),
@@ -3990,6 +3995,7 @@ function viewShelf() {
     ["#thinker", "Thinker of the week", "One idea, where it comes from, and how to use it in an answer."],
     ["#routine", "Routine builder", "A week that fits you, in blocks."],
     ["#calm", "Calm", "Breathing and grounding, with sound off until you press it."]];
+  tools.push(["#bites", "Bites", "One-minute revision for every paper and all 48 optionals: swipe, match, sort, spot the error."]);
   if (libraryOf("interactive").length) tools.push(["#tryit", "Try it yourself", "Short hands-on pieces from the Syllabus in a minute videos: decide, order, sort, match. Nothing is scored."]);
   return h("div.col", h("h1", "Free Shelf"), h("p.muted", "Free, no card needed. These work without an account, and nothing you type here leaves this browser."),
     tools.map(([href, t, s]) => h("a.card.link", { href }, h("div.row.between", h("div", h("strong", t), h("div.small.muted", s)), h("span", "→")))));
@@ -4409,11 +4415,12 @@ INST.init({ h, put, store, lang, profile, toast, render: () => render(), config:
 GA.init({ h, store, config: () => config });
 FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
 WIN.init({ h, put, store, lang, today, addDays, nodes, putNode, addMiss, gotRight, library: () => data.library, render: () => render(), weakPaper: () => FR.weakPaper() });
+BITES.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), weakPaper: () => FR.weakPaper(), optional: () => P.value("optional_subject") });
 
 const VIEWS = {
   adda: viewToday, setup: FR.viewSetup, reveal: FR.viewReveal, syllabus: viewMap, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),
   prep: viewToday, today: viewToday, review: viewReview, map: viewMap, vine: viewVine, close: viewClose, chai: viewChai, practice: viewPractice, prelims: viewPrelims, mains: viewMains, essay: viewEssay, interview: viewInterview, walk: viewWalk, print: viewPrint, optional: viewOptional, terms: viewTerms, room: viewRoom, casefile: viewCaseFile, progress: viewProgress,
-  skeletons: BR.viewSkeletons, cases: BR.viewCases, csat: BR.viewCsat, sheets: BR.viewSheets, talks: BR.viewTalks, watch: BR.viewWatch, tryit: IT.viewTryIt, listen: viewListen,
+  skeletons: BR.viewSkeletons, cases: BR.viewCases, csat: BR.viewCsat, sheets: BR.viewSheets, talks: BR.viewTalks, watch: BR.viewWatch, tryit: IT.viewTryIt, bites: BITES.viewBites, listen: viewListen,
   learn: X.viewLearn, try: TRY.viewTry, tour: TRY.viewTour, tryback: TRY.viewTryBack, upgrade: X.viewUpgrade, ptest: X.viewWeeklyTest, pcompile: X.viewCompilation, insights: X.viewInsights, revise: X.viewRevise,
   mock: viewMock, read: viewRead, focus: viewFocus, plan: viewPlan, routine: viewRoutine, roadmap: viewRoadmap,
   me: viewMe, inst: (arg) => INST.viewInst(arg), path: viewMe, profile: viewProfile, rhythm: viewRhythm, stamps: viewStamps, privacy: viewPrivacy, plus: viewPlus, gift: viewGift, paid: viewPaid, receipts: viewReceipts,
