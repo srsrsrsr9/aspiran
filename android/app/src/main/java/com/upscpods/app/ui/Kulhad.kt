@@ -111,12 +111,12 @@ fun Kulhad(tone: KulhadTone, size: Dp = 48.dp) = Kulhad(tone.mood(), size, steam
  *
  * [lively] Chotu (the tour, onboarding, anywhere Chotu talks) also glows, bobs, blinks and looks toward [look], a
  * point in window coordinates such as the last tap. [wave] raises a waving hand; each new [puffKey] lets off a puff
- * of steam, for a moment of excitement.
+ * of steam, for a moment of excitement. [rimColor] gilds the cup's rim (Plus members' Chotu).
  */
 @Composable
 fun Kulhad(
     mood: ChotuMood, size: Dp = 48.dp, steamTone: KulhadTone = mood.steamTone(), cupColor: Color? = null,
-    lively: Boolean = false, look: Offset? = null, wave: Boolean = false, puffKey: Any? = null,
+    lively: Boolean = false, look: Offset? = null, wave: Boolean = false, puffKey: Any? = null, rimColor: Color? = null,
 ) {
     val steam = remember(steamTone) { STEAM[steamTone].orEmpty().map { PathParser().parsePathString(it).toPath() } }
     val cup = remember { PathParser().parsePathString("M12 20 L52 20 L46 56 Q32 60 18 56 Z").toPath() }
@@ -165,6 +165,10 @@ fun Kulhad(
             else drawPath(cup, Brush.verticalGradient(listOf(Color(0xFFF08A4B), Color(0xFFC75A27), Color(0xFFA8461E)), startY = 20f, endY = 58f))
             drawPath(rim, cupColor ?: Color(0xFFB04A1F), alpha = if (cupColor != null) 0.8f else 1f)
             drawOval(Color(0xFF7A3418), topLeft = Offset(12f, 16.8f), size = Size(40f, 6.4f))
+            if (rimColor != null) {
+                drawPath(rim, rimColor)
+                drawOval(rimColor, topLeft = Offset(12f, 16.8f), size = Size(40f, 6.4f), style = Stroke(1.8f))
+            }
             drawPath(shine, if (cupColor == null) Color(0xFFFFC59A) else Color(0xFFCF7448), alpha = if (cupColor == null) 0.75f else 0.6f, style = Stroke(2f, cap = StrokeCap.Round))
             if (live && wave) {
                 // A little clay hand on the right, waving.

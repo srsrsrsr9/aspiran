@@ -123,3 +123,33 @@ fun FlatCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() 
 
 /** Main-action height (56 dp); everything else meets 48 dp by Material defaults. */
 val MainActionHeight = 56.dp
+
+/**
+ * Plus gold: the one place gold means "you have Plus" (the pill, the tags, the Me card, the welcome). Contrast checked
+ * (WCAG): text on [fill] 5.9:1 light / 9.9:1 dark; [onContainer] on [container] 12:1 / 11:1; [accent] and [sub] on the
+ * container and on both gradient ends 6:1 or better. [rim] is decoration only, never behind text.
+ */
+data class PlusGoldTokens(
+    val fill: Color, val onFill: Color,
+    val container: Color, val onContainer: Color,
+    val accent: Color, val sub: Color,
+    val rim: Color, val gradTop: Color, val gradBottom: Color,
+)
+
+private val PlusGoldLight = PlusGoldTokens(
+    fill = Color(0xFF8A5A00), onFill = Color(0xFFFFFFFF),
+    container = Color(0xFFFBEFD2), onContainer = Color(0xFF3D2A00),
+    accent = Color(0xFF7A4F00), sub = Color(0xFF5C4210),
+    rim = Color(0xFFC8961E), gradTop = Color(0xFFFFF7E3), gradBottom = Color(0xFFF1CF7E),
+)
+
+private val PlusGoldDark = PlusGoldTokens(
+    fill = Color(0xFFF2C14E), onFill = Color(0xFF2A1C00),
+    container = Color(0xFF3A2C10), onContainer = Color(0xFFFBE7B5),
+    accent = Color(0xFFF2C14E), sub = Color(0xFFE3CB93),
+    rim = Color(0xFFE8B84A), gradTop = Color(0xFF2A1E0A), gradBottom = Color(0xFF4A3512),
+)
+
+/** The Plus gold for the current light or dark choice. */
+@Composable
+fun plusGold(): PlusGoldTokens = if (isDark()) PlusGoldDark else PlusGoldLight
