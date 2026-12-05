@@ -188,7 +188,7 @@ object Rituals {
             if (sentToday(context) >= MAX_A_DAY) return
             if (r == Ritual.CHECK_IN) { checkIn(context, now); continue }
             val n = content(context, r) ?: continue
-            send(context, r, n.first, n.second)
+            send(context, r, n.first, n.second, picture = if (r == Ritual.CHAI) chaiPicture(context) else null)
         }
     }
 
@@ -210,7 +210,10 @@ object Rituals {
                 // What the app remembers: cards that came back today, or (first two weeks) the next first-week step.
                 val due = runCatching { AppDatabase.get(context).dao().dueReviews(LocalDate.now().toString()).size }.getOrDefault(0)
                 val more = runCatching { Journey.pushLine(context, due, hindi) }.getOrNull()
+                // The first card's headline as the hook (never a TRAGIC one).
+                val lead = chaiLead(context, hindi)
                 (if (hindi) "चाय तैयार है।" else "Chai's ready.") to listOfNotNull(
+                    lead?.let { if (hindi) "पहला: $it" else "First up: $it" },
                     cards.takeIf { it > 0 }?.let { if (hindi) "आज $it कार्ड।" else "$it cards today." }, more,
                 ).joinToString(" ").ifBlank { null }
             }
@@ -300,8 +303,21 @@ object Rituals {
         send(context, Ritual.CHECK_IN, title, text, moment = moment)
     }
 
-    /** Posts the push. [preview] (debug builds only) skips the counting. */
-    fun send(context: Context, r: Ritual, title: String, text: String?, preview: Boolean = false, moment: String? = null) {
+    /** The first non-TRAGIC card's headline in the reading language, or null. */
+    private suspend fun chaiLead(context: Context, hindi: Boolean): String? = runCatching {
+        AppRepository(context).latestBrief { BriefRepository.loadBundled(context) }.items
+            .firstOrNull { it.tone != Tone.TRAGIC }?.text(hindi)?.headline?.takeIf { it.isNotBlank() }
+    }.getOrNull()
+
+    /** The Chai push's picture (ChaiArt), drawn on the phone; null if anything goes wrong, and the push goes without it. */
+    private suspend fun chaiPicture(context: Context): android.graphics.Bitmap? = runCatching {
+        val hindi = ProfileStore.load(context).persona?.language == ReadingLanguage.HINDI
+        val cards = AppRepository(context).latestBrief { BriefRepository.loadBundled(context) }.items.size
+        ChaiArt.picture(chaiLead(context, hindi), cards, hindi)
+    }.getOrNull()
+
+    /** Posts the push. [preview] (debug builds only) skips the counting. [picture]: the Chai push's big picture. */
+    fun send(context: Context, r: Ritual, title: String, text: String?, preview: Boolean = false, moment: String? = null, picture: android.graphics.Bitmap? = null) {
         val nm = NotificationManagerCompat.from(context)
         nm.createNotificationChannel(NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT).setName("Ritual nudges").build())
         val intent = Intent(context, MainActivity::class.java).putExtra(EXTRA, r.key)
@@ -313,6 +329,14 @@ object Rituals {
             .setSmallIcon(android.R.drawable.ic_popup_reminder)
             .setContentTitle(title)
             .apply { text?.let { setContentText(it).setStyle(NotificationCompat.BigTextStyle().bigText(it)) } }
+            // Morning Chai carries a picture to catch the eye (owner, 5 Dec 2026): expanded, the drawn card; collapsed, a kulhad.
+            .apply {
+                if (picture != null) {
+                    setColor(0xFF8D4F01.toInt())
+                    setLargeIcon(runCatching { ChaiArt.icon() }.getOrNull())
+                    setStyle(NotificationCompat.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as android.graphics.Bitmap?).setSummaryText(text))
+                }
+            }
             .setContentIntent(open)
             .setAutoCancel(true)
             .setOnlyAlertOnce(true)
@@ -348,7 +372,7 @@ object Rituals {
             return
         }
         val (title, text) = content(context, r) ?: ((if (r == Ritual.COMEBACK) "Your room's still here." else r.title) to "Preview")
-        send(context, r, title, text, preview = true)
+        send(context, r, title, text, preview = true, picture = if (r == Ritual.CHAI) chaiPicture(context) else null)
     }
 
     // --- The reward at the end --------------------------------------------------------------------
