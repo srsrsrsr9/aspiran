@@ -72,6 +72,13 @@ function myOptional() {
   return hit?.id ?? null;
 }
 
+/** A bite on this syllabus topic, not done or due again, for the win card's "Same topic in a minute". */
+export function forNode(node) {
+  if (!INDEX || !node) return null;
+  const l = log(), list = INDEX.bites.filter((b) => b.n === node);
+  return list.find((b) => !l[b.id]) ?? list.find((b) => isDue(b.id)) ?? null;
+}
+
 /** The next bite to offer: one due again, then one from the weak paper or the optional not yet done, then any new one. */
 export function nextBite(skip = new Set()) {
   if (!INDEX) return null;
@@ -292,7 +299,8 @@ function drawEnd() {
   setLog(b.id, { last: day, due: C.addDays(day, gap), right, of, n: (prev?.n ?? 0) + 1 });
   const misses = P.results.map((ok, i) => (ok ? null : b.rounds[i].k)).filter(Boolean);
   track("bite_done", { id: b.id, s: b.s, right, of, secs: Math.round((Date.now() - P.startedAt) / 1000), miss: misses.slice(0, 6).join(".") || null, again: prev ? 1 : 0 });
-  SFX.done();
+  const calm = !!P.bite.calm;
+  if (!calm) SFX.done();
   // The garden: a bite on a syllabus topic counts like a quick win.
   let leaf = null;
   const nd = b.n && SY.nodeById(b.n);
@@ -304,21 +312,33 @@ function drawEnd() {
     if (after !== before) leaf = after === MP.MET ? L(`${nd.paper.short} · ${nd.name}: lit in your garden.`, `${nd.paper.short} · ${nd.name}: आपके बगीचे में जल गया।`)
       : L(`${nd.paper.short} · ${nd.name}: recalled after a gap, now deep green.`, `${nd.paper.short} · ${nd.name}: अंतराल के बाद याद, अब गहरा हरा।`);
   }
-  const keepOf = (r) => (r.k === "order" ? `${r.i.join(" → ")}${r.w ? ": " + r.w : ""}` : r.k === "flip" ? `${r.q} ${r.a}` : r.w || null);
+  const tail = (r) => (r.w ? " " + r.w : "");
+  const keepOf = (r) => ({
+    order: () => r.i.join(" → ") + "." + tail(r),
+    flip: () => `${r.q} ${r.a}`,
+    match: () => r.p.map(([x, y]) => `${x}: ${y}`).join(" · ") + "." + tail(r),
+    fill: () => r.q.replace("___", r.o[r.a]) + tail(r),
+    mcq: () => `${r.q} ${r.o[r.a]}.` + tail(r),
+    tf: () => (r.a ? r.q : `Not true: ${r.q}`) + tail(r),
+    spot: () => r.s.map(([w, fix]) => fix ?? w).join(" ") + "." + tail(r),
+    sort: () => r.b.map((name, k) => `${name}: ${r.i.filter(([, b]) => b === k).map(([t]) => t).join(", ")}`).join(" · ") + "." + tail(r),
+  })[r.k]?.() ?? r.w ?? null;
   const keep = P.results.map((ok, i) => (ok ? null : keepOf(b.rounds[i]))).filter(Boolean);
   const nx = nextBite(new Set([b.id]));
-  const burst = reduced() ? null : h("div.bite-burst", { "aria-hidden": "true" }, Array.from({ length: 14 }, (_, i) => h("i", { style: `--a:${(i * 360) / 14}deg;--d:${46 + (i % 3) * 14}px` })));
+  const burst = reduced() || calm ? null : h("div.bite-burst", { "aria-hidden": "true" }, Array.from({ length: 14 }, (_, i) => h("i", { style: `--a:${(i * 360) / 14}deg;--d:${46 + (i % 3) * 14}px` })));
   C.put(P.stage,
     h("div.bite-end",
       burst,
-      h("div.bite-medal", ratio === 1 ? "★" : ratio >= 0.6 ? "✓" : "↻"),
-      h("h2", ratio === 1 ? L("Clean sweep.", "सब सही।") : ratio >= 0.6 ? L("Bite done.", "बाइट पूरी।") : L("Done. It'll come back tomorrow.", "हो गया। कल फिर आएगी।")),
+      !calm && h("div.bite-medal", ratio === 1 ? "★" : ratio >= 0.6 ? "✓" : "↻"),
+      h("h2", ratio === 1 && !calm ? L("Clean sweep.", "सब सही।") : ratio >= 0.6 ? L("Bite done.", "बाइट पूरी।") : L("Done. It'll come back tomorrow.", "हो गया। कल फिर आएगी।")),
       h("p.bite-score", L(`${right} of ${of} first time`, `${of} में से ${right} पहली बार में`)),
       h("div.bite-dots.big", P.results.map((ok) => h("i" + (ok ? ".ok" : ".no")))),
       leaf && h("p.bite-leaf", "🌿 " + leaf),
       h("p.small.muted", ratio < 1 ? L("The ones that slipped come back tomorrow, when they'll stick better.", "जो छूटे, वे कल लौटेंगे, तब बेहतर याद रहेंगे।")
         : L(`Back in ${gap} days for a quick check, just before you'd forget.`, `${gap} दिन बाद एक छोटी जाँच, भूलने से ठीक पहले।`)),
       keep.length > 0 && h("div.bite-keep", h("strong", L("Keep these", "ये याद रखिए")), h("ul", keep.map((k) => h("li", k)))),
+      !C.member?.() && h("a.btn.primary.bite-join", { href: "#", onclick: (e) => { e.preventDefault(); track("try_join", { path: "bites", where: "bite_end" }); location.hash = ""; C.render(); } },
+        L("Join free: these come back tomorrow, just before you'd forget", "मुफ़्त जुड़िए: ये कल लौटेंगी, भूलने से ठीक पहले")),
       h("div.row", { style: { marginTop: "14px", flexWrap: "wrap", justifyContent: "center" } },
         nx && h("a.btn.primary", { href: "#bites/" + nx.id, onclick: () => { SFX.tap(); markWhy(nx); } }, L("Next bite →", "अगली बाइट →")),
         h("a.btn", { href: "#bites/s/" + b.s }, L("More ", "और ") + (subjectOf(b.s)?.name ?? "")),
@@ -348,23 +368,21 @@ function subjectCard(s) {
   const list = INDEX.bites.filter((x) => x.s === s.id), l = log();
   const done = list.filter((x) => l[x.id]).length, due = list.filter((x) => isDue(x.id)).length;
   return h("a.card.link.bite-subj", { href: "#bites/s/" + s.id },
-    h("div.row.between", h("strong", s.name), h("span.small.muted", `${done}/${list.length}`)),
-    h("div.bar", h("i", { style: { width: Math.max(2, (done / Math.max(1, list.length)) * 100) + "%" } })),
+    h("div.row.between", h("strong", s.name), h("span.small.muted", done ? `${done}/${list.length}` : `${list.length} ${L(list.length === 1 ? "bite" : "bites", "बाइट्स")}`)),
+    done > 0 && h("div.bar", h("i", { style: { width: Math.max(2, (done / Math.max(1, list.length)) * 100) + "%" } })),
     due > 0 && h("div.small", { style: { color: "var(--accent, #c77a1a)", marginTop: "4px" } }, L(`${due} back for a quick check`, `${due} जाँच के लिए लौटीं`)));
 }
 
 function viewHub() {
   const groups = [["gs", L("General Studies, CSAT and Essay", "सामान्य अध्ययन, CSAT और निबंध")], ["optional", L("Optionals", "वैकल्पिक विषय")], ["literature", L("Literature optionals", "साहित्य वैकल्पिक")]];
   const mine = myOptional(), nx = nextBite();
-  const l = log(), total = Object.keys(l).length;
   return h("div.col",
     h("h1", L("Bites", "बाइट्स")),
     h("p.muted", L(`${INDEX.bites.length} one-minute revision bites. Swipe, match, sort, spot the error. No timer, nothing to lose.`,
       `${INDEX.bites.length} एक-मिनट की रिवीज़न बाइट्स। स्वाइप, मिलान, छँटाई, ग़लती पकड़िए। कोई टाइमर नहीं, कुछ खोना नहीं।`)),
     nx && h("a.card.link.bite-cta", { href: "#bites/" + nx.id, onclick: () => markWhy(nx) },
-      h("div.small.muted", nx.why === "due" ? L("Back for a quick check", "जाँच के लिए लौटी") : L("Next up · about a minute", "अगली · लगभग एक मिनट")),
+      h("div.small.muted", nx.why === "due" ? L("Back for a quick check", "जाँच के लिए लौटी") : L("Start here · about a minute", "यहाँ से शुरू · लगभग एक मिनट")),
       h("div.row.between", h("strong", nx.t), h("span.bite-play", "▶")), h("div.small.muted", subjectOf(nx.s)?.name ?? "")),
-    total > 0 && h("p.small.muted", L(`${total} bites done on this device, ${doneToday()} today.`, `इस डिवाइस पर ${total} बाइट्स, आज ${doneToday()}।`)),
     mine && [h("h2", L("Your optional", "आपका optional")), subjectCard(subjectOf(mine))],
     groups.map(([g, title]) => {
       const ss = INDEX.subjects.filter((s) => s.group === g && s.id !== mine);
@@ -398,9 +416,13 @@ export function todayCard() {
   if (!nx) return null;
   const n = doneToday();
   return h("a.card.link.bite-today", { href: "#bites/" + nx.id, onclick: () => { markWhy(nx); } },
-    h("div.row.between", h("span.win-k", n ? L(`Bites today: ${n}. One more?`, `आज ${n} बाइट्स। एक और?`) : L("A one-minute bite", "एक मिनट की बाइट")), h("span.bite-play", "▶")),
+    h("div.row.between", h("span.win-k", n ? L("Another one-minute bite", "एक और मिनट की बाइट") : L("A one-minute bite", "एक मिनट की बाइट")), h("span.bite-play", "▶")),
     h("strong", nx.t),
-    h("div.small.muted", `${subjectOf(nx.s)?.name ?? ""} · ${nx.r} ${L("quick rounds", "छोटे राउंड")}${nx.why === "due" ? " · " + L("back for a check", "जाँच के लिए") : ""}`));
+    h("div.small.muted", `${subjectOf(nx.s)?.name ?? ""} · ${WHY[nx.why]?.() ?? `${nx.r} ${L("quick rounds", "छोटे राउंड")}`}`));
+}
+const WHY = {
+  due: () => L("back for a quick check", "जाँच के लिए लौटी"), optional: () => L("for your optional", "आपके optional के लिए"),
+  weak: () => L("for your weakest paper", "आपके सबसे कमज़ोर पेपर के लिए"),
 }
 
 function css() {
