@@ -7,7 +7,7 @@ Writes server/public/app/bites/<subject>.json (one per subject) and index.json. 
 Source format (one round per line; ' || ' separates parts; blank lines and lines starting with // are ignored):
 
     @subject gs2 | GS2: Polity | gs | One-line lead shown on the subject page
-    # gs2-basic | gs2-1 | Basic structure in a minute        (bite id | syllabus node or - | title)
+    # gs2-basic | gs2-1 | Basic structure in a minute        (bite id | syllabus node or - | title [| calm])
     tf: Statement || T || why                                (T or F)
     mcq: Question || wrong | *right | wrong || why           (* marks the answer)
     fill: Text with ___ gap || *right | wrong | wrong || why
@@ -105,13 +105,15 @@ def main():
                 cur_s = sid
                 continue
             if line.startswith("# "):
-                bid, node, title = [x.strip() for x in line[2:].split(" | ")]
+                bid, node, title, *flags = [x.strip() for x in line[2:].split(" | ")]
                 if bid in seen:
                     fail(where, f"duplicate bite id {bid}")
                 if not cur_s:
                     fail(where, "bite before @subject")
                 seen.add(bid)
                 cur = {"id": bid, "s": cur_s, "n": None if node == "-" else node, "t": title, "rounds": []}
+                if "calm" in flags:  # serious subjects (disasters, tragedies): no chime, burst or medal
+                    cur["calm"] = True
                 bites.append(cur)
                 continue
             kind, _, rest = line.partition(":")

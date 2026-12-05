@@ -326,7 +326,7 @@ const TAB_OF = {
   pod: "pod", rooms: "pod", chotu: "chotu", me: "me", inst: "me", room: "me", path: "me", profile: "me", rhythm: "me", stamps: "me", plus: "me", privacy: "me", gift: "me", paid: "me", receipts: "me",
   map: "map", vine: "map", syllabus: "map",
   practice: "practice", prelims: "practice", mains: "practice", essay: "practice", interview: "practice", casefile: "practice", progress: "practice", mock: "practice", read: "practice", focus: "practice", plan: "practice", routine: "practice", roadmap: "practice",
-  walk: "practice", print: "practice", optional: "practice", terms: "practice", learn: "practice", try: "practice", upgrade: "practice", skeletons: "practice", cases: "practice", csat: "practice", ptest: "practice", pcompile: "practice", insights: "practice", revise: "practice",
+  walk: "practice", print: "practice", optional: "practice", terms: "practice", learn: "practice", try: "practice", upgrade: "practice", skeletons: "practice", cases: "practice", csat: "practice", ptest: "practice", pcompile: "practice", insights: "practice", revise: "practice", bites: "practice",
 };
 const PRACTICE_OF = { mock: "mock", plan: "plan", routine: "plan", roadmap: "plan" };
 // The study tabs wear Prep's study colours; Today, Pod and Me keep the Adda's.
@@ -440,7 +440,7 @@ function render() {
     // The shelf's honest tools work before (and without) signing up or signing in.
     if (PUBLIC.has(r.name)) {
       put(root, h("div.shell.public", h("main", { id: "main" },
-        r.name !== "try" && r.name !== "tryback" && r.name !== "tour" && h("div.row.between", { style: { marginBottom: "12px" } }, h("a.brand", { href: "#shelf" }, "Aspiran · Free Shelf"), h("a.btn", { href: "#" }, "Join, free, no card needed")),
+        r.name !== "try" && r.name !== "tryback" && r.name !== "tour" && h("div.row.between", { style: { marginBottom: "12px" } }, h("a.brand", { href: r.name === "bites" ? "#bites" : "#shelf" }, r.name === "bites" ? "Aspiran · Bites" : "Aspiran · Free Shelf"), h("a.btn", { href: "#" }, "Join, free, no card needed")),
         VIEWS[r.name](r.arg))));
       return;
     }
@@ -705,7 +705,8 @@ function viewToday() {
     // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden below.
     WIN.card(),
     // One-minute revision bites (bites.js, 5 Dec 2026): right under the win, one tap to start.
-    BITES.todayCard(),
+    // Hidden while the win is still running: one next action at a time (UX review, 5 Dec).
+    WIN.running() ? null : BITES.todayCard(),
     syllabus,
     nextCard,
     h("details", h("summary", "Today's full list"), tasks),
@@ -946,8 +947,8 @@ function viewPractice() {
   const mocks = libraryOf("mock");
   const hist = store.get("mockHistory", []);
   return h("div.col", X.plusBanner(), h("h1", "Practice"),
-    h("div.card", { style: { padding: "14px" } }, gardenSection({ height: 360, hero: true, note: false }), h("a.btn", { href: "#map" }, "Open the whole garden →")),
     BITES.todayCard(),
+    h("div.card", { style: { padding: "14px" } }, gardenSection({ height: 360, hero: true, note: false }), h("a.btn", { href: "#map" }, "Open the whole garden →")),
     pitchCard(),
     contentsCard(),
     h("div.card", h("div.row.between", h("div", h("strong", "Prelims: 5 questions"), h("div.small.muted", s.done.includes("PRELIMS") ? "Done today." : "About 5 minutes. Today's new questions.")), h("a.btn.primary", { href: "#prelims" }, "Start"))),
@@ -3995,7 +3996,7 @@ function viewShelf() {
     ["#thinker", "Thinker of the week", "One idea, where it comes from, and how to use it in an answer."],
     ["#routine", "Routine builder", "A week that fits you, in blocks."],
     ["#calm", "Calm", "Breathing and grounding, with sound off until you press it."]];
-  tools.push(["#bites", "Bites", "One-minute revision for every paper and all 48 optionals: swipe, match, sort, spot the error."]);
+  tools.push(["#bites", "Bites", "One-minute revision for every paper, and a first bite for every one of the 48 optionals: swipe, match, sort, spot the error."]);
   if (libraryOf("interactive").length) tools.push(["#tryit", "Try it yourself", "Short hands-on pieces from the Syllabus in a minute videos: decide, order, sort, match. Nothing is scored."]);
   return h("div.col", h("h1", "Free Shelf"), h("p.muted", "Free, no card needed. These work without an account, and nothing you type here leaves this browser."),
     tools.map(([href, t, s]) => h("a.card.link", { href }, h("div.row.between", h("div", h("strong", t), h("div.small.muted", s)), h("span", "→")))));
@@ -4414,8 +4415,8 @@ INST.init({ h, put, store, lang, profile, toast, render: () => render(), config:
 
 GA.init({ h, store, config: () => config });
 FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
-WIN.init({ h, put, store, lang, today, addDays, nodes, putNode, addMiss, gotRight, library: () => data.library, render: () => render(), weakPaper: () => FR.weakPaper() });
-BITES.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), weakPaper: () => FR.weakPaper(), optional: () => P.value("optional_subject") });
+WIN.init({ h, put, store, lang, today, addDays, nodes, putNode, addMiss, gotRight, library: () => data.library, render: () => render(), weakPaper: () => FR.weakPaper(), biteFor: (node) => BITES.forNode(node), nextBite: () => BITES.nextBite() });
+BITES.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), weakPaper: () => FR.weakPaper(), optional: () => P.value("optional_subject"), member: () => !!profile() });
 
 const VIEWS = {
   adda: viewToday, setup: FR.viewSetup, reveal: FR.viewReveal, syllabus: viewMap, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),

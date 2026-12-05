@@ -90,6 +90,8 @@ function dayWins(day = C.today()) {
 const findRow = (w) => rowsOf(w.node).find((r) => r.id === w.id) ?? D.pyqsOf(items(), w.node).find((r) => r.id === w.id) ?? null;
 /** Whether Today should show the card at all: signed in, with past questions in the library. */
 export const available = () => items().some((i) => i.kind === "pyq");
+/** Whether today's win card is still asking for something (so Today shows one next action, not two). */
+export function running() { if (!available()) return false; const d = C.store.get("win:" + C.today(), { list: [] }); return !d.finished && d.list.length > 0; }
 
 // --- Answering ---------------------------------------------------------------------------------------------------
 
@@ -198,7 +200,7 @@ export function card() {
       h("div.row", { style: { marginTop: "10px", flexWrap: "wrap" } },
         more ? h("button.primary", { onclick: () => step({ go: true }) }, done === PER_DAY - 1 ? L("Last one", "आख़िरी") : L("One more", "एक और"))
           : h("button.primary", { onclick: () => step({ finished: true }) }, L("See today's garden", "आज का बगीचा देखें")),
-        h("a.btn", { href: "#map/" + w.node }, L("Open the topic", "topic खोलें")))));
+        (() => { const b = C.biteFor?.(w.node); return b ? h("a.btn", { href: "#bites/" + b.id }, L("Same topic in a minute ▶", "यही topic एक मिनट में ▶")) : h("a.btn", { href: "#map/" + w.node }, L("Open the topic", "topic खोलें")); })())));
 }
 
 function doneCard(d) {
@@ -213,6 +215,8 @@ function doneCard(d) {
     h("p.small.muted", { style: { marginTop: 0 } }, deeper
       ? L(`${deeper} topic${deeper === 1 ? "" : "s"} grew a shade in the garden today. They stay lit.`, `आज बगीचे में ${deeper} topic एक रंग गहरे हुए। वे जले रहेंगे।`)
       : L("Every one of them comes back just before you'd forget it.", "हर एक ठीक भूलने से पहले लौटेगा।")),
+    (() => { const b = C.nextBite?.(); return b ? h("a.card.link", { href: "#bites/" + b.id, style: { margin: "10px 0 0" } },
+      h("div.small.muted", L("Keep going: a one-minute bite", "जारी रखें: एक मिनट की बाइट")), h("div.row.between", h("strong", b.t), h("span", "▶"))) : null; })(),
     choices.length > 0 && h("div",
       h("p", { style: { margin: "10px 0 6px" } }, h("strong", L("Which topic should tomorrow grow?", "कल कौन सा topic बढ़े?"))),
       h("div.chips", choices.map((t) => h("button.chip", { "aria-pressed": String(picked?.node === t.node && picked?.for === tomorrow),
