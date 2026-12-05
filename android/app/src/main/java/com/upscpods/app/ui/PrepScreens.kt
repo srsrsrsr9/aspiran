@@ -818,7 +818,15 @@ class PlayBuy(val busy: Boolean, val note: String?, val onBuy: () -> Unit)
 @Composable
 private fun PlusSoon(hindi: Boolean, play: PlayBuy?) {
     if (BuildConfig.PLUS_OFFER || play != null) return
-    Text(if (hindi) "Plus जल्द ही app में मिलेगा।" else "Plus is coming to the app soon.", color = Color(0xFFFFD08A), fontWeight = FontWeight.Bold, fontSize = 17.sp)
+    // With Play Billing switched on, a missing Buy button means sign-in or Google Play isn't ready yet, never "soon"
+    // (v25: a signed-out or still-loading screen read as if Plus couldn't be bought at all).
+    val live = PlayBilling.built && PlayBilling.plusFlag && PlayBilling.playFlag
+    val line = when {
+        !live -> if (hindi) "Plus जल्द ही app में मिलेगा।" else "Plus is coming to the app soon."
+        !com.upscpods.app.data.Auth.signedIn -> if (hindi) "Plus लेने के लिए पहले साइन इन करें (Me)।" else "Sign in first (on Me), then come back here to get Plus."
+        else -> if (hindi) "Google Play से जुड़ रहे हैं… इंटरनेट देखें और यह पेज फिर खोलें।" else "Connecting to Google Play… check your internet and open this page again."
+    }
+    Text(line, color = Color(0xFFFFD08A), fontWeight = FontWeight.Bold, fontSize = 17.sp)
 }
 
 /** In place of the WhatsApp chat, only when [PlayBuy] is given. Play's own sheet takes the payment. Also on Me → Plus. */

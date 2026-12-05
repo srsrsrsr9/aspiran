@@ -589,6 +589,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     val debugPlus = remember { BuildConfig.DEBUG && context.getSharedPreferences("debug", Context.MODE_PRIVATE).getBoolean("plus", false) }
     val plusGate = if (debugPlus) PlusGate(member = true) else PlusGate(member = plusMember == true, loading = plusMember == null)
     val plusQuiet = prep.quiet(day.paused, result != null) != null
+    // Quiet times stop the app from raising Plus unasked. When the member opens Plus themselves (the top-bar door,
+    // Me → Plus, a "See what Plus adds"), the page and its Buy button work at any hour; only a result day stays quiet.
+    // (v25, owner 5 Dec 2026: at midnight there was no way to buy Plus at all.)
+    val plusAskQuiet = result != null
     val bankQs = remember(bank) { bank.map { PrepQ(it.id, it.topic, MockMcq(it.en.question, it.en.options, it.en.answerIndex, it.en.explanation)) } }
     val prepAnswer = { q: PrepQ, right: Boolean -> effort.answer(q.topic, right); if (right) prep.clearMiss(q.id) else prep.addMiss(q); misses = prep.misses() }
     val weekQs = remember(archive, brief) { prep.chaiQuestions((listOf(brief) + archive).distinctBy { it.date }, 7) }
@@ -969,7 +973,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         // Reached from a preview's "See what Plus adds". In quiet times the pilot ask goes quiet; the page stays.
         Overlay.PLUS_INFO -> PlusInfoScreen(
             mocks.papers(library), weekQs, bankQs, misses, mockHistory, prep.pieces(library).size, prep.reads(library).size, plusWays(prep.pieces(library)),
-            plusGate, plusQuiet, hindi, prepAnswer, onTool = openTool,
+            plusGate, plusAskQuiet, hindi, prepAnswer, onTool = openTool,
             onMocks = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }, onClose = { overlay = prepBack },
             play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
         )
@@ -1027,6 +1031,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(if (inMePage) mePage.title else tab.label)
                             if (plusGate.member && !(tab == Tab.ME && mePage == MePage.PLUS)) PlusPill(hindi) { tab = Tab.ME; mePage = MePage.PLUS }
+                            // Everyone else always has one door to Plus, on every tab (v25 had none once the Prep tab went).
+                            else if (config.plus && plusMember == false && result == null) com.upscpods.app.ui.GetPlusPill(hindi) { openPlusInfo() }
                         }
                     },
                     navigationIcon = {
@@ -1333,14 +1339,15 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                     adminResult = config.resultNow != null,
                     onOpenNeedToTalk = openNeedToTalk,
                     page = mePage,
-                    onPage = { mePage = it },
+                    // Me → Plus for someone without Plus opens the full Plus page, Buy button included.
+                    onPage = { if (it == MePage.PLUS && !plusGate.member) openPlusInfo() else mePage = it },
                     onSignOut = if (authOptional) null else ({ pod.stop(); scope.launch { Auth.signOut() }; mePage = MePage.HOME }),
                     chotu = chotu,
                     modifier = m,
                     room = room,
                     hindi = hindi,
                     play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
-                    plusQuiet = plusQuiet,
+                    plusQuiet = plusAskQuiet,
                     onExportRoom = {
                         scope.launch {
                             val text = room.export() + "\n\nJOURNAL\n" + repo.exportJournal().ifBlank { "No entries yet." }

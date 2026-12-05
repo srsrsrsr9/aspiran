@@ -337,7 +337,7 @@ private fun PlusPage(community: Community, play: PlayBuy?, quiet: Boolean, hindi
     // Google Play's payments policy: no price, no payment wording and no pointer to the website here. The only way to
     // buy is Google Play's own button, and only while billing runs (play != null).
     Text("Plus adds the weekly Chai test, the monthly compilation, revise my misses, mock insights and every mock paper. Everything in the Adda, your pod and the Free Shelf stays free.", style = MaterialTheme.typography.bodyMedium)
-    status?.let { Text(if (it.plan != null) "You have Plus on this account." else "This account doesn't have Plus. Prep → What Plus adds shows what's inside.", style = MaterialTheme.typography.bodySmall) }
+    status?.let { Text(if (it.plan != null) "You have Plus on this account." else "This account doesn't have Plus yet.", style = MaterialTheme.typography.bodySmall) }
     if (status?.plan == null && play != null) {
         if (quiet) Text(if (hindi) "Plus सुबह 6 बजे से रात 10:30 बजे तक लिया जा सकता है।" else "Plus can be bought between 6 am and 10:30 pm.", style = MaterialTheme.typography.bodySmall)
         else PlayButton(play, hindi)
