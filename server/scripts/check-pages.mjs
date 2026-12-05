@@ -22,3 +22,11 @@ try {
 } finally { rmSync(dir, { recursive: true, force: true }); }
 if (bad) process.exit(1);
 console.log("staff pages: scripts parse");
+
+// The syllabus list must have no holes (a stray ",," once broke Today): every paper has an id and a topics list.
+{
+  const { PAPERS } = await import("../public/app/syllabus.js");
+  const bad = PAPERS.map((p, i) => (p && p.id && Array.isArray(p.topics) ? null : i)).filter((i) => i !== null);
+  if (bad.length || Object.keys(PAPERS).length !== PAPERS.length) { console.error(`syllabus.js: empty or broken paper at ${bad.join(", ")}`); process.exit(1); }
+  console.log(`syllabus: ${PAPERS.length} papers, no holes`);
+}
