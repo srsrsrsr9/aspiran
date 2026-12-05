@@ -242,6 +242,30 @@ export async function insightsReport(env: Env, now = Date.now()) {
     trend: { what: "Bites finished a day", values: series(biteDaily) },
   };
 
+  // 5c. District Dispatch (the marketing game, aspiran.in/dispatch/): plays, finishes, roles, grades, shares, clicks
+  // through to Aspiran, coming-soon votes, and the sign-ups whose first link came from the game (utm_source=game).
+  const gRows = await all<{ name: string; n: number; people: number }>(
+    "SELECT name, COUNT(*) AS n, COUNT(DISTINCT install_id) AS people FROM events WHERE day >= ? AND name LIKE 'game\\_%' ESCAPE '\\' GROUP BY name", since30);
+  const gn = (k: string) => gRows.find((r) => r.name === k) ?? { n: 0, people: 0 };
+  const gBy = (name: string, key: string, limit = 20) => all<{ k: string; n: number; people: number }>(
+    `SELECT json_extract(props, '$.${key}') AS k, COUNT(*) AS n, COUNT(DISTINCT install_id) AS people FROM events WHERE name = ? AND day >= ? GROUP BY 1 ORDER BY n DESC LIMIT ${limit}`, name, since30);
+  const gEnd = await one<{ won: number; days: number; ms: number }>(
+    "SELECT SUM(CAST(json_extract(props, '$.won') AS INTEGER)) AS won, AVG(CAST(json_extract(props, '$.day') AS INTEGER)) AS days, AVG(CAST(json_extract(props, '$.ms') AS INTEGER)) AS ms FROM events WHERE name = 'game_end' AND day >= ?", since30);
+  const gDaily = await all<{ day: string; n: number }>("SELECT day, COUNT(*) AS n FROM events WHERE name = 'game_start' AND day >= ? GROUP BY day", since30);
+  const gSignups = await one<{ n: number }>("SELECT COUNT(*) AS n FROM installs WHERE member_id IS NOT NULL AND first_open_at >= ? AND (source LIKE 'game%' OR source LIKE '%dispatch%')", since30 + "T00:00:00");
+  const gameCard = {
+    title: "District Dispatch (game)",
+    says: "Last 30 days of the game at aspiran.in/dispatch/: how many open it, start a week and finish it, which service they pick, grades, shares, clicks through to Aspiran and which coming-soon service they ask for. Sign-ups count accounts whose first link was a game button (utm_source=game); Marketing → lead magnets shows the same game as \"District Dispatch game\".",
+    opens: gn("game_open").people, starts: gn("game_start").n, starters: gn("game_start").people, ends: gn("game_end").n,
+    finishedPct: pct(gn("game_end").n, gn("game_start").n), won: gEnd?.won ?? 0, wonPct: pct(gEnd?.won ?? 0, gn("game_end").n),
+    avgDays: gEnd?.days ? Math.round(gEnd.days * 10) / 10 : null, avgMs: gEnd?.ms ? Math.round(gEnd.ms * 10) / 10 : null,
+    shares: gn("game_share").n, sharers: gn("game_share").people, clicks: gn("game_cta").n, clickers: gn("game_cta").people,
+    clickPct: pct(gn("game_cta").people, gn("game_open").people), signups: gSignups?.n ?? 0,
+    sources: await gBy("game_open", "src"), roles: await gBy("game_start", "role"), grades: await gBy("game_end", "grade"),
+    ctas: await gBy("game_cta", "where"), votes: await gBy("game_vote", "role"),
+    trend: { what: "Games started a day", values: series(gDaily) },
+  };
+
   // 6. Learning health.
   const answers = await one<{ n: number; people: number; right: number }>(
     "SELECT COUNT(*) AS n, COUNT(DISTINCT COALESCE(member_id, install_id)) AS people, SUM(CAST(json_extract(props, '$.right') AS INTEGER)) AS right FROM events WHERE name = 'practice_answer' AND day >= ?", since30);
@@ -308,7 +332,7 @@ export async function insightsReport(env: Env, now = Date.now()) {
 
   return {
     today, posthogConnected: !!env.POSTHOG_PERSONAL_KEY,
-    cards: { today: todayCard, funnel, sources: sourcesCard, return: returnCard, used: usedCard, bites: bitesCard, health: healthCard, breaks: breaksCard, organisations: orgCard },
+    cards: { today: todayCard, funnel, sources: sourcesCard, return: returnCard, used: usedCard, bites: bitesCard, game: gameCard, health: healthCard, breaks: breaksCard, organisations: orgCard },
     note: "Our own database for members, pods, centres and payments; PostHog for the website, screens and errors, fetched at most once an hour. No text anyone wrote is in either.",
   };
 }

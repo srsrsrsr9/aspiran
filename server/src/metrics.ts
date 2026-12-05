@@ -74,6 +74,16 @@ const CLIENT_EVENTS: Record<string, (p: any) => Record<string, unknown> | null> 
   bite_start: (p) => (code(p.id, 64) ? { id: code(p.id, 64), s: code(p.s, 40), why: code(p.why, 12) } : null),
   bite_done: (p) => { const of = count(p.of, 12); return code(p.id, 64) && of ? { id: code(p.id, 64), s: code(p.s, 40), right: Math.min(count(p.right, 12) ?? 0, of), of,
     secs: count(p.secs, 3600), miss: code(p.miss, 60), again: choice(p.again, 0, 1) ?? 0 } : null; },
+  // District Dispatch, the marketing game on aspiran.in/dispatch/ (5 Dec 2026): where the player came from, the service
+  // they picked, how the week ended (won 0/1, grade, day reached, gems, masterstrokes, Govt points), shares, clicks
+  // through to Aspiran and votes for coming-soon services. Codes and counts only; no name, no answers.
+  game_open: (p) => ({ src: code(p.src, 30), lang: lang(p.lang) }),
+  game_start: (p) => (code(p.role, 8) ? { role: code(p.role, 8), year: count(p.year, 2100) } : null),
+  game_vote: (p) => (code(p.role, 8) ? { role: code(p.role, 8) } : null),
+  game_end: (p) => { const won = choice(p.won, 0, 1); return won === null ? null : { role: code(p.role, 8), won, grade: code(p.grade, 3), day: count(p.day, 10),
+    gems: count(p.gems, 20), ms: count(p.ms, 60), gov: count(p.gov, 5000) }; },
+  game_share: (p) => ({ how: code(p.how, 8), role: code(p.role, 8) }),
+  game_cta: (p) => (code(p.where, 16) ? { where: code(p.where, 16) } : null),
   // The app says a Chotu chat happened (no text); only the first one per member is kept, as first_chotu_chat.
   chotu_chat: () => ({}),
 

@@ -72,13 +72,16 @@ export const DEFAULT_MAGNETS: Magnet[] = [
   { id: "coaching", name: "For coaching centres", link: "https://aspiran.in/for-coaching/", match: ["coaching"], on: true },
   { id: "try", name: "Try one topic", link: "https://app.aspiran.in/app/#try", match: ["try", "site"], on: true },
   { id: "chotu", name: "Chotu on the website", link: "https://aspiran.in/", match: [], on: true },
+  { id: "dispatch", name: "District Dispatch game", link: "https://aspiran.in/dispatch/", match: ["dispatch", "game:"], on: true },
 ];
 const MAGNETS_KEY = "marketing_magnets";
 export const STEPS = ["view", "visit", "lead", "signup", "plus"] as const;
 
 export async function magnetList(env: Env): Promise<Magnet[]> {
   const saved = await getSetting<Magnet[] | null>(env, MAGNETS_KEY, null);
-  return Array.isArray(saved) && saved.length ? saved : DEFAULT_MAGNETS;
+  if (!(Array.isArray(saved) && saved.length)) return DEFAULT_MAGNETS;
+  // The game (5 Dec 2026) is added to a saved list once, so its page views and sign-ups show without editing the list.
+  return saved.some((m) => m.id === "dispatch") ? saved : [...saved, DEFAULT_MAGNETS.find((m) => m.id === "dispatch")!];
 }
 
 export function cleanMagnets(list: unknown): Magnet[] | string {

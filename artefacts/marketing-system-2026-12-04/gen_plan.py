@@ -41,6 +41,7 @@ CAMPAIGNS = [
   dict(id="reddit", name="Reddit (r/UPSC and others)", aim="One useful text post a week, as ourselves, following each subreddit's self-promotion rule. Ask the mods first; the link only at the end.", target=SITE + "/pyq/", starts="2026-12-09", ends="2027-03-14"),
   dict(id="hindi-belt-video", name="ShareChat, Moj, Josh and Facebook", aim="The same Hindi videos where the Hindi belt already watches: ShareChat, Moj, Josh and Facebook Reels and groups.", target=SITE + "/hi/current-affairs/", magnet="chai", starts="2026-12-10", ends="2027-03-14"),
   dict(id="binge", name="YouTube library (Binge videos)", aim="Every video in the Binge library on YouTube, its description linking back to its page on aspiran.in. utm_content is the video's slug.", target=SITE + "/hi/binge/", starts="2026-12-05"),
+  dict(id="dispatch", name="District Dispatch: the UPSC game", aim="Launch and weekly challenge for the free game at aspiran.in/dispatch/: run a district as IAS or IPS for five days. The film clips make the Reels; every post dares people to survive the week and share their grade.", target=SITE + "/dispatch/", magnet="dispatch", starts="2026-12-06", ends="2027-01-03"),
   dict(id="free-picks", name="Free picks (social, daily)", aim="One free video a day from the free picks: 40 two-minute stories, then the 24 \"Not alone\" shorts. Instagram first; use \"Same post elsewhere\" for YouTube, Facebook or X.", target=SITE + "/hi/binge/", starts="2026-12-07", ends="2027-02-08"),
 ]
 
@@ -253,6 +254,31 @@ for j, (nid, en, hi) in enumerate(NOT_ALONE):
     title=f"Day {x['d']} · Not alone: {hi}", target=SITE + "/hi/#not-alone",
     body=f"{hi}\nकुछ दिन मुश्किल होते हैं। यह उन्हीं दिनों के लिए है।\n\nतैयारी अकेले होती है, पर आप अकेले नहीं हैं। 🤍\nऐसी और छोटी फ़िल्में: बायो में लिंक\n#UPSC #UPSCHindi #NotAlone",
     notes=f"Files: aspiran.in/media/not-alone/{nid}.hi.mp4 and .en.mp4 (English title: {en}). Music only, no voice."))
+
+# --- District Dispatch, the UPSC game (launch on day 2, then a Sunday challenge for four weeks) ---
+GAME_HI = "#UPSC #IAS #IPS #UPSCHindi #DistrictDispatch"
+x = by_day[2]
+for ch, fmt, lang, title, body, notes in [
+  ("x", "video", "hi", "Game launch · X video", "आपने UPSC पास कर लिया। अब 5 दिन ज़िला आपके हाथ में 🎬\n\nपानी का संकट, बाढ़, ज़हरीली शराब, लाइव TV इंटरव्यू। IAS या IPS चुनिए, सही क़ानून याद कीजिए, मास्टरस्ट्रोक लगाइए।\n\nक्या आप एक हफ़्ता टिकेंगे? मुफ़्त खेलिए: {link}\n" + GAME_HI, "Video: stitch oath.mp4 + flood.mp4 + raid.mp4 + finale.mp4 from aspiran.in/dispatch/video/ (24 s). Add the game's music-day.mp3 under it."),
+  ("x", "thread", "en", "Game launch · English thread", "We built a free UPSC game 🧵\n\n1/ District Dispatch: you are the new DM (or SP) of Suryapur for 5 days.\n2/ Water riots, floods, a missing child, a hooch tragedy. Your teams drive across the map; every choice has a consequence.\n3/ Recall the right law in 10 seconds for a masterstroke. Every flashback is a real UPSC topic.\n4/ Each evening: a live TV interview. At the end: your ACR grade.\n\nCan you survive the week? {link}", None),
+  ("instagram", "reel", "hi", "Game launch · Reel", "क्या आप एक हफ़्ता DM टिक पाएँगे? 🎬\nशपथ, बाढ़ की रात, हाईवे पर छापा, और सुबह का ACR।\n\nमुफ़्त UPSC गेम: District Dispatch। IAS या IPS चुनिए, 5 दिन ज़िला चलाइए। अपना ग्रेड कमेंट में बताइए 👇\nलिंक बायो में।\n" + GAME_HI, "Reel: the six clips from aspiran.in/dispatch/video/ in order (36 s), captions from the game, music-day.mp3. End card: aspiran.in/dispatch"),
+  ("youtube", "short", "hi", "Game launch · YouTube Short", "शीर्षक: UPSC के बाद पहला हफ़्ता: क्या आप टिकेंगे? | District Dispatch गेम\n\nविवरण: IAS या IPS बनकर 5 दिन एक ज़िला चलाइए। पानी, बाढ़, छापे, TV इंटरव्यू। हर फ़्लैशबैक असली UPSC टॉपिक। मुफ़्त खेलिए: {link}\n" + GAME_HI, "Same cut as the Reel, 9:16 crop."),
+  ("telegram", "channel", "hi", "Game launch · Telegram", "🎮 नया: District Dispatch\nUPSC के बाद आपका पहला हफ़्ता, एक गेम में। IAS या IPS चुनिए, 5 दिन ज़िला चलाइए, शाम को TV इंटरव्यू, अंत में ACR ग्रेड।\n\nमुफ़्त, फ़ोन पर, हिंदी में: {link}\nअपना ग्रेड यहाँ कमेंट कीजिए 👇", None),
+  ("whatsapp", "channel", "hi", "Game launch · WhatsApp Channel", "🎮 क्या आप एक हफ़्ता DM टिक पाएँगे?\nमुफ़्त UPSC गेम District Dispatch: IAS या IPS, 5 दिन, असली UPSC टॉपिक।\n{link}\nपढ़ाई वाले ग्रुप में भेजिए, देखें किसका ग्रेड सबसे अच्छा आता है।", None),
+  ("facebook", "video", "hi", "Game launch · Facebook video", "UPSC पास करने के बाद का पहला हफ़्ता कैसा होता है? खेलकर देखिए 🎬\nDistrict Dispatch: मुफ़्त UPSC गेम, हिंदी और इंग्लिश में। {link}\n" + GAME_HI, "Same video as the X post."),
+  ("linkedin", "post", "en", "Game launch · LinkedIn", "We made a free strategy game for UPSC aspirants: District Dispatch.\n\nPlayers pick IAS or IPS and run a fictional district for five days: crises with countdowns, teams on a map, a 10-second recall of the right law for a 'masterstroke', and an evening interview. It ends with an ACR grade they can share.\n\nEvery flashback is a real syllabus topic, so the fun is also revision. Play it on any phone: {link}", None),
+  ("reddit", "post", "en", "Game launch · r/UPSC text post", "Title: We made a free browser game about your first week as a DM/SP (feedback welcome)\n\nHi all, we're the Aspiran team (a free UPSC prep app), posting as ourselves. We built District Dispatch: pick IAS or IPS and run a fictional district for 5 days. Crises have consequences that come back later, and each 'flashback' is a real UPSC topic you recall in 10 seconds.\n\nNo sign-up needed, works on phones, English and Hindi. We'd love feedback on what scenarios to add next (IFS and IRS are next if people want them).\n\n{link}", "Check the subreddit's self-promotion rule and ask the mods first; flair as Discussion or Resource."),
+]:
+  add(x, "dispatch", "game-launch", ch, fmt, lang, title, body, notes=notes)
+for k, dd in enumerate([8, 15, 22, 29]):
+  x = by_day[dd]
+  for ch, fmt in [("x", "post"), ("instagram", "story"), ("telegram", "channel")]:
+    add(x, "dispatch", f"game-challenge{k + 1}", ch, fmt, "hi", f"Sunday game challenge {k + 1} · {ch}",
+        ["इस हफ़्ते का चैलेंज: IPS बनकर बिना एक भी दिल खोए 5 दिन पूरे कीजिए। अपना ग्रेड कमेंट में 👇 {link}",
+         "चैलेंज: सिर्फ़ मास्टरस्ट्रोक से कितने केस सुलझा सकते हैं? 10 सेकंड, सही क़ानून। स्कोर बताइए 👇 {link}",
+         "चैलेंज: A+ ग्रेड। अब तक कितनों ने पाया? आप ट्राई कीजिए, स्क्रीनशॉट शेयर कीजिए 👇 {link}",
+         "आपने कौन सी सेवा चुनी, IAS या IPS? और अगली कौन सी चाहिए: IFS, IRS या IFoS? गेम में वोट कीजिए 👇 {link}"][k] + "\n" + GAME_HI,
+        notes="Use a screenshot of the game's report card or a clip from aspiran.in/dispatch/video/." if fmt != "channel" else None)
 
 ids = [p["id"] for p in posts]
 assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1][:5]
