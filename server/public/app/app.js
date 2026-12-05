@@ -1200,7 +1200,7 @@ function viewNode(id) {
   const day = today(), nd = SY.nodeById(id), n = nodes()[id], st = MP.stateOf(n, day);
   const back = h("a.btn", { href: "#map" }, "← Your syllabus map");
   // The past questions come right under the name: what UPSC asks is the best reason to study a topic (firstrun.js).
-  const head = [h("div.small.muted", `${nd.paper.name}`), h("h1", nd.name), h("p", h("strong", `${STATE_DOT[st]} ${MP.LABEL[st]}`)), FR.pyqCard(id)];
+  const head = [h("div.small.muted", `${nd.paper.name}`), h("h1", nd.name), h("p", h("strong", `${STATE_DOT[st]} ${MP.LABEL[st]}`)), FR.pyqCard(id), BITES.nodeCard(id)];
   if (st === MP.NONE) {
     const memory = h("textarea", { rows: 8, placeholder: "Without looking: the main points, in your own words." });
     return h("div.col", ...head,
@@ -1714,11 +1714,13 @@ function viewOptional(arg) {
       : h("p", "Optional topics appear here once an editor approves them."),
     h("h2", `All ${Object.keys(OPTIONAL_NAMES).length} optionals`),
     h("p.small.muted", "Both papers unit by unit, where to start, standard books and questions to write. Topic notes for these come next."),
+    BITES.optionalCard(),
     others.map((k) => h("a.card.link", { href: optionalSite(k), target: "_blank", rel: "noopener" }, h("div.row.between", h("div", h("strong", optName(k)), h("div.small.muted", "Syllabus and where to start, on aspiran.in")), h("span", "↗")))));
   const mine = all.filter((d) => d.optional === subject).sort((a, b) => (a.paper - b.paper) || a.id.localeCompare(b.id));
   const titleOf = (d) => bi(d.title) || bi(d.onePagerPrompts)?.[0]?.replace(/\.$/, "") || d.id;
   if (!nodeId) return h("div.col", back("#optional", "Optional subject"), h("h1", optName(subject)),
     h("a.small", { href: optionalSite(subject), target: "_blank", rel: "noopener" }, "Both papers, books and where to start ↗"),
+    BITES.optionalCard("opt-" + subject),
     BR.optionalOrder(subject, new Set(mine.map((d) => d.id))),
     [1, 2].map((p) => mine.some((d) => d.paper === p) && h("div", h("h2", `Paper ${p}`),
       mine.filter((d) => d.paper === p).map((d) => h("a.card.link", { href: `#optional/${subject}/${d.id}` }, h("div.row.between", h("div", h("strong", titleOf(d)), h("div.small.muted", `${d.practiceQuestions?.length ?? 0} questions · ${d.recall?.length ?? 0} to recall`)), h("span", "→")))))));
