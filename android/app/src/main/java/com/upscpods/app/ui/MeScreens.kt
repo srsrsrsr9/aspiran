@@ -87,11 +87,11 @@ fun MeTab(
     plusSource: String? = null,
     perks: List<PlusPerk> = emptyList(),
     onPerk: (PlusPerk) -> Unit = {},
-    settings: @Composable (Modifier) -> Unit,
     /** The garden, time invested and stamps (ui/Showcase.kt MeProgressCard), first on Me. */
     progress: @Composable () -> Unit = {},
     /** Test accounts only: Reset everything (TesterReset.kt). */
     testerReset: (@Composable () -> Unit)? = null,
+    settings: @Composable (Modifier) -> Unit,
 ) {
     BackHandler(enabled = page != MePage.HOME) { onPage(MePage.HOME) }
     if (page == MePage.SETTINGS) {
