@@ -106,6 +106,8 @@ fun PracticeTab(
         modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        // Today's two practice tasks stay as cards with the one filled button; everything else sits in four groups of
+        // plain rows (owner, 5 Dec 2026: "a bunch of buttons… no clarity"). Nothing was removed, only grouped.
         PracticeCard(
             title = "${Practice.DAILY} Prelims questions",
             detail = "Today's new questions from the Chai cards, and a few static ones · about 5 min",
@@ -120,144 +122,37 @@ fun PracticeTab(
             filled = next == TaskId.MAINS,
             onStart = onOpenMains,
         )
-        onOpenStudio?.let {
-            PracticeCard(
-                title = "Answer Studio",
-                detail = "A timed answer, 7 or 11 minutes, on paper. Mark it yourself, get a second opinion, then rewrite it with one fix.",
-                done = false,
-                filled = false,
-                onStart = it,
-            )
-        }
-        // District Dispatch (5 Dec 2026): the UPSC strategy game on aspiran.in, opened in the browser. Sound starts off.
-        val gameUri = androidx.compose.ui.platform.LocalUriHandler.current
-        PracticeCard(
-            title = "District Dispatch: the UPSC game",
-            detail = "Pick IAS or IPS and run a district for five days. Send teams, recall the law for a masterstroke, face the evening interview. About 15 min.",
-            done = false,
-            filled = false,
-            onStart = { runCatching { gameUri.openUri("https://aspiran.in/dispatch/?from=app") } },
-        )
-
-        PracticeCard(
-            title = "Answer skeletons",
-            detail = if (skeletonCount > 0) "$skeletonCount real Mains questions, each with a way in. Outline first, then compare." else "Opens once the skeletons are approved.",
-            done = false,
-            filled = false,
-            onStart = onOpenSkeletons,
-        )
-        PracticeCard(
-            title = "Ethics (GS4)",
-            detail = if (caseStudyCount > 0) "$caseStudyCount case studies, plus thinkers and terms in English and Hindi." else "Opens once the cases are approved.",
-            done = false,
-            filled = false,
-            onStart = onOpenEthics,
-        )
-        PracticeCard(
-            title = "CSAT, one set a week",
-            detail = if (csatWeeks > 0) "$csatWeeks weekly sets: numbers, reasoning, a table and a passage. Worked answers." else "Opens once the CSAT sets are approved.",
-            done = false,
-            filled = false,
-            onStart = onOpenCsat,
-        )
-
-        PracticeCard(
-            title = "Essays in three snaps",
-            detail = "Skeleton, outline, essay, each compared with a guide. $essayCount topic${if (essayCount == 1) "" else "s"}.",
-            done = false,
-            filled = false,
-            onStart = onOpenEssays,
-        )
-
-        PracticeCard(
-            title = "Your case file",
-            detail = "$caseCount example${if (caseCount == 1) "" else "s"} kept from Chai for Mains.",
-            done = false,
-            filled = false,
-            onStart = onOpenCaseFile,
-        )
-
-        PracticeCard(
-            title = "You vs. you",
-            detail = "Your writing, your sense of sure, your markers. Only against your own past.",
-            done = false,
-            filled = false,
-            onStart = onOpenProgress,
-        )
-
-        PracticeCard(
-            title = "Mock interview",
-            detail = if (interviewReady) "A board of five, questions from your own DAF. Answer aloud or type; a board member can ask a follow-up." else "Opens once the interview questions are approved.",
-            done = false,
-            filled = false,
-            onStart = onOpenInterview,
-        )
-
-        if (pyqCount > 0) {
-            PracticeCard(
-                title = "PYQ: past UPSC questions",
-                detail = "$pyqCount questions from UPSC's own papers, by paper and by syllabus topic. Write a Mains one in Answer Studio.",
-                done = false,
-                filled = false,
-                onStart = onOpenPyq,
-            )
-        }
-
-        Text("Away from the screen", style = MaterialTheme.typography.titleMedium)
-        PracticeCard(
-            title = "Walk mode",
-            detail = "Earphones in: the phone reads a card or names a topic, then you say three points aloud. Nothing is recorded.",
-            done = false,
-            filled = false,
-            onStart = onOpenWalk,
-        )
-        PracticeCard(
-            title = "Print this week's set",
-            detail = "Ten things to recall, a mixed CSAT set and your one-pagers, on paper.",
-            done = false,
-            filled = false,
-            onStart = onOpenPrint,
-        )
-        if (talkCount > 0) PracticeCard(
-            title = "Audio lectures",
-            detail = "$talkCount talks of 10 to 15 minutes, each with three quick checks.",
-            done = false,
-            filled = false,
-            onStart = onOpenTalks,
-        )
-        if (sheetCount > 0) PracticeCard(
-            title = "Printable sheets",
-            detail = "$sheetCount one-page tables, timelines and lists to read, print and pin up.",
-            done = false,
-            filled = false,
-            onStart = onOpenSheets,
-        )
-        Text("Optional and terms", style = MaterialTheme.typography.titleMedium)
-        PracticeCard(
-            title = "Optional subject",
-            detail = "Topic by topic: why it matters, the note, questions to write, things to recall.",
-            done = false,
-            filled = false,
-            onStart = onOpenOptional,
-        )
-        PracticeCard(
-            title = "English–Hindi terms",
-            detail = "The words examiners expect, in both languages, with a one-line meaning.",
-            done = false,
-            filled = false,
-            onStart = onOpenTerms,
-        )
-
         // The one review queue (FSRS): every Chai question answered and every topic met comes back here.
-        if (reviewDue > 0) {
-            PracticeCard(
-                title = "Review: $reviewDue due",
-                detail = "Questions and topics that are about to slip. Each comes back just before you'd forget it. Stays on this phone.",
-                done = false,
-                filled = false,
-                onStart = onOpenReview,
-            )
-        }
+        if (reviewDue > 0) PracticeCard(
+            title = "Review: $reviewDue due",
+            detail = "Questions and topics that are about to slip. Each comes back just before you'd forget it.",
+            done = false, filled = false, onStart = onOpenReview,
+        )
+        val gameUri = androidx.compose.ui.platform.LocalUriHandler.current
+        PracticeGroup("Prelims", listOfNotNull(
+            if (pyqCount > 0) PracticeRow("Past UPSC papers", "$pyqCount questions from UPSC's own papers, by year and by topic", onOpenPyq) else null,
+            PracticeRow("CSAT, one set a week", if (csatWeeks > 0) "$csatWeeks weekly sets with worked answers" else "Opens once the sets are approved", onOpenCsat),
+        ))
+        PracticeGroup("Mains", listOfNotNull(
+            onOpenStudio?.let { PracticeRow("Marks Back: get an answer marked", "Write on paper, snap it, get marks out of 10, then win them back", it) },
+            PracticeRow("Answer skeletons", if (skeletonCount > 0) "$skeletonCount real Mains questions, each with a way in" else "Opens once approved", onOpenSkeletons),
+            PracticeRow("Ethics (GS4)", if (caseStudyCount > 0) "$caseStudyCount case studies, thinkers and terms" else "Opens once approved", onOpenEthics),
+            PracticeRow("Essays in three snaps", "$essayCount topic${if (essayCount == 1) "" else "s"}: skeleton, outline, essay", onOpenEssays),
+            PracticeRow("Your case file", "$caseCount example${if (caseCount == 1) "" else "s"} kept from Chai for Mains", onOpenCaseFile),
+        ))
+        PracticeGroup("Optional, interview and terms", listOf(
+            PracticeRow("Your optional", "All 48 optionals, topic by topic", onOpenOptional),
+            PracticeRow("Mock interview", if (interviewReady) "A board of five, questions from your own DAF" else "Opens once approved", onOpenInterview),
+            PracticeRow("English–Hindi terms", "The words examiners expect, in both languages", onOpenTerms),
+        ))
+        PracticeGroup("Play and away from the screen", listOfNotNull(
+            PracticeRow("District Dispatch: the UPSC game", "Run a district for five days · about 15 min", { runCatching { gameUri.openUri("https://aspiran.in/dispatch/?from=app") } }),
+            PracticeRow("Walk mode", "Earphones in, say three points aloud. Nothing is recorded", onOpenWalk),
+            if (talkCount > 0) PracticeRow("Audio lectures", "$talkCount talks of 10 to 15 minutes", onOpenTalks) else null,
+            PracticeRow("Print this week's set", "Ten things to recall, a CSAT set and your one-pagers", onOpenPrint),
+            if (sheetCount > 0) PracticeRow("Printable sheets", "$sheetCount one-page tables and timelines", onOpenSheets) else null,
+            PracticeRow("You vs. you", "Your progress, only against your own past", onOpenProgress),
+        ))
 
         prepEntries?.invoke()
         library?.let { LearnAndPlay(it, persona?.language == ReadingLanguage.HINDI, onOpenItem) }
@@ -289,6 +184,34 @@ fun PracticeTab(
                         b.items.joinToString(" · ") { it.topic },
                         style = MaterialTheme.typography.bodySmall,
                     )
+                }
+            }
+        }
+    }
+}
+
+internal class PracticeRow(val title: String, val detail: String, val onOpen: (() -> Unit)?)
+
+/** A titled group of plain rows, each opening its screen (Practice's four groups). */
+@Composable
+internal fun PracticeGroup(title: String, rows: List<PracticeRow>) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        FlatCard {
+            Column {
+                rows.forEachIndexed { i, r ->
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 56.dp).then(if (r.onOpen != null) Modifier.clickable(onClick = r.onOpen) else Modifier)
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(r.title, style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                            Text(r.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (r.onOpen != null) Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (i < rows.lastIndex) androidx.compose.material3.HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                 }
             }
         }

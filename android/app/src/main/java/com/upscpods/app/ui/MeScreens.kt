@@ -88,6 +88,8 @@ fun MeTab(
     perks: List<PlusPerk> = emptyList(),
     onPerk: (PlusPerk) -> Unit = {},
     settings: @Composable (Modifier) -> Unit,
+    /** The garden, time invested and stamps (ui/Showcase.kt MeProgressCard), first on Me. */
+    progress: @Composable () -> Unit = {},
 ) {
     BackHandler(enabled = page != MePage.HOME) { onPage(MePage.HOME) }
     if (page == MePage.SETTINGS) {
@@ -98,14 +100,16 @@ fun MeTab(
         when (page) {
             MePage.HOME -> {
                 persona?.name?.takeIf { it.isNotBlank() }?.let { Text("Hi, $it.", style = MaterialTheme.typography.bodyLarge) }
+                progress()
+                // Plus near the top, for members and for everyone else (v25 had no way in once the Prep tab went).
+                if (member) PlusMeCard(plusEnds, hindi) { onPage(MePage.PLUS) }
+                else if (plusOn) MeRow(if (hindi) "Plus लें" else "Get Plus", if (hindi) "Plus में क्या है, और Google Play पर एक साल" else "What Plus adds, and a year on Google Play") { onPage(MePage.PLUS) }
                 AppearanceCard(androidx.compose.ui.platform.LocalContext.current)
                 MeRow("Profile", "What the app knows about you, and where it's kept") { onPage(MePage.PROFILE) }
                 MeRow("Stamp book", "${staged.stamps.size} " + (if (staged.stamps.size == 1) "stamp" else "stamps") + ". None are ever lost") { onPage(MePage.STAMPS) }
                 if (room != null) MeRow("Your room", "Sleep, notes, to-dos and your journal. Private, never scored, yours to export") { onPage(MePage.ROOM) }
                 MeRow("Rhythm", "The days you closed, as dots. Not a streak") { onPage(MePage.RHYTHM) }
                 MeRow("Privacy", "Smarter ${Brand.MASCOT_SHORT}, ${Brand.MASCOT_SHORT} without internet, result-day mode, what leaves the phone") { onPage(MePage.PRIVACY) }
-                if (member) PlusMeCard(plusEnds, hindi) { onPage(MePage.PLUS) }
-                else if (plusOn) MeRow("Plus", "Your plan") { onPage(MePage.PLUS) }
                 centre?.let { (title, sub) -> MeRow(title, sub, onCentre) }
                 MeRow("Request your language", if (langRequests.asked.isEmpty()) "The app is in English, with Hindi where it's ready. Ask for yours" else "You asked for ${LanguageRequests.REQUESTABLE.filter { it.code in langRequests.asked }.joinToString(", ") { it.name }}") { onPage(MePage.LANGUAGES) }
                 MeRow("My Path", "Reminders, pause, focus, journal, delete my data") { onPage(MePage.SETTINGS) }

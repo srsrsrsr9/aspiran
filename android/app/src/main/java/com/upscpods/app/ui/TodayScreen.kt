@@ -84,6 +84,10 @@ fun TodayScreen(
     bottom: @Composable () -> Unit = {},
     /** The 60-second win (ui/QuickWin.kt): first thing under the greeting. */
     win: @Composable () -> Unit = {},
+    /** 5 Dec 2026 redesign (ui/Showcase.kt): the garden's stage line, the first week, and the shelf of everything + Plus. */
+    garden: (@Composable () -> Unit)? = null,
+    firstWeek: @Composable () -> Unit = {},
+    showcase: @Composable () -> Unit = {},
 ) {
     val evening = now.hour >= 20
     var full by rememberSaveable { mutableStateOf(false) }
@@ -92,10 +96,21 @@ fun TodayScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Greeting(now, day, persona)
-        // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden below.
+        // 5 Dec 2026 redesign: a compact garden line (stage, leaves, water), then the 60-second win, then the one
+        // next step, the first week, and the shelf of everything with the one Plus card. The rest follows.
+        garden?.invoke()
+        // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden.
         win()
+        if (garden != null) {
+            if (evening) CloseTheDayBlock(day, primary = true, onOpenCloseDay, now)
+            val go = { t: TaskId -> if (t == TaskId.CHAI) onOpenChai() else onOpenTask(t) }
+            NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
+                onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); go(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = go)
+            firstWeek()
+            showcase()
+        }
         // The garden and the method come first (owner, 4 Nov 2026); the day's work follows.
-        if (vines != null) FlatCard {
+        if (garden == null) { if (vines != null) FlatCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("Your syllabus", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
@@ -110,16 +125,18 @@ fun TodayScreen(
                     Text(line, style = MaterialTheme.typography.bodySmall)
                 }
             }
-        }
+        } }
         // The Adda's cards (first-week path, check-ins) follow the syllabus, so the whole of it is seen first.
         top()
         PedagogyCard()
         WelcomeBackCard(PauseSource.library, PauseSource.hindi)
         weekly()
-        if (evening) CloseTheDayBlock(day, primary = true, onOpenCloseDay, now)
         val open = { t: TaskId -> if (t == TaskId.CHAI) onOpenChai() else onOpenTask(t) }
-        NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
-            onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); open(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = open)
+        if (garden == null) {
+            if (evening) CloseTheDayBlock(day, primary = true, onOpenCloseDay, now)
+            NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
+                onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); open(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = open)
+        }
         TextButton(onClick = { full = !full }) { Text(if (full) "Hide today's full list" else "Today's full list") }
         if (full) {
             if (reviewDue > 0 || reviewed) FlatCard(Modifier.clickable(onClick = onOpenReview)) {
