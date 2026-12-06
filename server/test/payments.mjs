@@ -169,6 +169,14 @@ try {
     await admin("flags", { flags: { ...flagsBefore, plus: true } });
     step("Play: off by default, a bad body refused, 503 without the service account, nothing granted");
 
+    // Test accounts: the dev server treats everyone as a tester; the admin list keeps valid emails only, lowercased, once.
+    assert.equal((await post("/plus/status", { memberId: pm })).data.tester, true, "dev: everyone may reset");
+    const ta = await admin("test-accounts", { emails: "Tester@Example.com\nnot-an-email, tester@example.com second@example.org" });
+    assert.deepEqual(ta.data.emails, ["tester@example.com", "second@example.org"]);
+    assert.deepEqual((await admin("test-accounts")).data.emails, ["tester@example.com", "second@example.org"]);
+    await admin("test-accounts", { emails: [] });
+    step("test accounts: tester on /plus/status, admin list cleaned and saved");
+
     const g = (await admin("growth?fresh=1")).data.paidFunnel;
     assert.ok(g.checkoutStarted >= 3 && g.paid >= 2 && g.refunded >= 1);
     step("the Growth page counts checkouts, payments and refunds");

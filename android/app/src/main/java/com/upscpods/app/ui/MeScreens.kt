@@ -90,6 +90,8 @@ fun MeTab(
     settings: @Composable (Modifier) -> Unit,
     /** The garden, time invested and stamps (ui/Showcase.kt MeProgressCard), first on Me. */
     progress: @Composable () -> Unit = {},
+    /** Test accounts only: Reset everything (TesterReset.kt). */
+    testerReset: (@Composable () -> Unit)? = null,
 ) {
     BackHandler(enabled = page != MePage.HOME) { onPage(MePage.HOME) }
     if (page == MePage.SETTINGS) {
@@ -114,6 +116,7 @@ fun MeTab(
                 MeRow("Request your language", if (langRequests.asked.isEmpty()) "The app is in English, with Hindi where it's ready. Ask for yours" else "You asked for ${LanguageRequests.REQUESTABLE.filter { it.code in langRequests.asked }.joinToString(", ") { it.name }}") { onPage(MePage.LANGUAGES) }
                 MeRow("My Path", "Reminders, pause, focus, journal, delete my data") { onPage(MePage.SETTINGS) }
                 if (onSignOut != null) AccountCard(onSignOut, onDeleteAccount = { onPage(MePage.SETTINGS) }, server = community.serverUrl())
+                testerReset?.invoke()
                 TextButton(onClick = onOpenNeedToTalk) { Text("Need to talk? · किसी से बात करनी है?") }
                 AppVersion()
             }

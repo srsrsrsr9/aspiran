@@ -1498,8 +1498,20 @@ views.payments = async () => {
       d.rows.map((r) => h("tr", {}, h("td.mono", {}, r.order_id), h("td.mono", {}, r.member_id.slice(0, 10) + "…"), h("td", {}, num(r.amount_inr) + (r.founding ? " (founding)" : "")),
         h("td", {}, statusChip(r.status), r.refund_inr ? ` ₹${num(r.refund_inr)}` : ""), h("td", {}, r.mode), h("td", {}, when(r.created_at)), h("td", {}, when(r.paid_at)),
         h("td", {}, r.status === "paid" ? h("button", { onclick: () => refund(r) }, "Refund") : "")))) : h("p.muted", {}, "No orders yet.")),
+    await testAccountsCard(),
   ];
 };
+
+// Test accounts: who sees "Reset everything" in the app (Me → Your data). Google Play license testers are added after their first test purchase.
+async function testAccountsCard() {
+  const d = await api("test-accounts");
+  const box = h("textarea", { rows: 3, style: "width:100%", placeholder: "one email per line" }, (d.emails || []).join("\n"));
+  return [h("h3", {}, "Test accounts"),
+    h("div.card", {},
+      h("p.muted", {}, "These sign-in emails get “Reset everything” in the Android app: it erases the account, its progress and Plus, then the app opens like a new install. Anyone who makes a Play test purchase is added here on their own."),
+      box,
+      h("div.row", { style: "margin-top:8px" }, h("button.primary", { onclick: () => act(() => api("test-accounts", { body: { emails: box.value } }), "Saved") }, "Save")))];
+}
 
 // Daily posts (posts.ts): today's Telegram post, the WhatsApp text and image to forward by hand, the channel, a send by hand.
 views.posts = async () => {

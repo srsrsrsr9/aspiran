@@ -641,10 +641,14 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The tour ends on the Plus pitch, with the server's prices.
     var plusPrice by remember { mutableStateOf<Int?>(null) }
     var jeetuTaste by remember { mutableStateOf(false) }
+    // A test account may reset everything from Me (TesterReset.kt); debug builds always may.
+    var tester by remember { mutableStateOf(BuildConfig.DEBUG) }
+    var resetting by remember { mutableStateOf(false) }
     LaunchedEffect(overlay, tab, touring) {
-        if (plusMember == null || tab in STUDY_TABS || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
+        if (plusMember == null || tab in STUDY_TABS || tab == Tab.MASCOT || tab == Tab.ME || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
             community.plusStatus()?.let {
                 plusMember = it.plan != null; plusPrice = it.yearlyInr(); plusPlan = it.plan
+                tester = it.tester || BuildConfig.DEBUG
                 // Chotu on the phone is Plus only; the answer is remembered so it works without internet too.
                 if (!debugPlus) chotu.plusAnswered(it.plan != null)
                 // Jeetu: Plus, or a free member's first-14-days taste. An older server sends nothing: Plus only.
@@ -1377,6 +1381,24 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                         com.upscpods.app.ui.MeProgressCard(memory.topicsMet, investedMin, memory.questions, memory.daysActive, staged.stamps.size, hindi,
                             onStamps = { mePage = MePage.STAMPS })
                     },
+                    testerReset = if (!tester) null else ({
+                        com.upscpods.app.ui.TesterResetCard(hindi, resetting) {
+                            // Same order as Delete my data: the server's copy (progress, Plus, the sign-in) first, then the
+                            // Firebase user, then every file on the phone, and the app starts again as on a fresh install.
+                            resetting = true
+                            scope.launch {
+                                if (!community.privacyDelete() && Auth.signedIn) {
+                                    resetting = false
+                                    android.widget.Toast.makeText(context, if (hindi) "अभी रीसेट नहीं हुआ। इंटरनेट से जुड़कर फिर कोशिश करें।"
+                                        else "Not reset yet. Connect to the internet and try again.", android.widget.Toast.LENGTH_LONG).show()
+                                    return@launch
+                                }
+                                Auth.deleteFirebaseUser()
+                                wipeLocal()
+                                com.upscpods.app.ui.TesterReset.wipeAndRestart(context)
+                            }
+                        }
+                    }),
                     centre = if (centresOn) com.upscpods.app.ui.centreMeLine(institute) else null,
                     onCentre = { overlay = Overlay.CENTRE },
                     adminResult = config.resultNow != null,

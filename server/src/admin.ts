@@ -28,6 +28,7 @@ import { sendSeries, seriesFunnel } from "./try-series";
 import { DEFAULT_GROWTH, podMode } from "./rooms";
 import { DEFAULT_BUSINESS, DEFAULT_PRICING, PRICING_KEY, business, cleanBusiness, cleanPricing, listPayments, pricing, refundPayment } from "./payments";
 import { ensureInstSchema } from "./institutes";
+import { setTesterEmails, testerEmails } from "./testers";
 import { marketingRoutes } from "./marketing";
 import { campaignRoutes } from "./campaigns";
 import { INPACK, LANG_CODES, type LangStatus, clearDistressCache, distressList, goLiveGaps, isLang, langName, languageState, languageStatus } from "./langs";
@@ -609,6 +610,9 @@ route("POST", /^pricing$/, "flags", async ({ env, s, body }) => {
   if (body.business) await setSetting(env, "business", cleanBusiness(body.business), label(s));
   return json({ pricing: p, business: await business(env) });
 });
+// Test accounts (testers.ts): these emails see "Reset everything" in the app. Play test buyers are added on their own.
+route("GET", /^test-accounts$/, "flags", async ({ env }) => json({ emails: await testerEmails(env) }));
+route("POST", /^test-accounts$/, "flags", async ({ env, s, body }) => json({ emails: await setTesterEmails(env, body.emails, label(s)) }));
 /** Runs a scheduled job now (or as if at `at`, for checking the host schedule). Admin only. */
 route("POST", /^jobs\/run$/, "flags", async ({ env, body }) => {
   const at = body.at ? new Date(body.at) : new Date();

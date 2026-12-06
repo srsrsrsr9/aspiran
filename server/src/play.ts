@@ -2,6 +2,7 @@ import { type Env, bad, json } from "./shared";
 import { bump, ensureSchema, flags, sha256Hex } from "./staff";
 import { logEvent } from "./metrics";
 import { PRICES, endsAt as plusEnds, grantStmt, takeBackStmt } from "./plus";
+import { rememberTester } from "./testers";
 
 /**
  * Google Play Billing for Plus in the Android app: built, and off. Behind the "plus" flag and its own "play_billing"
@@ -168,6 +169,7 @@ export async function playRoute(req: Request, env: Env, path: string): Promise<R
     return again?.member_id === memberId ? json({ status: "granted" }) : bad("This purchase belongs to another account.", 409);
   }
   const endsAt = await plusEnds(env, memberId);
+  if (test) await rememberTester(env, memberId).catch(() => {});
   await bump(env, "plus_purchases");
   await logEvent(env, "paid", { memberId }, { amount: PRICES.yearly.inr, via: "play" });
   return json({ status: "granted", endsAt, test });
