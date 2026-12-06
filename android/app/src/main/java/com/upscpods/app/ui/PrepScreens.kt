@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -135,9 +136,9 @@ private fun plural(n: Int, w: String) = "$n $w${if (n == 1) "" else "s"}"
 /** A full-screen Prep page with a back button, scrolling content. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PrepPage(title: String, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun PrepPage(title: String, onClose: () -> Unit, bottomBar: @Composable () -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
     PrepSpace {
-        Scaffold(topBar = { TopAppBar(title = { Text(title) }, navigationIcon = { TextButton(onClick = onClose) { Text("← Back") } }) }) { padding ->
+        Scaffold(topBar = { TopAppBar(title = { Text(title) }, navigationIcon = { TextButton(onClick = onClose) { Text("← Back") } }) }, bottomBar = bottomBar) { padding ->
             Column(
                 Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -1081,7 +1082,8 @@ private fun ChotuTurns(hindi: Boolean) {
  */
 @Composable
 private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, bank: List<PrepQ>, misses: List<PrepQ>, hist: List<MockRecord>, pieces: Int, reads: Int,
-                                     ways: List<String>, quiet: Boolean, hindi: Boolean, onAnswer: (PrepQ, Boolean) -> Unit, play: PlayBuy? = null) {
+                                     ways: List<String>, quiet: Boolean, hindi: Boolean, onAnswer: (PrepQ, Boolean) -> Unit, play: PlayBuy? = null,
+                                     topicsLit: Int = 0, questions: Int = 0) {
     val mockQs = mocks.sumOf { it.questions.size }
     val csat = mocks.count { it.id.contains("csat") || it.paper.equals("CSAT", ignoreCase = true) }
     val quietLine = "Not today. Plus will be here whenever you want it."
@@ -1091,10 +1093,25 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
     Stage(SAF, Modifier.graphicsLayer { alpha = h; translationY = (1 - h) * 40f }) {
         Text("ASPIRAN PLUS", Modifier.clip(RoundedCornerShape(999.dp)).background(GOLD.copy(alpha = .08f)).border(1.dp, GOLD.copy(alpha = .35f), RoundedCornerShape(999.dp))
             .padding(horizontal = 12.dp, vertical = 5.dp), color = GOLD, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, letterSpacing = 2.sp)
-        Text("You've done the reading.", color = TX, style = TextStyle(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 39.sp, letterSpacing = (-1).sp))
-        GradText("Now see what you actually know.", TextStyle(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 39.sp, letterSpacing = (-1).sp))
-        Text("Plus turns every mock you take into a map of where your marks are slipping away, and gives you the tools to win them back, week after week, until the day of the exam.",
-            color = TX2, fontSize = 17.sp, lineHeight = 25.sp)
+        // Their own start first, when there is one: the page talks about them, not about aspirants in general.
+        val head = when {
+            topicsLit > 0 && questions > 0 -> "You've lit $topicsLit ${if (topicsLit == 1) "topic" else "topics"} and answered $questions ${if (questions == 1) "question" else "questions"}."
+            topicsLit > 0 -> "You've lit $topicsLit ${if (topicsLit == 1) "topic" else "topics"}."
+            else -> "You've done the reading."
+        }
+        Text(head, color = TX, style = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp, letterSpacing = (-1).sp))
+        GradText("Now see where the marks leak.", TextStyle(fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp, letterSpacing = (-1).sp))
+        // Three things they get, in plain words, before any story.
+        listOf(
+            "Every full mock paper" + (if (mocks.isNotEmpty()) ", all ${mocks.size}" else "") + ", each with a map of where your marks slipped.",
+            "Every wrong answer comes back until it sticks (Revise my misses).",
+            "Your Mains answers marked out of 10 as often as you like, with a way to win the marks back.",
+        ).forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("✓", color = GOLD, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+                Text(line, color = TX, fontSize = 16.sp, lineHeight = 22.sp)
+            }
+        }
         if (quiet) Text(quietLine, color = TX) else {
             PlusOffer(hindi, modifier = Modifier.padding(top = 4.dp))
             PilotButton(hindi)
@@ -1424,15 +1441,38 @@ private fun Faq(q: String, a: String) {
 @Composable
 fun PlusInfoScreen(mocks: List<MockPaper>, week: List<PrepQ>, bank: List<PrepQ>, misses: List<PrepQ>, hist: List<MockRecord>, pieces: Int, reads: Int, ways: List<String>,
                    gate: PlusGate, quiet: Boolean, hindi: Boolean, onAnswer: (PrepQ, Boolean) -> Unit, onTool: (PrepTool) -> Unit, onMocks: () -> Unit, onClose: () -> Unit,
-                   play: PlayBuy? = null) =
-    PrepPage("Plus", onClose) {
+                   play: PlayBuy? = null, topicsLit: Int = 0, questions: Int = 0) =
+    PrepPage("Plus", onClose, bottomBar = {
+        // The Buy button never scrolls away (P, 6 Dec: "is this really selling?"): price, per day, the refund promise.
+        if (!gate.loading && !gate.member && !quiet && play != null) BuyBar(play, hindi)
+    }) {
         LaunchedEffect(Unit) { Metrics.plusView(null, "upgrade") }
         when {
             gate.loading -> Muted("Loading…")
             gate.member -> PlusHub(hindi, onTool, onMocks)
-            else -> PlusShowcase(mocks, week, bank, misses, hist, pieces, reads, ways, quiet, hindi, onAnswer, play)
+            else -> PlusShowcase(mocks, week, bank, misses, hist, pieces, reads, ways, quiet, hindi, onAnswer, play, topicsLit, questions)
         }
     }
+
+/** The bar at the foot of the Plus page: Google Play's price, what that is a day, the 7-day refund, and Buy. */
+@Composable
+private fun BuyBar(play: PlayBuy, hindi: Boolean) {
+    val price = PlayBilling.price ?: plusPriceText(PLUS_YEARLY_INR)
+    val perDay = (PLUS_YEARLY_INR + 364) / 365
+    Column(Modifier.fillMaxWidth().background(N1).border(1.dp, GOLD.copy(alpha = .25f)).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(if (hindi) "$price · एक साल" else "$price · a year", color = TX, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp)
+                Text(if (hindi) "लगभग ₹$perDay रोज़ · 7 दिन में पूरा पैसा वापस" else "About ₹$perDay a day · full refund within 7 days", color = TX2, fontSize = 13.sp)
+            }
+            Box(Modifier.clip(RoundedCornerShape(999.dp)).background(GOLD).clickable(enabled = !play.busy, onClick = play.onBuy).padding(horizontal = 22.dp, vertical = 12.dp)) {
+                Text(if (play.busy) "…" else if (hindi) "Plus लें" else "Get Plus", color = Color(0xFF2A1300), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+            }
+        }
+        play.note?.let { Text(it, color = TX2, fontSize = 12.sp) }
+    }
+}
 
 
 @Composable

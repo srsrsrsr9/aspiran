@@ -35,7 +35,6 @@ import com.upscpods.app.ui.CaPlayerScreen
 import com.upscpods.app.ui.CaWeekCard
 import com.upscpods.app.data.CurrentAffairs
 import com.upscpods.app.data.interactives
-import com.upscpods.app.ui.SyllabusStrip
 import com.upscpods.app.ui.SyllabusTab
 import com.upscpods.app.ui.plusWays
 import com.upscpods.app.ui.PrepEntries
@@ -799,16 +798,16 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         val pyqs = pyqPapers.sumOf { it.questions.size }
         fun n(i: Int) = java.text.NumberFormat.getIntegerInstance(java.util.Locale("en", "IN")).format(i)
         listOfNotNull(
-            if (pyqs > 0) com.upscpods.app.ui.ShelfTile(n(pyqs), if (hindi) "UPSC के पिछले सवाल, विषय के हिसाब से" else "past UPSC questions, by topic", androidx.compose.ui.graphics.Color(0xFF14696B)) {
+            if (pyqs > 0) com.upscpods.app.ui.ShelfTile(n(pyqs), if (hindi) "UPSC के पिछले सवाल, विषय के हिसाब से" else "past UPSC questions, by topic", com.upscpods.app.ui.ShelfIcon.PAPER) {
                 pyqPaper = null; pyqTopic = null; studioPyq = null; overlay = Overlay.PYQ } else null,
-            com.upscpods.app.ui.ShelfTile("3", if (hindi) "चाय कार्ड हर सुबह 7 बजे" else "Chai cards every morning at 7", androidx.compose.ui.graphics.Color(0xFF6B3A1F)) { overlay = Overlay.CHAI },
-            if (pieces > 0) com.upscpods.app.ui.ShelfTile(n(pieces), if (hindi) "एक्सप्लेनर, गेम और लैब" else "explainers, games and labs", androidx.compose.ui.graphics.Color(0xFF8D4F01)) { overlay = Overlay.LEARN } else null,
-            com.upscpods.app.ui.ShelfTile("10", if (hindi) "अंकों में मेन्स उत्तर की जाँच" else "marks: Mains answers marked", androidx.compose.ui.graphics.Color(0xFF2F5D8A)) { studioPyq = null; overlay = Overlay.ANSWER_STUDIO },
-            com.upscpods.app.ui.ShelfTile("48", if (hindi) "वैकल्पिक विषय, हर एक" else "optionals, every one", androidx.compose.ui.graphics.Color(0xFF5B4A8B)) { overlay = Overlay.OPTIONAL },
-            if (papers > 0) com.upscpods.app.ui.ShelfTile(n(papers), if (hindi) "पूरे मॉक पेपर" else "full mock papers", androidx.compose.ui.graphics.Color(0xFF7A2F2F), plus = true) { prepSub = PrepSub.MOCKS; tab = Tab.PRACTICE } else null,
-            if (reads > 0) com.upscpods.app.ui.ShelfTile(n(reads), if (hindi) "लंबे लेख" else "long reads", androidx.compose.ui.graphics.Color(0xFF3F5A6B)) { overlay = Overlay.READS } else null,
-            if (talks > 0) com.upscpods.app.ui.ShelfTile(n(talks), if (hindi) "ऑडियो लेक्चर" else "audio lectures", androidx.compose.ui.graphics.Color(0xFF4B5E2A)) { overlay = Overlay.TALKS } else null,
-            com.upscpods.app.ui.ShelfTile("1", if (hindi) "रणनीति गेम: डिस्ट्रिक्ट डिस्पैच" else "strategy game: District Dispatch", androidx.compose.ui.graphics.Color(0xFF3F6B2A)) { markWeek(com.upscpods.app.ui.WeekStep.GAME); openGame() },
+            com.upscpods.app.ui.ShelfTile("3", if (hindi) "चाय कार्ड हर सुबह 7 बजे" else "Chai cards every morning at 7", com.upscpods.app.ui.ShelfIcon.CUP) { overlay = Overlay.CHAI },
+            if (pieces > 0) com.upscpods.app.ui.ShelfTile(n(pieces), if (hindi) "एक्सप्लेनर, गेम और लैब" else "explainers, games and labs", com.upscpods.app.ui.ShelfIcon.PLAY) { overlay = Overlay.LEARN } else null,
+            com.upscpods.app.ui.ShelfTile("Marks Back", if (hindi) "आपका मेन्स उत्तर, 10 में से अंक" else "your Mains answer, marked out of 10", com.upscpods.app.ui.ShelfIcon.PEN) { studioPyq = null; overlay = Overlay.ANSWER_STUDIO },
+            com.upscpods.app.ui.ShelfTile("48", if (hindi) "वैकल्पिक विषय, हर एक" else "optionals, every one", com.upscpods.app.ui.ShelfIcon.BOOKS) { overlay = Overlay.OPTIONAL },
+            if (papers > 0) com.upscpods.app.ui.ShelfTile(n(papers), if (hindi) "पूरे मॉक पेपर" else "full mock papers", com.upscpods.app.ui.ShelfIcon.MOCK, plus = true) { prepSub = PrepSub.MOCKS; tab = Tab.PRACTICE } else null,
+            if (reads > 0) com.upscpods.app.ui.ShelfTile(n(reads), if (hindi) "लंबे लेख" else "long reads", com.upscpods.app.ui.ShelfIcon.READ) { overlay = Overlay.READS } else null,
+            if (talks > 0) com.upscpods.app.ui.ShelfTile(n(talks), if (hindi) "ऑडियो लेक्चर" else "audio lectures", com.upscpods.app.ui.ShelfIcon.AUDIO) { overlay = Overlay.TALKS } else null,
+            com.upscpods.app.ui.ShelfTile("1", if (hindi) "रणनीति गेम: डिस्ट्रिक्ट डिस्पैच" else "strategy game: District Dispatch", com.upscpods.app.ui.ShelfIcon.MAP) { markWeek(com.upscpods.app.ui.WeekStep.GAME); openGame() },
         )
     }
     var nudgeAsk by rememberSaveable { mutableStateOf(false) }
@@ -1020,6 +1019,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             plusGate, plusAskQuiet, hindi, prepAnswer, onTool = openTool,
             onMocks = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }, onClose = { overlay = prepBack },
             play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
+            topicsLit = memory.topicsMet, questions = memory.questions,
         )
         Overlay.ESSAY -> EssayScreen(library, hindi, onClose = { overlay = Overlay.NONE })
         Overlay.FIRST_WEEK -> {
@@ -1217,7 +1217,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                             (if (hindi) "वैकल्पिक विषय" else "Optionals") to { overlay = Overlay.OPTIONAL },
                             (if (hindi) "शब्दावली" else "Terms") to { overlay = Overlay.TERMS },
                         ))
-                        if (prepSub == PrepSub.TODAY) SyllabusStrip(staged.value("optional_subject")) { syllabusPaper = it; syllabusFocus = null; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }
+                        // No rainbow paper strip on Today (P, 6 Dec: too much colour, pulls the eye from what matters). Papers live on Learn.
                         // Members without Plus see one line about it on Today's 3 and Practice, never in quiet times.
                         if (prepSub == PrepSub.PRACTICE && plusMember == false && !plusGate.member && !plusQuiet) PlusBanner(hindi) { openPlusInfo() }
                         val inner = Modifier.weight(1f)
@@ -1495,7 +1495,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // "How was joining your pod?" only after they have looked at the pod, on the way out of the Pod tab.
     var podLooked by remember { mutableStateOf(false) }
     LaunchedEffect(tab) {
-        if (tab == Tab.POD) { journey.did(Starter.POD); if (pod.podId != null) podLooked = true }
+        if (tab == Tab.POD) { journey.did(Starter.POD); if (pod.podId != null) { podLooked = true; staged.award("joined_pod") } }
         else if (podLooked) { podLooked = false; Metrics.rateAfter("pod_joined") }
     }
     LaunchedEffect(pod.quiz?.id, pod.quizMine.size) {

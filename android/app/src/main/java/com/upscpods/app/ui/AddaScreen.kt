@@ -153,7 +153,8 @@ fun AddaTab(
         if (!staged.firstDay) TodayCard(brief, day, onOpenChai, onOpenTask, onOpenPrep)
         PodCard(pod, onOpenPod)
         // The three matching questions are why pods exist, so they sit right here until answered.
-        ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
+        // Not on day one: the first run has asked enough (seen on the emulator, 6 Dec).
+    if (!staged.firstDay) ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
         // Day one stays short. After that, one extra a day, never all at once.
         if (!staged.firstDay) SomethingForToday(persona, pod, season, onOpenShelf)
     }

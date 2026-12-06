@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -85,7 +86,7 @@ fun progressStamps(staged: StagedProfile, m: Memory, minutes: Long) {
     if (m.mocks >= 1) staged.award("first_mock")
     if (m.questions >= 100) staged.award("hundred_qs")
     if (minutes >= 60) staged.award("first_hour")
-    if (m.inPod) staged.award("joined_pod")
+    // "In a pod" is awarded on the Pod tab (MainActivity): the automatic join at sign-in is not something they did.
 }
 
 /** The first week: one new part of Aspiran a day, so tomorrow always has something waiting. */
@@ -146,8 +147,10 @@ fun FirstWeekCard(week: FirstWeek, tick: Int, hindi: Boolean, onOpen: (WeekStep)
                 }
             }
             if (spot != null) {
-                Text((if (hindi) "आज: " else "Today: ") + spot.line(hindi), style = MaterialTheme.typography.titleSmall)
-                Button(onClick = { onOpen(spot) }, modifier = Modifier.fillMaxWidth()) { Text(if (hindi) "आज़माएँ" else "Try it now") }
+                // One loud button on Today is enough (the Next card): this one is a quiet link (P, 6 Dec).
+                TextButton(onClick = { onOpen(spot) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                    Text((if (hindi) "आज: " else "Today: ") + spot.line(hindi) + " →", style = MaterialTheme.typography.titleSmall)
+                }
             }
             tomorrow?.let {
                 Text((if (hindi) "कल खुलेगा: " else "Tomorrow: ") + it.label(hindi) + " · " + it.line(hindi),
@@ -157,8 +160,11 @@ fun FirstWeekCard(week: FirstWeek, tick: Int, hindi: Boolean, onOpen: (WeekStep)
     }
 }
 
+/** The small line drawing on each shelf tile (P, 6 Dec: pictures, not coloured blocks). */
+enum class ShelfIcon { CUP, PAPER, PLAY, PEN, BOOKS, MOCK, READ, AUDIO, MAP }
+
 /** One tile on the "Everything inside" shelf. [plus] tiles carry the gold tag and open their free preview. */
-class ShelfTile(val count: String, val label: String, val color: Color, val plus: Boolean = false, val onOpen: () -> Unit)
+class ShelfTile(val count: String, val label: String, val icon: ShelfIcon, val plus: Boolean = false, val onOpen: () -> Unit)
 
 @Composable
 fun EverythingShelf(tiles: List<ShelfTile>, hindi: Boolean) {
@@ -167,19 +173,62 @@ fun EverythingShelf(tiles: List<ShelfTile>, hindi: Boolean) {
         Text(if (hindi) "Aspiran में सब कुछ" else "Everything inside Aspiran", style = MaterialTheme.typography.titleMedium)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             tiles.forEach { t ->
+                // One calm surface for every tile; the picture and the number do the work, and only Plus gets colour.
                 Column(
-                    Modifier.width(140.dp).height(140.dp).clip(RoundedCornerShape(16.dp)).background(t.color)
+                    Modifier.width(132.dp).height(150.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                        .then(if (t.plus) Modifier.border(1.dp, PLUS_GOLD, RoundedCornerShape(16.dp)) else Modifier)
                         .clickable(role = Role.Button, onClick = t.onOpen).padding(12.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text(if (t.plus) "PLUS" else (if (hindi) "मुफ़्त" else "FREE"),
-                        color = if (t.plus) PLUS_DEEP else Color.White, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp,
-                        modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (t.plus) PLUS_GOLD else Color.White.copy(alpha = .2f)).padding(horizontal = 7.dp, vertical = 1.dp))
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                        ShelfPicture(t.icon, if (t.plus) PLUS_GOLD else MaterialTheme.colorScheme.tertiary, Modifier.size(40.dp))
+                        if (t.plus) {
+                            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                            Text("PLUS", color = PLUS_DEEP, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp,
+                                modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(PLUS_GOLD).padding(horizontal = 6.dp, vertical = 1.dp))
+                        }
+                    }
                     Column {
-                        Text(t.count, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-                        Text(t.label, color = Color.White, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 3)
+                        Text(t.count, color = MaterialTheme.colorScheme.onSurface, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+                        Text(t.label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 3)
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Simple line pictures, drawn, so they follow the theme and need no image files. */
+@Composable
+fun ShelfPicture(icon: ShelfIcon, color: Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width; val h = size.height
+        val st = androidx.compose.ui.graphics.drawscope.Stroke(width = w * 0.07f, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)
+        fun line(x1: Float, y1: Float, x2: Float, y2: Float) = drawLine(color, androidx.compose.ui.geometry.Offset(x1 * w, y1 * h), androidx.compose.ui.geometry.Offset(x2 * w, y2 * h), st.width, androidx.compose.ui.graphics.StrokeCap.Round)
+        fun rect(x: Float, y: Float, rw: Float, rh: Float, r: Float = .08f) = drawRoundRect(color, androidx.compose.ui.geometry.Offset(x * w, y * h), androidx.compose.ui.geometry.Size(rw * w, rh * h), androidx.compose.ui.geometry.CornerRadius(r * w), style = st)
+        when (icon) {
+            ShelfIcon.CUP -> { // a kulhad with steam
+                val p = androidx.compose.ui.graphics.Path().apply { moveTo(.2f * w, .42f * h); lineTo(.8f * w, .42f * h); lineTo(.7f * w, .9f * h); lineTo(.3f * w, .9f * h); close() }
+                drawPath(p, color, style = st)
+                line(.4f, .3f, .42f, .1f); line(.58f, .3f, .6f, .1f)
+            }
+            ShelfIcon.PAPER -> { rect(.2f, .08f, .6f, .84f); line(.32f, .3f, .68f, .3f); line(.32f, .46f, .68f, .46f); line(.32f, .62f, .55f, .62f) }
+            ShelfIcon.PLAY -> {
+                drawCircle(color, .4f * w, androidx.compose.ui.geometry.Offset(.5f * w, .5f * h), style = st)
+                val p = androidx.compose.ui.graphics.Path().apply { moveTo(.43f * w, .34f * h); lineTo(.66f * w, .5f * h); lineTo(.43f * w, .66f * h); close() }
+                drawPath(p, color)
+            }
+            ShelfIcon.PEN -> { line(.25f, .8f, .72f, .2f); line(.72f, .2f, .82f, .3f); line(.82f, .3f, .35f, .9f); line(.35f, .9f, .2f, .92f); line(.2f, .92f, .25f, .8f) }
+            ShelfIcon.BOOKS -> { rect(.12f, .2f, .2f, .7f, .03f); rect(.36f, .1f, .2f, .8f, .03f); line(.66f, .22f, .86f, .86f); line(.66f, .22f, .58f, .9f) }
+            ShelfIcon.MOCK -> { rect(.18f, .1f, .64f, .82f); line(.3f, .32f, .38f, .4f); line(.38f, .4f, .5f, .26f); line(.56f, .34f, .7f, .34f); line(.3f, .62f, .7f, .62f); line(.3f, .76f, .6f, .76f) }
+            ShelfIcon.READ -> { line(.5f, .25f, .5f, .85f); rect(.1f, .2f, .4f, .65f, .04f); rect(.5f, .2f, .4f, .65f, .04f) }
+            ShelfIcon.AUDIO -> {
+                drawArc(color, 180f, 180f, false, androidx.compose.ui.geometry.Offset(.15f * w, .15f * h), androidx.compose.ui.geometry.Size(.7f * w, .7f * h), style = st)
+                rect(.12f, .5f, .16f, .3f, .05f); rect(.72f, .5f, .16f, .3f, .05f)
+            }
+            ShelfIcon.MAP -> { // a district map with a pin
+                val p = androidx.compose.ui.graphics.Path().apply { moveTo(.1f * w, .3f * h); lineTo(.38f * w, .18f * h); lineTo(.62f * w, .3f * h); lineTo(.9f * w, .18f * h); lineTo(.9f * w, .82f * h); lineTo(.62f * w, .94f * h); lineTo(.38f * w, .82f * h); lineTo(.1f * w, .94f * h); close() }
+                drawPath(p, color, style = st); line(.38f, .18f, .38f, .82f); line(.62f, .3f, .62f, .94f)
             }
         }
     }
