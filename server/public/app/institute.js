@@ -308,7 +308,7 @@ function contentView(box) {
   if (pendingPiece) { const id = pendingPiece; pendingPiece = null; return pieceView(box, id); }
   loading(box);
   api("/inst/content").then(({ items }) => put(box, items.length ? items.map((c) => h("button.card.link", { style: { textAlign: "left", width: "100%" }, onclick: () => pieceView(box, c.id) },
-    h("div.row.between", h("div", h("strong", c.title), h("div.small.muted", [c.kind === "note" ? "Note" : c.kind === "test" ? "Test (one go)" : "Practice set", c.topic, c.questions ? `${c.questions} questions` : null, c.attempts ? "done" : null].filter(Boolean).join(" · "))), h("span", "→"))))
+    h("div.row.between", h("div", h("strong", c.title), h("div.small.muted", [c.kind === "note" ? "Note" : c.kind === "test" ? "Test (one go)" : "Practice set", c.topic, c.questions ? `${c.questions} question${c.questions === 1 ? "" : "s"}` : null, c.attempts ? "done" : null].filter(Boolean).join(" · "))), h("span", "→"))))
     : h("div.card.soft", h("p", "Your institute hasn't shared notes or question sets yet.")))).catch((e) => failed(box, e));
 }
 function pieceView(box, id) {

@@ -30,3 +30,23 @@ console.log("staff pages: scripts parse");
   if (bad.length || Object.keys(PAPERS).length !== PAPERS.length) { console.error(`syllabus.js: empty or broken paper at ${bad.join(", ")}`); process.exit(1); }
   console.log(`syllabus: ${PAPERS.length} papers, no holes`);
 }
+
+// An event's currentTarget is null once its handler has awaited: read it first (`const btn = e.currentTarget`).
+// A stray `e.currentTarget` after an await broke the coaching console's invite dialog (Dec 2026).
+{
+  const late = [];
+  for (const p of ["admin", "desk", "institute"]) {
+    const src = readFileSync(new URL(`../src/${p}.html`, import.meta.url), "utf8");
+    for (const m of src.matchAll(/async \(e\) => \{/g)) {
+      // The handler's body, by matching braces from its opening one.
+      let depth = 0, end = m.index + m[0].length - 1;
+      for (; end < src.length; end++) { if (src[end] === "{") depth++; else if (src[end] === "}" && --depth === 0) break; }
+      const body = src.slice(m.index + m[0].length, end);
+      const firstAwait = body.search(/\bawait\b/);
+      const lateUse = firstAwait < 0 ? -1 : body.slice(firstAwait).search(/\be\.currentTarget\b/);
+      if (lateUse >= 0) late.push(`${p}.html:${src.slice(0, m.index + m[0].length + firstAwait + lateUse).split("\n").length}`);
+    }
+  }
+  if (late.length) { console.error(`e.currentTarget read after an await (it is null by then): ${late.join(", ")}`); process.exit(1); }
+  console.log("staff pages: no late e.currentTarget");
+}
