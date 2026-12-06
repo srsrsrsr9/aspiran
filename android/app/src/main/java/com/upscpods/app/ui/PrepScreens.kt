@@ -1139,42 +1139,12 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
         }
     }
 
-    // 3. Real numbers, counted from the library. Not shown until there is something to count (never a row of zeros).
-    if (mocks.isNotEmpty() || mockQs > 0 || pieces > 0 || reads > 0) Reveal {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                CountStat(mocks.size, "full mock papers", if (csat > 0) "incl. $csat CSAT" else "Prelims format", Modifier.weight(1f))
-                CountStat(mockQs, "exam-format questions", "+2 / −0.66, like the real thing", Modifier.weight(1f))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                CountStat(pieces, "practice games", "free for everyone", Modifier.weight(1f))
-                CountStat(reads, "long reads", "free for everyone", Modifier.weight(1f))
-            }
-        }
-    }
-
-    // 4. Inside Aspiran: what everyone already gets.
-    Reveal {
-        Rise {
-            Column(Modifier.padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Kicker("Inside Aspiran")
-                Text("Not another PDF dump.", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp)
-                GradText("A whole way of preparing.", TextStyle(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 34.sp))
-                Muted("Stories you can swipe. Games that teach. News every morning. Mocks that explain themselves. A study buddy who answers back. All in one place, built around how UPSC actually tests you.")
-            }
-        }
-    }
-    InsideTile(SAF, "Swipe-sized stories", "Big topics, broken into ideas you can read in a minute each. Swipe, and the next idea arrives. Then it gives you recall questions.") { StoryCards() }
-    InsideTile(MINT, "${ways.size} ways to play", "Fact or opinion. Find the lie. Timeline shuffle. Trap spotter. Every game is built on a real exam format.") { WayChips(ways) }
-    InsideTile(GOLD, "Chai, every morning", "The day's news that matters for UPSC, cut down to cards. Five minutes with your tea, and then three questions to lock it in.") { ChaiCards() }
-    InsideTile(ROSE, "Mocks that explain themselves", "Every answer reviewed: what you picked, what was right, and the trap that caught you. Plus your score range, so one lucky paper doesn't fool you.") { ExplainedQuestion(mocks) }
-    InsideTile(LILAC, "Talk it through with Chotu", "Stuck at midnight? Ask Chotu directly, argue a point, get it explained in simpler words, in English or Hindi.") { ChatBubbles() }
-    Reveal {
-        Rise {
-            Column(Modifier.fillMaxWidth().padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("All of that is yours, free.", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                GradText("Plus is what turns it into results you can measure.", TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp), align = TextAlign.Center)
-            }
+    // 3. What the money buys, counted: the mock papers only. Free things aren't sold on the paid page (6 Dec review);
+    // "Inside Aspiran" and the free counts went to Today's shelf.
+    if (mocks.isNotEmpty()) Reveal {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            CountStat(mocks.size, "full mock papers", if (csat > 0) "incl. $csat CSAT" else "Prelims format", Modifier.weight(1f))
+            CountStat(mockQs, "exam-format questions", "+2 / −0.66, like the real thing", Modifier.weight(1f))
         }
     }
 
