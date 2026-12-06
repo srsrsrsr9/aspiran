@@ -614,7 +614,7 @@ private fun ContentView(inst: Institute, hindi: Boolean, openId: String?, onOpen
                 Column(Modifier.weight(1f)) {
                     Text(c.title, style = MaterialTheme.typography.titleMedium)
                     Small(listOfNotNull(when (c.kind) { "note" -> "Note"; "test" -> "Test (one go)"; else -> "Practice set" }, c.topic,
-                        c.questions?.let { "$it questions" }, if (c.attempts > 0) "done" else null).joinToString(" · "))
+                        c.questions?.let { if (it == 1) "1 question" else "$it questions" }, if (c.attempts > 0) "done" else null).joinToString(" · "))
                 }
                 Text("→")
             }
