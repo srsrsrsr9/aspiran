@@ -90,6 +90,8 @@ fun TodayScreen(
     showcase: @Composable () -> Unit = {},
     /** Day one (6 Dec review): only the garden, the next step and the week. The shelf, Plus card and the rest wait for day two. */
     quietDay: Boolean = false,
+    /** Today by mood (ui/MoodToday.kt, from day two): replaces the greeting, the win card and the next-step card. */
+    mood: (@Composable () -> Unit)? = null,
 ) {
     val evening = now.hour >= 20
     var full by rememberSaveable { mutableStateOf(false) }
@@ -97,6 +99,14 @@ fun TodayScreen(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        if (mood != null) {
+            mood()
+            garden?.invoke()
+            firstWeek()
+            showcase()
+            Spacer(Modifier.height(88.dp))
+            return@Column
+        }
         Greeting(now, day, persona)
         // 5 Dec 2026 redesign: a compact garden line (stage, leaves, water), then the 60-second win, then the one
         // next step, the first week, and the shelf of everything with the one Plus card. The rest follows.

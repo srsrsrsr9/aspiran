@@ -286,6 +286,11 @@ private fun tabOf(sub: PrepSub) = when (sub) { PrepSub.TODAY -> Tab.TODAY; PrepS
 // Four chips (sell-first plan W2): Mocks sits inside "Practice & Mocks"; Plus opens from its banner and the locked layers.
 private enum class PrepSub(val label: String) { TODAY("Today"), SYLLABUS("Syllabus"), PRACTICE("Practice"), MOCKS("Mocks"), PLAN("My Plan") }
 
+/** Screens opened from a tab that keep the bottom bar: lists and libraries, not sessions. */
+private val NAV_OVERLAYS by lazy { setOf(Overlay.LEARN, Overlay.LIBRARY, Overlay.READS, Overlay.PYQ, Overlay.OPTIONAL, Overlay.TERMS, Overlay.TALKS,
+    Overlay.SKELETONS, Overlay.ETHICS, Overlay.CSAT, Overlay.SHEETS, Overlay.ESSAY, Overlay.PROGRESS, Overlay.CASE_FILE, Overlay.FIRST_WEEK,
+    Overlay.SHELF, Overlay.SHOULDERS, Overlay.PREP_TOOL, Overlay.CENTRE, Overlay.PRINT, Overlay.TOOL) }
+
 private enum class Overlay { NONE, CHAI, CLOSE_DAY, PRELIMS, MAINS, ANSWER_STUDIO, CARDS, LIBRARY, LAMP, REVIEW, SHOULDERS, SHELF, FOCUS, TOOL, MOCK, MOCK_RESULT, LEARN, READS, READER, LISTEN, PREP_TOOL, PLUS_INFO, PLUS_WELCOME, CA, PYQ, ESSAY, INTERVIEW, CASE_FILE, PROGRESS, JEETU, WALK, PRINT, OPTIONAL, TERMS, SKELETONS, ETHICS, CSAT, SHEETS, TALKS, CENTRE, FIRST_WEEK }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -886,7 +891,42 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         return
     }
 
+    // The bottom bar (P, 6 Dec: "I don't see the bottom drawer on some screens"): on every tab and on the list screens
+    // opened from them. Sessions you step into (Chai, a mock, a question set, Close the Day, a game) stay full-screen with Back.
+    val navBar: @Composable () -> Unit = {
+        NavigationBar {
+            Tab.entries.filter { it.inBar }.forEach { t ->
+                NavigationBarItem(
+                    selected = tab == t,
+                    onClick = {
+                        // The bar opens Syllabus plain; a picked topic is only for the moment it was picked.
+                        if (t == Tab.SYLLABUS && tab != Tab.SYLLABUS) syllabusFocus = null
+                        overlay = Overlay.NONE
+                        tab = t
+                        // Each study tab opens on its own page; Practice remembers Practice, Mocks or My Plan.
+                        when (t) {
+                            Tab.TODAY -> prepSub = PrepSub.TODAY
+                            Tab.SYLLABUS -> prepSub = PrepSub.SYLLABUS
+                            Tab.PRACTICE -> if (prepSub !in setOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN)) prepSub = PrepSub.PRACTICE
+                            else -> Unit
+                        }
+                    },
+                    alwaysShowLabel = true,
+                    label = { Text(t.label) },
+                    // New messages from others, in your rooms and your pod (sell-first plan W3).
+                    icon = {
+                        val n = if (t == Tab.POD) rooms.unreadTotal + (if (tab != Tab.POD) pod.unread else 0) else 0
+                        if (n > 0) BadgedBox(badge = { Badge { Text(if (n > 99) "99+" else n.toString()) } }) { TabIcon(t.glyph, selected = tab == t) }
+                        else TabIcon(t.glyph, selected = tab == t)
+                    },
+                )
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize()) {
+    Box(Modifier.weight(1f)) {
     when (overlay) {
         Overlay.CHAI -> ChaiScreen(
             brief, day,
@@ -1117,35 +1157,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 }
                 }
             },
-            bottomBar = {
-                NavigationBar {
-                    Tab.entries.filter { it.inBar }.forEach { t ->
-                        NavigationBarItem(
-                            selected = tab == t,
-                            onClick = {
-                                // The bar opens Syllabus plain; a picked topic is only for the moment it was picked.
-                                if (t == Tab.SYLLABUS && tab != Tab.SYLLABUS) syllabusFocus = null
-                                tab = t
-                                // Each study tab opens on its own page; Practice remembers Practice, Mocks or My Plan.
-                                when (t) {
-                                    Tab.TODAY -> prepSub = PrepSub.TODAY
-                                    Tab.SYLLABUS -> prepSub = PrepSub.SYLLABUS
-                                    Tab.PRACTICE -> if (prepSub !in setOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN)) prepSub = PrepSub.PRACTICE
-                                    else -> Unit
-                                }
-                            },
-                            alwaysShowLabel = true,
-                            label = { Text(t.label) },
-                            // New messages from others, in your rooms and your pod (sell-first plan W3).
-                            icon = {
-                                val n = if (t == Tab.POD) rooms.unreadTotal + (if (tab != Tab.POD) pod.unread else 0) else 0
-                                if (n > 0) BadgedBox(badge = { Badge { Text(if (n > 99) "99+" else n.toString()) } }) { TabIcon(t.glyph, selected = tab == t) }
-                                else TabIcon(t.glyph, selected = tab == t)
-                            },
-                        )
-                    }
-                }
-            },
+            bottomBar = { navBar() },
             floatingActionButton = {
                 if (tab in STUDY_TABS && result == null) ChotuFab(
                     chotuHintToday, hindi, quiet = day.paused,
@@ -1257,9 +1269,23 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                 firstWeek = { com.upscpods.app.ui.FirstWeekCard(firstWeek, weekTick, hindi, onOpen = openWeekStep) },
                                 showcase = {
                                     com.upscpods.app.ui.EverythingShelf(shelfTiles, hindi)
-                                    if (plusMember == false && !plusGate.member && !plusQuiet && result == null) com.upscpods.app.ui.PlusTodayCard(hindi) { openPlusInfo() }
+                                    // No Plus card on Today (mood design, 6 Dec): the GET PLUS pill in the top bar is the door.
                                 },
                                 quietDay = staged.firstDay,
+                                // From day two Today opens by mood; day one stays quiet (one next step).
+                                mood = if (staged.firstDay) null else ({
+                                    com.upscpods.app.ui.MoodToday(
+                                        hindi = hindi, leaves = memory.topicsMet, chaiDone = memory.chaiDone, mainsTopic = mains.topic,
+                                        quick = { com.upscpods.app.ui.QuickWinCard(winBank, quickWins, onLit = { mapTick++ }, onOpenTopic = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }) },
+                                        onChai = { overlay = Overlay.CHAI },
+                                        onAnswer = { studioPyq = null; overlay = Overlay.ANSWER_STUDIO },
+                                        onPlay = openGame,
+                                        onBinge = { overlay = Overlay.LEARN },
+                                        onTalk = { tab = Tab.POD },
+                                        onWind = { overlay = Overlay.CLOSE_DAY },
+                                        onGarden = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
+                                    )
+                                }),
                                 modifier = inner,
                                 pod = pod,
                                 mainsTopic = mains.topic,
@@ -1461,6 +1487,9 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             }
             }
         }
+    }
+    }
+    if (overlay in NAV_OVERLAYS) navBar()
     }
 
     // The five-minute pill floats over Today and the three tasks while it runs.

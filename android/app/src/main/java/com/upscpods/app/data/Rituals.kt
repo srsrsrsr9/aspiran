@@ -316,6 +316,21 @@ object Rituals {
         ChaiArt.picture(chaiLead(context, hindi), cards, hindi)
     }.getOrNull()
 
+    /** The still for a ritual's push, scaled down to keep the notification light; null if it can't be read. */
+    private fun moodStill(context: Context, r: Ritual): android.graphics.Bitmap? {
+        val res = when (r) {
+            Ritual.MONDAY_GOAL, Ritual.ANSWER_HOUR -> com.upscpods.app.R.drawable.mood_focus
+            Ritual.QUIZ_NIGHT -> com.upscpods.app.R.drawable.mood_talk
+            Ritual.SUNDAY_CA -> com.upscpods.app.R.drawable.mood_binge
+            Ritual.COMEBACK -> com.upscpods.app.R.drawable.mood_wind
+            else -> return null
+        }
+        return runCatching {
+            val o = android.graphics.BitmapFactory.Options().apply { inSampleSize = 1 }
+            android.graphics.BitmapFactory.decodeResource(context.resources, res, o)
+        }.getOrNull()
+    }
+
     /** Posts the push. [preview] (debug builds only) skips the counting. [picture]: the Chai push's big picture. */
     fun send(context: Context, r: Ritual, title: String, text: String?, preview: Boolean = false, moment: String? = null, picture: android.graphics.Bitmap? = null) {
         val nm = NotificationManagerCompat.from(context)
@@ -330,6 +345,16 @@ object Rituals {
             .setContentTitle(title)
             .apply { text?.let { setContentText(it).setStyle(NotificationCompat.BigTextStyle().bigText(it)) } }
             // Morning Chai carries a picture to catch the eye (owner, 5 Dec 2026): expanded, the drawn card; collapsed, a kulhad.
+            // Every other nudge carries its mood's picture too (owner, 6 Dec 2026: "where are the graphics in notifications?"):
+            // a District Dispatch still, big when expanded and as a thumbnail when collapsed. Never on the private check-in.
+            .apply {
+                val still = if (picture == null) moodStill(context, r) else null
+                if (still != null) {
+                    setColor(0xFF8D4F01.toInt())
+                    setLargeIcon(still)
+                    setStyle(NotificationCompat.BigPictureStyle().bigPicture(still).bigLargeIcon(null as android.graphics.Bitmap?).setSummaryText(text))
+                }
+            }
             .apply {
                 if (picture != null) {
                     setColor(0xFF8D4F01.toInt())
