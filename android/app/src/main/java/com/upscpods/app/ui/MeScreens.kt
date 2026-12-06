@@ -105,8 +105,8 @@ fun MeTab(
                 progress()
                 // Plus near the top, for members and for everyone else (v25 had no way in once the Prep tab went).
                 if (member) PlusMeCard(plusEnds, hindi) { onPage(MePage.PLUS) }
-                else if (plusOn) MeRow(if (hindi) "Plus लें" else "Get Plus", if (hindi) "Plus में क्या है, और Google Play पर एक साल" else "What Plus adds, and a year on Google Play") { onPage(MePage.PLUS) }
-                AppearanceCard(androidx.compose.ui.platform.LocalContext.current)
+                // Plus is the one big card here (P, 6 Dec: not the same weight as Appearance); Appearance sits low, with the settings.
+                else if (plusOn) PlusTodayCard(hindi) { onPage(MePage.PLUS) }
                 MeRow("Profile", "What the app knows about you, and where it's kept") { onPage(MePage.PROFILE) }
                 MeRow("Stamp book", "${staged.stamps.size} " + (if (staged.stamps.size == 1) "stamp" else "stamps") + ". None are ever lost") { onPage(MePage.STAMPS) }
                 if (room != null) MeRow("Your room", "Sleep, notes, to-dos and your journal. Private, never scored, yours to export") { onPage(MePage.ROOM) }
@@ -116,6 +116,7 @@ fun MeTab(
                 MeRow("Request your language", if (langRequests.asked.isEmpty()) "The app is in English, with Hindi where it's ready. Ask for yours" else "You asked for ${LanguageRequests.REQUESTABLE.filter { it.code in langRequests.asked }.joinToString(", ") { it.name }}") { onPage(MePage.LANGUAGES) }
                 MeRow("My Path", "Reminders, pause, focus, journal, delete my data") { onPage(MePage.SETTINGS) }
                 if (onSignOut != null) AccountCard(onSignOut, onDeleteAccount = { onPage(MePage.SETTINGS) }, server = community.serverUrl())
+                AppearanceCard(androidx.compose.ui.platform.LocalContext.current)
                 testerReset?.invoke()
                 TextButton(onClick = onOpenNeedToTalk) { Text("Need to talk? · किसी से बात करनी है?") }
                 AppVersion()
