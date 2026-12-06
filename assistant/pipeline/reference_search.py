@@ -49,9 +49,11 @@ class Index:
     def row(self, i):
         r = self.db.execute("SELECT id,note,lang,title,head,text,source,url,date FROM chunks WHERE id=?", (i,)).fetchone()
         return dict(zip(["id","note","lang","title","head","text","source","url","date"], r))
-    def search(self, q, k=4, want_lang=None):
+    def search(self, q, k=4, want_lang=None, asked=None):
+        """asked: the question in the student's own language when q is its translation (a third, vector-only list)."""
         score = {}
-        for lst in (self.vec_top(q), self.fts_top(q)):
+        lists = [self.vec_top(q), self.fts_top(q)] + ([self.vec_top(asked)] if asked and asked != q else [])
+        for lst in lists:
             for r, i in enumerate(lst): score[i] = score.get(i, 0) + 1 / (60 + r)
         cands = [self.row(i) for i in sorted(score, key=lambda i: -score[i])]
         if want_lang:

@@ -30,7 +30,7 @@ def main(index, model, qfile, out):
         if s in LANG_OF or hinglish:
             q_en, _ = gen(P.TRANSLATE.format(q=q["q"]), P.TRANSLATOR_SYSTEM, P.MAX_TRANSLATION_TOKENS)
             q_en = next((l.strip() for l in q_en.splitlines() if l.strip()), "")
-            ch = P.fit(I.search(q_en, 4, "en"))
+            ch = P.fit(I.search(q_en, 4, "en", asked=q["q"]))
             lang = "Hinglish (romanised Hindi in Latin letters)" if hinglish else LANG_OF[s]
             user = P.user_other(q["q"], q_en, ch, lang)
         else:

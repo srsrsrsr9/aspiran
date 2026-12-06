@@ -47,12 +47,16 @@ class Notes private constructor(private val app: Context) {
         e.computeEmbedding(listOf(InputData.Text(s)), EmbeddingOptions(normalize = true, insertSpecialTokens = null, outputSize = DIM)).embedding
     }
 
-    /** Top chunks for [searchText] in [wantLang], before trimming. Empty when the notes aren't ready. */
-    fun search(searchText: String, wantLang: String, k: Int = 4): List<Chunk> {
+    /**
+     * Top chunks for [searchText] in [wantLang], before trimming. Empty when the notes aren't ready. [asked] is the
+     * question in the student's own language when [searchText] is its translation: EmbeddingGemma reads both.
+     */
+    fun search(searchText: String, wantLang: String, k: Int = 4, asked: String? = null): List<Chunk> {
         if (!ready) return emptyList()
         val vec = embedQuery(searchText)
+        val askedVec = asked?.takeIf { it != searchText }?.let { embedQuery(it) }
         index() // opens it if needed
-        return swap.read { index?.search(searchText, vec, wantLang, k) ?: emptyList() }
+        return swap.read { index?.search(searchText, vec, wantLang, k, askedVec) ?: emptyList() }
     }
 
     /**

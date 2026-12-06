@@ -834,7 +834,7 @@ class Chotu private constructor(private val app: Context) {
             val qEn = once(NotesPrompts.TRANSLATOR_SYSTEM, NotesPrompts.translate(q), NotesPrompts.MAX_TRANSLATION_TOKENS)
                 .lines().firstOrNull { it.isNotBlank() }?.trim().orEmpty()
             if (qEn.isEmpty()) return null
-            val chunks = NotesPrompts.fit(notes.search(qEn, "en"))
+            val chunks = NotesPrompts.fit(notes.search(qEn, "en", asked = q))
             val lang = if (hinglish) "Hinglish (romanised Hindi in Latin letters)" else script.languageName
             NotesAsk(q, NotesPrompts.userOtherLanguage(q, qEn, chunks, lang), chunks)
         } else {

@@ -88,9 +88,13 @@ class NotesIndex(val file: File, private val driver: SQLiteDriver = BundledSQLit
         }
     }
 
-    /** Hybrid search: vectors + keywords, fused, then the language filter. */
-    fun search(question: String, queryVector: FloatArray, wantLang: String, k: Int = 4): List<Chunk> {
-        val fused = Fusion.rrf(vectorTop(queryVector), keywordTop(question))
+    /**
+     * Hybrid search: vectors + keywords, fused, then the language filter. [originalVector] is the question as the
+     * student asked it, when the search text is a machine translation: it joins the fusion as a third list, so a
+     * mistranslated name (Non-Aligned Movement read as "Aligarh") can still find the right note.
+     */
+    fun search(question: String, queryVector: FloatArray, wantLang: String, k: Int = 4, originalVector: FloatArray? = null): List<Chunk> {
+        val fused = Fusion.rrf(vectorTop(queryVector), keywordTop(question), originalVector?.let { vectorTop(it) } ?: emptyList())
         val cands = fused.mapNotNull { get(it) }
         return Fusion.filterLanguage(cands, wantLang).take(k)
     }
