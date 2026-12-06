@@ -299,6 +299,11 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     val context = LocalContext.current
     var profile by remember { mutableStateOf(ProfileStore.load(context)) }
     val staged = remember { StagedProfile(context) }
+    // Time invested counts from the very first open, the welcome included (it was missing on the emulator, 6 Dec).
+    LifecycleResumeEffect(Unit) {
+        com.upscpods.app.ui.TimeInvested.resume()
+        onPauseOrDispose { com.upscpods.app.ui.TimeInvested.pause(context) }
+    }
     val pod = remember { PodClient(context) }
     val community = remember { Community({ pod.serverUrl }, { pod.memberId }) }
     val room = remember { com.upscpods.app.data.RoomStore(context) }
@@ -776,11 +781,9 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         if (st != com.upscpods.app.ui.WeekStep.WEEK) kotlinx.coroutines.delay(45_000)
         markWeek(st)
     }
-    LifecycleResumeEffect(Unit) {
-        com.upscpods.app.ui.TimeInvested.resume()
-        onPauseOrDispose { com.upscpods.app.ui.TimeInvested.pause(context) }
-    }
-    val investedMin = remember(overlay, tab, journey.tick, mapTick) { com.upscpods.app.ui.TimeInvested.minutes(context) }
+    var minuteTick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000); minuteTick++ } }
+    val investedMin = remember(overlay, tab, journey.tick, mapTick, minuteTick) { com.upscpods.app.ui.TimeInvested.minutes(context) }
     LaunchedEffect(memory, investedMin) { com.upscpods.app.ui.progressStamps(staged, memory, investedMin) }
     val openGame = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aspiran.in/dispatch/?from=app"))) }; Unit }
     val openWeekStep: (com.upscpods.app.ui.WeekStep) -> Unit = { st ->

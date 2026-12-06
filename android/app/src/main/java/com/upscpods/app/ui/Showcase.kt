@@ -150,7 +150,7 @@ fun FirstWeekCard(week: FirstWeek, tick: Int, hindi: Boolean, onOpen: (WeekStep)
             }
             if (spot != null) {
                 // One loud button on Today is enough (the Next card): this one is a quiet link (P, 6 Dec).
-                Text((if (hindi) "आज: " else "Today: ") + spot.line(hindi) + " →", style = MaterialTheme.typography.titleSmall,
+                Text((if (hindi) "आज: " else "Today: ") + spot.line(hindi) + "\u00A0→", style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { onOpen(spot) }.padding(vertical = 8.dp))
             }
@@ -287,7 +287,7 @@ fun MeProgressCard(lit: Int, minutes: Long, questions: Int, days: Int, stamps: I
             Row(Modifier.fillMaxWidth()) {
                 listOf(TimeInvested.label(minutes, hindi) to (if (hindi) "लगाए" else "invested"),
                     "$questions" to (if (hindi) "सवाल" else "questions"),
-                    "$days" to (if (hindi) "दिन" else "days")).forEach { (n, l) ->
+                    "$days" to (if (hindi) "दिन" else if (days == 1) "day" else "days")).forEach { (n, l) ->
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(n, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
                         Text(l, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
