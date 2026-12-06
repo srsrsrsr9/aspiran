@@ -88,6 +88,8 @@ fun TodayScreen(
     garden: (@Composable () -> Unit)? = null,
     firstWeek: @Composable () -> Unit = {},
     showcase: @Composable () -> Unit = {},
+    /** Day one (6 Dec review): only the garden, the next step and the week. The shelf, Plus card and the rest wait for day two. */
+    quietDay: Boolean = false,
 ) {
     val evening = now.hour >= 20
     var full by rememberSaveable { mutableStateOf(false) }
@@ -107,7 +109,13 @@ fun TodayScreen(
             NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
                 onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); go(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = go)
             firstWeek()
-            showcase()
+            if (!quietDay) showcase()
+        }
+        // Day one ends here: one next step, nothing else fighting for attention.
+        if (garden != null && quietDay) {
+            if (!evening) CloseTheDayBlock(day, primary = false, onOpenCloseDay, now)
+            androidx.compose.foundation.layout.Spacer(Modifier.height(88.dp))
+            return@Column
         }
         // The garden and the method come first (owner, 4 Nov 2026); the day's work follows.
         if (garden == null) { if (vines != null) FlatCard {
@@ -128,7 +136,8 @@ fun TodayScreen(
         } }
         // The Adda's cards (first-week path, check-ins) follow the syllabus, so the whole of it is seen first.
         top()
-        PedagogyCard()
+        // The method sits with the garden on Learn; the redesigned Today doesn't repeat it.
+        if (garden == null) PedagogyCard()
         WelcomeBackCard(PauseSource.library, PauseSource.hindi)
         weekly()
         val open = { t: TaskId -> if (t == TaskId.CHAI) onOpenChai() else onOpenTask(t) }

@@ -1259,6 +1259,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                     com.upscpods.app.ui.EverythingShelf(shelfTiles, hindi)
                                     if (plusMember == false && !plusGate.member && !plusQuiet && result == null) com.upscpods.app.ui.PlusTodayCard(hindi) { openPlusInfo() }
                                 },
+                                quietDay = staged.firstDay,
                                 modifier = inner,
                                 pod = pod,
                                 mainsTopic = mains.topic,
