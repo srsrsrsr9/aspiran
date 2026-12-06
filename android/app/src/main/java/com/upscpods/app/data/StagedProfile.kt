@@ -251,6 +251,16 @@ class StagedProfile(context: Context) {
             "chai_ritual" to StampInfo("showing", "Morning Chai", "You had Morning Chai at your chai time."),
             "goal_ritual" to StampInfo("showing", "Fresh-week goal", "You set a goal for the week on a Monday."),
             "answer_hour" to StampInfo("showing", "Answer hour", "You wrote an answer on an answer-hour day."),
+            // Progress (5 Dec 2026 redesign, ui/Showcase.kt progressStamps): each given once, never taken back.
+            "first_leaf" to StampInfo("mastery", "First leaf", "You lit your first topic in the garden."),
+            "ten_leaves" to StampInfo("mastery", "Sapling", "Ten topics lit. Your garden is a sapling now."),
+            "young_tree" to StampInfo("mastery", "Young tree", "Thirty topics lit, half the common syllabus."),
+            "first_chai" to StampInfo("showing", "First Chai", "You read a day's Chai and answered its questions."),
+            "first_answer" to StampInfo("mastery", "First answer", "You wrote your first Mains answer here."),
+            "first_mock" to StampInfo("mastery", "First mock", "You sat your first mock."),
+            "hundred_qs" to StampInfo("mastery", "100 questions", "A hundred questions answered."),
+            "first_hour" to StampInfo("showing", "First hour", "An hour of real prep with Aspiran."),
+            "joined_pod" to StampInfo("pod", "In a pod", "You joined a pod. You're not doing this alone."),
         )
         val FAMILIES = listOf("showing" to "Showing up", "helping" to "Helping", "pod" to "Pod life", "mastery" to "Mastery", "roles" to "Roles")
         fun stampInfo(id: String): StampInfo? =

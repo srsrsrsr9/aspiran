@@ -64,18 +64,22 @@ fun ThemeToggle(context: Context, modifier: Modifier = Modifier) {
 /** Me → Appearance: the three choices, the current one ticked. */
 @Composable
 fun AppearanceCard(context: Context) {
+    // One row until tapped (P, 6 Dec: Appearance shouldn't weigh as much as Plus on Me).
+    var open by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     FlatCard {
-        androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) {
-            Text("Appearance", style = MaterialTheme.typography.titleMedium)
-            Text(if (isDark()) "Dark mode is on" else "Light mode is on", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            ThemeChoice.Mode.entries.forEach { m ->
+        androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+            Row(Modifier.fillMaxWidth().height(40.dp).selectable(selected = open, role = Role.Button) { open = !open }, verticalAlignment = Alignment.CenterVertically) {
+                Text("Appearance", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text((ThemeChoice.mode.label.substringBefore(" (")) + if (open) "  ⌃" else "  ›", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (open) ThemeChoice.Mode.entries.forEach { m ->
                 Row(Modifier.fillMaxWidth().height(48.dp).selectable(selected = ThemeChoice.mode == m, role = Role.RadioButton) { ThemeChoice.set(context, m) },
                     verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = ThemeChoice.mode == m, onClick = null)
                     Text(m.label, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyLarge)
                 }
             }
-            Text("The ⋮ menu at the top of every screen switches too.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (open) Text("The ⋮ menu at the top of every screen switches too.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

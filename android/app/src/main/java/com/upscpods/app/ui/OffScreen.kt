@@ -244,7 +244,7 @@ fun PrintScreen(syllabusMap: SyllabusMap, missed: List<String>, papers: List<Moc
                 }
             }
         Pick(recall, true, "10 things to recall", "Topics coming back this week and questions you missed, one line each, with room to write.") { recall = it }
-        Pick(withCsat, csat.isNotEmpty(), "CSAT set, mixed", if (csat.isNotEmpty()) "Ten questions of mixed types, with the answers on a separate last page." else "Opens once checked CSAT questions are in the library.") { withCsat = it }
+        Pick(withCsat, csat.isNotEmpty(), "CSAT set, mixed", if (csat.isNotEmpty()) "Ten questions of mixed types, with the answers on a separate last page." else "CSAT questions are on the way.") { withCsat = it }
         Pick(pagers, true, "Your one-pagers", "The notes you wrote when you met each topic, one per page: your own booklet for the last weeks.") { pagers = it }
         Button(onClick = {
             val week = LocalDate.now()

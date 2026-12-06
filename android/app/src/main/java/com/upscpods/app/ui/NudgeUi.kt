@@ -33,7 +33,7 @@ import com.upscpods.app.data.Ritual
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ChaiTimePicker(selected: String?, onPick: (String?) -> Unit) {
+fun ChaiTimePicker(selected: String?, hindi: Boolean = false, onPick: (String?) -> Unit) {
     val context = LocalContext.current
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -44,10 +44,10 @@ fun ChaiTimePicker(selected: String?, onPick: (String?) -> Unit) {
                     onPick(t)
                     if (Build.VERSION.SDK_INT >= 33 && !Nudge.canNotify(context)) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
                 },
-                label = { Text(Nudge.label(t)) },
+                label = { Text(if (hindi) hindiTime(t) else Nudge.label(t)) },
             )
         }
-        FilterChip(selected = selected == null, onClick = { onPick(null) }, label = { Text("No nudge") })
+        FilterChip(selected = selected == null, onClick = { onPick(null) }, label = { Text(if (hindi) "याद न दिलाएँ" else "No nudge") })
     }
 }
 
@@ -89,4 +89,12 @@ fun RitualPicker(picks: Set<Ritual>, chaiTime: String?, hindi: Boolean, inPod: B
             style = MaterialTheme.typography.bodySmall,
         )
     }
+}
+
+/** "सुबह 7 बजे", "शाम 6:30 बजे": the nudge time in Hindi. */
+internal fun hindiTime(time: String): String {
+    val t = java.time.LocalTime.parse(time)
+    val part = when (t.hour) { in 4..11 -> "सुबह"; in 12..15 -> "दोपहर"; in 16..19 -> "शाम"; else -> "रात" }
+    val h = if (t.hour % 12 == 0) 12 else t.hour % 12
+    return if (t.minute == 0) "$part $h बजे" else "$part $h:%02d बजे".format(t.minute)
 }

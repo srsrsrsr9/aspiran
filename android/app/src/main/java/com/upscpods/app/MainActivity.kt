@@ -35,7 +35,6 @@ import com.upscpods.app.ui.CaPlayerScreen
 import com.upscpods.app.ui.CaWeekCard
 import com.upscpods.app.data.CurrentAffairs
 import com.upscpods.app.data.interactives
-import com.upscpods.app.ui.SyllabusStrip
 import com.upscpods.app.ui.SyllabusTab
 import com.upscpods.app.ui.plusWays
 import com.upscpods.app.ui.PrepEntries
@@ -68,14 +67,8 @@ import com.upscpods.app.ui.AddaTopCards
 import com.upscpods.app.ui.AddaBottomCards
 import com.upscpods.app.ui.paperDepths
 import com.upscpods.app.ui.chotuHint
-import com.upscpods.app.ui.FrontDoor
-import com.upscpods.app.ui.TryDemoScreen
-import com.upscpods.app.ui.FirstWeekPath
 import com.upscpods.app.ui.FirstWeekScreen
-import com.upscpods.app.ui.MemoryTiles
-import com.upscpods.app.ui.NextUpCard
 import com.upscpods.app.ui.NudgeStepSheet
-import com.upscpods.app.ui.StepDoneBar
 import com.upscpods.app.ui.MePage
 import com.upscpods.app.ui.TabGlyph
 import com.upscpods.app.ui.TabIcon
@@ -131,7 +124,6 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import com.upscpods.app.data.ProfileStore
-import com.upscpods.app.ui.OnboardingScreen
 import com.upscpods.app.ui.LaunchWelcome
 import com.upscpods.app.data.LanguageRequests
 import androidx.compose.ui.platform.LocalContext
@@ -282,7 +274,7 @@ class MainActivity : AppCompatActivity() {
 // in the corner of every study screen opens the chat (MASCOT stays as a screen, off the bar).
 private enum class Tab(val label: String, val glyph: TabGlyph, val inBar: Boolean = true) {
     TODAY("Today", TabGlyph.ADDA),
-    SYLLABUS("Syllabus", TabGlyph.SYLLABUS),
+    SYLLABUS("Learn", TabGlyph.SYLLABUS),
     PRACTICE("Practice", TabGlyph.PREP),
     POD("Pod", TabGlyph.POD),
     ME("Me", TabGlyph.ME),
@@ -294,6 +286,11 @@ private fun tabOf(sub: PrepSub) = when (sub) { PrepSub.TODAY -> Tab.TODAY; PrepS
 // Four chips (sell-first plan W2): Mocks sits inside "Practice & Mocks"; Plus opens from its banner and the locked layers.
 private enum class PrepSub(val label: String) { TODAY("Today"), SYLLABUS("Syllabus"), PRACTICE("Practice"), MOCKS("Mocks"), PLAN("My Plan") }
 
+/** Screens opened from a tab that keep the bottom bar: lists and libraries, not sessions. */
+private val NAV_OVERLAYS by lazy { setOf(Overlay.LEARN, Overlay.LIBRARY, Overlay.READS, Overlay.PYQ, Overlay.OPTIONAL, Overlay.TERMS, Overlay.TALKS,
+    Overlay.SKELETONS, Overlay.ETHICS, Overlay.CSAT, Overlay.SHEETS, Overlay.ESSAY, Overlay.PROGRESS, Overlay.CASE_FILE, Overlay.FIRST_WEEK,
+    Overlay.SHELF, Overlay.SHOULDERS, Overlay.PREP_TOOL, Overlay.CENTRE, Overlay.PRINT, Overlay.TOOL) }
+
 private enum class Overlay { NONE, CHAI, CLOSE_DAY, PRELIMS, MAINS, ANSWER_STUDIO, CARDS, LIBRARY, LAMP, REVIEW, SHOULDERS, SHELF, FOCUS, TOOL, MOCK, MOCK_RESULT, LEARN, READS, READER, LISTEN, PREP_TOOL, PLUS_INFO, PLUS_WELCOME, CA, PYQ, ESSAY, INTERVIEW, CASE_FILE, PROGRESS, JEETU, WALK, PRINT, OPTIONAL, TERMS, SKELETONS, ETHICS, CSAT, SHEETS, TALKS, CENTRE, FIRST_WEEK }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -302,6 +299,11 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     val context = LocalContext.current
     var profile by remember { mutableStateOf(ProfileStore.load(context)) }
     val staged = remember { StagedProfile(context) }
+    // Time invested counts from the very first open, the welcome included (it was missing on the emulator, 6 Dec).
+    LifecycleResumeEffect(Unit) {
+        com.upscpods.app.ui.TimeInvested.resume()
+        onPauseOrDispose { com.upscpods.app.ui.TimeInvested.pause(context) }
+    }
     val pod = remember { PodClient(context) }
     val community = remember { Community({ pod.serverUrl }, { pod.memberId }) }
     val room = remember { com.upscpods.app.data.RoomStore(context) }
@@ -346,8 +348,6 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     val signedIn = { s: AuthSession -> if (s.memberId.isNotBlank()) pod.adoptMemberId(s.memberId) }
     // Not signed in and offline (a first run, or after Sign out): today's Chai from the phone, public content only.
     var offlineRead by rememberSaveable { mutableStateOf(false) }
-    // A brand-new install starts at the front door; someone redoing the first run (a persona saved) goes straight in.
-    var door by rememberSaveable { mutableStateOf(if (profile.persona == null) "front" else "join") }
     if (offlineRead && Auth.suspended == null && !Auth.signedIn) {
         OfflineReader(bundled) { offlineRead = false }
         return
@@ -360,32 +360,22 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             if (gateTalk) NeedToTalkSheet(onDial, onDismiss = { gateTalk = false })
             return
         }
-        // The front door: try the open demo first, as on the web (ui/TryDemo.kt). "Redo the first-run steps" skips it.
-        if (door == "front") {
-            FrontDoor(
-                onTry = { Metrics.track("front_door", JsonObject(mapOf("pick" to JsonPrimitive("try")))); door = "demo" },
-                onJoin = { Metrics.track("front_door", JsonObject(mapOf("pick" to JsonPrimitive("join")))); door = "join" },
-                onSignIn = { Metrics.track("front_door", JsonObject(mapOf("pick" to JsonPrimitive("signin")))); door = "join" },
-            )
-            return
-        }
-        if (door == "demo") {
-            TryDemoScreen(pod.serverUrl.ifBlank { "https://app.aspiran.in" },
-                onJoin = { Metrics.track("front_door", JsonObject(mapOf("pick" to JsonPrimitive("demo_join")))); door = "join_try" },
-                onClose = { door = "front" })
-            return
-        }
-        OnboardingScreen(langRequests, community, fromDemo = door == "join_try",
+        // First open (owner, 5 Dec 2026): three small wins before any form, then "Save your leaves" (sign-in + 18+),
+        // then the one daily nudge (ui/FirstRun.kt). It replaced the front door, the web demo, the three-step
+        // onboarding and the setup chat. The old screens stay in the code (TryDemo.kt, OnboardingScreen.kt) for now.
+        com.upscpods.app.ui.FirstRunScreen(
+            brief = bundled, staged = staged, map = remember { SyllabusMap(context) },
             signIn = if (authOptional) null else ({ done ->
                 SignInPanel(pod.serverUrl, config.auth, pod.memberId, onRetryConfig = { config.refresh() }, onReadOffline = { offlineRead = true }) { s -> signedIn(s); done() }
             }),
+            signedIn = { Auth.signedIn },
             onFinish = { consented, persona ->
-            ProfileStore.save(context, consented, persona)
-            Metrics.track("onboarding_done", if (door == "join_try") JsonObject(mapOf("from" to JsonPrimitive("try"))) else JsonObject(emptyMap()))
-            // The reading language is also the pod's language: one of the four matching fields.
-            persona?.let { staged.set("lang", if (it.language == ReadingLanguage.HINDI) "hindi" else "english", "told") }
-            profile = ProfileStore.load(context)
-        })
+                ProfileStore.save(context, consented, persona)
+                Metrics.track("onboarding_done", JsonObject(mapOf("from" to JsonPrimitive("first_wins"))))
+                persona?.let { staged.set("lang", if (it.language == ReadingLanguage.HINDI) "hindi" else "english", "told") }
+                profile = ProfileStore.load(context)
+            },
+        )
         return
     }
     val persona = profile.persona
@@ -589,6 +579,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     val debugPlus = remember { BuildConfig.DEBUG && context.getSharedPreferences("debug", Context.MODE_PRIVATE).getBoolean("plus", false) }
     val plusGate = if (debugPlus) PlusGate(member = true) else PlusGate(member = plusMember == true, loading = plusMember == null)
     val plusQuiet = prep.quiet(day.paused, result != null) != null
+    // Quiet times stop the app from raising Plus unasked. When the member opens Plus themselves (the top-bar door,
+    // Me → Plus, a "See what Plus adds"), the page and its Buy button work at any hour; only a result day stays quiet.
+    // (v25, owner 5 Dec 2026: at midnight there was no way to buy Plus at all.)
+    val plusAskQuiet = result != null
     val bankQs = remember(bank) { bank.map { PrepQ(it.id, it.topic, MockMcq(it.en.question, it.en.options, it.en.answerIndex, it.en.explanation)) } }
     val prepAnswer = { q: PrepQ, right: Boolean -> effort.answer(q.topic, right); if (right) prep.clearMiss(q.id) else prep.addMiss(q); misses = prep.misses() }
     val weekQs = remember(archive, brief) { prep.chaiQuestions((listOf(brief) + archive).distinctBy { it.date }, 7) }
@@ -656,10 +650,14 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The tour ends on the Plus pitch, with the server's prices.
     var plusPrice by remember { mutableStateOf<Int?>(null) }
     var jeetuTaste by remember { mutableStateOf(false) }
+    // A test account may reset everything from Me (TesterReset.kt); debug builds always may.
+    var tester by remember { mutableStateOf(BuildConfig.DEBUG) }
+    var resetting by remember { mutableStateOf(false) }
     LaunchedEffect(overlay, tab, touring) {
-        if (plusMember == null || tab in STUDY_TABS || tab == Tab.MASCOT || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
+        if (plusMember == null || tab in STUDY_TABS || tab == Tab.MASCOT || tab == Tab.ME || touring || overlay in setOf(Overlay.PREP_TOOL, Overlay.PLUS_INFO, Overlay.MOCK_RESULT, Overlay.CA))
             community.plusStatus()?.let {
                 plusMember = it.plan != null; plusPrice = it.yearlyInr(); plusPlan = it.plan
+                tester = it.tester || BuildConfig.DEBUG
                 // Chotu on the phone is Plus only; the answer is remembered so it works without internet too.
                 if (!debugPlus) chotu.plusAnswered(it.plan != null)
                 // Jeetu: Plus, or a free member's first-14-days taste. An older server sends nothing: Plus only.
@@ -754,13 +752,70 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             topicsMet = syllabusMap.counts().filterKeys { it != com.upscpods.app.data.MapState.NONE }.values.sum(),
             answers = answerLog.all().size,
             mocks = mockHistory.size,
-            daysActive = effort.days().size,
+            daysActive = (effort.days().keys + effort.answers().keys).size,
             misses = misses.size,
             chaiDone = TaskId.CHAI in day.done,
             practiceDone = TaskId.PRELIMS in day.done,
             reviewedToday = syllabusMap.reviewedOn == LocalDate.now().toString(),
             nudgeSet = Nudge.time(context) != null && Nudge.canNotify(context),
             inPod = pod.podId != null,
+        )
+    }
+    // 5 Dec 2026 redesign (ui/Showcase.kt): the first week, time invested, progress stamps and the shelf of everything.
+    val firstWeek = remember { com.upscpods.app.ui.FirstWeek(context) }
+    var weekTick by remember { mutableIntStateOf(0) }
+    val markWeek = { st: com.upscpods.app.ui.WeekStep -> firstWeek.mark(st); weekTick++ }
+    // A first-week step counts once its screen is actually open, however it was reached.
+    // A first-week step ticks after 45 seconds spent in it, not on opening: a tap and back out is not a step done.
+    val weekStepHere = when {
+        overlay == Overlay.CHAI -> com.upscpods.app.ui.WeekStep.CHAI
+        overlay == Overlay.LEARN || overlay == Overlay.LIBRARY -> com.upscpods.app.ui.WeekStep.LEARN
+        overlay == Overlay.ANSWER_STUDIO -> com.upscpods.app.ui.WeekStep.MARKS
+        overlay == Overlay.PYQ -> com.upscpods.app.ui.WeekStep.PYQ
+        overlay == Overlay.MOCK || (tab == Tab.PRACTICE && prepSub == PrepSub.MOCKS) -> com.upscpods.app.ui.WeekStep.MOCK
+        overlay == Overlay.FIRST_WEEK -> com.upscpods.app.ui.WeekStep.WEEK
+        else -> null
+    }
+    LaunchedEffect(weekStepHere) {
+        val st = weekStepHere ?: return@LaunchedEffect
+        if (st != com.upscpods.app.ui.WeekStep.WEEK) kotlinx.coroutines.delay(45_000)
+        markWeek(st)
+    }
+    var minuteTick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000); minuteTick++ } }
+    val investedMin = remember(overlay, tab, journey.tick, mapTick, minuteTick) { com.upscpods.app.ui.TimeInvested.minutes(context) }
+    LaunchedEffect(memory, investedMin) { com.upscpods.app.ui.progressStamps(staged, memory, investedMin) }
+    val openGame = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aspiran.in/dispatch/?from=app"))) }; Unit }
+    val openWeekStep: (com.upscpods.app.ui.WeekStep) -> Unit = { st ->
+        when (st) {
+            com.upscpods.app.ui.WeekStep.CHAI -> overlay = Overlay.CHAI
+            com.upscpods.app.ui.WeekStep.LEARN -> overlay = Overlay.LEARN
+            com.upscpods.app.ui.WeekStep.MARKS -> { studioPyq = null; overlay = Overlay.ANSWER_STUDIO }
+            com.upscpods.app.ui.WeekStep.PYQ -> { pyqPaper = null; pyqTopic = null; studioPyq = null; overlay = Overlay.PYQ }
+            com.upscpods.app.ui.WeekStep.MOCK -> { prepSub = PrepSub.MOCKS; tab = Tab.PRACTICE }
+            com.upscpods.app.ui.WeekStep.GAME -> { markWeek(st); openGame() }
+            com.upscpods.app.ui.WeekStep.WEEK -> overlay = Overlay.FIRST_WEEK
+        }
+    }
+    // The shelf: real counts from what's in the app right now; a kind with nothing in it isn't shown.
+    val shelfTiles = remember(library.items, pyqPapers, hindi) {
+        val pieces = prep.pieces(library).size
+        val reads = prep.reads(library).size
+        val talks = library.items.count { it.kind == "audio-lecture" }
+        val papers = mocks.papers(library).size
+        val pyqs = pyqPapers.sumOf { it.questions.size }
+        fun n(i: Int) = java.text.NumberFormat.getIntegerInstance(java.util.Locale("en", "IN")).format(i)
+        listOfNotNull(
+            if (pyqs > 0) com.upscpods.app.ui.ShelfTile(n(pyqs), if (hindi) "UPSC के पिछले सवाल, विषय के हिसाब से" else "past UPSC questions, by topic", com.upscpods.app.ui.ShelfIcon.PAPER) {
+                pyqPaper = null; pyqTopic = null; studioPyq = null; overlay = Overlay.PYQ } else null,
+            com.upscpods.app.ui.ShelfTile("3", if (hindi) "चाय कार्ड हर सुबह 7 बजे" else "Chai cards every morning at 7", com.upscpods.app.ui.ShelfIcon.CUP) { overlay = Overlay.CHAI },
+            if (pieces > 0) com.upscpods.app.ui.ShelfTile(n(pieces), if (hindi) "एक्सप्लेनर, गेम और लैब" else "explainers, games and labs", com.upscpods.app.ui.ShelfIcon.PLAY) { overlay = Overlay.LEARN } else null,
+            com.upscpods.app.ui.ShelfTile("Marks Back", if (hindi) "आपका मेन्स उत्तर, 10 में से अंक" else "your Mains answer, marked out of 10", com.upscpods.app.ui.ShelfIcon.PEN) { studioPyq = null; overlay = Overlay.ANSWER_STUDIO },
+            com.upscpods.app.ui.ShelfTile("48", if (hindi) "वैकल्पिक विषय, हर एक" else "optionals, every one", com.upscpods.app.ui.ShelfIcon.BOOKS) { overlay = Overlay.OPTIONAL },
+            if (papers > 0) com.upscpods.app.ui.ShelfTile(n(papers), if (hindi) "पूरे मॉक पेपर" else "full mock papers", com.upscpods.app.ui.ShelfIcon.MOCK, plus = true) { prepSub = PrepSub.MOCKS; tab = Tab.PRACTICE } else null,
+            if (reads > 0) com.upscpods.app.ui.ShelfTile(n(reads), if (hindi) "लंबे लेख" else "long reads", com.upscpods.app.ui.ShelfIcon.READ) { overlay = Overlay.READS } else null,
+            if (talks > 0) com.upscpods.app.ui.ShelfTile(n(talks), if (hindi) "ऑडियो लेक्चर" else "audio lectures", com.upscpods.app.ui.ShelfIcon.AUDIO) { overlay = Overlay.TALKS } else null,
+            com.upscpods.app.ui.ShelfTile("1", if (hindi) "रणनीति गेम: डिस्ट्रिक्ट डिस्पैच" else "strategy game: District Dispatch", com.upscpods.app.ui.ShelfIcon.MAP) { markWeek(com.upscpods.app.ui.WeekStep.GAME); openGame() },
         )
     }
     var nudgeAsk by rememberSaveable { mutableStateOf(false) }
@@ -839,7 +894,42 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         return
     }
 
+    // The bottom bar (P, 6 Dec: "I don't see the bottom drawer on some screens"): on every tab and on the list screens
+    // opened from them. Sessions you step into (Chai, a mock, a question set, Close the Day, a game) stay full-screen with Back.
+    val navBar: @Composable () -> Unit = {
+        NavigationBar {
+            Tab.entries.filter { it.inBar }.forEach { t ->
+                NavigationBarItem(
+                    selected = tab == t,
+                    onClick = {
+                        // The bar opens Syllabus plain; a picked topic is only for the moment it was picked.
+                        if (t == Tab.SYLLABUS && tab != Tab.SYLLABUS) syllabusFocus = null
+                        overlay = Overlay.NONE
+                        tab = t
+                        // Each study tab opens on its own page; Practice remembers Practice, Mocks or My Plan.
+                        when (t) {
+                            Tab.TODAY -> prepSub = PrepSub.TODAY
+                            Tab.SYLLABUS -> prepSub = PrepSub.SYLLABUS
+                            Tab.PRACTICE -> if (prepSub !in setOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN)) prepSub = PrepSub.PRACTICE
+                            else -> Unit
+                        }
+                    },
+                    alwaysShowLabel = true,
+                    label = { Text(t.label) },
+                    // New messages from others, in your rooms and your pod (sell-first plan W3).
+                    icon = {
+                        val n = if (t == Tab.POD) rooms.unreadTotal + (if (tab != Tab.POD) pod.unread else 0) else 0
+                        if (n > 0) BadgedBox(badge = { Badge { Text(if (n > 99) "99+" else n.toString()) } }) { TabIcon(t.glyph, selected = tab == t) }
+                        else TabIcon(t.glyph, selected = tab == t)
+                    },
+                )
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize()) {
+    Box(Modifier.weight(1f)) {
     when (overlay) {
         Overlay.CHAI -> ChaiScreen(
             brief, day,
@@ -969,9 +1059,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         // Reached from a preview's "See what Plus adds". In quiet times the pilot ask goes quiet; the page stays.
         Overlay.PLUS_INFO -> PlusInfoScreen(
             mocks.papers(library), weekQs, bankQs, misses, mockHistory, prep.pieces(library).size, prep.reads(library).size, plusWays(prep.pieces(library)),
-            plusGate, plusQuiet, hindi, prepAnswer, onTool = openTool,
+            plusGate, plusAskQuiet, hindi, prepAnswer, onTool = openTool,
             onMocks = { overlay = Overlay.NONE; prepSub = PrepSub.MOCKS; tab = tabOf(PrepSub.MOCKS) }, onClose = { overlay = prepBack },
             play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
+            topicsLit = memory.topicsMet, questions = memory.questions,
         )
         Overlay.ESSAY -> EssayScreen(library, hindi, onClose = { overlay = Overlay.NONE })
         Overlay.FIRST_WEEK -> {
@@ -1027,6 +1118,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(if (inMePage) mePage.title else tab.label)
                             if (plusGate.member && !(tab == Tab.ME && mePage == MePage.PLUS)) PlusPill(hindi) { tab = Tab.ME; mePage = MePage.PLUS }
+                            // Everyone else always has one door to Plus, on every tab (v25 had none once the Prep tab went).
+                            else if (config.plus && plusMember == false && result == null) com.upscpods.app.ui.GetPlusPill(hindi) { openPlusInfo() }
                         }
                     },
                     navigationIcon = {
@@ -1067,35 +1160,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                 }
                 }
             },
-            bottomBar = {
-                NavigationBar {
-                    Tab.entries.filter { it.inBar }.forEach { t ->
-                        NavigationBarItem(
-                            selected = tab == t,
-                            onClick = {
-                                // The bar opens Syllabus plain; a picked topic is only for the moment it was picked.
-                                if (t == Tab.SYLLABUS && tab != Tab.SYLLABUS) syllabusFocus = null
-                                tab = t
-                                // Each study tab opens on its own page; Practice remembers Practice, Mocks or My Plan.
-                                when (t) {
-                                    Tab.TODAY -> prepSub = PrepSub.TODAY
-                                    Tab.SYLLABUS -> prepSub = PrepSub.SYLLABUS
-                                    Tab.PRACTICE -> if (prepSub !in setOf(PrepSub.PRACTICE, PrepSub.MOCKS, PrepSub.PLAN)) prepSub = PrepSub.PRACTICE
-                                    else -> Unit
-                                }
-                            },
-                            alwaysShowLabel = true,
-                            label = { Text(t.label) },
-                            // New messages from others, in your rooms and your pod (sell-first plan W3).
-                            icon = {
-                                val n = if (t == Tab.POD) rooms.unreadTotal + (if (tab != Tab.POD) pod.unread else 0) else 0
-                                if (n > 0) BadgedBox(badge = { Badge { Text(if (n > 99) "99+" else n.toString()) } }) { TabIcon(t.glyph, selected = tab == t) }
-                                else TabIcon(t.glyph, selected = tab == t)
-                            },
-                        )
-                    }
-                }
-            },
+            bottomBar = { navBar() },
             floatingActionButton = {
                 if (tab in STUDY_TABS && result == null) ChotuFab(
                     chotuHintToday, hindi, quiet = day.paused,
@@ -1108,22 +1173,6 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             val m = Modifier.padding(padding)
             // The Adda's cards, now on Today: the coaching centre's card and the first-week journey.
             val addaTop: @Composable () -> Unit = { if (centresOn) com.upscpods.app.ui.CentreAddaCard(institute) { overlay = Overlay.CENTRE } }
-            val addaJourney: @Composable () -> Unit = {
-                        val next = remember(memory, journey.tick, hindi) { journey.next(memory, hindi) }
-                        val dayN = journey.dayNumber()
-                        val firstWeek = !journey.finished()
-                        NextUpCard(
-                            next,
-                            dayLabel = if (!firstWeek) null else if (dayN <= 7) (if (hindi) "पहले हफ़्ते का दिन $dayN" else "Day $dayN of your first week")
-                                else (if (hindi) "पहला हफ़्ता पूरा करें" else "Finishing your first week"),
-                            hindi = hindi,
-                            onGo = { goTo(next.go) },
-                            onSkip = next.step?.takeIf { it != Starter.CHAI && it != Starter.WEEK && next.cta != null }?.let { s -> { journey.skip(s) } },
-                            onNeedToTalk = if (next.cta == null) openNeedToTalk else null,
-                        )
-                        MemoryTiles(memory, hindi)
-                        if (firstWeek) FirstWeekPath(journey.done(), journey.skipped(), next.step, hindi) { s -> goTo(Journey.goOf(s)) }
-                    }
             val podAnswers = { scope.launch { community.syncProfile(staged.synced()) }; Unit }
             tabState.SaveableStateProvider(tab.name) {
             when (tab) {
@@ -1174,9 +1223,18 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                 FilterChip(selected = prepSub == sub, onClick = { prepSub = sub }, label = { Text(sub.label) })
                             }
                         }
-                        if (prepSub == PrepSub.TODAY) SyllabusStrip(staged.value("optional_subject")) { syllabusPaper = it; syllabusFocus = null; prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }
+                        // Learn (was Syllabus, 5 Dec 2026): the syllabus, and every format one tap away.
+                        if (prepSub == PrepSub.SYLLABUS) com.upscpods.app.ui.LearnFormatsRow(hindi, listOf(
+                            (if (hindi) "एक्सप्लेनर और गेम" else "Explainers and games") to { overlay = Overlay.LEARN },
+                            (if (hindi) "करंट अफ़ेयर्स" else "Current affairs") to { caWeek = null; caScene = 0; overlay = Overlay.CA },
+                            (if (hindi) "लंबे लेख" else "Long reads") to { overlay = Overlay.READS },
+                            (if (hindi) "ऑडियो" else "Audio") to { overlay = Overlay.TALKS },
+                            (if (hindi) "वैकल्पिक विषय" else "Optionals") to { overlay = Overlay.OPTIONAL },
+                            (if (hindi) "शब्दावली" else "Terms") to { overlay = Overlay.TERMS },
+                        ))
+                        // No rainbow paper strip on Today (P, 6 Dec: too much colour, pulls the eye from what matters). Papers live on Learn.
                         // Members without Plus see one line about it on Today's 3 and Practice, never in quiet times.
-                        if (prepSub in setOf(PrepSub.TODAY, PrepSub.PRACTICE) && plusMember == false && !plusGate.member && !plusQuiet) PlusBanner(hindi) { openPlusInfo() }
+                        if (prepSub == PrepSub.PRACTICE && plusMember == false && !plusGate.member && !plusQuiet) PlusBanner(hindi) { openPlusInfo() }
                         val inner = Modifier.weight(1f)
                         when (prepSub) {
                             PrepSub.SYLLABUS -> SyllabusTab(
@@ -1203,9 +1261,36 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                 mapLine = remember(mapTick) { SyllabusMap.line(syllabusMap.counts()) },
                                 vines = remember(mapTick) { staged.value("optional_subject").let { o -> vinesOf(syllabusFor(o), syllabusMap.nodes(), !o.isNullOrBlank()) } },
                                 onOpenMap = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
-                                top = { AddaTopCards(persona, pod, staged, podAnswers, top = addaTop, journey = addaJourney) },
+                                // The old first-week path (Journey) is replaced on Today by the new first week (Showcase.kt); one "next" list only.
+                                top = { AddaTopCards(persona, pod, staged, podAnswers, top = addaTop, journey = {}) },
                                 bottom = { AddaBottomCards(persona, pod, community, day, staged, onOpenShelf = { tool = it; overlay = Overlay.TOOL }, onPodAnswers = podAnswers) },
                                 win = { com.upscpods.app.ui.QuickWinCard(winBank, quickWins, onLit = { mapTick++ }, onOpenTopic = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }) },
+                                garden = {
+                                    com.upscpods.app.ui.GardenLine(memory.topicsMet, reviewTopics.size, hindi,
+                                        onWater = { overlay = Overlay.REVIEW }, onGarden = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS })
+                                },
+                                firstWeek = { com.upscpods.app.ui.FirstWeekCard(firstWeek, weekTick, hindi, onOpen = openWeekStep) },
+                                showcase = {
+                                    com.upscpods.app.ui.EverythingShelf(shelfTiles, hindi)
+                                    // No Plus card on Today (mood design, 6 Dec): the GET PLUS pill in the top bar is the door.
+                                },
+                                quietDay = staged.firstDay,
+                                // From day two Today opens by mood; day one stays quiet (one next step).
+                                mood = if (staged.firstDay) null else ({
+                                    com.upscpods.app.ui.MoodToday(
+                                        hindi = hindi, leaves = memory.topicsMet, chaiDone = memory.chaiDone, mainsTopic = mains.topic,
+                                        quick = { com.upscpods.app.ui.QuickWinCard(winBank, quickWins, onLit = { mapTick++ }, onOpenTopic = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }) },
+                                        quickReady = !winBank.isEmpty(),
+                                        onPractice = { overlay = Overlay.PRELIMS },
+                                        onChai = { overlay = Overlay.CHAI },
+                                        onAnswer = { studioPyq = null; overlay = Overlay.ANSWER_STUDIO },
+                                        onPlay = openGame,
+                                        onBinge = { overlay = Overlay.LEARN },
+                                        onTalk = { tab = Tab.POD },
+                                        onWind = { overlay = Overlay.CLOSE_DAY },
+                                        onGarden = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS },
+                                    )
+                                }),
                                 modifier = inner,
                                 pod = pod,
                                 mainsTopic = mains.topic,
@@ -1216,8 +1301,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                     CaWeekCard(ca, plusGate, plusQuiet, hindi, tryIt = library.interactives()) { w, n -> caWeek = w; caScene = n; overlay = Overlay.CA }
                                     // The variety, shown off: today's topic in every format we have for it.
                                     SevenWays(library, prep, hindi, onOpen = openItem, onSeeAll = { overlay = Overlay.LEARN })
-                                    // Week one: target year, Mains medium, working, one a day.
-                                    ProfileAskCard(staged, "today", quiet = result != null || day.paused)
+                                    // Week one: Mains medium, working, one a day. Not on the first day: the first run has just asked enough.
+                                    if (!staged.firstDay) ProfileAskCard(staged, "today", quiet = result != null || day.paused)
                                     // Monday: a fresh week (WOOP). Then the week's line, and once a week the mirror.
                                     val w = woop
                                     when {
@@ -1328,19 +1413,42 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                     persona, staged, community, langRequests, closedDays,
                     plusOn = config.plus,
                     member = plusGate.member, plusEnds = plusEnds, plusSource = plusSrc, perks = perks, onPerk = openPerk,
+                    progress = {
+                        com.upscpods.app.ui.MeProgressCard(memory.topicsMet, investedMin, memory.questions, memory.daysActive, staged.stamps.size, hindi,
+                            onStamps = { mePage = MePage.STAMPS })
+                    },
+                    testerReset = if (!tester) null else ({
+                        com.upscpods.app.ui.TesterResetCard(hindi, resetting) {
+                            // Same order as Delete my data: the server's copy (progress, Plus, the sign-in) first, then the
+                            // Firebase user, then every file on the phone, and the app starts again as on a fresh install.
+                            resetting = true
+                            scope.launch {
+                                if (!community.privacyDelete() && Auth.signedIn) {
+                                    resetting = false
+                                    android.widget.Toast.makeText(context, if (hindi) "अभी रीसेट नहीं हुआ। इंटरनेट से जुड़कर फिर कोशिश करें।"
+                                        else "Not reset yet. Connect to the internet and try again.", android.widget.Toast.LENGTH_LONG).show()
+                                    return@launch
+                                }
+                                Auth.deleteFirebaseUser()
+                                wipeLocal()
+                                com.upscpods.app.ui.TesterReset.wipeAndRestart(context)
+                            }
+                        }
+                    }),
                     centre = if (centresOn) com.upscpods.app.ui.centreMeLine(institute) else null,
                     onCentre = { overlay = Overlay.CENTRE },
                     adminResult = config.resultNow != null,
                     onOpenNeedToTalk = openNeedToTalk,
                     page = mePage,
-                    onPage = { mePage = it },
+                    // Me → Plus for someone without Plus opens the full Plus page, Buy button included.
+                    onPage = { if (it == MePage.PLUS && !plusGate.member) openPlusInfo() else mePage = it },
                     onSignOut = if (authOptional) null else ({ pod.stop(); scope.launch { Auth.signOut() }; mePage = MePage.HOME }),
                     chotu = chotu,
                     modifier = m,
                     room = room,
                     hindi = hindi,
                     play = if (playOn && playBilling != null) PlayBuy(playBilling.busy, playBilling.note?.text(hindi)) { (context as? Activity)?.let(playBilling::buy) } else null,
-                    plusQuiet = plusQuiet,
+                    plusQuiet = plusAskQuiet,
                     onExportRoom = {
                         scope.launch {
                             val text = room.export() + "\n\nJOURNAL\n" + repo.exportJournal().ifBlank { "No entries yet." }
@@ -1385,6 +1493,9 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             }
         }
     }
+    }
+    if (overlay in NAV_OVERLAYS) navBar()
+    }
 
     // The five-minute pill floats over Today and the three tasks while it runs.
     val start = fiveAt
@@ -1416,7 +1527,12 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The ritual's actions: Today's Chai read, every quiz question answered (the others are hooked where they happen).
     LaunchedEffect(TaskId.CHAI in day.done) { if (TaskId.CHAI in day.done) { ritualDone(Ritual.CHAI); journey.did(Starter.CHAI) } }
     // Opening the Pod tab is meeting your pod (or, before matching, the open rooms).
-    LaunchedEffect(tab) { if (tab == Tab.POD) journey.did(Starter.POD) }
+    // "How was joining your pod?" only after they have looked at the pod, on the way out of the Pod tab.
+    var podLooked by remember { mutableStateOf(false) }
+    LaunchedEffect(tab) {
+        if (tab == Tab.POD) { journey.did(Starter.POD); if (pod.podId != null) { podLooked = true; staged.award("joined_pod") } }
+        else if (podLooked) { podLooked = false; Metrics.rateAfter("pod_joined") }
+    }
     LaunchedEffect(pod.quiz?.id, pod.quizMine.size) {
         val q = pod.quiz
         if (q != null && q.questions.isNotEmpty() && pod.quizMine.size >= q.questions.size) ritualDone(Ritual.QUIZ_NIGHT)
@@ -1434,13 +1550,10 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
         onChai = { staged.toured = true; touring = false; prepSub = PrepSub.TODAY; tab = Tab.TODAY; overlay = Overlay.CHAI },
         onLater = { staged.toured = true; touring = false; prepSub = PrepSub.TODAY; tab = Tab.TODAY },
     )
-    // A new version from Play: a small pop-over, never in the middle of something (data/Updates.kt). The step bar wins.
-    if (overlay == Overlay.NONE && !touring && journey.justDone == null) UpdateBar(updates, hindi, onUpdate = { updates.start(updateLauncher) },
+    // A new version from Play: a small pop-over, never in the middle of something (data/Updates.kt).
+    if (overlay == Overlay.NONE && !touring) UpdateBar(updates, hindi, onUpdate = { updates.start(updateLauncher) },
         modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 88.dp))
-    // A first-week step done: a tick and the next step, for a few seconds, wherever you land.
-    if (overlay == Overlay.NONE && !touring) StepDoneBar(journey, remember(memory, journey.tick, hindi) { journey.next(memory, hindi) }, hindi,
-        onGo = { goTo(journey.next(memory, hindi).go) },
-        modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 88.dp))
+    // (The old first-week step bar is gone: the new first week on Today is the one "next" list, 5 Dec 2026.)
     if (nudgeAsk) NudgeStepSheet(memory.inReview, hindi) { t ->
         nudgeAsk = false
         Nudge.set(context, t)

@@ -84,6 +84,14 @@ fun TodayScreen(
     bottom: @Composable () -> Unit = {},
     /** The 60-second win (ui/QuickWin.kt): first thing under the greeting. */
     win: @Composable () -> Unit = {},
+    /** 5 Dec 2026 redesign (ui/Showcase.kt): the garden's stage line, the first week, and the shelf of everything + Plus. */
+    garden: (@Composable () -> Unit)? = null,
+    firstWeek: @Composable () -> Unit = {},
+    showcase: @Composable () -> Unit = {},
+    /** Day one (6 Dec review): only the garden, the next step and the week. The shelf, Plus card and the rest wait for day two. */
+    quietDay: Boolean = false,
+    /** Today by mood (ui/MoodToday.kt, from day two): replaces the greeting, the win card and the next-step card. */
+    mood: (@Composable () -> Unit)? = null,
 ) {
     val evening = now.hour >= 20
     var full by rememberSaveable { mutableStateOf(false) }
@@ -91,11 +99,36 @@ fun TodayScreen(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        if (mood != null) {
+            mood()
+            garden?.invoke()
+            firstWeek()
+            showcase()
+            Spacer(Modifier.height(88.dp))
+            return@Column
+        }
         Greeting(now, day, persona)
-        // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden below.
+        // 5 Dec 2026 redesign: a compact garden line (stage, leaves, water), then the 60-second win, then the one
+        // next step, the first week, and the shelf of everything with the one Plus card. The rest follows.
+        garden?.invoke()
+        // The 60-second win leads (owner, 5 Dec 2026): one real UPSC question, one tap, a leaf lit in the garden.
         win()
+        if (garden != null) {
+            if (evening) CloseTheDayBlock(day, primary = true, onOpenCloseDay, now)
+            val go = { t: TaskId -> if (t == TaskId.CHAI) onOpenChai() else onOpenTask(t) }
+            NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
+                onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); go(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = go)
+            firstWeek()
+            if (!quietDay) showcase()
+        }
+        // Day one ends here: one next step, nothing else fighting for attention.
+        if (garden != null && quietDay) {
+            if (!evening) CloseTheDayBlock(day, primary = false, onOpenCloseDay, now)
+            androidx.compose.foundation.layout.Spacer(Modifier.height(88.dp))
+            return@Column
+        }
         // The garden and the method come first (owner, 4 Nov 2026); the day's work follows.
-        if (vines != null) FlatCard {
+        if (garden == null) { if (vines != null) FlatCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("Your syllabus", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
@@ -110,16 +143,19 @@ fun TodayScreen(
                     Text(line, style = MaterialTheme.typography.bodySmall)
                 }
             }
-        }
+        } }
         // The Adda's cards (first-week path, check-ins) follow the syllabus, so the whole of it is seen first.
         top()
-        PedagogyCard()
+        // The method sits with the garden on Learn; the redesigned Today doesn't repeat it.
+        if (garden == null) PedagogyCard()
         WelcomeBackCard(PauseSource.library, PauseSource.hindi)
         weekly()
-        if (evening) CloseTheDayBlock(day, primary = true, onOpenCloseDay, now)
         val open = { t: TaskId -> if (t == TaskId.CHAI) onOpenChai() else onOpenTask(t) }
-        NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
-            onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); open(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = open)
+        if (garden == null) {
+            if (evening) CloseTheDayBlock(day, primary = true, onOpenCloseDay, now)
+            NextStep(day, persona, brief, mainsTopic, reviewDue.takeIf { !reviewed } ?: 0, filled = !evening, onOpenReview,
+                onFive = { t -> day.startFiveMinutes(t); onFiveMinutes(t); open(t) }, onFirstStep = { onFiveMinutes(null) }, onOpen = open)
+        }
         TextButton(onClick = { full = !full }) { Text(if (full) "Hide today's full list" else "Today's full list") }
         if (full) {
             if (reviewDue > 0 || reviewed) FlatCard(Modifier.clickable(onClick = onOpenReview)) {

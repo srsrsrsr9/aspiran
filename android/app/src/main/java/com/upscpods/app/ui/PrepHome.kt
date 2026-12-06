@@ -100,9 +100,9 @@ fun SyllabusStrip(optional: String? = null, onPaper: (String) -> Unit) {
             modifier = Modifier.padding(horizontal = 16.dp))
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             syllabusFor(optional).forEachIndexed { i, p ->
-                val c = WAY_COLORS.values.elementAt(i % WAY_COLORS.size)
-                Box(Modifier.clip(RoundedCornerShape(999.dp)).background(Brush.horizontalGradient(c)).clickable { onPaper(p.id) }.padding(horizontal = 16.dp, vertical = 9.dp)) {
-                    Text(p.short, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                // Plain chips: one colour for every paper (P, 6 Dec).
+                Box(Modifier.clip(RoundedCornerShape(999.dp)).background(MaterialTheme.colorScheme.surfaceVariant).clickable { onPaper(p.id) }.padding(horizontal = 16.dp, vertical = 9.dp)) {
+                    Text(p.short, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
             }
         }

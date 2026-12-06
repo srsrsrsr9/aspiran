@@ -7,6 +7,7 @@ import { caKeyFor } from "./ca";
 import { PLAY_PRODUCT, playConfigured } from "./play";
 import { CHEAP_HOPS, type Hop, PLUS_MONTHLY_USD, monthSpend } from "./ai";
 import { centrePlus } from "./inst-centre";
+import { isTester } from "./testers";
 
 /**
  * Plus (spec §7), behind the "plus" flag, which is off by default. Real payments are one-time yearly Plus on the
@@ -248,6 +249,8 @@ export async function plusRoute(req: Request, env: Env, path: string, url: URL):
       refundWindowDays: 7, cancel: "Me → Plus → Cancel. Two taps, no questions.",
       // The Android app shows the Play purchase only when on and ready (and only in a build made with PLAY_BILLING).
       play: { on: enabled && f.play_billing, ready: playConfigured(env), productId: PLAY_PRODUCT },
+      // A test account may reset everything from the app (testers.ts).
+      tester: validId(memberId) ? await isTester(env, memberId) : env.AUTH_MODE === "dev",
     });
   }
   // The signed query that plays a week's Plus scenes (ca.ts). Any plan counts, flag or not, as for /plus/status.

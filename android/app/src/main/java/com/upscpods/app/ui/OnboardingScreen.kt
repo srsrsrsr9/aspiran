@@ -241,7 +241,7 @@ fun OnboardingScreen(
 }
 
 @Composable
-private fun Consent(adult: Boolean, onAdult: (Boolean) -> Unit) {
+internal fun Consent(adult: Boolean, onAdult: (Boolean) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { onAdult(!adult) }) {
         Checkbox(checked = adult, onCheckedChange = onAdult)

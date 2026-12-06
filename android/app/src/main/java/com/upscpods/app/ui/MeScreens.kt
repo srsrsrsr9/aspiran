@@ -87,6 +87,10 @@ fun MeTab(
     plusSource: String? = null,
     perks: List<PlusPerk> = emptyList(),
     onPerk: (PlusPerk) -> Unit = {},
+    /** The garden, time invested and stamps (ui/Showcase.kt MeProgressCard), first on Me. */
+    progress: @Composable () -> Unit = {},
+    /** Test accounts only: Reset everything (TesterReset.kt). */
+    testerReset: (@Composable () -> Unit)? = null,
     settings: @Composable (Modifier) -> Unit,
 ) {
     BackHandler(enabled = page != MePage.HOME) { onPage(MePage.HOME) }
@@ -98,18 +102,22 @@ fun MeTab(
         when (page) {
             MePage.HOME -> {
                 persona?.name?.takeIf { it.isNotBlank() }?.let { Text("Hi, $it.", style = MaterialTheme.typography.bodyLarge) }
-                AppearanceCard(androidx.compose.ui.platform.LocalContext.current)
+                progress()
+                // Plus near the top, for members and for everyone else (v25 had no way in once the Prep tab went).
+                if (member) PlusMeCard(plusEnds, hindi) { onPage(MePage.PLUS) }
+                // Plus is the one big card here (P, 6 Dec: not the same weight as Appearance); Appearance sits low, with the settings.
+                else if (plusOn) PlusTodayCard(hindi) { onPage(MePage.PLUS) }
                 MeRow("Profile", "What the app knows about you, and where it's kept") { onPage(MePage.PROFILE) }
                 MeRow("Stamp book", "${staged.stamps.size} " + (if (staged.stamps.size == 1) "stamp" else "stamps") + ". None are ever lost") { onPage(MePage.STAMPS) }
                 if (room != null) MeRow("Your room", "Sleep, notes, to-dos and your journal. Private, never scored, yours to export") { onPage(MePage.ROOM) }
                 MeRow("Rhythm", "The days you closed, as dots. Not a streak") { onPage(MePage.RHYTHM) }
                 MeRow("Privacy", "Smarter ${Brand.MASCOT_SHORT}, ${Brand.MASCOT_SHORT} without internet, result-day mode, what leaves the phone") { onPage(MePage.PRIVACY) }
-                if (member) PlusMeCard(plusEnds, hindi) { onPage(MePage.PLUS) }
-                else if (plusOn) MeRow("Plus", "Your plan") { onPage(MePage.PLUS) }
                 centre?.let { (title, sub) -> MeRow(title, sub, onCentre) }
                 MeRow("Request your language", if (langRequests.asked.isEmpty()) "The app is in English, with Hindi where it's ready. Ask for yours" else "You asked for ${LanguageRequests.REQUESTABLE.filter { it.code in langRequests.asked }.joinToString(", ") { it.name }}") { onPage(MePage.LANGUAGES) }
                 MeRow("My Path", "Reminders, pause, focus, journal, delete my data") { onPage(MePage.SETTINGS) }
                 if (onSignOut != null) AccountCard(onSignOut, onDeleteAccount = { onPage(MePage.SETTINGS) }, server = community.serverUrl())
+                AppearanceCard(androidx.compose.ui.platform.LocalContext.current)
+                testerReset?.invoke()
                 TextButton(onClick = onOpenNeedToTalk) { Text("Need to talk? · किसी से बात करनी है?") }
                 AppVersion()
             }
@@ -337,7 +345,7 @@ private fun PlusPage(community: Community, play: PlayBuy?, quiet: Boolean, hindi
     // Google Play's payments policy: no price, no payment wording and no pointer to the website here. The only way to
     // buy is Google Play's own button, and only while billing runs (play != null).
     Text("Plus adds the weekly Chai test, the monthly compilation, revise my misses, mock insights and every mock paper. Everything in the Adda, your pod and the Free Shelf stays free.", style = MaterialTheme.typography.bodyMedium)
-    status?.let { Text(if (it.plan != null) "You have Plus on this account." else "This account doesn't have Plus. Prep → What Plus adds shows what's inside.", style = MaterialTheme.typography.bodySmall) }
+    status?.let { Text(if (it.plan != null) "You have Plus on this account." else "This account doesn't have Plus yet.", style = MaterialTheme.typography.bodySmall) }
     if (status?.plan == null && play != null) {
         if (quiet) Text(if (hindi) "Plus सुबह 6 बजे से रात 10:30 बजे तक लिया जा सकता है।" else "Plus can be bought between 6 am and 10:30 pm.", style = MaterialTheme.typography.bodySmall)
         else PlayButton(play, hindi)

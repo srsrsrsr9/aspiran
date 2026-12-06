@@ -164,6 +164,24 @@ fun PlusPill(hindi: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** For members without Plus: a small gold-outlined "Get Plus" in the top bar, the one door to Plus that never hides. */
+@Composable
+fun GetPlusPill(hindi: Boolean, onClick: () -> Unit) {
+    val g = plusGold()
+    Box(
+        Modifier.clip(RoundedCornerShape(999.dp)).clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = if (hindi) "Plus लें" else "Get Plus" }
+            .heightIn(min = 48.dp).padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            if (hindi) "PLUS लें" else "GET PLUS", color = g.fill, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp, letterSpacing = 1.5.sp,
+            modifier = Modifier.clip(RoundedCornerShape(999.dp)).border(1.dp, g.fill, RoundedCornerShape(999.dp))
+                .padding(horizontal = 9.dp, vertical = 3.dp),
+        )
+    }
+}
+
 /** The small gold "Plus" tag a member sees on the tools Plus opened for them. */
 @Composable
 fun PlusGoldTag(modifier: Modifier = Modifier) {

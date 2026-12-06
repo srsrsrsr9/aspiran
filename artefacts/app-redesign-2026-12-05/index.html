@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspiran app redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&family=Martel:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study app that feels warm and alive, shown as a shipped product
+   IDEA a real Android phone running the new Aspiran, beside the owner's walkthrough of what changed
+   PICTURE the phone itself, clickable from first open to Plus
+   COLOUR Aspiran's own system: kulhad brown #8D4F01, cream surface, teal #14696B for growth, Plus gold #FFB547 on deep brown
+   TYPE Martel 800 for titles, Mukta for everything else (the app's bundled fonts)
+   LAYOUT laptop: phone left, flow map right; phone: the phone first, flow map below */
+:root{color-scheme:light dark;--bg:light-dark(#f3e9df,#120d09);--ink:light-dark(#201b17,#e9e1db);--mut:light-dark(#6b5d52,#b3a79d);--line:light-dark(#e3d4c6,#3a2e25);--card:light-dark(#fff,#1f1812)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Martel,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 48px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}
+.top{grid-column:1/-1}
+.top h1{font-size:clamp(30px,4vw,44px);text-wrap:balance}
+.top p{max-width:70ch;color:var(--mut);margin:.4em 0 0}
+.stage{position:sticky;top:16px}
+.phone{width:380px;max-width:100%;height:790px;border-radius:44px;background:#0b0806;padding:12px;box-shadow:0 30px 60px -30px rgba(60,30,0,.5)}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff8f3;color:#201b17;display:flex;flex-direction:column}
+.sb{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:700;color:#201b17}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.pad{padding:8px 18px 24px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #eadccd;background:#fff3e8;padding:6px 0 10px}
+.tabs[hidden]{display:none}
+.tabs button{all:unset;cursor:pointer;text-align:center;font-size:12px;font-weight:700;color:#7a6a5d;padding:4px 0}
+.tabs button i{display:block;margin:0 auto 2px;width:44px;height:26px;border-radius:13px;font-style:normal;font-size:15px;line-height:26px}
+.tabs button.on{color:#201b17}.tabs button.on i{background:#ffdcc0}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 18px 4px}
+.bar h3{font-size:20px;flex:1}
+.gp{all:unset;cursor:pointer;border:1.5px solid #c98a1c;color:#8a5a00;font-weight:800;font-size:11px;letter-spacing:.08em;border-radius:99px;padding:3px 10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;background:#8D4F01;color:#fff;font-weight:800;font-size:17px;border-radius:99px;padding:14px 18px;min-height:52px}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid #14696B;outline-offset:2px}
+.btn.gold{background:#FFB547;color:#2a1a10}
+.btn.ghost{background:transparent;color:#8D4F01;border:1.5px solid #8D4F01}
+.link{all:unset;cursor:pointer;display:block;text-align:center;color:#8D4F01;font-weight:700;padding:10px}
+.card{background:#fff;border:1px solid #eadccd;border-radius:16px;padding:14px;margin:10px 0}
+.lab{font-size:13px;font-weight:700;color:#14696B}
+.mut{color:#6b5d52;font-size:14px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;border:1.5px solid #e3d4c6;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px;line-height:1.35}
+.opt.right{border-color:#14696B;background:#e2f3f1}.opt.wrong{border-color:#b3261e;background:#fbe9e7}
+.q{font-size:17px;font-weight:700;line-height:1.4;margin:6px 0 4px}
+.big{font-family:Martel,serif;font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.prog{display:flex;gap:6px;margin:6px 0 14px}.prog b{flex:1;height:6px;border-radius:3px;background:#eadccd}.prog b.f{background:#14696B}
+.leafs{display:flex;align-items:center;gap:8px;font-weight:800;color:#14696B}
+.toast{position:absolute;left:14px;right:14px;top:40px;background:#201b17;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;transform:translateY(-220%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:5}
+.toast.on{transform:none;visibility:visible}
+.toast b{color:#FFB547}
+.reveal{border-radius:16px;padding:14px;margin-top:10px;background:#e2f3f1;color:#0d4a4b}
+.reveal.no{background:#fff1e0;color:#5a3500}
+.path{position:relative;margin:8px 0}
+.st{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 0}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid #d8c6b5;display:grid;place-items:center;font-weight:800;font-size:14px;color:#8a7b6e;background:#fff}
+.dot.d{background:#14696B;border-color:#14696B;color:#fff}.dot.n{border-color:#8D4F01;color:#8D4F01;box-shadow:0 0 0 4px #ffdcc0}
+.st small{display:block;color:#6b5d52;font-size:13px}
+.hero{background:linear-gradient(160deg,#8D4F01,#5c3300);color:#fff;border-radius:22px;padding:16px;margin:6px 0 12px}
+.hero .lab{color:#ffd08a}
+.shelf{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.tile{flex:0 0 136px;scroll-snap-align:start;border-radius:16px;padding:12px;color:#fff;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;text-align:left;font:inherit}
+.tile b{font-size:22px;font-family:Martel,serif;line-height:1}
+.tile span{font-size:13px;line-height:1.25}
+.tile em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;align-self:flex-start;border-radius:99px;padding:1px 7px;background:rgba(255,255,255,.2)}
+.tile em.p{background:#FFB547;color:#2a1a10}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px}
+.wd{border-radius:10px;padding:6px 0;text-align:center;font-size:11px;font-weight:700;background:#f3e6d9;color:#8a7b6e}
+.wd i{display:block;font-style:normal;font-size:16px}
+.wd.d{background:#14696B;color:#fff}.wd.n{background:#ffdcc0;color:#5c3300;outline:2px solid #8D4F01}
+.plus{background:#2A1A10;color:#fff;border-radius:20px;padding:16px;margin:12px 0}
+.plus .lab{color:#FFB547;letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #f0e3d6;cursor:pointer}
+.row:last-child{border:0}
+.row small{display:block;color:#6b5d52;font-size:13px}
+.chev{color:#b39c87;font-weight:800}
+.gold{color:#c98a1c}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stamp{border:1.5px dashed #d8c6b5;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.2;color:#8a7b6e}
+.stamp.got{border:1.5px solid #14696B;color:#0d4a4b;background:#e2f3f1}
+.stamp i{display:block;font-style:normal;font-size:20px;margin-bottom:4px}
+.chip{all:unset;cursor:pointer;display:inline-block;border:1.5px solid #e3d4c6;border-radius:99px;padding:8px 14px;margin:4px 4px 0 0;font-weight:600;font-size:14px;background:#fff}
+.chip.on{background:#14696B;color:#fff;border-color:#14696B}
+.sort{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bin{border:2px dashed #d8c6b5;border-radius:14px;min-height:96px;padding:8px;font-size:13px}
+.bin h4{margin:0 0 6px;font-size:13px}
+.bin span{display:inline-block;background:#14696B;color:#fff;border-radius:8px;padding:2px 8px;margin:2px;font-size:13px}
+.bin span.x{background:#b3261e}
+.next{font-size:20px;font-weight:800;text-align:center;padding:10px;border:2px solid #8D4F01;border-radius:14px;margin-top:10px;background:#fff}
+.garden{display:flex;gap:3px;flex-wrap:wrap;margin:8px 0}
+.garden i{width:12px;height:12px;border-radius:3px 9px 3px 9px;background:#eadccd}
+.garden i.l{background:#2e9e8f}.garden i.w{background:#e0b64a}
+.plusscr{background:#1a100a;color:#fff;min-height:100%}
+.plusscr .mut{color:#cdbbaa}
+.tick{color:#FFB547;font-weight:800;margin-right:6px}
+.side h2{font-size:26px;margin:0 0 8px}
+.side section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.side ol,.side ul{margin:.3em 0;padding-left:1.2em}
+.side li{margin:.25em 0}
+.jump{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:4px 4px 0 0;display:inline-block;font-weight:700;font-size:14px;background:var(--bg)}
+.jump:hover{border-color:#8D4F01}
+.fix{border-left:4px solid #b3261e}
+.small{font-size:13px;color:var(--mut)}
+.kul{width:64px;height:64px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static;display:flex;justify-content:center}}
+@media(max-width:420px){.phone{height:740px;padding:8px;border-radius:36px}.scr{border-radius:28px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>The new Aspiran: one small win leads to the next</h1>
+    <p>A clickable preview of the redesigned Android app. Tap through it on the phone as a brand-new user would. The real questions, Bite and Chai card are from the app's own content. Nothing is live yet.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="scr" id="scr">
+      <div class="sb"><span id="clock">7:42</span><span>▴ ◔ 82%</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="view" id="view"></div>
+      <nav class="tabs" id="tabs" hidden></nav>
+    </div></div>
+  </div>
+  <div class="side">
+    <section class="fix">
+      <h2>First, the bug: no way to buy Plus</h2>
+      <p>The 4 Dec tab change removed Prep and its Plus section. After that, Plus was a thin strip that hid for 7 days after ×, and from 10:30 pm to 6 am. v27 has the same gap. <b>v28 fixes it</b>: a gold <b>GET PLUS</b> in the top bar on every tab, Me → Plus opens the full Plus page, and Buy works at any hour when you open it yourself.</p>
+    </section>
+    <section>
+      <h2>Jump to a screen</h2>
+      <div id="jumps"></div>
+    </section>
+    <section>
+      <h2>First open: three wins before any form</h2>
+      <ol>
+        <li><b>One question, no sign-up.</b> A real UPSC Prelims question, then the answer and why. The first leaf lights up, right or wrong.</li>
+        <li><b>One Bite</b> (30 seconds, tap to sort). Leaf two.</li>
+        <li><b>Today's Chai card</b> with its exam question. Leaf three, and "2 minutes of real UPSC prep, done."</li>
+        <li><b>Two taps about you</b>: your exam year and your language.</li>
+        <li><b>"Save your 3 leaves"</b>: Google sign-in and the 18+ box on one screen. Signing up now protects something they already made.</li>
+        <li><b>"Chai lands at 7 am"</b>: one nudge a day, opt-in, with "Not now".</li>
+      </ol>
+      <p class="small">Today the first open is a front door, a 15-minute web tour, then four sign-up steps before anything is learned.</p>
+    </section>
+    <section>
+      <h2>Today: one button, always</h2>
+      <ul>
+        <li>A brown card says what's next and has the only big button. Today's path below it: 60-second win, Chai, 5 questions, close the day.</li>
+        <li><b>Your first week</b>: one new thing a day (Bites, an explainer, Marks Back, a mini mock, a lab, District Dispatch). Tomorrow's tile is visible and waiting, so there's a reason to open the app again.</li>
+        <li><b>Everything inside</b>: a swipeable shelf with real counts (2,753 past questions, 155 Bites, 108 labs, 48 optionals, 34 mocks…). Plus items carry a gold tag and open a free preview.</li>
+        <li>One Plus card, below today's work, never above it.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Why they come back</h2>
+      <ul>
+        <li><b>The garden</b>: every topic you meet lights a leaf. Leaves due for revision turn yellow and ask for water. That's spaced revision, without a streak.</li>
+        <li><b>Stamps</b> on Me: first leaf, first Chai, first answer marked, 10 leaves, first mock, week one, and more. Each new stamp pops up once.</li>
+        <li><b>Time invested</b>, private on Me: hours, questions and leaves. It grows every day.</li>
+        <li><b>The day ends on tomorrow</b>: pick tomorrow's topic and see what opens tomorrow in your first week.</li>
+        <li>Garden stages: Seed → Sprout (1 leaf) → Sapling (10) → Young tree (30) → Banyan (all 59 topics of the common papers).</li>
+      </ul>
+      <p class="small">No streaks, timers or public scores, as the content rules require. Everything is "you against you".</p>
+    </section>
+    <section>
+      <h2>Tabs, with one job each</h2>
+      <ul>
+        <li><b>Today</b>: what to do now.</li>
+        <li><b>Learn</b> (was Syllabus): the syllabus map, plus every format in one place.</li>
+        <li><b>Practice</b>: four groups (Prelims, Mains, Essay and interview, Play) instead of about 20 loose buttons.</li>
+        <li><b>Pod</b>: unchanged.</li>
+        <li><b>Me</b>: garden, stamps, time invested, Plus, settings.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const view=$('#view'),tabs=$('#tabs'),toast=$('#toast');
+const S={leaves:0,stamps:new Set(),tab:'today',done:new Set(),year:null,lang:'English',minutes:0};
+const Q1={y:'UPSC Prelims 2020, GS Paper I',q:'Which one of the following categories of Fundamental Rights incorporates protection against untouchability as a form of discrimination?',o:['Right against Exploitation','Right to Freedom','Right to Constitutional Remedies','Right to Equality'],a:3,why:'Article 17 abolishes untouchability, and it sits in the Right to Equality (Articles 14 to 18). UPSC keeps asking where a right lives, not just what it says.'};
+const CHAI={h:"Supreme Court rules Governors can't hold state bills forever",s:'The Supreme Court said a Governor cannot keep a state bill pending without end. The Governor can assent, withhold assent, return it, or reserve it for the President. The Constitution sets no deadline. Long, unexplained delays defeat the will of the elected assembly.',q:"Which Article deals with the Governor's assent to bills passed by a state legislature?",o:['Article 111','Article 163','Article 200','Article 213'],a:2,why:'Article 200. Article 111 is the President\'s version for Parliament.'};
+const RIV=[['Godavari',1],['Narmada',2],['Krishna',1],['Tapi',2],['Mahanadi',1],['Sabarmati',2]];
+const SHELF=[['2,753','past UPSC questions, 2011 to 2026','#14696B',''],['155','Bites: 1-minute revision games','#8D4F01',''],['3','Chai cards every morning at 7','#6b3a1f',''],['108','labs: try it with your hands','#2f5d8a',''],['48','optionals, every one','#5b4a8b',''],['34','full mock papers','#7a2f2f','PLUS'],['10','marks: Mains answers marked','#14696B','3 FREE / WEEK'],['1','strategy game: District Dispatch','#3f6b2a','']];
+const WEEK=[['1','Win','d'],['2','Bites','n'],['3','Video',''],['4','Marks',''],['5','Mock',''],['6','Lab',''],['7','Game','']];
+const STAMPS=[['leaf','🌱','First leaf'],['chai','☕','First Chai'],['bite','⚡','First Bite'],['ten','🌿','10 leaves'],['answer','✍️','First answer marked'],['mock','📝','First mock'],['week','🗓️','Week one'],['five','✦','5 days in a week'],['hundred','💯','100 questions']];
+const SCREENS=[['splash','First open'],['q1','Win 1: a real PYQ'],['bite','Win 2: a Bite'],['chai','Win 3: Chai'],['goal','About you'],['save','Save your leaves'],['notify','7 am nudge'],['today','Today'],['learn','Learn'],['practice','Practice'],['pod','Pod'],['me','Me'],['plus','Plus'],['close','Close the day']];
+const leafRow=(n,tot=24,w=0)=>'<div class="garden" aria-label="'+n+' leaves lit">'+Array.from({length:tot},(_,i)=>'<i class="'+(i<n-w?'l':i<n?'w':'')+'"></i>').join('')+'</div>';
+const stage=n=>n>=59?'Banyan':n>=30?'Young tree':n>=10?'Sapling':n>=1?'Sprout':'Seed';
+function say(html){toast.innerHTML=html;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2600)}
+function stamp(k){if(S.stamps.has(k))return;S.stamps.add(k);const s=STAMPS.find(x=>x[0]===k);say('<span style="font-size:24px">'+s[1]+'</span><div><b>New stamp</b><br>'+s[2]+'</div>')}
+function leaf(){S.leaves++;if(S.leaves===1)stamp('leaf')}
+const kul='<svg class="kul" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22h36l-5 32a6 6 0 0 1-6 5H25a6 6 0 0 1-6-5z" fill="#b5652a"/><path d="M14 22h36l-1 6H15z" fill="#8D4F01"/><ellipse cx="32" cy="22" rx="18" ry="4" fill="#d58a4c"/><circle cx="26" cy="38" r="2.4" fill="#201b17"/><circle cx="38" cy="38" r="2.4" fill="#201b17"/><path d="M27 45q5 4 10 0" stroke="#201b17" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M28 10q3 4 0 8M36 8q3 4 0 8" stroke="#c9b6a3" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const R={};
+R.splash=()=>`<div class="pad" style="padding-top:60px">${kul}<p class="lab" style="margin-top:18px">Aspiran · UPSC prep that sticks</p><h2 class="big">One question. Twenty seconds.</h2><p style="font-size:18px">Let's see what you already know. No sign-up yet.</p><div style="margin-top:28px"><button class="btn" data-go="q1">Ask me</button><button class="link" data-go="today">I already have an account</button><p class="mut" style="text-align:center">English · <u>हिंदी</u></p></div></div>`;
+function mcq(o,next,lab,after){return `<div class="pad"><div class="prog">${[1,2,3].map(i=>'<b class="'+(i<=lab?'f':'')+'"></b>').join('')}</div><p class="lab">${o.y||"Today's Chai · Polity"}</p>${o.h?'<h3 style="font-size:20px;margin:4px 0 8px">'+o.h+'</h3><p style="font-size:16px;line-height:1.6">'+o.s+'</p><p class="lab" style="margin-top:10px">Exam corner</p>':''}<p class="q">${o.q}</p><div id="opts">${o.o.map((t,i)=>'<button class="opt" data-i="'+i+'">'+t+'</button>').join('')}</div><div id="after"></div></div>`}
+function wireMcq(o,next,afterText){view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(view.querySelector('.opt.right'))return;const i=+b.dataset.i;view.querySelectorAll('.opt').forEach((x,j)=>{if(j===o.a)x.classList.add('right');else if(j===i)x.classList.add('wrong')});leaf();const ok=i===o.a;$('#after').innerHTML=`<div class="reveal ${ok?'':'no'}"><b>${ok?'Right.':'Not this time, and now you won\'t forget it.'}</b> ${o.why}</div><div class="leafs" style="margin:12px 0">${leafRow(S.leaves,3)} ${S.leaves} of 3 leaves lit</div><p class="mut">${afterText}</p><button class="btn" data-go="${next}">${next==='bite'?'One more, 30 seconds →':'Next →'}</button>`;bind()})}
+R.q1=()=>mcq(Q1,'bite',1);
+R.bite=()=>`<div class="pad"><div class="prog"><b class="f"></b><b class="f"></b><b></b></div><p class="lab">Bite · Rivers of India · 30 seconds</p><p class="q">Tap each river: does it flow into the Bay of Bengal or the Arabian Sea?</p><div id="rv">${RIV.map((r,i)=>'<button class="chip" data-r="'+i+'">'+r[0]+'</button>').join('')}</div><p class="mut" id="pick" style="margin:8px 0 0">Tap a river, then a sea.</p><div class="sort"><div class="bin" data-b="1"><h4>Bay of Bengal</h4></div><div class="bin" data-b="2"><h4>Arabian Sea</h4></div></div><div id="after"></div></div>`;
+R.chai=()=>mcq(CHAI,'goal',3);
+R.goal=()=>`<div class="pad" style="padding-top:24px"><p class="lab">Three leaves lit in two minutes</p><h2 class="big" style="font-size:26px">Two taps so tomorrow fits you</h2><p class="q" style="margin-top:18px">When is your Prelims?</p>${['2026 (in May)','2027','2028 or later','Just exploring'].map(y=>'<button class="chip'+(S.year===y?' on':'')+'" data-y="'+y+'">'+y+'</button>').join('')}<p class="q" style="margin-top:18px">Read in</p>${['English','हिंदी'].map(l=>'<button class="chip'+(S.lang===l?' on':'')+'" data-l="'+l+'">'+l+'</button>').join('')}<div style="margin-top:28px"><button class="btn" data-go="save">Continue</button></div></div>`;
+R.save=()=>`<div class="pad" style="padding-top:24px"><p class="lab">Your garden</p><h2 class="big" style="font-size:28px">Save your 3 leaves</h2>${leafRow(3,24)}<p>3 of the 59 syllabus topics lit. Sign in so they're still here tomorrow, on any phone.</p><label style="display:flex;gap:10px;align-items:flex-start;margin:16px 0"><input type="checkbox" id="age" checked style="width:22px;height:22px;accent-color:#14696B"> <span>I'm 18 or older, and I agree to the terms and privacy policy</span></label><button class="btn" data-go="notify">Continue with Google</button><p class="mut" style="text-align:center;margin-top:10px">Free. No card. Your answers stay private.</p></div>`;
+R.notify=()=>`<div class="pad" style="padding-top:40px">${kul}<h2 class="big" style="font-size:28px;margin-top:14px">Chai lands at 7 am</h2><p>Three current-affairs cards, about 4 minutes, each with an exam question. One nudge a day, "Chai's ready", nothing else.</p><button class="btn" data-go="today" data-n="1">Yes, nudge me at 7</button><button class="link" data-go="today">Not now</button></div>`;
+function frame(title,body){return `<div class="bar"><h3>${title}</h3><button class="gp" data-go="plus">GET PLUS</button></div><div class="pad" style="padding-top:2px">${body}</div>`}
+R.today=()=>{const first=!S.done.has('chai');return frame('Today',`<p class="mut" style="margin:0">Good morning. <b style="color:#14696B">${stage(S.leaves)} · ${S.leaves} leaves</b></p>
+<div class="hero"><p class="lab" style="margin:0">Next · about 4 minutes</p><h3 style="font-size:22px;margin:4px 0 6px">${first?"Today's Chai: 3 cards":'5 questions on your topic'}</h3><p style="margin:0 0 12px;opacity:.9">${first?'Each card ends with one exam question.':'Federalism, picked by you last night.'}</p><button class="btn gold" data-go="${first?'chai':'q1'}">Continue</button></div>
+<div class="path">${[['60-second win','One past question','win'],["Today's Chai",'3 cards · 4 min','chai'],['5 questions','Your topic · 5 min','qs'],['Close the day','Pick tomorrow · 1 min','close']].map(([t,s,k],i)=>{const d=k==='win'||S.done.has(k);const n=!d&&![...['win','chai','qs','close']].slice(0,i).some(x=>x!=='win'&&!S.done.has(x));return '<div class="st" data-go="'+(k==='close'?'close':k==='win'?'q1':k==='chai'?'chai':'q1')+'" style="cursor:pointer"><span class="dot '+(d?'d':n?'n':'')+'">'+(d?'✓':i+1)+'</span><div><b>'+t+'</b><small>'+s+'</small></div><span class="chev">›</span></div>'}).join('')}</div>
+<div class="card"><p class="lab" style="margin:0">Your first week · day 1 of 7</p><div class="week">${WEEK.map(([d,t,c])=>'<div class="wd '+c+'"><i>'+(c==='d'?'✓':d)+'</i>'+t+'</div>').join('')}</div><p class="mut" style="margin:6px 0 0"><b>Tomorrow: Bites.</b> 155 one-minute revision games open. Come back for them.</p></div>
+<div class="card" style="display:flex;gap:12px;align-items:center"><div style="flex:1"><p class="lab" style="margin:0">Garden</p><b>2 leaves need water</b><p class="mut" style="margin:0">Revise them before they fade. 1 minute.</p></div><button class="chip" data-go="q1">Water</button></div>
+<p class="lab" style="margin:16px 0 6px">Everything inside Aspiran</p><div class="shelf">${SHELF.map(([n,t,c,p])=>'<button class="tile" style="background:'+c+'" data-go="'+(p==='PLUS'?'plus':'practice')+'">'+(p?'<em class="'+(p==='PLUS'?'p':'')+'">'+p+'</em>':'<em>FREE</em>')+'<b>'+n+'</b><span>'+t+'</span></button>').join('')}</div>
+<div class="plus"><p class="lab" style="margin:0">ASPIRAN PLUS</p><h3 style="font-size:20px;margin:4px 0">See where your marks slip away</h3><p style="margin:0 0 12px;color:#e6d6c6;font-size:15px">Every mock analysed, every miss revised, answers marked without limit.</p><button class="btn gold" data-go="plus">See what Plus adds</button></div>`)};
+R.learn=()=>frame('Learn',`<p class="mut" style="margin:0 0 8px">Pick a paper, then a topic. Every topic has notes, past questions, a Bite and videos where we have them.</p>${[['Prelims GS','7 topics · history to science',3],['CSAT','6 topics',0],['GS 1','9 topics · heritage, history, society, geography',1],['GS 2','11 topics · polity, governance, IR',2],['GS 3','8 topics · economy, environment, security',0],['GS 4','6 topics · ethics and case studies',0],['Your optional','Pick one of 48',0]].map(([t,s,l])=>'<div class="row"><div><b>'+t+'</b><small>'+s+'</small>'+leafRow(l,12)+'</div><span class="chev">›</span></div>').join('')}<p class="lab" style="margin:14px 0 6px">Or learn by format</p>${['Explainers and shorts','Bites','Labs','Audio and walks','Long reads','Current affairs scenes'].map(t=>'<button class="chip">'+t+'</button>').join('')}`);
+R.practice=()=>frame('Practice',[['Prelims',[['Daily 5','Your topic, 5 minutes'],['Past papers','86 papers, 2011 to 2026'],['Mocks','1 free a month · <span class=gold>all 34 with Plus</span>'],['CSAT','Weekly sets']]],['Mains',[['Marks Back','Photo of your answer → marks out of 10 → win them back'],['Answer frames and skeletons',''],['Ethics case studies','']]],['Essay and interview',[['Essays','Topic bank and model essays'],['Interview board','Practice questions']]],['Play',[['District Dispatch','Run a district for a year'],['Revise my misses','<span class=gold>Plus</span>']]]].map(([g,rows])=>'<p class="lab" style="margin:14px 0 2px">'+g+'</p><div class="card" style="padding:2px 14px">'+rows.map(([t,s])=>'<div class="row"'+(s.includes('Plus')?' data-go="plus"':'')+'><div><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</div><span class="chev">›</span></div>').join('')+'</div>').join(''));
+R.pod=()=>frame('Pod',`<div class="card"><p class="lab" style="margin:0">Your pod · 6 aspirants · Hindi + English</p><p style="margin:6px 0">Aman shared an answer · 9:12</p><p class="mut" style="margin:0">Pod chat, rooms and the weekly Sunday quiz stay as they are.</p></div>`);
+R.me=()=>frame('Me',`<div class="card"><p class="lab" style="margin:0">Your garden · ${stage(S.leaves)}</p>${leafRow(S.leaves,40,Math.min(2,S.leaves))}<p class="mut" style="margin:0">${S.leaves} of 59 topics lit. 10 makes a Sapling.</p></div>
+<div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center"><div><b style="font-size:22px">${2+S.minutes} min</b><small class="mut" style="display:block">invested</small></div><div><b style="font-size:22px">${S.leaves+(S.done.has('chai')?1:0)}</b><small class="mut" style="display:block">questions</small></div><div><b style="font-size:22px">${S.done.size?2:1}</b><small class="mut" style="display:block">days</small></div></div>
+<p class="lab" style="margin:14px 0 6px">Stamps · ${S.stamps.size} of ${STAMPS.length}</p><div class="stamps">${STAMPS.map(([k,i,t])=>'<div class="stamp '+(S.stamps.has(k)?'got':'')+'"><i>'+(S.stamps.has(k)?i:'○')+'</i>'+t+'</div>').join('')}</div>
+<div class="card" style="padding:2px 14px;margin-top:14px"><div class="row" data-go="plus"><div><b class="gold">Plus</b><small>Get a year on Google Play</small></div><span class="chev">›</span></div><div class="row"><div><b>Profile and language</b></div><span class="chev">›</span></div><div class="row"><div><b>Reminders</b><small>Chai at 7 am</small></div><span class="chev">›</span></div><div class="row"><div><b>Need to talk?</b></div><span class="chev">›</span></div></div>`);
+R.plus=()=>`<div class="plusscr"><div class="bar"><button class="link" data-back style="color:#FFB547;padding:6px 0">← Back</button></div><div class="pad"><p class="lab" style="color:#FFB547;letter-spacing:.1em">ASPIRAN PLUS</p><h2 class="big" style="color:#fff">You've done the reading. Now see what you actually know.</h2><p class="mut" style="margin:12px 0 16px">Plus turns every mock into a map of where your marks are slipping away, and gives you the tools to win them back.</p>${['All 34 mock papers, with insights','Revise everything you missed','Mains answers marked, no weekly limit','Weekly Chai test + monthly compilation','Every current-affairs scene','Chotu, 100 questions a day'].map(t=>'<p style="margin:6px 0"><span class="tick">✓</span>'+t+'</p>').join('')}<div style="margin:20px 0 8px"><button class="btn gold" id="buy">Get a year on Google Play · ₹3,999</button></div><p class="mut" style="text-align:center">Paid once. It doesn't renew by itself. Everything free stays free.</p></div></div>`;
+R.close=()=>`<div class="pad" style="padding-top:20px"><button class="link" data-back style="text-align:left;padding:0 0 8px">← Today</button><h2 class="big" style="font-size:26px">Day closed. You showed up.</h2><div class="card"><p class="lab" style="margin:0">Today</p><b>${S.leaves} leaves · ${2+S.minutes} minutes</b>${leafRow(S.leaves,12)}</div><p class="q">Pick tomorrow's topic</p>${['Federalism','Monsoon','Buddhism and Jainism','Inflation'].map((t,i)=>'<button class="chip'+(i===0?' on':'')+'">'+t+'</button>').join('')}<div class="next">Tomorrow: Bites open · Chai at 7</div><p class="mut" style="margin-top:12px">Your guess for tomorrow's first question? Make one, and see if you were right in the morning.</p><button class="btn" data-go="today" style="margin-top:8px">Done for today</button></div>`;
+let hist=[];
+function go(k,push=true){if(!R[k])return;if(push&&cur)hist.push(cur);cur=k;const inApp=['today','learn','practice','pod','me'].includes(k);tabs.hidden=!inApp;if(inApp)S.tab=k;view.innerHTML=R[k]();view.scrollTop=0;renderTabs();bind();
+if(k==='q1')wireMcq(Q1,'bite','A real question from the 2020 paper. Your first leaf: Fundamental Rights.');
+if(k==='chai')wireMcq(CHAI,'goal','That card was this morning\'s news. The question under it is how UPSC would ask it.');
+if(k==='bite')wireBite();
+if(k==='chai'&&!S.done.has('chai')){}
+}
+let cur=null;
+function renderTabs(){tabs.innerHTML=[['today','Today','☀'],['learn','Learn','❧'],['practice','Practice','✎'],['pod','Pod','◎'],['me','Me','●']].map(([k,t,g])=>'<button class="'+(S.tab===k?'on':'')+'" data-go="'+k+'"><i>'+g+'</i>'+t+'</button>').join('');tabs.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function bind(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(cur==='chai'&&k==='goal'){S.done.add('chai');stamp('chai')}if(cur==='chai'&&k!=='goal'){S.done.add('chai')}if(b.dataset.n)say('<span style="font-size:22px">☕</span><div><b>Set.</b> Chai at 7 am, nothing else.</div>');if(k==='today'&&cur==='close')stamp('five');go(k)});
+view.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(hist.pop()||'today',false));
+view.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{S.year=b.dataset.y;go('goal',false)});
+view.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;go('goal',false)});
+const buy=$('#buy');if(buy)buy.onclick=()=>say('<span style="font-size:22px">✦</span><div><b>Google Play opens here</b><br>(the real purchase sheet)</div>');}
+function wireBite(){let pick=null,placed=0,right=0;view.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{view.querySelectorAll('[data-r]').forEach(x=>x.classList.remove('on'));b.classList.add('on');pick=+b.dataset.r});view.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{if(pick===null)return;const r=RIV[pick];const ok=r[1]==+bin.dataset.b;bin.insertAdjacentHTML('beforeend','<span class="'+(ok?'':'x')+'">'+r[0]+(ok?'':' ✕')+'</span>');view.querySelector('[data-r="'+pick+'"]').remove();pick=null;placed++;if(ok)right++;if(placed===RIV.length){leaf();stamp('bite');$('#after').innerHTML='<div class="reveal"><b>'+right+' of 6.</b> Narmada and Tapi flow west through rift valleys; most peninsular rivers flow east.</div><div class="leafs" style="margin:12px 0">'+leafRow(S.leaves,3)+' '+S.leaves+' of 3 leaves lit</div><button class="btn" data-go="chai">Last one: this morning\'s news →</button>';bind()}})}
+$('#jumps').innerHTML=SCREENS.map(([k,t])=>'<button class="jump" data-j="'+k+'">'+t+'</button>').join('');
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const k=b.dataset.j;if(['goal','save','notify','today','learn','practice','pod','me','close'].includes(k)&&S.leaves<3){S.leaves=3;S.stamps.add('leaf');S.stamps.add('bite')}go(k);if(innerWidth<900)$('.stage').scrollIntoView({behavior:'smooth'})});
+go('splash');
+}
+</script>
+</body>
+</html>
