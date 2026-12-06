@@ -154,7 +154,7 @@ fun AddaTab(
         PodCard(pod, onOpenPod)
         // The three matching questions are why pods exist, so they sit right here until answered.
         // Not on day one: the first run has asked enough (seen on the emulator, 6 Dec).
-    if (!staged.firstDay) ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
+        if (!staged.firstDay) ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
         // Day one stays short. After that, one extra a day, never all at once.
         if (!staged.firstDay) SomethingForToday(persona, pod, season, onOpenShelf)
     }
@@ -184,8 +184,8 @@ fun AddaBottomCards(persona: Persona?, pod: PodClient, community: Community, day
         community.podMe()?.let { pod.updateSummary(it) }
         season = community.season()
     }
-    // Today's pod strip already shows the pod; the questions that find one and the day's extra follow it.
-    ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
+    // Today's pod strip already shows the pod; the questions that find one and the day's extra follow it. Not on day one.
+    if (!staged.firstDay) ProfileAskCard(staged, "pod", quiet = day.paused, onSynced = onPodAnswers)
     if (!staged.firstDay) SomethingForToday(persona, pod, season, onOpenShelf)
 }
 

@@ -69,7 +69,9 @@ object TimeInvested {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         p.edit().putLong("total", p.getLong("total", 0L) + mins).apply()
     }
-    fun minutes(context: Context): Long = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("total", 0L)
+    /** Saved minutes plus the session running now, so Me isn't stuck at 0 until the app is first closed. */
+    fun minutes(context: Context): Long = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong("total", 0L) +
+        (if (since == 0L) 0L else ((System.currentTimeMillis() - since) / 60_000L).coerceIn(0, 30))
     fun label(m: Long, hindi: Boolean): String = when {
         m < 60 -> if (hindi) "$m मिनट" else "$m min"
         else -> if (hindi) "${m / 60} घंटे ${m % 60} मिनट" else "${m / 60} h ${m % 60} min"
@@ -148,9 +150,9 @@ fun FirstWeekCard(week: FirstWeek, tick: Int, hindi: Boolean, onOpen: (WeekStep)
             }
             if (spot != null) {
                 // One loud button on Today is enough (the Next card): this one is a quiet link (P, 6 Dec).
-                TextButton(onClick = { onOpen(spot) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                    Text((if (hindi) "आज: " else "Today: ") + spot.line(hindi) + " →", style = MaterialTheme.typography.titleSmall)
-                }
+                Text((if (hindi) "आज: " else "Today: ") + spot.line(hindi) + " →", style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { onOpen(spot) }.padding(vertical = 8.dp))
             }
             tomorrow?.let {
                 Text((if (hindi) "कल खुलेगा: " else "Tomorrow: ") + it.label(hindi) + " · " + it.line(hindi),
