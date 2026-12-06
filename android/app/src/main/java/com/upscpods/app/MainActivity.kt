@@ -1280,6 +1280,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                     com.upscpods.app.ui.MoodToday(
                                         hindi = hindi, leaves = memory.topicsMet, chaiDone = memory.chaiDone, mainsTopic = mains.topic,
                                         quick = { com.upscpods.app.ui.QuickWinCard(winBank, quickWins, onLit = { mapTick++ }, onOpenTopic = { prepSub = PrepSub.SYLLABUS; tab = Tab.SYLLABUS }) },
+                                        quickReady = !winBank.isEmpty(),
+                                        onPractice = { overlay = Overlay.PRELIMS },
                                         onChai = { overlay = Overlay.CHAI },
                                         onAnswer = { studioPyq = null; overlay = Overlay.ANSWER_STUDIO },
                                         onPlay = openGame,

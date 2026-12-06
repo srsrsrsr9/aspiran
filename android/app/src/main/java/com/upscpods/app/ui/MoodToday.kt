@@ -99,6 +99,9 @@ fun MoodToday(
     chaiDone: Boolean,
     mainsTopic: String,
     quick: @Composable () -> Unit,
+    /** False when there are no past questions on the phone yet (a first open offline): Quick win opens Practice instead. */
+    quickReady: Boolean = true,
+    onPractice: () -> Unit = {},
     onChai: () -> Unit,
     onAnswer: () -> Unit,
     onPlay: () -> Unit,
@@ -133,7 +136,11 @@ fun MoodToday(
             t("A real Mains question on $mainsTopic. Write for 7 minutes, see your marks out of 10, then win them back.",
                 "$mainsTopic पर मेन्स का असली सवाल। 7 मिनट लिखें, 10 में से अंक देखें, फिर वापस जीतें।"),
             t("Start writing", "लिखना शुरू करें"), t("A marked answer grows your garden", "जाँचा गया उत्तर बगीचा बढ़ाता है"), onAnswer)
-        TodayMood.QUICK -> MoodCard(picked, null, "", "", "", "", "", {})
+        TodayMood.QUICK -> if (quickReady) MoodCard(picked, null, "", "", "", "", "", {})
+        else MoodCard(picked, R.drawable.mood_dispatch, t("QUICK WIN · 2 MIN", "झटपट जीत · 2 मिनट"),
+            t("A few quick questions", "कुछ झटपट सवाल"),
+            t("Real Prelims questions on your topics. Right or wrong, you learn why.", "आपके विषयों पर प्रीलिम्स के असली सवाल। सही हो या गलत, कारण समझ आता है।"),
+            t("Start", "शुरू करें"), t("Each answer lights a leaf", "हर जवाब एक पत्ता जलाता है"), onPractice)
         TodayMood.PLAY -> MoodCard(picked, R.drawable.mood_play, t("NOT FEELING IT · PLAY", "मन नहीं? खेलिए"),
             t("District Dispatch", "डिस्ट्रिक्ट डिस्पैच"),
             t("Run a district for five days: floods, budgets and hard calls. Every choice is a UPSC topic.",
@@ -167,7 +174,14 @@ fun MoodToday(
             }
         }
         Text(t("What are you in the mood for?", "आज किस मूड में हैं?"), fontFamily = ReadingFont, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp, lineHeight = 32.sp)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The picked chip is always in view (it sat cut off at the right edge on a narrow screen).
+        val chipScroll = rememberScrollState()
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        androidx.compose.runtime.LaunchedEffect(picked) {
+            val px = with(density) { (picked.ordinal * 104).dp.toPx() }.toInt()
+            chipScroll.animateScrollTo((px - with(density) { 40.dp.toPx() }.toInt()).coerceAtLeast(0))
+        }
+        Row(Modifier.fillMaxWidth().horizontalScroll(chipScroll), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TodayMood.entries.forEach { m ->
                 val on = m == picked
                 Box(
