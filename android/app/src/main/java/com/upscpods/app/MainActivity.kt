@@ -743,7 +743,7 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
             topicsMet = syllabusMap.counts().filterKeys { it != com.upscpods.app.data.MapState.NONE }.values.sum(),
             answers = answerLog.all().size,
             mocks = mockHistory.size,
-            daysActive = effort.days().size,
+            daysActive = (effort.days().keys + effort.answers().keys).size,
             misses = misses.size,
             chaiDone = TaskId.CHAI in day.done,
             practiceDone = TaskId.PRELIMS in day.done,
@@ -757,16 +757,20 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     var weekTick by remember { mutableIntStateOf(0) }
     val markWeek = { st: com.upscpods.app.ui.WeekStep -> firstWeek.mark(st); weekTick++ }
     // A first-week step counts once its screen is actually open, however it was reached.
-    LaunchedEffect(overlay, prepSub, tab) {
-        when {
-            overlay == Overlay.CHAI -> markWeek(com.upscpods.app.ui.WeekStep.CHAI)
-            overlay == Overlay.LEARN || overlay == Overlay.LIBRARY -> markWeek(com.upscpods.app.ui.WeekStep.LEARN)
-            overlay == Overlay.ANSWER_STUDIO -> markWeek(com.upscpods.app.ui.WeekStep.MARKS)
-            overlay == Overlay.PYQ -> markWeek(com.upscpods.app.ui.WeekStep.PYQ)
-            overlay == Overlay.MOCK || (tab == Tab.PRACTICE && prepSub == PrepSub.MOCKS) -> markWeek(com.upscpods.app.ui.WeekStep.MOCK)
-            overlay == Overlay.FIRST_WEEK -> markWeek(com.upscpods.app.ui.WeekStep.WEEK)
-            else -> Unit
-        }
+    // A first-week step ticks after 45 seconds spent in it, not on opening: a tap and back out is not a step done.
+    val weekStepHere = when {
+        overlay == Overlay.CHAI -> com.upscpods.app.ui.WeekStep.CHAI
+        overlay == Overlay.LEARN || overlay == Overlay.LIBRARY -> com.upscpods.app.ui.WeekStep.LEARN
+        overlay == Overlay.ANSWER_STUDIO -> com.upscpods.app.ui.WeekStep.MARKS
+        overlay == Overlay.PYQ -> com.upscpods.app.ui.WeekStep.PYQ
+        overlay == Overlay.MOCK || (tab == Tab.PRACTICE && prepSub == PrepSub.MOCKS) -> com.upscpods.app.ui.WeekStep.MOCK
+        overlay == Overlay.FIRST_WEEK -> com.upscpods.app.ui.WeekStep.WEEK
+        else -> null
+    }
+    LaunchedEffect(weekStepHere) {
+        val st = weekStepHere ?: return@LaunchedEffect
+        if (st != com.upscpods.app.ui.WeekStep.WEEK) kotlinx.coroutines.delay(45_000)
+        markWeek(st)
     }
     LifecycleResumeEffect(Unit) {
         com.upscpods.app.ui.TimeInvested.resume()
@@ -1265,8 +1269,8 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
                                     CaWeekCard(ca, plusGate, plusQuiet, hindi, tryIt = library.interactives()) { w, n -> caWeek = w; caScene = n; overlay = Overlay.CA }
                                     // The variety, shown off: today's topic in every format we have for it.
                                     SevenWays(library, prep, hindi, onOpen = openItem, onSeeAll = { overlay = Overlay.LEARN })
-                                    // Week one: target year, Mains medium, working, one a day.
-                                    ProfileAskCard(staged, "today", quiet = result != null || day.paused)
+                                    // Week one: Mains medium, working, one a day. Not on the first day: the first run has just asked enough.
+                                    if (!staged.firstDay) ProfileAskCard(staged, "today", quiet = result != null || day.paused)
                                     // Monday: a fresh week (WOOP). Then the week's line, and once a week the mirror.
                                     val w = woop
                                     when {
@@ -1488,7 +1492,12 @@ private fun AppRoot(bundled: Brief, fromNudge: Boolean, ritual: Ritual?, nudged:
     // The ritual's actions: Today's Chai read, every quiz question answered (the others are hooked where they happen).
     LaunchedEffect(TaskId.CHAI in day.done) { if (TaskId.CHAI in day.done) { ritualDone(Ritual.CHAI); journey.did(Starter.CHAI) } }
     // Opening the Pod tab is meeting your pod (or, before matching, the open rooms).
-    LaunchedEffect(tab) { if (tab == Tab.POD) journey.did(Starter.POD) }
+    // "How was joining your pod?" only after they have looked at the pod, on the way out of the Pod tab.
+    var podLooked by remember { mutableStateOf(false) }
+    LaunchedEffect(tab) {
+        if (tab == Tab.POD) { journey.did(Starter.POD); if (pod.podId != null) podLooked = true }
+        else if (podLooked) { podLooked = false; Metrics.rateAfter("pod_joined") }
+    }
     LaunchedEffect(pod.quiz?.id, pod.quizMine.size) {
         val q = pod.quiz
         if (q != null && q.questions.isNotEmpty() && pod.quizMine.size >= q.questions.size) ritualDone(Ritual.QUIZ_NIGHT)

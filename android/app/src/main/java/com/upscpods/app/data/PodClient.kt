@@ -336,7 +336,7 @@ class PodClient(context: Context, val roomId: String? = null) {
             val o = json.parseToJsonElement(r.body.string()).jsonObject
             val id = o["podId"]?.jsonPrimitive?.content
             runCatching { json.decodeFromJsonElement(PodSummary.serializer(), o) }.getOrNull()?.let { withContext(Dispatchers.Main) { updateSummary(it) } }
-            if (id != null && prefs.getString("joinedOn", null) == null) Metrics.rateLater("pod_joined", 90_000)
+            // No rating here: the join happens on its own at sign-in. The Pod tab asks, once they have looked (MainActivity).
             id?.also { prefs.edit().putString("podId", it).putString("joinedOn", java.time.LocalDate.now().toString()).apply() }
         }
     }
@@ -404,7 +404,8 @@ class PodClient(context: Context, val roomId: String? = null) {
                 helper = helperOf(ev["helper"])
                 claims = ev["claims"]?.let { a -> runCatching { a.jsonArray.map { it.jsonPrimitive.content } }.getOrNull() } ?: emptyList()
                 if (ev["thankedYou"]?.jsonPrimitive?.booleanOrNull == true) onStamp("first_thanks")
-                if (isLead) onStamp("lead")
+                // "Pod lead" means leading people: not for the first one in, alone in a forming pod.
+                if (isLead && (summary?.humans ?: 0) >= 2) onStamp("lead")
                 ev["movedTo"]?.jsonPrimitive?.contentOrNull?.let { moved(it) }
                 saveCache()
             }

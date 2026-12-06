@@ -340,7 +340,7 @@ fun GardenCountsRow(c: GardenCounts, small: Boolean = false) {
         }, style = MaterialTheme.typography.bodyMedium)
         return
     }
-    val cells = listOf(c.papers to "papers", c.topics to "topics", c.lines to "lines to learn", c.lit to if (c.lit == 1) "leaf lit" else "leaves lit")
+    val cells = listOf(c.papers to "papers", c.topics to "topics", c.lines to "lines to learn", c.lit to if (c.lit == 1) "line lit" else "lines lit")
     val gap = if (small) 12.dp else 16.dp
     val numStyle = (if (small) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall).copy(fontFamily = ReadingFont, fontWeight = FontWeight.Bold)
     val labelStyle = MaterialTheme.typography.labelSmall

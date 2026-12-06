@@ -1,6 +1,11 @@
 package com.upscpods.app.ui
 
+import android.Manifest
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -196,7 +201,7 @@ fun FirstRunScreen(
                             val v = card?.text(hindi)
                             val m = v?.mcq
                             if (card == null || v == null || m == null) { LaunchedEffect1 { go(FR.ABOUT) } } else WinMcq(
-                                label = if (hindi) "चाय · ${card.topic}" else "Chai · ${card.topic}", title = v.headline, body = v.summary,
+                                label = if (hindi) "आज सुबह की चाय" else "Chai · ${card.topic}", title = v.headline, body = v.summary,
                                 q = m.question, options = m.options, answer = m.answerIndex, why = m.explanation, hindi = hindi,
                                 after = if (hindi) "हर सुबह 7 बजे ऐसे 3 कार्ड आते हैं, हर एक के साथ एक परीक्षा-सवाल।" else "Three cards like this land every morning at 7, each with an exam question.",
                                 next = if (hindi) "आगे →" else "Next →",
@@ -251,9 +256,12 @@ fun FirstRunScreen(
                             Text(if (hindi) "तीन करंट-अफ़ेयर्स कार्ड, लगभग 4 मिनट, हर एक के साथ एक परीक्षा-सवाल। दिन में एक याद दिलाना, “चाय तैयार है”, बस।"
                                 else "Three current-affairs cards, about 4 minutes, each with an exam question. One nudge a day, \"Chai's ready\", nothing else.", style = ReadingText)
                             var time by remember { mutableStateOf<String?>("07:00") }
-                            ChaiTimePicker(time) { time = it }
+                            ChaiTimePicker(time, hindi) { time = it }
+                            // The 7 am chip starts picked, so the permission is asked here, on "Yes", and the app moves on after.
+                            val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { finish() }
                             BigButton(if (time != null) (if (hindi) "हाँ, याद दिलाएँ" else "Yes, nudge me") else (if (hindi) "आगे बढ़ें" else "Continue")) {
-                                Nudge.set(context, time); finish()
+                                Nudge.set(context, time)
+                                if (time != null && Build.VERSION.SDK_INT >= 33 && !Nudge.canNotify(context)) ask.launch(Manifest.permission.POST_NOTIFICATIONS) else finish()
                             }
                             TextButton(onClick = { Nudge.set(context, null); finish() }, modifier = Modifier.fillMaxWidth()) { Text(if (hindi) "अभी नहीं" else "Not now") }
                         }
@@ -287,7 +295,7 @@ private fun WinBar(at: Int, leaves: Int, hindi: Boolean) {
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             LeafRow(leaves, 3)
-            Text(if (hindi) "3 में से $leaves पत्ते" else "$leaves of 3 leaves", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
+            Text(if (hindi) "3 में से $leaves " + (if (leaves == 1) "पत्ता" else "पत्ते") else "$leaves of 3 leaves", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary)
         }
     }
 }
@@ -309,6 +317,7 @@ fun LeafRow(lit: Int, total: Int, due: Int = 0) {
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 private fun WinMcq(label: String, title: String?, body: String?, q: String, options: List<String>, answer: Int, why: String, hindi: Boolean,
                    after: String, next: String, onAnswered: (Boolean) -> Unit, onNext: () -> Unit) {
@@ -334,6 +343,9 @@ private fun WinMcq(label: String, title: String?, body: String?, q: String, opti
     }
     if (picked >= 0) {
         val right = picked == answer
+        // The verdict and Next scroll into view: on a long Chai card they would sit below the fold, and nothing would seem to happen.
+        val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(120); seen.bringIntoView() }
         Surface(color = if (right) Color(0x332E9E8F) else MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(16.dp)) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(if (right) (if (hindi) "सही।" else "Right.") else (if (hindi) "इस बार नहीं, पर अब यह भूलेगा नहीं।" else "Not this time, and now you won't forget it."), fontWeight = FontWeight.Bold)
@@ -341,7 +353,7 @@ private fun WinMcq(label: String, title: String?, body: String?, q: String, opti
             }
         }
         Text(after, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        BigButton(next, onClick = onNext)
+        Box(Modifier.bringIntoViewRequester(seen)) { BigButton(next, onClick = onNext) }
     }
 }
 

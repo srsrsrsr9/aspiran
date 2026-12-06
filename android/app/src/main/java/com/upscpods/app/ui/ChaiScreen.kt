@@ -209,7 +209,7 @@ private fun ChaiCardPage(item: NewsItem, preferHindi: Boolean, showJoke: Boolean
                     SuggestionChip(onClick = {}, label = { Text(it) })
                 }
             }
-            Text("Tone: ${item.tone.label}", style = MaterialTheme.typography.labelSmall)
+            // The tone is an editorial tag: it shapes the card (no sound or emoji when tragic) but isn't shown.
             if (tragic) {
                 Text(
                     l.heavy,

@@ -89,6 +89,8 @@ data class WinGuess(val forDay: String, val node: String, val id: String, val pi
 
 class QuickWins(context: Context, private val map: SyllabusMap) {
     private val prefs = context.getSharedPreferences("quick_win", Context.MODE_PRIVATE)
+    /** Wins count as answered questions on Me and in the weekly numbers, like any other question. */
+    private val effort = com.upscpods.app.data.EffortLog(context)
     private val json = Json { ignoreUnknownKeys = true }
     private inline fun <reified T> read(key: String): T? = prefs.getString(key, null)?.let { runCatching { json.decodeFromString<T>(it) }.getOrNull() }
     private inline fun <reified T> write(key: String, v: T?) = prefs.edit().apply { if (v == null) remove(key) else putString(key, json.encodeToString(v)) }.apply()
@@ -115,6 +117,7 @@ class QuickWins(context: Context, private val map: SyllabusMap) {
             val f = Fsrs.review(null, if (right) Fsrs.GOOD else Fsrs.AGAIN, day)
             map.putNode(node, MapNode(day.toString(), "", f.stability, f.difficulty, f.last.toString(), f.due.toString()))
         } else map.putNode(node, n.check(if (right) Fsrs.GOOD else Fsrs.AGAIN, day))
+        effort.answer(node, right, day)
     }
 }
 

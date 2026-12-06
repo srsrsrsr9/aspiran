@@ -131,18 +131,18 @@ fun PracticeTab(
         val gameUri = androidx.compose.ui.platform.LocalUriHandler.current
         PracticeGroup("Prelims", listOfNotNull(
             if (pyqCount > 0) PracticeRow("Past UPSC papers", "$pyqCount questions from UPSC's own papers, by year and by topic", onOpenPyq) else null,
-            PracticeRow("CSAT, one set a week", if (csatWeeks > 0) "$csatWeeks weekly sets with worked answers" else "Opens once the sets are approved", onOpenCsat),
+            PracticeRow("CSAT, one set a week", if (csatWeeks > 0) "$csatWeeks weekly sets with worked answers" else "New sets are on the way", onOpenCsat),
         ))
         PracticeGroup("Mains", listOfNotNull(
             onOpenStudio?.let { PracticeRow("Marks Back: get an answer marked", "Write on paper, snap it, get marks out of 10, then win them back", it) },
-            PracticeRow("Answer skeletons", if (skeletonCount > 0) "$skeletonCount real Mains questions, each with a way in" else "Opens once approved", onOpenSkeletons),
-            PracticeRow("Ethics (GS4)", if (caseStudyCount > 0) "$caseStudyCount case studies, thinkers and terms" else "Opens once approved", onOpenEthics),
+            PracticeRow("Answer skeletons", if (skeletonCount > 0) "$skeletonCount real Mains questions, each with a way in" else "On the way", onOpenSkeletons),
+            PracticeRow("Ethics (GS4)", if (caseStudyCount > 0) "$caseStudyCount case studies, thinkers and terms" else "On the way", onOpenEthics),
             PracticeRow("Essays in three snaps", "$essayCount topic${if (essayCount == 1) "" else "s"}: skeleton, outline, essay", onOpenEssays),
             PracticeRow("Your case file", "$caseCount example${if (caseCount == 1) "" else "s"} kept from Chai for Mains", onOpenCaseFile),
         ))
         PracticeGroup("Optional, interview and terms", listOf(
             PracticeRow("Your optional", "All 48 optionals, topic by topic", onOpenOptional),
-            PracticeRow("Mock interview", if (interviewReady) "A board of five, questions from your own DAF" else "Opens once approved", onOpenInterview),
+            PracticeRow("Mock interview", if (interviewReady) "A board of five, questions from your own DAF" else "On the way", onOpenInterview),
             PracticeRow("English–Hindi terms", "The words examiners expect, in both languages", onOpenTerms),
         ))
         PracticeGroup("Play and away from the screen", listOfNotNull(

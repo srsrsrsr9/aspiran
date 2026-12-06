@@ -1122,8 +1122,8 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
         }
     }
 
-    // 3. Real numbers, counted from the library.
-    Reveal {
+    // 3. Real numbers, counted from the library. Not shown until there is something to count (never a row of zeros).
+    if (mocks.isNotEmpty() || mockQs > 0 || pieces > 0 || reads > 0) Reveal {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 CountStat(mocks.size, "full mock papers", if (csat > 0) "incl. $csat CSAT" else "Prelims format", Modifier.weight(1f))
@@ -1215,7 +1215,7 @@ private fun ColumnScope.PlusShowcase(mocks: List<MockPaper>, week: List<PrepQ>, 
                 Kicker("No catch")
                 Text("Everything free stays free. Always.", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp)
                 Muted("Plus adds depth. It never locks what you already have.")
-                listOf("Your pod and the Adda", "Daily Chai and Today's 3", "$pieces practice games", "$reads long reads", "Prelims practice bank", "Focus blocks and Calm", "One full mock a month", "Chotu, 15 turns a day")
+                listOfNotNull("Your pod and the Adda", "Daily Chai and Today's 3", if (pieces > 0) "$pieces practice games" else "Practice games", if (reads > 0) "$reads long reads" else "Long reads", "Prelims practice bank", "Focus blocks and Calm", "One full mock a month", "Chotu, 15 turns a day")
                     .chunked(2).forEach { pair ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { pair.forEach { FreeChip(it, Modifier.weight(1f)) }; if (pair.size == 1) Box(Modifier.weight(1f)) }
                     }
