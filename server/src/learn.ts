@@ -10,7 +10,7 @@
 // where UPSC published a key, and never an answer of ours. Approved content only, the same rule as /library.
 // Cached for an hour.
 
-import { publicLibrary } from "./content";
+import { libraryRev } from "./content";
 import { type Env } from "./shared";
 import { flags } from "./staff";
 import { NODES, PAPERS } from "../public/app/syllabus.js";
@@ -41,15 +41,15 @@ const KIND_WORDS: Record<string, [string, string]> = {
   "audio-lecture": ["audio talk", "audio talks"], terms: ["term list", "term lists"],
 };
 
-interface Asked { paper: Paper; q: Q }
-interface Topic { node: Node; reads: Item[]; pyqs: { text: string; year: number; exam: string; n: string }[]; pyqTotal: number; byYear: Record<string, number>; asked: Asked[]; counts: Record<string, number>; hasPath: boolean }
+interface Asked { paper: PaperMeta; n: string; i: number; text: string }
+interface Topic { node: Node; reads: Item[]; pyqTotal: number; byYear: Record<string, number>; asked: Asked[]; counts: Record<string, number>; hasPath: boolean }
 interface Q { n: string; nodes: string[]; marks?: number; words?: number; en: { q: string; options?: string[] }; answer?: number | null; explain?: Explain; passage?: { id: string; text: string } }
 /** Why UPSC's keyed answer is right, written for Aspiran. Shown only beside an official key, never instead of one. */
 interface Explain { why: string; wrong: { option: number; text: string }[]; trap: string }
 interface Paper { id: string; exam: "prelims" | "mains"; year: number; paper: string; title: string; sourceUrl: string; key: { status: string; url?: string; dropped?: string[]; provisional?: boolean }; questions: Q[] }
 
 const PAPER_NAME: Record<string, string> = { prelims: "GS Paper I", csat: "CSAT (GS Paper II)", gs1: "GS Paper I", gs2: "GS Paper II", gs3: "GS Paper III", gs4: "GS Paper IV", essay: "Essay" };
-const paperName = (p: Paper) => `UPSC ${p.exam === "mains" ? "Mains" : "Prelims"} ${p.year} · ${PAPER_NAME[p.paper] ?? p.paper}`;
+const paperName = (p: { exam: string; year: number; paper: string }) => `UPSC ${p.exam === "mains" ? "Mains" : "Prelims"} ${p.year} · ${PAPER_NAME[p.paper] ?? p.paper}`;
 const paperPath = (p: { id: string }) => `/learn/papers/${p.id}`;
 const qPath = (p: { id: string }, q: { n: string }) => `/learn/papers/${p.id}/${encodeURIComponent(q.n)}`;
 // The same papers are on aspiran.in/pyq (the website, since 22 Nov 2026), richer and in Hindi too: search engines are
@@ -60,7 +60,7 @@ const siteQ = (p: { exam: string; year: number; paper: string }, q: { n: string 
 const LETTER = "abcd";
 /** Papers in reading order: newest year first, Prelims before Mains, then GS1, CSAT, GS2 … Essay. */
 const ORDER = ["prelims", "csat", "gs1", "gs2", "gs3", "gs4", "essay"];
-const byPaper = (a: Paper, b: Paper) => b.year - a.year || (a.exam === b.exam ? 0 : a.exam === "prelims" ? -1 : 1) || ORDER.indexOf(a.paper) - ORDER.indexOf(b.paper);
+const byPaper = (a: PaperMeta | Paper, b: PaperMeta | Paper) => b.year - a.year || (a.exam === b.exam ? 0 : a.exam === "prelims" ? -1 : 1) || ORDER.indexOf(a.paper) - ORDER.indexOf(b.paper);
 const nodeById = new Map((NODES as Node[]).map((n) => [n.id, n]));
 
 function toExplain(x: any): Explain | undefined {
@@ -80,40 +80,128 @@ function toPaper(d: any): Paper | null {
   return { id: d.id, exam: d.exam === "mains" ? "mains" : "prelims", year: Number(d.year), paper: d.paper, title: en(d.title), sourceUrl: d.source?.url ?? "", key: d.answerKey ?? { status: "none" }, questions };
 }
 
-async function gather(env: Env): Promise<{ topics: Map<string, Topic>; papers: Paper[] }> {
-  const out = new Map<string, Topic>();
-  const papers: Paper[] = [];
-  for (const n of NODES as Node[]) out.set(n.id, { node: n, reads: [], pyqs: [], pyqTotal: 0, byYear: {}, asked: [], counts: {}, hasPath: false });
-  if (!(await flags(env)).library) return { topics: out, papers };
-  // If the library can't be read, the pages still stand on the syllabus alone.
-  const { items } = await publicLibrary(env).then((r) => r.json<{ items: Item[] }>()).catch(() => ({ items: [] as Item[] }));
-  for (const it of items) {
-    if (it.kind === "pyq") {
-      const p = toPaper(it.data);
-      if (!p || papers.some((x) => x.id === p.id)) continue;
-      papers.push(p);
-      for (const q of p.questions) {
-        for (const id of new Set(q.nodes)) {
-          const t = out.get(id); if (!t) continue;
-          t.pyqTotal++;
-          t.byYear[p.year] = (t.byYear[p.year] ?? 0) + 1;
-          t.asked.push({ paper: p, q });
-          // Mains questions read well on their own as a sample; Prelims ones are listed with their options below.
-          if (p.exam === "mains" && t.pyqs.length < 4) t.pyqs.push({ text: q.en.q, year: p.year, exam: "Mains", n: q.n });
-        }
-      }
-      continue;
-    }
-    for (const id of nodesOf(it.data)) {
-      const t = out.get(id); if (!t) continue;
-      if (it.kind === "read" && t.reads.length < 12) t.reads.push(it);
-      if (it.kind === "topic-path") t.hasPath = true;
-      t.counts[it.kind] = (t.counts[it.kind] ?? 0) + 1;
-    }
+// --- What the pages are built from -----------------------------------------------------------------------------
+// These pages are what search crawlers hit, thousands of different addresses a day, so each one is a cache miss.
+// They used to read the whole library (about 12 MB of JSON) for every page, 100-400 ms of CPU, and Workers Free
+// stopped them at its CPU limit (6 Dec 2026). Now D1 does the sifting: a small index (which papers, which
+// questions and items sit under which topic) is built by SQL once per library change, kept in R2 and in this
+// Worker, and a page then reads only the rows it shows (one paper, or a topic's long reads).
+
+/** A paper without its questions: enough for lists, links and counts. */
+interface PaperMeta { id: string; exam: "prelims" | "mains"; year: number; paper: string; nq: number; key: { status: string } }
+interface LearnIndex {
+  papers: PaperMeta[];                                   // reading order (byPaper)
+  q: Record<string, [string, string][]>;                 // paper id → its questions in order: [n, opening of the text]
+  pq: Record<string, [string, number][]>;                // topic id → the questions that test it: [paper id, index in q]
+  items: Record<string, { c: Record<string, number>; r: string[] }>; // topic id → item counts by kind, newest reads' row ids
+}
+const LIVE = "en_editor IS NOT NULL AND status = 'approved'";
+const PYQ_ROWS = `kind = 'pyq' AND ${LIVE} AND json_valid(json) AND coalesce(json_extract(json, '$.sample'), 0) = 0 AND json_type(json, '$.questions') = 'array'`;
+const PAPER_ID = /^cs[pm]-\d{4}-[a-z0-9]+$/;
+const LEARN_CACHE = "_cache/learn-index.json"; // serveMedia refuses _cache/, so it is never served
+let learnMemo: { mark: string; index: LearnIndex } | null = null;
+const EMPTY: LearnIndex = { papers: [], q: {}, pq: {}, items: {} };
+
+async function buildIndex(env: Env): Promise<LearnIndex> {
+  // A question's text: { en: { q } } or { q }, each a string or { en }.
+  const qText = `CASE json_type(q.value, '$.en.q') WHEN 'text' THEN json_extract(q.value, '$.en.q') WHEN 'object' THEN json_extract(q.value, '$.en.q.en')
+    ELSE CASE json_type(q.value, '$.q') WHEN 'text' THEN json_extract(q.value, '$.q') WHEN 'object' THEN json_extract(q.value, '$.q.en') END END`;
+  const [papersQ, questionsQ, itemsQ] = await env.DB.batch([
+    env.DB.prepare(`SELECT json_extract(json, '$.id') id, json_extract(json, '$.exam') exam, json_extract(json, '$.year') year, json_extract(json, '$.paper') paper,
+      coalesce(json_extract(json, '$.answerKey.status'), 'none') ks FROM library WHERE ${PYQ_ROWS} ORDER BY updated_at DESC`),
+    env.DB.prepare(`SELECT json_extract(l.json, '$.id') id, l.updated_at u, CAST(q.key AS INTEGER) k, json_extract(q.value, '$.n') n, substr(${qText}, 1, 200) t,
+      CASE json_type(q.value, '$.nodes') WHEN 'array' THEN json_extract(q.value, '$.nodes') ELSE '[]' END nodes
+      FROM library l, json_each(l.json, '$.questions') q WHERE ${PYQ_ROWS.replace(/\b(kind|en_editor|status|json)\b/g, "l.$1")} ORDER BY l.updated_at DESC, k`),
+    // Every other approved item, once per topic it names (node, or nodes[]).
+    env.DB.prepare(`SELECT id, kind, node FROM (
+        SELECT id, kind, updated_at, json_extract(json, '$.node') node FROM library WHERE kind != 'pyq' AND ${LIVE} AND json_valid(json) AND json_type(json, '$.node') = 'text'
+        UNION
+        SELECT l.id, l.kind, l.updated_at, n.value FROM library l, json_each(l.json, '$.nodes') n
+          WHERE l.kind != 'pyq' AND l.en_editor IS NOT NULL AND l.status = 'approved' AND json_valid(l.json) AND json_type(l.json, '$.nodes') = 'array' AND n.type = 'text'
+      ) ORDER BY kind, updated_at DESC`),
+  ]);
+  const papers: PaperMeta[] = [], seen = new Set<string>();
+  for (const r of papersQ.results as any[]) {
+    if (typeof r.id !== "string" || !PAPER_ID.test(r.id) || seen.has(r.id)) continue;
+    seen.add(r.id);
+    papers.push({ id: r.id, exam: r.exam === "mains" ? "mains" : "prelims", year: Number(r.year), paper: String(r.paper), nq: 0, key: { status: String(r.ks) } });
   }
+  const byId = new Map(papers.map((p) => [p.id, p]));
+  // The newest row of each paper id is the one shown (the same as the library's order).
+  const owner = new Map<string, string>();
+  const q: LearnIndex["q"] = {}, pq: LearnIndex["pq"] = {};
+  for (const r of questionsQ.results as any[]) {
+    const p = byId.get(r.id);
+    if (!p || (owner.get(r.id) ?? r.u) !== r.u) continue;
+    owner.set(r.id, r.u);
+    if (typeof r.n !== "string" || typeof r.t !== "string" || !r.t) continue;
+    const list = (q[p.id] ??= []), i = list.length;
+    list.push([r.n, clip(r.t, 150)]);
+    let nodes: unknown[] = [];
+    try { nodes = JSON.parse(r.nodes); } catch { /* none */ }
+    for (const id of new Set(nodes.filter((x): x is string => typeof x === "string" && nodeById.has(x)))) (pq[id] ??= []).push([p.id, i]);
+  }
+  for (const p of papers) p.nq = q[p.id]?.length ?? 0;
   papers.sort(byPaper);
-  for (const t of out.values()) t.asked.sort((a, b) => byPaper(a.paper, b.paper) || a.paper.questions.indexOf(a.q) - b.paper.questions.indexOf(b.q));
-  return { topics: out, papers };
+  const items: LearnIndex["items"] = {};
+  for (const r of itemsQ.results as any[]) {
+    if (!nodeById.has(r.node)) continue;
+    const t = (items[r.node] ??= { c: {}, r: [] });
+    t.c[r.kind] = (t.c[r.kind] ?? 0) + 1;
+    if (r.kind === "read" && t.r.length < 12) t.r.push(r.id);
+  }
+  return { papers, q, pq, items };
+}
+
+/** The index, from this Worker's memory, else R2, else built (and kept) for this library version. */
+async function learnIndex(env: Env, ctx: ExecutionContext): Promise<LearnIndex> {
+  if (!(await flags(env)).library) return EMPTY;
+  const rev = await libraryRev(env);
+  const mark = `learn1|${rev ?? "h" + Math.floor(Date.now() / 3_600_000)}`;
+  if (learnMemo?.mark === mark) return learnMemo.index;
+  let index: LearnIndex | null = null;
+  const hit = await env.MEDIA?.get(LEARN_CACHE).catch(() => null);
+  if (hit && hit.customMetadata?.mark === mark) index = await hit.json<LearnIndex>().catch(() => null);
+  else await hit?.body.cancel();
+  if (!index) {
+    // If the library can't be read, the pages still stand on the syllabus alone.
+    index = await buildIndex(env).catch((e) => { console.error("learn index", e); return null; });
+    if (!index) return EMPTY;
+    if (env.MEDIA) ctx.waitUntil(env.MEDIA.put(LEARN_CACHE, JSON.stringify(index), { httpMetadata: { contentType: "application/json" }, customMetadata: { mark } }).then(() => {}, () => {}));
+  }
+  learnMemo = { mark, index };
+  return index;
+}
+
+const pyqCount = (ix: LearnIndex, id: string) => ix.pq[id]?.length ?? 0;
+
+/** One topic: counts from the index, and its long reads (at most 12 rows) from D1. */
+async function topicOf(env: Env, ix: LearnIndex, node: Node): Promise<Topic> {
+  const meta = new Map(ix.papers.map((p) => [p.id, p]));
+  const asked: Asked[] = [];
+  for (const [pid, i] of ix.pq[node.id] ?? []) {
+    const p = meta.get(pid), x = ix.q[pid]?.[i];
+    if (p && x) asked.push({ paper: p, n: x[0], i, text: x[1] });
+  }
+  asked.sort((a, b) => byPaper(a.paper, b.paper) || a.i - b.i);
+  const byYear: Record<string, number> = {};
+  for (const a of asked) byYear[a.paper.year] = (byYear[a.paper.year] ?? 0) + 1;
+  const it = ix.items[node.id] ?? { c: {}, r: [] };
+  let reads: Item[] = [];
+  if (it.r.length) {
+    const { results } = await env.DB.prepare(`SELECT id, kind, json, en_editor FROM library WHERE id IN (${it.r.map(() => "?").join(",")}) AND ${LIVE}`).bind(...it.r).all<{ id: string; kind: string; json: string; en_editor: string }>();
+    const rows = new Map(results.map((r) => [r.id, r]));
+    reads = it.r.map((id) => rows.get(id)).filter((r): r is NonNullable<typeof r> => !!r).flatMap((r) => {
+      try { const data = JSON.parse(r.json); data.review = { en: { checkedBy: r.en_editor } }; return [{ id: r.id, kind: r.kind, data }]; } catch { return []; }
+    });
+  }
+  return { node, reads, pyqTotal: asked.length, byYear, asked, counts: it.c, hasPath: (it.c["topic-path"] ?? 0) > 0 };
+}
+
+/** One whole paper, read by its id. */
+async function paperOf(env: Env, id: string): Promise<Paper | null> {
+  const { results } = await env.DB.prepare(`SELECT json FROM library WHERE ${PYQ_ROWS} AND json_extract(json, '$.id') = ? ORDER BY updated_at DESC LIMIT 1`).bind(id).all<{ json: string }>();
+  try { return results[0] ? toPaper(JSON.parse(results[0].json)) : null; } catch { return null; }
 }
 
 const indexable = (t: Topic) => t.reads.length > 0 || t.pyqTotal > 0;
@@ -175,7 +263,7 @@ ${t.pyqTotal ? `<h2>Asked ${t.pyqTotal} time${t.pyqTotal === 1 ? "" : "s"} by UP
     return `<tr><td>${esc(y)}</td><td>${t.byYear[y]}</td><td>${ps.map((p) => `<a href="${paperPath(p)}">${esc(p.exam === "mains" ? "Mains" : "Prelims")} ${esc(PAPER_NAME[p.paper] ?? p.paper)}</a>`).join(", ")}</td></tr>`;
   }).join("")}</table>
 <p class="small">Counted from the UPSC papers on Aspiran so far (<a href="/learn/papers">see which</a>), not every year UPSC has held.</p>
-<h2>Every past question on this topic</h2><ul>${t.asked.slice(0, 80).map((a) => `<li><a href="${qPath(a.paper, a.q)}">${esc(a.paper.exam === "mains" ? "Mains" : "Prelims")} ${esc(a.paper.year)}${a.paper.paper === "csat" ? " CSAT" : a.paper.exam === "mains" ? ` ${esc(PAPER_NAME[a.paper.paper] ?? "")}` : ""}, Q${esc(a.q.n)}</a>: ${esc(clip(a.q.en.q, 150))}</li>`).join("")}</ul>${t.asked.length > 80 ? `<p class="small">And ${t.asked.length - 80} more in the papers.</p>` : ""}` : ""}
+<h2>Every past question on this topic</h2><ul>${t.asked.slice(0, 80).map((a) => `<li><a href="${qPath(a.paper, a)}">${esc(a.paper.exam === "mains" ? "Mains" : "Prelims")} ${esc(a.paper.year)}${a.paper.paper === "csat" ? " CSAT" : a.paper.exam === "mains" ? ` ${esc(PAPER_NAME[a.paper.paper] ?? "")}` : ""}, Q${esc(a.n)}</a>: ${esc(a.text)}</li>`).join("")}</ul>${t.asked.length > 80 ? `<p class="small">And ${t.asked.length - 80} more in the papers.</p>` : ""}` : ""}
 ${reads ? `<h2>Start reading</h2>${reads}` : ""}
 ${inApp.length ? `<h2>In the app for this topic</h2><ul>${inApp.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
 <h2>Remember it, don't just read it</h2>
@@ -205,13 +293,13 @@ const passageBlock = (q: Q) => q.passage ? `<div class="card passage"><p class="
 const firstOfPassage = (p: Paper, q: Q) => !!q.passage && p.questions[p.questions.indexOf(q) - 1]?.passage?.id !== q.passage.id;
 const marksLine = (q: Q) => q.marks ? `<span class="small">${q.marks} marks${q.words ? ` · ${q.words} words` : ""}</span>` : "";
 
-function papersIndex(env: Env, papers: Paper[]): Response {
+function papersIndex(env: Env, papers: PaperMeta[]): Response {
   const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
-  const total = papers.reduce((s, p) => s + p.questions.length, 0);
+  const total = papers.reduce((s, p) => s + p.nq, 0);
   const body = `<p class="crumb"><a href="/learn">UPSC syllabus</a> › Past papers</p>
 <h1>UPSC Civil Services past papers, by year</h1>
 <p>${papers.length} papers and ${total} questions, word for word from UPSC's own question papers. Prelims answers come only from UPSC's official answer keys. Every question links to the syllabus topic it tests.</p>${CTA("Practise these with spaced review, free")}
-${years.map((y) => `<h2>${y}</h2><ul>${papers.filter((p) => p.year === y).map((p) => `<li><a href="${paperPath(p)}">${esc(paperName(p))}</a> <span class="small">· ${p.questions.length} questions${p.exam === "prelims" ? (p.key.status === "official" ? " · UPSC key" : " · no key yet") : ""}</span></li>`).join("")}</ul>`).join("")}`;
+${years.map((y) => `<h2>${y}</h2><ul>${papers.filter((p) => p.year === y).map((p) => `<li><a href="${paperPath(p)}">${esc(paperName(p))}</a> <span class="small">· ${p.nq} questions${p.exam === "prelims" ? (p.key.status === "official" ? " · UPSC key" : " · no key yet") : ""}</span></li>`).join("")}</ul>`).join("")}`;
   return shell(env, { title: "UPSC Civil Services past papers by year: Prelims, CSAT and Mains | Aspiran", desc: `${papers.length} UPSC Civil Services papers (Prelims GS, CSAT, Mains GS and Essay), word for word from UPSC, with UPSC's official answer keys and the syllabus topic of every question.`, path: "/learn/papers", body, noindex: !papers.length, canonical: SITE_PYQ });
 }
 
@@ -225,10 +313,10 @@ ${CTA("Answer these in the app, with review that brings them back")}`;
     ld: { "@context": "https://schema.org", "@type": "LearningResource", name: paperName(p), learningResourceType: "Past exam paper", educationalLevel: "UPSC Civil Services Examination", inLanguage: "en", isAccessibleForFree: true, provider: { "@type": "Organization", name: "Aspiran", url: "https://aspiran.in" } } });
 }
 
-function questionPage(env: Env, p: Paper, q: Q, topics: Map<string, Topic>): Response {
+function questionPage(env: Env, p: Paper, q: Q, ix: LearnIndex): Response {
   const i = p.questions.indexOf(q), prev = p.questions[i - 1], next = p.questions[i + 1];
-  const asked = q.nodes.map((id) => topics.get(id)).filter((t): t is Topic => !!t && t.pyqTotal > 0)
-    .map((t) => `<li><a href="${learnPath(t.node)}">${esc(t.node.name)}</a>: asked ${t.pyqTotal} time${t.pyqTotal === 1 ? "" : "s"} in the papers on Aspiran</li>`).join("");
+  const asked = [...new Set(q.nodes)].map((id) => nodeById.get(id)).filter((n): n is Node => !!n && pyqCount(ix, n.id) > 0)
+    .map((n) => { const c = pyqCount(ix, n.id); return `<li><a href="${learnPath(n)}">${esc(n.name)}</a>: asked ${c} time${c === 1 ? "" : "s"} in the papers on Aspiran</li>`; }).join("");
   const body = `<p class="crumb"><a href="/learn/papers">Past papers</a> › <a href="${paperPath(p)}">${esc(paperName(p))}</a></p>
 <h1>${esc(paperName(p))}, question ${esc(q.n)}</h1>
 ${passageBlock(q)}<div class="q"><p>${qText(q.en.q)}</p>${options(q)}<p>${marksLine(q)}</p></div>
@@ -241,13 +329,14 @@ ${CTA(p.exam === "mains" ? "Write this answer in the app and mark it, free" : "T
     ld: { "@context": "https://schema.org", "@type": "Quiz", name: `${paperName(p)}, question ${q.n}`, educationalLevel: "UPSC Civil Services Examination", inLanguage: "en", isAccessibleForFree: true, provider: { "@type": "Organization", name: "Aspiran", url: "https://aspiran.in" } } });
 }
 
-function indexPage(env: Env, all: Map<string, Topic>, papers: Paper[]): Response {
+function indexPage(env: Env, ix: LearnIndex): Response {
+  const papers = ix.papers;
   const body = `<h1>The UPSC syllabus, topic by topic</h1>
 <p>Every topic of the Civil Services exam: what the syllabus says, what UPSC has asked, and where to start. Pick one.</p>${CTA()}
-${papers.length ? `<p><a href="/learn/papers">All ${papers.length} UPSC past papers, by year</a>: ${papers.reduce((s, p) => s + p.questions.length, 0)} questions with UPSC's own answer keys.</p>` : ""}
+${papers.length ? `<p><a href="/learn/papers">All ${papers.length} UPSC past papers, by year</a>: ${papers.reduce((s, p) => s + p.nq, 0)} questions with UPSC's own answer keys.</p>` : ""}
 ${(PAPERS as any[]).map((p) => `<h2>${esc(p.name)}</h2><p class="small">${esc(p.lead)}</p><ul>${p.topics.map((name: string, i: number) => {
-    const id = `${p.id === "prelims" ? "pre" : p.id}-${i + 1}`, t = all.get(id);
-    return `<li><a href="${learnPath({ id, name })}">${esc(name)}</a>${t?.pyqTotal ? ` <span class="small">· asked ${t.pyqTotal} time${t.pyqTotal === 1 ? "" : "s"}</span>` : ""}</li>`;
+    const id = `${p.id === "prelims" ? "pre" : p.id}-${i + 1}`, c = pyqCount(ix, id);
+    return `<li><a href="${learnPath({ id, name })}">${esc(name)}</a>${c ? ` <span class="small">· asked ${c} time${c === 1 ? "" : "s"}</span>` : ""}</li>`;
   }).join("")}</ul>`).join("")}`;
   return shell(env, { title: "UPSC syllabus, topic by topic: past questions and notes | Aspiran", desc: "Every topic of the UPSC Civil Services syllabus, with UPSC's own wording, real past questions and short reads to start with. Free to try, in English and Hindi.", path: "/learn", body });
 }
@@ -264,30 +353,30 @@ export async function learnRoute(req: Request, env: Env, path: string, ctx: Exec
   const hit = await cache?.match(key);
   if (hit) return hit;
 
-  const { topics: all, papers } = await gather(env);
+  const ix = await learnIndex(env, ctx);
   let res: Response;
-  if (path === "/learn") res = indexPage(env, all, papers);
+  if (path === "/learn") res = indexPage(env, ix);
   else if (path === "/learn/sitemap.xml") {
     const base = (env.PUBLIC_BASE_URL || new URL(req.url).origin).replace(/\/$/, "");
-    const urls = ["/learn", ...[...all.values()].filter(indexable).map((t) => learnPath(t.node))];
+    const urls = ["/learn", ...(NODES as Node[]).filter((n) => (ix.items[n.id]?.c.read ?? 0) > 0 || pyqCount(ix, n.id) > 0).map((n) => learnPath(n))];
     res = new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${base}${u}</loc></url>`).join("\n")}\n</urlset>\n`, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
   } else if (path === "/learn/papers" || path === "/learn/papers/") {
-    res = papersIndex(env, papers);
+    res = papersIndex(env, ix.papers);
   } else if (path.startsWith("/learn/papers/")) {
     const m = path.match(/^\/learn\/papers\/(cs[pm]-\d{4}-[a-z0-9]+)(?:\/([0-9a-z]+))?\/?$/);
-    const p = m ? papers.find((x) => x.id === m[1]) : undefined;
+    const p = m && ix.papers.some((x) => x.id === m[1]) ? await paperOf(env, m[1]) : null;
     if (!p) return new Response("Not found", { status: 404 });
     if (m![2]) {
       const q = p.questions.find((x) => x.n === m![2]);
       if (!q) return new Response("Not found", { status: 404 });
-      res = questionPage(env, p, q, all);
+      res = questionPage(env, p, q, ix);
     } else res = paperPage(env, p);
   } else {
     const id = path.match(/^\/learn\/([a-z0-9]+-\d+)(?:-[a-z0-9-]*)?$/)?.[1];
-    const t = id ? all.get(id) : undefined;
-    if (!t) return new Response("Not found", { status: 404 });
-    if (path !== learnPath(t.node)) return Response.redirect(new URL(learnPath(t.node), req.url).toString(), 301);
-    res = topicPage(env, t);
+    const n = id ? nodeById.get(id) : undefined;
+    if (!n) return new Response("Not found", { status: 404 });
+    if (path !== learnPath(n)) return Response.redirect(new URL(learnPath(n), req.url).toString(), 301);
+    res = topicPage(env, await topicOf(env, ix, n));
   }
   if (cache && res.status === 200) ctx.waitUntil(cache.put(key, res.clone()));
   return res;

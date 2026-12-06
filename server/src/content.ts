@@ -272,7 +272,7 @@ const LIBRARY_CACHE = "_cache/library.json";
  * 1,360 rows read on each public page that needed the library: 85% of the account's daily D1 reads (24 Nov 2026).
  * null until that migration is applied; the whole library then falls back to the old sum.
  */
-async function libraryRev(env: Env): Promise<number | null> {
+export async function libraryRev(env: Env): Promise<number | null> {
   const r = await env.DB.prepare("SELECT n FROM library_rev WHERE id = 1").first<{ n: number }>().catch(() => null);
   return r ? r.n : null;
 }
