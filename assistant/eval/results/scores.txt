@@ -1,0 +1,11 @@
+eval/results/en_hi_2048.json: 50/52; prompt over the 2048-token engine: none; largest prompt 1191 tokens; avg 4.4 s
+  MISS | E17 | Which amendment inserted Article 21A and what age group does it cover? | The 86th Amendment, 2002 inserted Article 21A. This article states that the state shall provide "free and compulsory education to all children of the age of six to fourteen years" in the manner that a
+  MISS | E30 | In a syllogism, does 'Some A are B' rule out 'All A are B'? | No A are B can be turned round, but Some A are B can. Some with some gives no definite conclusion.  Source: [2] Syllogisms and statements: what follows and what does not
+eval/results/other_languages_2048.json: 33/35; prompt over the 2048-token engine: none; largest prompt 1318 tokens; avg 5.1 s
+  MISS | TE5 | అలీన ఉద్యమం ఏ శిఖరాగ్ర సమావేశంలో, ఎప్పుడు స్థాపించబడింది? | ఆలీన ఉద్యమం (Aligarh movement) సర్ సయిద్ అహ్మద్ ఖాన్ (Sir Syed Ahmad Khan) నాయకత్వంలో స్థాపించబడింది. ఆయన 1875లో అలీగర్ (Aligarh)లో ముహమ్మద్ అంగో-ఆరియల్ కళాశాల (Muhammadan Anglo-Oriental College) ను స
+  MISS | KN5 | ಅಲಿಪ್ತ ಚಳವಳಿ ಯಾವ ಶೃಂಗಸಭೆಯಲ್ಲಿ ಮತ್ತು ಯಾವಾಗ ಸ್ಥಾಪನೆಯಾಯಿತು? | ಈ ಮಾಹಿತಿಯು ನಿಮ್ಮ ಅಸ್ಪ್ರಾಣ트 ನೋಟ್‌ಗಳಲ್ಲಿ ಇಲ್ಲ.
+
+Hand review (engine 2048 tokens, 4 note pieces, notes budget 1400):
+- E17 is correct ("six to fourteen"); the scorer only looks for digits. English/Hindi: 51/52.
+- E30 is a real miss: the answer does not say whether "Some A are B" rules out "All A are B".
+- TE5 and KN5 are translation misses: "Non-Aligned Movement" was translated as "Aligarh"/"Alippata", so search found nothing. Other languages: 33/35.

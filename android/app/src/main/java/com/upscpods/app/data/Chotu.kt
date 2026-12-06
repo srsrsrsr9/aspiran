@@ -36,6 +36,12 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.ThinkingConfig
 import com.upscpods.app.Brand
 import com.upscpods.app.BuildConfig
+import com.upscpods.app.data.notes.Chunk
+import com.upscpods.app.data.notes.Notes
+import com.upscpods.app.data.notes.NotesPrompts
+import com.upscpods.app.data.notes.NotesWork
+import com.upscpods.app.data.notes.Script
+import com.upscpods.app.data.notes.ScriptDetector
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -146,10 +152,28 @@ data class ChotuTurn(
     val checkIn: Boolean = false,
     /** A plan Jeetu sent with this reply: a card with "Use this plan" and "Change it". */
     val plan: JeetuPlan? = null,
+    /** A Prep answer written from the notes: the notes and official items it used, shown as cards under it. */
+    val sources: List<NoteSource> = emptyList(),
 ) {
     /** The app's own fallback line (offline, stuck, server trouble), not a model's answer: it carries no source label. */
     val fromApp get() = !fromUser && (checkIn || text in setOf(Chotu.OFFLINE_REPLY, Chotu.STUCK, Chotu.CLOUD_TROUBLE))
 }
+
+/** One source card under a Prep answer: an Aspiran note, or an official item (PIB, RBI) with its date and link. */
+data class NoteSource(val title: String, val label: String, val url: String? = null) {
+    companion object {
+        fun of(c: Chunk): NoteSource =
+            if (c.isAspiranNote) NoteSource(c.title, "Aspiran notes")
+            else NoteSource(c.title, listOf(c.source, prettyDate(c.date)).filter { it.isNotBlank() }.joinToString(" · "), c.url.takeIf { it.startsWith("https://") })
+
+        private fun prettyDate(iso: String): String = runCatching {
+            java.time.LocalDate.parse(iso.take(10)).format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale.ENGLISH))
+        }.getOrDefault("")
+    }
+}
+
+/** A Prep question ready for the notes prompt: what was asked, the prompt, and the trimmed notes in it. */
+private class NotesAsk(val question: String, val prompt: String, val chunks: List<Chunk>)
 
 /**
  * Chotu runs on the phone once its model is downloaded (Plus). Until then, and only while online, chats go to the pod
@@ -168,6 +192,9 @@ class Chotu private constructor(private val app: Context) {
     private val engineThread = Dispatchers.IO.limitedParallelism(1)
     private var engine: Engine? = null
     private var chat: Conversation? = null
+    /** A one-off conversation running now (a Prep answer from the notes, or its translation step), so Stop reaches it. */
+    @Volatile private var live: Conversation? = null
+    private val notes get() = Notes.get(app)
     /** The chip [chat] was started under. */
     private var chatMode = ""
     private val json = Json { ignoreUnknownKeys = true }
@@ -363,6 +390,8 @@ class Chotu private constructor(private val app: Context) {
     fun deleteModel() {
         scope.launch {
             withContext(engineThread) { closeEngine() }
+            NotesWork.cancelAll(app)
+            notes.releaseEmbedder()
             File(app.filesDir, "models").listFiles()?.forEach { it.delete() }
             WorkManager.getInstance(app).pruneWork()
             prefs.edit().remove("spec").remove("pending").remove("loading").apply()
@@ -419,10 +448,19 @@ class Chotu private constructor(private val app: Context) {
         thinking = true
         turns = turns + ChotuTurn(false, "")
         // The model can't see the clock; from 23:30 to 07:00 in India it's told, so it keeps it short and points to sleep.
-        val sent = if (Jeetu.quietNow()) "(It's late at night where I am.) $clean" else clean
+        val late = Jeetu.quietNow()
+        val sent = if (late) "(It's late at night where I am.) $clean" else clean
+        // Prep questions are answered from the notes when they're on the phone (not late at night: then the usual
+        // one-line answer pointing to sleep). Talk and Plan are unchanged.
+        val fromNotes = mode == "prep" && !late && notes.ready
         stopped = false
         scope.launch {
             var failed = false
+            val started = android.os.SystemClock.elapsedRealtime()
+            var firstWordAt = 0L
+            val ask: NotesAsk? = if (!fromNotes) null else runCatching { withContext(engineThread) { prepareNotes(clean) } }
+                .onFailure { Log.w(TAG, "notes search failed; answering as usual", it) }.getOrNull()
+            var useNotes = ask != null && ask.chunks.isNotEmpty()
             // Two tries on the phone: the second in a fresh conversation, which clears a stuck or over-long one.
             for (attempt in 1..2) {
                 // No first word in time: stop waiting on the phone and let online Chotu answer.
@@ -430,11 +468,33 @@ class Chotu private constructor(private val app: Context) {
                 var timedOut = false
                 val watchdog = launch {
                     delay(FIRST_WORD_MS)
-                    if (!gotText) { timedOut = true; withContext(Dispatchers.IO) { runCatching { chat?.cancelProcess() } } }
+                    if (!gotText) { timedOut = true; withContext(Dispatchers.IO) { runCatching { chat?.cancelProcess() }; runCatching { live?.cancelProcess() } } }
                 }
                 try {
-                    stream(m, sent, explain = false).collect { sofar -> if (sofar.isNotBlank()) gotText = true; replaceLast(sofar) }
+                    var notesAnswer: String? = null
+                    if (useNotes && ask != null) {
+                        streamNotes(m, ask).collect { sofar ->
+                            if (sofar.isNotBlank() && !gotText) { gotText = true; firstWordAt = android.os.SystemClock.elapsedRealtime() }
+                            notesAnswer = sofar
+                            replaceLast(NotesPrompts.display(sofar))
+                        }
+                        if (timedOut) throw java.io.IOException("no first word in ${FIRST_WORD_MS / 1000}s")
+                        // Not in the notes: Chotu answers as it always has, without source cards.
+                        if (NotesPrompts.isNotFound(notesAnswer.orEmpty())) { useNotes = false; notesAnswer = null; replaceLast("") }
+                    }
+                    if (notesAnswer == null) {
+                        stream(m, sent, explain = false).collect { sofar ->
+                            if (sofar.isNotBlank() && !gotText) { gotText = true; firstWordAt = android.os.SystemClock.elapsedRealtime() }
+                            replaceLast(sofar)
+                        }
+                    }
                     if (timedOut) throw java.io.IOException("no first word in ${FIRST_WORD_MS / 1000}s")
+                    val shownNotes = notesAnswer
+                    if (shownNotes != null && ask != null) {
+                        val cards = NotesPrompts.cited(shownNotes, ask.chunks).map { NoteSource.of(it) }
+                        turns.lastOrNull()?.let { last -> turns = turns.dropLast(1) + last.copy(sources = cards) }
+                    }
+                    logTiming(m, clean, notesAnswer != null, started, firstWordAt)
                     failed = false
                     break
                 } catch (e: kotlinx.coroutines.CancellationException) {
@@ -443,6 +503,8 @@ class Chotu private constructor(private val app: Context) {
                     Log.w(TAG, "on-device reply failed (try $attempt, ${m.id})", e)
                     failed = true
                     withContext(engineThread) { runCatching { chat?.close() }; chat = null }
+                    // A Prep answer from the notes that went wrong is tried again the usual way.
+                    useNotes = false
                     // A loop or a timeout goes straight online; only a plain error gets a second try on the phone.
                     // A loop on the GPU also moves this phone to the CPU for next time (some GPUs garble these models).
                     if (e is Looping) { scope.launch { fallBackToCpu(m) }; break }
@@ -480,7 +542,7 @@ class Chotu private constructor(private val app: Context) {
 
     fun cancel() {
         stopped = true
-        scope.launch(Dispatchers.IO) { runCatching { chat?.cancelProcess() } }
+        scope.launch(Dispatchers.IO) { runCatching { chat?.cancelProcess() }; runCatching { live?.cancelProcess() } }
     }
 
     // --- cloud Chotu --------------------------------------------------------------
@@ -659,6 +721,14 @@ class Chotu private constructor(private val app: Context) {
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
+    /** The pod server's /models list, as is (includes the notes-search model, which [DeviceProbe.pick] never picks). */
+    private fun listedModels(base: String): List<ModelSpec> =
+        http.newCall(Request.Builder().url("$base/models").build()).execute().use { r ->
+            if (!r.isSuccessful) throw java.io.IOException("models HTTP ${r.code}")
+            val arr = json.parseToJsonElement(r.body.string()).jsonObject["models"] ?: return emptyList()
+            json.decodeFromJsonElement(kotlinx.serialization.builtins.ListSerializer(ModelSpec.serializer()), arr)
+        }
+
     /** The server's model list. Failure carries a sentence for the person. */
     private fun fetchModels(): kotlin.Result<List<ModelSpec>> {
         val base = server
@@ -724,7 +794,110 @@ class Chotu private constructor(private val app: Context) {
                 startEngine(m).also { prefs.edit().remove("loading").commit() }
             }
             state = if (ok) ChotuState.Ready(m) else ChotuState.Failed(m, "This phone couldn't start the model.")
+            if (ok && plus) setUpNotes()
         }
+    }
+
+    // --- Prep answers from the notes (data/notes) ----------------------------------------------
+
+    /**
+     * Once Gemma is ready: the small notes-search model comes down through the same checked download (Wi-Fi only,
+     * listed by the pod server's /models), then a first sync; after that, a daily sync. Quiet on any failure.
+     */
+    private fun setUpNotes() {
+        NotesWork.scheduleDaily(app)
+        if (notes.embedderFile.exists()) { if (!notes.indexFile.exists()) NotesWork.syncNow(app); return }
+        val base = server
+        if (base.isBlank()) return
+        scope.launch {
+            val spec = withContext(Dispatchers.IO) { runCatching { listedModels(base) }.getOrNull() }
+                ?.firstOrNull { it.id == Notes.EMBEDDER_ID } ?: return@launch
+            val download = OneTimeWorkRequestBuilder<ModelDownloadWorker>()
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED).setRequiresStorageNotLow(true).build())
+                .setInputData(workDataOf("spec" to json.encodeToString(ModelSpec.serializer(), spec), "base" to base, "wifiOnly" to true))
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 15, TimeUnit.SECONDS)
+                .build()
+            WorkManager.getInstance(app).beginUniqueWork(NotesWork.SETUP, ExistingWorkPolicy.KEEP, download)
+                .then(NotesWork.syncRequest()).enqueue()
+        }
+    }
+
+    /**
+     * Finds the notes for a Prep question and builds the prompt. English and Hindi are searched as asked; other
+     * languages and Hinglish are first put into English by Chotu's own model (a one-off conversation). Runs on the
+     * engine thread.
+     */
+    private fun prepareNotes(q: String): NotesAsk? {
+        val script = ScriptDetector.detect(q)
+        val hinglish = script == Script.LATIN && ScriptDetector.looksHinglish(q)
+        return if (script.translateFirst || hinglish) {
+            val qEn = once(NotesPrompts.TRANSLATOR_SYSTEM, NotesPrompts.translate(q), NotesPrompts.MAX_TRANSLATION_TOKENS)
+                .lines().firstOrNull { it.isNotBlank() }?.trim().orEmpty()
+            if (qEn.isEmpty()) return null
+            val chunks = NotesPrompts.fit(notes.search(qEn, "en", asked = q))
+            val lang = if (hinglish) "Hinglish (romanised Hindi in Latin letters)" else script.languageName
+            NotesAsk(q, NotesPrompts.userOtherLanguage(q, qEn, chunks, lang), chunks)
+        } else {
+            val chunks = NotesPrompts.fit(notes.search(q, if (script == Script.DEVANAGARI) "hi" else "en"))
+            NotesAsk(q, NotesPrompts.userEnglishOrHindi(q, chunks, script), chunks)
+        }
+    }
+
+    /** Settings for the notes conversations: the notes rules, greedy (temperature 0), no hidden thinking. */
+    private fun notesConfig(system: String, maxTokens: Int) = ConversationConfig(
+        systemInstruction = Contents.of(system),
+        samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0, seed = 1),
+        thinkingConfig = ThinkingConfig(enableThinking = false),
+        maxOutputToken = maxTokens,
+    )
+
+    /** One short reply in a fresh conversation (the translation step). On the engine thread. */
+    private fun once(system: String, text: String, maxTokens: Int): String {
+        val e = engine ?: error("model not loaded")
+        val c = e.createConversation(notesConfig(system, maxTokens))
+        live = c
+        try { return clean(textOf(c.sendMessage(Message.user(text)))) } finally { live = null; runCatching { c.close() } }
+    }
+
+    /**
+     * A Prep answer from the notes, as it grows, in a fresh conversation that is closed afterwards (the notes never
+     * stay in the chat's history). The same guards as [stream]: a run past the model's turn is cut, a loop or a
+     * switch of script is thrown away.
+     */
+    private fun streamNotes(m: ModelSpec, ask: NotesAsk): Flow<String> = flow {
+        val e = engine ?: error("model not loaded")
+        val convo = e.createConversation(notesConfig(NotesPrompts.SYSTEM, NotesPrompts.MAX_ANSWER_TOKENS))
+        live = convo
+        if (BuildConfig.DEBUG) Log.d(TAG, "to ${m.id} (notes): ${ask.chunks.size} piece(s), ~${NotesPrompts.estimateTokens(ask.prompt)} tokens")
+        val out = StringBuilder()
+        try {
+            convo.sendMessageAsync(Message.user(ask.prompt)).collect { part ->
+                out.append(textOf(part))
+                val raw = out.toString()
+                val end = END_MARKERS.mapNotNull { mk -> raw.indexOf(mk).takeIf { it >= 0 } }.minOrNull()
+                val body = if (end != null) raw.substring(0, end) else raw
+                val shown = clean(body)
+                val why = if (looping(body)) "repeating" else offTask(shown, ask.question)
+                if (why != null) { runCatching { convo.cancelProcess() }; throw Looping(m.id, why) }
+                emit(shown)
+                if (end != null) { runCatching { convo.cancelProcess() }; return@collect }
+            }
+        } finally {
+            live = null
+            runCatching { convo.close() }
+        }
+    }.flowOn(engineThread)
+
+    /**
+     * One line per answer in logcat (tag ChotuTiming) for timing on real phones: time to first word, total time,
+     * GPU or CPU, the app's memory now (PSS) and whether the notes were used. No text of the question is logged.
+     */
+    private fun logTiming(m: ModelSpec, q: String, fromNotes: Boolean, started: Long, firstWordAt: Long) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        val pssMb = runCatching { android.os.Debug.MemoryInfo().also { android.os.Debug.getMemoryInfo(it) }.totalPss / 1024 }.getOrDefault(-1)
+        val lang = ScriptDetector.detect(q).languageName
+        Log.i("ChotuTiming", "model=${m.id} backend=${if (onGpu) "gpu" else "cpu"} notes=$fromNotes lang=$lang " +
+            "firstWordMs=${if (firstWordAt > 0) firstWordAt - started else -1} totalMs=${now - started} pssMb=$pssMb")
     }
 
     /**

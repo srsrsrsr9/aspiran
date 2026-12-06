@@ -23,6 +23,18 @@ for (const m of list.models) {
 }
 if (list.models.length) step("model downloads resume with Range");
 
+// Notes for Chotu's Prep answers: the manifest when published (404 until then), and only .db files under notes/.
+const nm = await fetch(BASE + "/notes/manifest.json");
+assert.ok(nm.status === 200 || nm.status === 404, `manifest status ${nm.status}`);
+if (nm.status === 200) {
+  const man = await nm.json();
+  assert.ok(man.index && man.index.sha256.length === 64 && Array.isArray(man.deltas));
+}
+assert.equal((await fetch(BASE + "/notes/files/evil.bin")).status, 404);
+assert.equal((await fetch(BASE + "/notes/files/..%2Fmanifest.json")).status, 404);
+assert.equal((await fetch(BASE + "/notes/files/missing-1.db")).status, 404);
+step(`notes files served only by name (${nm.status === 200 ? "published" : "not published yet"})`);
+
 let r = await post({ messages: [{ role: "user", content: "I want to die" }] });
 assert.equal(r.status, 200);
 const care = await r.json();

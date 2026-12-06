@@ -38,6 +38,14 @@ const MODELS = [
     source: "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/b3ca0d2f076785a8f4b2219ddbd2bdb99954eae1/gemma-4-E2B-it.litertlm",
     bytes: 2_588_147_712, sha256: "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c", minRamGb: 5.0, noThink: false,
   },
+  {
+    // Notes search for Chotu's Prep answers (android data/notes). Not a chat model: the phone never picks it as one
+    // (ModelSpec.onDevice needs an id starting "gemma"); it comes down after Gemma, through the same checked download.
+    // litert-community/embeddinggemma-2-text-270m-litert-lm @ 9be6e8b90982095dc05c2bd162e4b954ee4dbac7 (Apache-2.0, ungated)
+    id: "embeddinggemma-2-270m", label: "Notes search", file: "embeddinggemma-2-text-270m.litertlm",
+    source: "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/9be6e8b90982095dc05c2bd162e4b954ee4dbac7/embeddinggemma-2-text-270m.litertlm",
+    bytes: 164_626_432, sha256: "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb", minRamGb: 5.0, noThink: true,
+  },
 ];
 
 type Model = (typeof MODELS)[number];
@@ -56,6 +64,26 @@ async function passThrough(url: string, method: "GET" | "HEAD", req: Request): P
   return new Response(method === "HEAD" ? null : res.body, { status: res.status, headers });
 }
 
+/** An R2 object (MEDIA) as a resumable download, or null when it isn't there. */
+async function r2File(env: Env, key: string, req: Request): Promise<Response | null> {
+  if (!env.MEDIA) return null;
+  const head = await env.MEDIA.head(key);
+  if (!head) return null;
+  if (req.method === "HEAD") return new Response(null, { headers: { "content-length": String(head.size), "accept-ranges": "bytes", etag: head.httpEtag } });
+  const obj = await env.MEDIA.get(key, { range: req.headers });
+  if (!obj) return null;
+  const headers = new Headers({ "content-type": "application/octet-stream", "accept-ranges": "bytes", etag: obj.httpEtag });
+  const r = obj.range as { offset?: number; length?: number } | undefined;
+  if (req.headers.has("range") && r && r.offset !== undefined) {
+    const length = r.length ?? obj.size - r.offset;
+    headers.set("content-range", `bytes ${r.offset}-${r.offset + length - 1}/${obj.size}`);
+    headers.set("content-length", String(length));
+    return new Response(obj.body, { status: 206, headers });
+  }
+  headers.set("content-length", String(obj.size));
+  return new Response(obj.body, { headers });
+}
+
 /** A model file from the first place that has it: the dev folder, then R2, then the pinned Hugging Face commit. */
 async function modelFile(env: Env, m: Model, req: Request): Promise<Response> {
   const method = req.method === "HEAD" ? "HEAD" : "GET";
@@ -63,24 +91,8 @@ async function modelFile(env: Env, m: Model, req: Request): Promise<Response> {
     const res = await passThrough(`${env.MODEL_FILES_URL.replace(/\/+$/, "")}/${encodeURIComponent(m.file)}`, method, req);
     if (res) return res;
   }
-  const key = `models/${m.file}`;
-  const head = env.MEDIA ? await env.MEDIA.head(key) : null;
-  if (env.MEDIA && head) {
-    if (method === "HEAD") return new Response(null, { headers: { "content-length": String(head.size), "accept-ranges": "bytes", etag: head.httpEtag } });
-    const obj = await env.MEDIA.get(key, { range: req.headers });
-    if (obj) {
-      const headers = new Headers({ "content-type": "application/octet-stream", "accept-ranges": "bytes", etag: obj.httpEtag });
-      const r = obj.range as { offset?: number; length?: number } | undefined;
-      if (req.headers.has("range") && r && r.offset !== undefined) {
-        const length = r.length ?? obj.size - r.offset;
-        headers.set("content-range", `bytes ${r.offset}-${r.offset + length - 1}/${obj.size}`);
-        headers.set("content-length", String(length));
-        return new Response(obj.body, { status: 206, headers });
-      }
-      headers.set("content-length", String(obj.size));
-      return new Response(obj.body, { headers });
-    }
-  }
+  const fromR2 = await r2File(env, `models/${m.file}`, req);
+  if (fromR2) return fromR2;
   // Same bytes as the pinned commit; the phone checks the SHA-256 before using it either way.
   return (await passThrough(m.source, method, req)) ?? bad("This model file can't be reached right now. Try again later.", 503);
 }
@@ -111,6 +123,31 @@ export async function modelsRoute(req: Request, env: Env, path: string): Promise
     return modelFile(env, model, req);
   }
   return null;
+}
+
+// --- Notes for Chotu's Prep answers --------------------------------------------------------------
+
+/**
+ * `/notes/manifest.json` and `/notes/files/<name>`: the phone's notes index and its daily update packs, built by
+ * `assistant/pipeline` and uploaded to R2 under notes/ (manifest.json last). The phone checks every file's SHA-256
+ * against the manifest. In dev, MODEL_FILES_URL (`npm run models`) serves them too. Returns null for other paths.
+ */
+export async function notesRoute(req: Request, env: Env, path: string): Promise<Response | null> {
+  const m = path === "/notes/manifest.json" ? ["", "manifest.json"] : path.match(/^\/notes\/files\/([\w.-]+\.db)$/);
+  if (!m) return null;
+  if (req.method !== "GET" && req.method !== "HEAD") return bad("Method not allowed", 405);
+  const method = req.method === "HEAD" ? "HEAD" : "GET";
+  let res: Response | null = null;
+  if (env.MODEL_FILES_URL) res = await passThrough(`${env.MODEL_FILES_URL.replace(/\/+$/, "")}/${encodeURIComponent(m[1])}`, method, req);
+  res ??= await r2File(env, `notes/${m[1]}`, req);
+  if (!res) return bad("Notes aren't published yet.", 404);
+  if (m[1] === "manifest.json") {
+    const headers = new Headers(res.headers);
+    headers.set("content-type", "application/json; charset=utf-8");
+    headers.set("cache-control", "no-cache");
+    return new Response(res.body, { status: res.status, headers });
+  }
+  return res;
 }
 
 // --- Cloud Chotu -----------------------------------------------------------------------------------

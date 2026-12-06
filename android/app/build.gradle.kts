@@ -31,8 +31,8 @@ android {
         applicationId = "in.aspiran.app" // owner, 31 Oct 2026: set before the first Play upload; never change it after
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "0.8.5"
+        versionCode = 29
+        versionName = "0.8.6"
         // Sign-in (auth-build.md). No google-services.json: the four Firebase values come from local.properties
         // (firebase.apiKey, firebase.appId, firebase.projectId, firebase.webClientId), -Pupsc.firebase.<key>=..., or env.
         firebaseConfig.forEach { (field, value) -> buildConfigField("String", field, "\"$value\"") }
@@ -166,6 +166,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.androidsvg)
     implementation(libs.litertlm)
+    implementation(libs.androidx.sqlite.bundled)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.androidx.credentials)
