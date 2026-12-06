@@ -166,6 +166,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.androidsvg)
     implementation(libs.litertlm)
+    implementation(libs.androidx.sqlite.bundled)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.androidx.credentials)

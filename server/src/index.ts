@@ -6,7 +6,7 @@ import { autoPick, chaiDigest, deskApi, modApi, postRitual, publish } from "./de
 import DESK_PAGE from "./desk.html";
 import { runPipeline, waitingDrafts } from "./pipeline";
 import { adminApi } from "./admin";
-import { chotuChat, modelsRoute } from "./chotu";
+import { chotuChat, modelsRoute, notesRoute } from "./chotu";
 import { jeetuRoute } from "./jeetu";
 import { voiceReady, voiceRoute, withVoice } from "./voice";
 import { extraDistress, publicLangs } from "./langs";
@@ -222,6 +222,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
 
     // --- Chotu: on-device model files, and the cloud fallback (Groq) until launch
     if (path === "/models" || path.startsWith("/models/")) { const r = await modelsRoute(req, env, path); if (r) return r; }
+    if (path.startsWith("/notes/")) { const r = await notesRoute(req, env, path); if (r) return r; }
     // Report one Chotu reply (Play's AI-content rule): its id, a reason and that reply only, never the chat.
     if (path === "/chotu/report" && req.method === "POST") {
       const b = await req.json<any>().catch(() => ({}));

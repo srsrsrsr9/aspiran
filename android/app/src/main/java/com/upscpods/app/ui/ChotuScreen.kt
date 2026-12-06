@@ -339,6 +339,7 @@ private fun ColumnScope.Chat(
         }
         itemsIndexed(turns) { i, t ->
             Turn(t, onOpenNeedToTalk)
+            if (t.sources.isNotEmpty() && !(chotu.thinking && i == turns.lastIndex)) SourceCards(t.sources)
             t.plan?.let { plan -> PlanCard(plan, hindi, inUse = chotu.planInUse?.items == plan.items, busy = chotu.thinking,
                 onUse = { chotu.usePlan(plan) }, onChange = if (onPlanChange != null && i == turns.lastIndex) ({ chotu.changePlan() }) else null) }
             // Report and Remember sit under each finished reply (not care replies, not while streaming).
@@ -482,6 +483,28 @@ private fun Turn(t: ChotuTurn, onOpenNeedToTalk: () -> Unit) {
             // Replies can carry markdown (bold, headings, lists); shown styled, never as raw symbols.
             Text(if (t.fromUser || t.text.isEmpty()) AnnotatedString(t.text.ifEmpty { "…" }) else chatMarkdown(t.text), style = MaterialTheme.typography.bodyLarge)
             if (t.care) TextButton(onClick = onOpenNeedToTalk) { Text("Talk to someone now") }
+        }
+    }
+}
+
+/**
+ * Where a Prep answer from the notes came from: one small card per note or official item. An official item opens its
+ * page (https only) in the browser. Nothing says where the answer itself was written.
+ */
+@Composable
+private fun SourceCards(sources: List<com.upscpods.app.data.NoteSource>) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    Column(Modifier.widthIn(max = 320.dp).padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        sources.forEach { src ->
+            val open = src.url?.takeIf { it.startsWith("https://") }
+            val body: @Composable () -> Unit = {
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Text(src.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                    Text(src.title, style = MaterialTheme.typography.bodySmall, maxLines = 2)
+                }
+            }
+            if (open != null) androidx.compose.material3.OutlinedCard(onClick = { runCatching { uri.openUri(open) } }, modifier = Modifier.fillMaxWidth()) { body() }
+            else androidx.compose.material3.OutlinedCard(modifier = Modifier.fillMaxWidth()) { body() }
         }
     }
 }
