@@ -1,0 +1,74 @@
+{
+ "batch": "G3",
+ "made": "2026-12-06",
+ "model": "Claude Opus 5.5",
+ "files": [
+  {
+   "path": "optionals/geography/nodes/geo-p1-32.json",
+   "id": "geo-p1-32",
+   "items": 1,
+   "noteWords": 427,
+   "whyWords": 53,
+   "recall": 11,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/geography/nodes/geo-p1-34.json",
+   "id": "geo-p1-34",
+   "items": 1,
+   "noteWords": 433,
+   "whyWords": 56,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/geography/nodes/geo-p1-35.json",
+   "id": "geo-p1-35",
+   "items": 1,
+   "noteWords": 441,
+   "whyWords": 56,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/geography/nodes/geo-p1-37.json",
+   "id": "geo-p1-37",
+   "items": 1,
+   "noteWords": 474,
+   "whyWords": 54,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/geography/nodes/geo-p2-01.json",
+   "id": "geo-p2-01",
+   "items": 1,
+   "noteWords": 469,
+   "whyWords": 54,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/geography/nodes/geo-p2-05.json",
+   "id": "geo-p2-05",
+   "items": 1,
+   "noteWords": 457,
+   "whyWords": 54,
+   "recall": 11,
+   "practiceQuestions": 3,
+   "check": "pass"
+  }
+ ],
+ "counts": {
+  "nodeFiles": 6
+ },
+ "checker": "tools/check.py: no issues for these files",
+ "openQuestions": [
+  "Dates, figures and attributions in each node's factsToCheck need a check against the named source before review."
+ ]
+}
