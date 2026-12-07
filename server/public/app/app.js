@@ -2518,7 +2518,7 @@ function podConnect() {
       // Open mode (server rooms.ts): below the sign-up threshold pods are open rooms, in the Android app for now.
       if (!summary.podId && summary.mode === "open") throw new Error("open: Pods are open rooms for now. Matched pods start once more people have joined.");
       if (!summary.podId) throw new Error(summary.error ?? "no pod");
-      pod.podId = summary.podId; pod.summary = summary; store.set("podSummary", summary);
+      pod.openMode = false; pod.podId = summary.podId; pod.summary = summary; store.set("podSummary", summary);
       if (!store.get("podJoinedOn")) { store.set("podJoinedOn", today()); rateAfter("pod_joined", 90_000); }
       const url = new URL(`/pods/${summary.podId}/ws`, location.href);
       url.protocol = location.protocol === "https:" ? "wss:" : "ws:";
@@ -2528,7 +2528,7 @@ function podConnect() {
       ws.onopen = () => { pod.status = "online"; pod.error = null; podRedraw(); };
       ws.onclose = () => { if (pod.ws === ws) { pod.status = "off"; pod.ws = null; podRedraw(); } };
       ws.onmessage = (e) => onPodEvent(JSON.parse(e.data));
-    }).catch((e) => { pod.status = "off"; pod.error = /^open: /.test(e.message) ? e.message.slice(6) : /paused/i.test(e.message) ? e.message : "Couldn't reach your pod. Check your connection."; podRedraw(); });
+    }).catch((e) => { pod.status = "off"; pod.openMode = /^open: /.test(e.message); pod.error = /^open: /.test(e.message) ? e.message.slice(6) : /paused/i.test(e.message) ? e.message : "Couldn't reach your pod. Check your connection."; podRedraw(); });
 }
 
 function onPodEvent(m) {
@@ -2679,7 +2679,10 @@ function viewPod() {
       pod.care && careBox(),
       ask,
       inFocus && h("div.card.soft", "You're in a focus block. The pod will be here when it ends."),
-      !inFocus && [
+      // Open mode: no pod to write to yet, so no chat box or pod buttons that would do nothing. The open rooms are the place.
+      !inFocus && pod.openMode && !pod.ws && h("div.card", h("p", { style: { marginTop: 0 } }, "Until matched pods start, people study together in open rooms: pick one, say hello, start a study timer together."),
+        h("a.btn.primary", { href: "#rooms" }, "Go to open rooms")),
+      !inFocus && !(pod.openMode && !pod.ws) && [
         goalBar(),
         catchUp(since),
         quizCard(),
