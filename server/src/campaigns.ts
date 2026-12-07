@@ -88,6 +88,34 @@ export function longLink(p: { target: string; channel: string; format: string; c
   return u.toString();
 }
 export const shortLink = (origin: string, id: string) => `${origin.replace(/\/$/, "")}/go/${id}`;
+
+/**
+ * The same page on the English or the Hindi website (aspiran.in/hi/... and aspiran.in/...), or the app in that language.
+ * Pages the Hindi site doesn't have (the game, tools, labs, guides) stay as they are.
+ */
+const EN_ONLY = /^\/(dispatch|tools|labs|marks-back|guides|privacy|terms)(\/|$)/;
+export function siteLangLink(target: string, lang: "en" | "hi") {
+  let u: URL;
+  try { u = new URL(target); } catch { return target; }
+  if (u.hostname === "aspiran.in" || u.hostname === "www.aspiran.in") {
+    const isHi = u.pathname === "/hi" || u.pathname.startsWith("/hi/");
+    if (lang === "en" && isHi) u.pathname = u.pathname.slice(3) || "/";
+    else if (lang === "hi" && !isHi && !EN_ONLY.test(u.pathname)) u.pathname = "/hi" + u.pathname;
+  } else if (/(^|\.)aspiran\.in$/.test(u.hostname) && u.searchParams.has("lang")) u.searchParams.set("lang", lang);
+  return u.toString();
+}
+/** Which website a link opens: "hi", "en", or null when it isn't a page with two languages. */
+export function linkLang(target: string): "hi" | "en" | null {
+  const en = siteLangLink(target, "en"), hi = siteLangLink(target, "hi");
+  return en === hi ? null : target === hi ? "hi" : target === en ? "en" : null;
+}
+/**
+ * Accounts that link to the English website, whatever the post's words (Pooja, marketing, 7 Dec 2026: the WhatsApp
+ * Channel, X and Reddit accounts). English posts on any channel link to the English website too.
+ */
+export const ENGLISH_LINK_CHANNELS = new Set(["x", "whatsapp", "reddit"]);
+export const defaultTarget = (target: string, channel: string, lang: string) =>
+  ENGLISH_LINK_CHANNELS.has(channel) || lang === "en" ? siteLangLink(target, "en") : target;
 /** The short links live on the app's own address, whatever host the admin was opened on. */
 const linkOrigin = (_env: Env, url: URL) => /(^|\.)aspiran\.in$/.test(url.hostname) ? "https://app.aspiran.in" : url.origin;
 
@@ -108,16 +136,19 @@ async function underCap(req: Request, env: Env, what: string, cap = 300) {
   return (turn?.n ?? 1) <= cap;
 }
 
-/** GET /go/<post id>: count the click, then go to the tagged link. An unknown code goes to aspiran.in. */
-export async function goLink(req: Request, env: Env, id: string): Promise<Response> {
+/** GET /go/<post id>[/en|/hi]: count the click, then go to the tagged link. An unknown code goes to aspiran.in. */
+export async function goLink(req: Request, env: Env, id: string, lang?: string): Promise<Response> {
   if (!codeOk(id, 48)) return Response.redirect("https://aspiran.in/", 302);
   await ensureCampaignSchema(env);
+  await englishLinksOnce(env).catch(() => {});
   const p = await env.DB.prepare("SELECT id, campaign, channel, format, target FROM mkt_posts WHERE id = ?").bind(id).first<any>();
   if (!p) return Response.redirect("https://aspiran.in/", 302);
   const ua = req.headers.get("user-agent") ?? "";
   if (req.method === "GET" && ua && !BOT.test(ua)) {
     try { if (await underCap(req, env, "go")) await bump(env, istDay(), p.campaign, p.id, "click"); } catch { /* a count never blocks the visitor */ }
   }
+  // /go/<id>/en and /go/<id>/hi: the same post (counted the same), opening the English or the Hindi website.
+  if (lang === "en" || lang === "hi") p.target = siteLangLink(p.target, lang);
   return new Response(null, { status: 302, headers: { location: longLink(p), "cache-control": "no-store", "referrer-policy": "no-referrer-when-downgrade" } });
 }
 
@@ -228,7 +259,7 @@ export async function preparePlan(env: Env, s: Staff | null, from: number, to: n
     const res = await env.DB.batch(posts.slice(i, i + 50).map((p) => env.DB.prepare(
       `INSERT INTO mkt_posts (id, campaign, plan_day, title, channel, format, lang, body, target, due, status, notes, created_by, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, 'plan', ?, ?) ON CONFLICT(id) DO NOTHING`,
-    ).bind(p.id, p.campaign, p.day, p.title, p.channel, p.format, p.lang, p.body, p.target, p.due, p.notes ?? null, t, t)));
+    ).bind(p.id, p.campaign, p.day, p.title, p.channel, p.format, p.lang, p.body, defaultTarget(p.target, p.channel, p.lang), p.due, p.notes ?? null, t, t)));
     added += res.reduce((a, r) => a + (r.meta?.changes ?? 0), 0);
   }
   await setSetting(env, "campaign_plan_prepared", Math.max(to, await getSetting<number>(env, "campaign_plan_prepared", 0)), s ? label(s) : "plan");
@@ -253,6 +284,7 @@ const zero = () => Object.fromEntries(TOUCH_STEPS.map((s) => [s, 0])) as Record<
 /** Posts in a date range (by due date, or posted date when not planned), with their links and results. */
 export async function listPosts(env: Env, url: URL, origin: string) {
   await ensureCampaignSchema(env);
+  await englishLinksOnce(env);
   const today = istDay();
   const from = isDay(url.searchParams.get("from")) ? url.searchParams.get("from")! : addDays(today, -7);
   const to = isDay(url.searchParams.get("to")) ? url.searchParams.get("to")! : addDays(today, 7);
@@ -269,12 +301,29 @@ export async function listPosts(env: Env, url: URL, origin: string) {
   const campaigns = (await env.DB.prepare("SELECT id, name, target, status, plan FROM mkt_campaigns ORDER BY plan DESC, name").all<any>()).results ?? [];
   return {
     from, to, today,
-    posts: all.map((p) => ({ ...p, short: shortLink(origin, p.id), long: longLink(p), results: { ...zero(), ...(totals.get(p.id) ?? {}) } })),
+    posts: all.map((p) => ({ ...p, short: shortLink(origin, p.id), long: longLink(p), site: linkLang(p.target), results: { ...zero(), ...(totals.get(p.id) ?? {}) } })),
     campaigns, channels: CHANNELS, formats: FORMATS,
     planPrepared: await getSetting<number>(env, "campaign_plan_prepared", 0),
     planNew: (await getSetting<number>(env, "campaign_plan_prepared", 0)) > 0 && (await getSetting<number>(env, "campaign_plan_version", 0)) < PLAN_POST_COUNT,
     planDay: planDayOf(today),
   };
+}
+
+/**
+ * Once: posts already on the list for the WhatsApp Channel, X and Reddit (and English posts) move to the English
+ * website. Their tags don't change, so what they brought in stays with them, and links already shared follow.
+ */
+let englishDone = false;
+async function englishLinksOnce(env: Env) {
+  if (englishDone) return;
+  if ((await getSetting<number>(env, "campaign_links_en", 0)) >= 1) { englishDone = true; return; }
+  const rows = (await env.DB.prepare(`SELECT id, channel, lang, target FROM mkt_posts WHERE channel IN (${[...ENGLISH_LINK_CHANNELS].map(() => "?").join(",")}) OR lang = 'en'`)
+    .bind(...ENGLISH_LINK_CHANNELS).all<{ id: string; channel: string; lang: string; target: string }>()).results ?? [];
+  const changes = rows.map((r) => [r.id, defaultTarget(r.target, r.channel, r.lang), r.target]).filter(([, to, from]) => to !== from);
+  for (let i = 0; i < changes.length; i += 50)
+    await env.DB.batch(changes.slice(i, i + 50).map(([id, to]) => env.DB.prepare("UPDATE mkt_posts SET target = ?, updated_at = ? WHERE id = ?").bind(to, now(), id)));
+  await setSetting(env, "campaign_links_en", 1, "campaigns");
+  englishDone = true;
 }
 
 /** Day of the 100-day plan (day 1 = 5 Dec 2026), or null outside it. */
@@ -289,7 +338,7 @@ export async function savePost(env: Env, s: Staff, body: any, origin: string) {
   if (body?.id && !existing) return bad("No such post.", 404);
   const camp = await env.DB.prepare("SELECT id, target FROM mkt_campaigns WHERE id = ?").bind(String(body?.campaign ?? "")).first<any>();
   if (!camp) return bad("Pick a campaign (or make one first).");
-  const p = cleanPost(body, camp.target);
+  const p = cleanPost(body, camp.target ? defaultTarget(camp.target, String(body?.channel ?? ""), String(body?.lang ?? "")) : camp.target);
   if (typeof p === "string") return bad(p);
   const t = now();
   if (existing) {
@@ -316,7 +365,7 @@ export async function copyPost(env: Env, s: Staff, id: string, body: any, origin
   const nid = await newPostId(env, `${p.id.replace(new RegExp(`-(${Object.keys(CHANNELS).join("|")})(-en)?(-\\d+)?$`), "")}-${channel}`);
   const t = now();
   await env.DB.prepare(`INSERT INTO mkt_posts (id, campaign, plan_day, title, channel, format, lang, body, target, due, status, notes, created_by, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?)`).bind(nid, p.campaign, p.plan_day, p.title, channel, format, p.lang, p.body, p.target, p.due ?? istDay(), p.notes, label(s), t, t).run();
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?)`).bind(nid, p.campaign, p.plan_day, p.title, channel, format, p.lang, p.body, defaultTarget(p.target, channel, p.lang), p.due ?? istDay(), p.notes, label(s), t, t).run();
   return json({ ok: true, id: nid, short: shortLink(origin, nid) });
 }
 

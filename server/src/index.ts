@@ -78,7 +78,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     }
     if (path === "/.well-known/assetlinks.json") return assetLinks(env, req);
     // Short campaign links (admin → Marketing → Campaigns): count the click, go to the tagged link (campaigns.ts).
-    { const go = path.match(/^\/go\/([a-z0-9-]{2,48})\/?$/); if (go && (req.method === "GET" || req.method === "HEAD")) return goLink(req, env, go[1]); }
+    { const go = path.match(/^\/go\/([a-z0-9-]{2,48})(?:\/(en|hi))?\/?$/); if (go && (req.method === "GET" || req.method === "HEAD")) return goLink(req, env, go[1], go[2]); }
     // Public topic pages for search (learn.ts): a taste of each syllabus topic, never the library.
     { const r = await learnRoute(req, env, path, ctx); if (r) return r; }
     if (path === "/" || path === "/health") return json({ ok: true, service: "upsc-pods", day: istDay() });
