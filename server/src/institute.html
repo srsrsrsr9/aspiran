@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Aspiran for coaching centres</title>
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
 <!--KIT-->
 <style>
   /* Console-only bits. --brand follows the institute's colour once it's set. */
@@ -21,8 +22,8 @@
   .k-batch h3 { margin:0 0 2px; font-size:16px; }
   .k-batch .k-bn { font-size:30px; font-weight:700; line-height:1.1; margin-top:10px; }
   .k-batch.closed { opacity:.65; }
-  .item { border-top:1px solid var(--line); padding:10px 0; display:grid; grid-template-columns:150px 120px 1fr auto; gap:8px; align-items:start; }
-  .item input[type=text] { width:100%; margin-top:6px; }
+  .item { border-top:1px solid var(--line); padding:10px 0; display:grid; grid-template-columns:150px 140px minmax(0, 1fr) auto; gap:8px; align-items:start; }
+  .item input[type=text] { width:100%; margin-top:6px; } .item select { max-width:100%; }
   @media (max-width:760px) { .item { grid-template-columns:1fr 1fr; } .item > div { grid-column:1 / -1; } }
   .k-preview { border:1px solid var(--line); border-radius:16px; overflow:hidden; max-width:360px; background:var(--bg); }
   .k-preview .k-pv-top { display:flex; gap:10px; align-items:center; padding:12px 14px; color:#fff; }
@@ -239,6 +240,7 @@ function inviteDialog(batchId) {
   const out = h("div");
   const form = h("div", h("div.fields", h("label.field", h("span", "Invite"), role), bField, h("label.field", h("span", "How many people"), uses, h("span.hint", "The code stops after this many")), h("label.field", h("span", "Works for (days)"), days)), out);
   modal("Invite people", form, [(close) => h("button.primary", { onclick: busy(async (e) => {
+    const btn = e.currentTarget; // read before the first await: the event forgets it once the handler yields
     const d = await api("/inst/admin/codes", { role: role.value, batchId: role.value === "student" ? forBatch.value : null, maxUses: Number(uses.value), days: Number(days.value) });
     // Students join in the app; teachers and admins in this console. Either way the link fills the code in.
     const link = inviteLink(d.code, role.value);
@@ -249,7 +251,7 @@ function inviteDialog(batchId) {
       h("div.row", { style: { marginTop: "10px" } }, h("span.code", d.code)),
       h("div.row", { style: { marginTop: "10px" } }, h("button.sm", { onclick: () => copy(d.code, "Code copied") }, icon("copy"), "Copy code"), h("button.sm", { onclick: () => copy(link, "Link copied") }, icon("link"), "Copy link"),
         h("button.sm", { onclick: () => copy(msg, "Message copied") }, icon("chat"), "Copy a WhatsApp message"))));
-    e.currentTarget.hidden = true;
+    if (btn) btn.hidden = true;
     S.ov = await api("/inst/admin/overview");
     if (S.tab === "batches") draw();
   }) }, "Make code")]);
@@ -272,14 +274,14 @@ VIEWS.dashboard = async () => {
   const d = await api("/inst/admin/dashboard");
   const t = d.totals, c = d.checklist;
   const steps = [
-    [c.batch, "Make your first batch", "Each batch has its own chat and plan.", "batches"],
-    [c.teacher, "Invite a teacher", "Teachers answer doubts and post announcements.", "batches"],
+    isAdmin() && [c.batch, "Make your first batch", "Each batch has its own chat and plan.", "batches"],
+    isAdmin() && [c.teacher, "Invite a teacher", "Teachers answer doubts and post announcements.", "batches"],
     [c.students, "Invite students", "Share a code or link on your WhatsApp group.", "batches"],
-    [c.branding, "Add your colour and logo", "Students see your name and logo in Aspiran.", "branding"],
+    isAdmin() && [c.branding, "Add your colour and logo", "Students see your name and logo in Aspiran.", "branding"],
     [c.announcement, "Post a first announcement", "Say hello, or share this week's plan.", "chat"],
     [c.content, "Publish a note or a practice set", "Only your students see it.", "content"],
     [c.plan, "Make a study plan", "Days of topics, notes and tests to tick off.", "plans"],
-  ];
+  ].filter(Boolean); // teachers see only the steps they can do (batches, teachers and branding are for admins)
   const doneN = steps.filter((s) => s[0]).length;
   const daily = d.daily.map((x) => x.active);
   return h("div",
@@ -663,8 +665,7 @@ VIEWS.reports = async () => {
     card({ title: "Gone quiet", sub: `Nothing for ${r.quietDays} days or more. A short message often helps.` },
       r.quiet.length ? list(r.quiet.map((s) => ({ icon: "user", title: h("b", s.name), sub: [batchName(s.batchId), s.lastActive ? `last ${LAST_DID[s.lastDid] ?? "active"} ${ago(s.lastActive)}` : "nothing since joining"].filter(Boolean).join(" · ") })))
         : empty({ icon: "check", title: "No one has gone quiet" })),
-    card({ title: "Answer copies to check", sub: "Mains answers students send you for checking" },
-      h("p.muted", { style: { margin: 0 } }, r.checking.available ? "" : "Students can't send answer copies to a centre in Aspiran yet. This fills in once they can.")),
+    r.checking?.available && card({ title: "Answer copies to check", sub: "Mains answers students send you for checking" }),
     h("h3", "Each student"),
     table([
       { key: "name", label: "Student", render: (s) => h("span", h("b", s.name), s.quiet && h("span.chip.warn", { style: { marginLeft: "6px" } }, "quiet")) },

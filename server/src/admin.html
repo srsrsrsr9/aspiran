@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Aspiran Admin</title>
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml">
 <!--KIT-->
 <style>
   /* Admin-only bits on top of the shared console kit. */
@@ -83,7 +84,7 @@ function friendly(msg, status) {
   if (status >= 500 || /^[{[<]/.test(m) || !m) return `The server had a problem${status ? " (error " + status + ")" : ""}. Nothing was changed. Try again in a minute; if it keeps happening, tell the owner.`;
   return m;
 }
-const when = (iso) => (iso ? new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
+const when = (iso) => (iso ? new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "");
 const ago = (iso) => { if (!iso) return ""; const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 const num = (n) => Number(n || 0).toLocaleString("en-IN");
 
@@ -177,7 +178,7 @@ async function render() {
   const app = $("#app");
   if (!key) { put($("#who")); put(app, signInView(...(signInNote || []))); signInNote = null; return; }
   if (!me) { try { me = await api("me"); } catch (e) { key = ""; try { sessionStorage.removeItem("adminKey"); } catch {} put(app, signInView(e.status === 401 ? "" : e.message)); return; } }
-  const ROLE = { admin: "Admin", editor: "Editor", hindi_editor: "Hindi editor", language_editor: "Language editor", moderator: "Moderator" };
+  const ROLE = { admin: "Admin", editor: "Editor", hindi_editor: "Hindi editor", language_editor: "Language editor", moderator: "Moderator", marketer: "Marketer" };
   put($("#who"), h("span.k-avatar", {}, Kit.initials(me.name)), h("span.k-name", {}, h("b", {}, me.name), " · " + me.roles.map((r) => ROLE[r] || r).join(", ")),
     h("button.sm.ghost", { onclick: () => signOut("You're signed out.", "ok") }, Kit.icon("out"), "Sign out"));
   const allowed = SECTIONS.filter(([, , p]) => can(p));

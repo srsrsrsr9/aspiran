@@ -303,8 +303,8 @@ window.Kit = (() => {
   // --- Numbers and dates -------------------------------------------------------------------------------------
   const num = (n) => Number(n || 0).toLocaleString("en-IN");
   const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 });
-  const when = (iso) => (iso ? new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "");
-  const day = (iso) => (iso ? new Date(iso.length === 10 ? iso + "T00:00:00+05:30" : iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "never");
+  const when = (iso) => (iso ? new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "");
+  const day = (iso) => (iso ? new Date(iso.length === 10 ? iso + "T00:00:00+05:30" : iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" }) : "never");
   const ago = (iso) => {
     if (!iso) return "never";
     const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
