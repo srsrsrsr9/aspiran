@@ -14,8 +14,10 @@ written out as words first, each take heard back and every number compared; up t
 Hindi letters join properly) -> out/<lang>/aaj-ki-chai-<date>.<lang>.mp4 (1080x1920, captions burned in), .srt, poster,
 posts.md and report.md. Stops before any voice is recorded if a check fails.
 
-Voice: content/news-video/voice.json (owner, 4 Dec 2026: Sumeet, then the story narrator when ElevenLabs runs out), or --voice. Keys come from the
-macOS Keychain (account aspiran) inside the provider helpers and are never printed.
+Voice: content/news-video/voice.json, or --voice. Owner, 7 Dec 2026: Maya 2 on this Mac (free, no credits), Ahana (female)
+by default and Siddhant (male) when wanted; Sumeet (ElevenLabs) and the Fish voices stay available with --voice.
+Maya needs the Aspiran Studio kit (~/AspiranStudio) and its external drive plugged in. Keys for the cloud voices come
+from the macOS Keychain (account aspiran) inside the provider helpers and are never printed.
 """
 import argparse, difflib, json, re, shutil, subprocess, sys, urllib.request
 from pathlib import Path
@@ -33,6 +35,9 @@ VOICES = {
     "narrator": {"provider": "fish", "id": "24e7cbf4121745e7bb3b54d1a0d2be80", "speed": 0.95, "name": "Story narrator (Fish)"},
     "sumeet": {"provider": "eleven", "id": "5x75eykrmdby4c1wlkAP", "name": "Sumeet (ElevenLabs)"},
     "fish-en": {"provider": "fish", "id": "e0ea460db14b4430afb6311708937b6d", "speed": 0.95, "name": "English narrator (Fish)"},
+    "ahana": {"provider": "maya", "id": "Ahana", "name": "Ahana (Maya 2, local, female)"},
+    "siddhant": {"provider": "maya", "id": "Siddhant", "name": "Siddhant (Maya 2, local, male)"},
+    "nivedita": {"provider": "maya", "id": "Nivedita", "name": "Nivedita (Maya 2, local, female)"},
 }
 ACRONYMS_HI = {"UPSC": "यूपीएससी", "GS": "जीएस", "RBI": "आरबीआई", "ISRO": "इसरो", "GDP": "जीडीपी", "PIB": "पीआईबी",
                "PRS": "पीआरएस", "GST": "जीएसटी", "UPI": "यूपीआई", "NITI": "नीति", "SEBI": "सेबी", "IMF": "आईएमएफ", "UN": "यूएन",
@@ -225,8 +230,38 @@ def eleven_left():
     return r["character_limit"] - r["character_count"]
 
 
+STUDIO = Path.home() / "AspiranStudio"
+_maya = None
+
+
+def maya_tts(text, v, L, dest):
+    """Local Maya 2 through the Aspiran Studio kit. The model loads once per run and stays loaded for every part."""
+    global _maya
+    if _maya is None:
+        py, srv = STUDIO / ".venv/bin/python", STUDIO / "lib/aspiran_tts_server.py"
+        if not py.exists() or not srv.exists():
+            raise RuntimeError("Maya needs the Aspiran Studio kit (~/AspiranStudio). Install it, or use --voice sumeet.")
+        env = dict(__import__("os").environ)
+        cfg = STUDIO / "config.env"
+        drive = re.search(r'^ASPIRAN_DRIVE="([^"]+)"', cfg.read_text(), re.M) if cfg.exists() else None
+        if drive:
+            if not Path(drive.group(1)).is_dir():
+                raise RuntimeError(f"Plug in the external drive {drive.group(1)} (Maya lives there), then run again.")
+            env["HF_HOME"] = f"{drive.group(1)}/AspiranStudio/hf"
+        print("  loading Maya (about a minute)...", flush=True)
+        _maya = subprocess.Popen([str(py), str(srv)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+        if not json.loads(_maya.stdout.readline() or '{"ok": false}').get("ok"):
+            raise RuntimeError("Maya did not start; run  narrate \"test\" --lang hi  to see why.")
+    _maya.stdin.write(json.dumps({"text": text, "voice": v["id"], "lang": L, "out": str(dest)}, ensure_ascii=False) + "\n")
+    _maya.stdin.flush()
+    r = json.loads(_maya.stdout.readline() or '{"ok": false, "error": "Maya stopped"}')
+    if not r.get("ok"): raise RuntimeError(f"Maya failed: {r.get('error')}")
+
+
 def tts(v, text, L, dest):
-    if v["provider"] == "fish":
+    if v["provider"] == "maya":
+        maya_tts(text, v, L, dest)
+    elif v["provider"] == "fish":
         try: prov.fish_tts(text, L, v["id"], str(dest), speed=v.get("speed", 0.95))
         except RuntimeError: fish_curl(text, v, dest)
     else:
@@ -552,7 +587,8 @@ def posts_md(d, date):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder"); ap.add_argument("--lang", default="hi", choices=["hi", "en", "both"])
-    ap.add_argument("--voice", help="shilpa | narrator | sumeet (Hindi); fish-en | sumeet (English)")
+    ap.add_argument("--voice", help="ahana | siddhant (Maya, local) or shilpa | narrator | sumeet (Hindi); "
+                                    "nivedita | siddhant (Maya) or fish-en | sumeet (English)")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--accept", action="store_true", help="make the video even if a part's numbers were not heard back clearly")
     ap.add_argument("--allow-word", action="append", default=[], help="a banned word that is today's actual news (e.g. AI policy)")
