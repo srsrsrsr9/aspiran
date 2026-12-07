@@ -198,6 +198,15 @@ assert.deepEqual((await quiet([["a", "2026-11-29", "GS3"]])).r.picked, [], "no f
 assert.deepEqual((await quiet([["a", "2026-11-29", "GS3"]], { now: LATE })).r.picked, ["a"]);
 step("quiet days: unused stories of the last three days, through both checks; serious and flagged ones still wait");
 
+// Why drafts waited (7 Dec 2026: a week of "No Chai today" with no reason anyone could read): counted by kind.
+t = await quiet([["s1", TODAY, "GS3", { tone: "serious" }], ["s2", TODAY, "GS2", { tone: "serious" }], ["f1", TODAY, "GS1", { flags: ["Number not in source: 12"] }],
+  ["f2", TODAY, "GS3", { flags: ["Number not in source: 2026", "Name not in source: Asha Rao"] }], ["v", TODAY, "GS2"]], { ask: () => '{"verdict":"fail","reason":"wrong date"}' });
+assert.deepEqual(t.r.why, { "serious tone": 2, "Number not in source": 2, "Second check": 1 });
+assert.equal(D.whyLine(t.r.why), "2 serious tone, 2 Number not in source, 1 Second check");
+assert.equal(D.heldReason("AI draft unavailable (timeout)"), "AI draft unavailable");
+assert.equal((await quiet(busy)).r.why, undefined, "nothing held, nothing to explain");
+step("the reasons drafts waited are counted, for the log and the owner's email");
+
 // --- Part 2: the Desk publishes three -----------------------------------------------------------------------------
 const BASE = process.env.BASE ?? "http://127.0.0.1:8787";
 const TOKEN = process.env.EDITOR_TOKEN;

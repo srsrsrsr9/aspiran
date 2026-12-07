@@ -142,12 +142,19 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
   const queue = results.filter((r) => r.status === "draft" && r.card_json);
   const picked: string[] = [], held: string[] = [], reused: string[] = [];
   let unchecked = "";
+  // Why each of today's drafts waited, counted, for the log and the owner's email ("3 serious tone, 2 Number not in source").
+  const why: Record<string, number> = {};
+  const hold = (k: string) => { why[k] = (why[k] ?? 0) + 1; };
   while (have < AUTO_CARDS && queue.length) {
     const [r] = queue.splice(nextPick(queue, papers, paperOf), 1);
     let card: any; let flagged: unknown[] = [];
     try { card = JSON.parse(r.card_json); flagged = JSON.parse(r.flags || "[]"); } catch { continue; }
     // A draft the second check already turned down stays down (it isn't asked about again each hour).
-    if (flagged.length || !card.summary || !card.headline || !["light", "neutral"].includes(card.tone)) { held.push(r.title); continue; }
+    if (flagged.length || !card.summary || !card.headline || !["light", "neutral"].includes(card.tone)) {
+      held.push(r.title);
+      hold(flagged.length ? heldReason(flagged[0]) : !card.summary || !card.headline ? "no summary" : `${card.tone} tone`);
+      continue;
+    }
     let verdict: { pass: boolean; reason: string };
     try {
       const out = await ask(env, "guard", [{ role: "user", content: AUTO_CHECK(card, r.source_text) }], AUTO_HOPS);
@@ -155,11 +162,13 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
     } catch (e) {
       // No checker answered: no auto card, and no point asking again for the rest of the queue in this run.
       held.push(r.title, ...queue.map((q) => q.title));
+      hold("second check could not run");
       unchecked = String(e instanceof Error ? e.message : e).slice(0, 120);
       break;
     }
     if (!verdict.pass) {
       held.push(r.title);
+      hold("Second check");
       await env.DB.prepare("UPDATE candidates SET flags = ? WHERE id = ? AND status = 'draft'")
         .bind(JSON.stringify([`Second check: ${verdict.reason || "did not pass"}`.slice(0, 200)]), r.id).run();
       continue;
@@ -208,12 +217,19 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
       papers.add(paperOf(r));
     }
   }
-  return { picked, held: held.length, ...(reused.length ? { reused } : {}), ...(unchecked ? { unchecked } : {}) };
+  return { picked, held: held.length, ...(Object.keys(why).length ? { why } : {}), ...(reused.length ? { reused } : {}), ...(unchecked ? { unchecked } : {}) };
 }
+
+/** A flag's kind, without its detail: "Number not in source: 12" counts as "Number not in source". */
+export const heldReason = (flag: unknown) => String(flag).split(/[:(]/)[0].trim().slice(0, 60) || "flagged";
+
+/** "3 serious tone, 2 Number not in source": the reasons, most common first. */
+export const whyLine = (why: Record<string, number>) =>
+  Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(", ");
 
 
 /** Tells the owner by email what went out, so nobody has to open the Desk to know. Quietly skipped if mail is off. */
-export async function chaiDigest(env: Env, day: string, auto: { picked: string[]; held: number; reused?: string[]; unchecked?: string } | null, result: { published: boolean; cards?: number; reason?: string }) {
+export async function chaiDigest(env: Env, day: string, auto: { picked: string[]; held: number; why?: Record<string, number>; reused?: string[]; unchecked?: string } | null, result: { published: boolean; cards?: number; reason?: string }) {
   const to = (await business(env)).email;
   if (!mailOn(env) || !/^\S+@\S+\.\S+$/.test(to)) return;
   const base = (env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
@@ -223,6 +239,8 @@ export async function chaiDigest(env: Env, day: string, auto: { picked: string[]
        ...(auto?.reused?.length ? ["", "A quiet news day: these came from unused stories of the last three days:", ...auto.reused.map((t) => "- " + t)] : []),
        ...(auto?.held ? ["", `${auto.held} more draft${auto.held === 1 ? " is" : "s are"} waiting for a person in the Desk.`] : [])]
     : [`No Chai went out today (${day}). ${result.reason ?? ""}`, auto ? "The automatic check found no draft it could pass on its own." : "The automatic Chai is switched off (Admin, Flags, chai_auto)."];
+  if (auto?.why) lines.push("", `Why drafts waited: ${whyLine(auto.why)}.`);
+  if (auto && !result.published && !auto.held && !auto.picked.length) lines.push("", "There were no drafts at all: the feeds had no new stories today.");
   if (auto?.unchecked) lines.push("", `The second check could not run: ${auto.unchecked}`);
   await sendMail(env, { to, subject: result.published ? `Chai out: ${result.cards} cards, ${day}` : `No Chai today, ${day}`, text: [...lines, "", `Desk: ${base.replace("//app.", "//admin.")}/desk`].join("\n") });
 }
