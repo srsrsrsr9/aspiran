@@ -8,6 +8,7 @@ import { mailOn, sendMail } from "./mail";
 import { business } from "./payments";
 import { playListed } from "./play-listing";
 import { siteContent } from "./site-content";
+import { leadFollowEnrol, leadStopRoute } from "./lead-followups";
 import { CUT_LINE, OFF_MARKER, guardAfter, guardBefore, takeOffMarker } from "./guard";
 
 /**
@@ -119,6 +120,7 @@ export async function webRoute(req: Request, env: Env, path: string): Promise<Re
   if (path === "/web/site-content" && req.method === "GET") return siteContent(env);
   if (path === "/web/hit" && req.method === "POST") return webHit(req, env);
   if (path === "/web/land" && req.method === "POST") return webLand(req, env);
+  if (path.startsWith("/web/lead/stop/")) return leadStopRoute(req, env, path);
   return null;
 }
 
@@ -259,10 +261,23 @@ async function webLead(req: Request, env: Env): Promise<Response> {
     if (sent) await env.DB.prepare("UPDATE web_leads SET welcomed_at = ? WHERE visitor_id = ?").bind(now, b.visitorId).run().catch(() => {});
     return json({ ok: true, saved: Object.keys(merged).length, contact: true });
   }
+  // The free sign-up on aspiran.in's locked pages (source "unlock/<where>", website JoinGate): its tick says "Aspiran can
+  // message me about my prep", so they get the day 1, 3 and 7 follow-ups (lead-followups.ts). Other forms' wording
+  // promises one email, so they don't.
+  const unlock = /^unlock\//.test(str(b.source, 120));
+  if (contact && unlock && (kind === "email" || kind === "phone")) await leadFollowEnrol(env, b.visitorId, kind, b.lang).catch((e) => console.warn("lead follow-up enrol failed", e));
   if (kind === "email" && !hadContact && mailOn(env)) {
     const app = (env.PUBLIC_BASE_URL || "https://app.aspiran.in").replace(/\/$/, "");
     const hi = b.lang === "hi";
-    const sent = await sendMail(env, { to: contact, subject: hi ? "Aspiran: आपकी जगह पक्की है" : "Your seat at Aspiran, and the way in",
+    const q = "utm_source=email&utm_medium=email&utm_campaign=lead-followup&utm_content=d0";
+    const sent = await sendMail(env, unlock ? { to: contact, subject: hi ? "Aspiran: सब कुछ खुल गया" : "Aspiran: everything is open for you",
+      text: (hi
+        ? ["नमस्ते,", "", "aspiran.in पर हर नोट, आंसर फ़्रेम, केस, लैब और वीडियो अब उस डिवाइस पर आपके लिए खुला है।", "",
+          `जो पढ़ें वो भूलने से पहले वापस आए, इसके लिए फ़्री ऐप: ${app}/app/?${q}&lang=hi`, "",
+          "कल हम एक छोटा ईमेल भेजेंगे: आज़माने लायक़ तीन चीज़ें। कुल तीन ईमेल, फिर बस। हर ईमेल में बंद करने का लिंक है।", "", "कोई सवाल हो तो इसी ईमेल का जवाब दीजिए।", "", "Aspiran"]
+        : ["Hello,", "", "Every note, answer frame, case, lab and video on aspiran.in is now open for you on that device.", "",
+          `When you want what you read to come back before you forget it, that's the free app: ${app}/app/?${q}`, "",
+          "Tomorrow we'll send one short email with three things worth trying. Three emails in all, then we stop. Each one has a link to stop them.", "", "Reply to this email if you have a question. A person reads it.", "", "Aspiran"]).join("\n") } : { to: contact, subject: hi ? "Aspiran: आपकी जगह पक्की है" : "Your seat at Aspiran, and the way in",
       text: (hi
         ? [`नमस्ते${merged.name ? " " + merged.name : ""},`, "", "आपकी जगह पक्की है। इंतज़ार की ज़रूरत नहीं: Aspiran अभी खुला है।", "", `एक पूरा टॉपिक मुफ़्त आज़माइए, बिना अकाउंट के: ${app}/app/#try`, `या सीधे अंदर आइए: ${app}/app/`, "", "कोई सवाल हो तो इसी ईमेल का जवाब दीजिए।", "", "Aspiran"]
         : [`Hello${merged.name ? " " + merged.name : ""},`, "", "Your seat is saved. And there's no need to wait: Aspiran is open now.", "", `Try one whole topic free, no account needed: ${app}/app/#try`, `Or come straight in: ${app}/app/`, "", "Reply to this email if you have a question. A person reads it.", "", "Aspiran"]).join("\n") }).catch(() => false);

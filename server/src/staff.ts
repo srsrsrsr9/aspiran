@@ -347,6 +347,10 @@ export const ADMIN_SCHEMA = [
     last_sent_at TEXT, stopped_at TEXT, done_at TEXT)`,
   `CREATE INDEX IF NOT EXISTS try_series_session ON try_series(session_id)`,
   `CREATE INDEX IF NOT EXISTS try_series_recall ON try_series(recall_code)`,
+  // Website lead follow-ups (lead-followups.ts): days 1, 3 and 7 after someone leaves an email or WhatsApp number with their yes.
+  `CREATE TABLE IF NOT EXISTS lead_followups (code TEXT PRIMARY KEY, visitor_id TEXT NOT NULL UNIQUE, kind TEXT NOT NULL, lang TEXT NOT NULL,
+    start_day TEXT NOT NULL, step INTEGER NOT NULL DEFAULT 0, tries INTEGER NOT NULL DEFAULT 0, last_sent_at TEXT, stopped_at TEXT, done_at TEXT,
+    joined_at TEXT, created_at TEXT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS try_updates (id INTEGER PRIMARY KEY AUTOINCREMENT, path_id TEXT NOT NULL, text_en TEXT NOT NULL, text_hi TEXT,
     done_on TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, created_by TEXT, created_at TEXT NOT NULL)`,
   // AI decisions of 24 Nov 2026 (migrations/0019_ai_limits_profiles.sql): free cut-offs, chats kept with consent,

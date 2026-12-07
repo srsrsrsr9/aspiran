@@ -865,7 +865,7 @@ views.growth = async () => {
 // Website leads (web.ts): what visitors told Chotu on aspiran.in as they scrolled, and their chats (kept 180 days).
 // A phone number or email is here only when the visitor said yes to the notice next to the box.
 views.leads = async () => {
-  const [d, c] = await Promise.all([api("web/leads"), api("web/chats")]);
+  const [d, c, fu] = await Promise.all([api("web/leads"), api("web/chats"), api("web/followups").catch(() => null)]);
   const K = Kit;
   const chatN = Object.fromEntries(c.chats.map((x) => [x.visitor_id, x.n]));
   const LABEL = { name: "Name", attempt: "Attempt", medium: "Medium", stage: "Stage", optional: "Optional", city: "City", year: "Exam year", hours: "Hours a day", worry: "Worry", sleep: "Sleep", recall: "Recall", calibration: "Calibration", pluck: "Picked", chai: "Chai", path: "Path", centre: "Centre", students: "Students", role: "Role" };
@@ -882,6 +882,7 @@ views.leads = async () => {
   return [K.pageHead("Website leads", "Visitors to aspiran.in who talked to Chotu, newest first, and coaching centres that asked about Aspiran. What they shared is saved as they scroll; chats are kept for 180 days. Messages that looked like distress are never saved (the visitor was shown helplines instead). Opening a chat is noted in the audit log.",
       h("button", { onclick: csv }, K.icon("download"), "Full spreadsheet (CSV)")),
     h("div#chatbox"),
+    fu && followUps(fu),
     h("div.tiles", {},
       K.kpi({ label: "Shared something", value: num(d.leads.length) }),
       K.kpi({ label: "Left a number or email", value: num(d.leads.filter((r) => r.contact).length), sub: "with their yes" }),
@@ -908,6 +909,34 @@ views.leads = async () => {
     ], { rows: c.chats, search: (x) => [x.name, x.contact, x.last_said].filter(Boolean).join(" "), searchLabel: "Search chats", noun: "chats", sort: ["last_at", "desc"], empty: { icon: "chat", title: "No chats yet" } }),
   ];
 };
+
+// Follow-ups for people who signed up on aspiran.in's locked pages (lead-followups.ts): days 1, 3 and 7. Emails go by
+// themselves; WhatsApp can't be sent from the server, so the ones due today are listed here, ready to open in WhatsApp.
+function followUps(fu) {
+  const K = Kit, n = fu.counts;
+  const mark = (r, what) => async (e) => {
+    e.target.disabled = true;
+    try { await api(`web/followups/${r.code}/${what}`, { method: "POST", body: { step: r.step } }); toast(what === "sent" ? "Marked as sent" : "Stopped for this number"); show("leads"); }
+    catch (x) { e.target.disabled = false; toast(x.message, "err"); }
+  };
+  return K.card({ title: "Follow-ups after the free sign-up" },
+    h("p.muted", {}, "Three short messages, on days 1, 3 and 7 after someone leaves an email or WhatsApp number to open the site. Emails go out by themselves. Anyone who makes an app account stops getting them."),
+    h("div.tiles", {},
+      K.kpi({ label: "Signed up for them", value: num(n.enrolled), sub: `${num(n.email)} email · ${num(n.whatsapp)} WhatsApp` }),
+      K.kpi({ label: "Messages sent", value: num(n.sent) }),
+      K.kpi({ label: "Joined the app", value: num(n.joined), sub: n.enrolled ? `${Math.round((100 * n.joined) / n.enrolled)}% of those signed up` : "" }),
+      K.kpi({ label: "Said stop", value: num(n.stopped) })),
+    h("h3", {}, `WhatsApp to send today (${num(fu.whatsapp.length)})`),
+    fu.whatsapp.length ? K.table([
+      { key: "contact", label: "Number", render: (r) => h("span.mono", {}, r.contact) },
+      { key: "step", label: "Message", value: (r) => ({ d1: "Day 1", d3: "Day 3", d7: "Day 7 (last)" })[r.step] + (r.lang === "hi" ? " · Hindi" : "") },
+      { key: "text", label: "What it says", sort: false, render: (r) => h("div", { style: "max-width:46ch;white-space:normal" }, r.text) },
+      { key: "act", label: "", sort: false, csv: false, render: (r) => h("div", { style: "display:flex;gap:6px;flex-wrap:wrap" },
+        h("a.k-btn.sm.primary", { href: r.wa, target: "_blank", rel: "noopener" }, "Open in WhatsApp"),
+        h("button.sm", { onclick: mark(r, "sent") }, "Sent"),
+        h("button.sm", { onclick: mark(r, "stop"), title: "They replied STOP, or asked not to be messaged" }, "Stop")) },
+    ], { rows: fu.whatsapp, noun: "messages" }) : h("p.muted", {}, "Nothing due today."));
+}
 
 async function openChat(id) {
   const box = $("#chatbox");
