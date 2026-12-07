@@ -25,6 +25,7 @@ import { listLeads, listWebChats, webChat } from "./web";
 import { tryFeedbackRows, tryUpdates } from "./try";
 import { recallFunnel, sendRecalls } from "./try-recall";
 import { sendSeries, seriesFunnel } from "./try-series";
+import { leadFollowFunnel, leadFollowStop, sendLeadFollowups, whatsappDue, whatsappSent } from "./lead-followups";
 import { DEFAULT_GROWTH, podMode } from "./rooms";
 import { DEFAULT_BUSINESS, DEFAULT_PRICING, PRICING_KEY, business, cleanBusiness, cleanPricing, listPayments, pricing, refundPayment } from "./payments";
 import { ensureInstSchema } from "./institutes";
@@ -590,6 +591,16 @@ route("GET", /^web\/leads$/, "analytics", async ({ env, url }) => {
   const lines = [["first_seen", "last_seen", "contact", "contact_kind", "lang", "consent_at", "source", ...keys].join(",")]
     .concat(rows.map((r) => [r.first_seen, r.last_seen, r.contact, r.contact_kind, r.lang, r.consent_at, r.source, ...keys.map((k) => r.details[k])].map(cell).join(",")));
   return new Response(lines.join("\n"), { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="aspiran-web-leads-${istDay()}.csv"` } });
+});
+// Follow-ups for website sign-ups (lead-followups.ts): counts, the WhatsApp messages due today, and marking them.
+route("GET", /^web\/followups$/, "analytics", async ({ env, url }) => {
+  const day = url.searchParams.get("day") ?? "";
+  return json({ counts: await leadFollowFunnel(env), whatsapp: await whatsappDue(env, /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : istDay()) });
+});
+route("POST", /^web\/followups\/run$/, "flags", async ({ env, body }) => json(await sendLeadFollowups(env, /^\d{4}-\d{2}-\d{2}$/.test(String(body?.day ?? "")) ? body.day : istDay())));
+route("POST", /^web\/followups\/([a-f0-9]{32})\/(sent|stop)$/, "analytics", async ({ env, m, body }) => {
+  if (m[2] === "stop") { await leadFollowStop(env, m[1]); return json({ ok: true }); }
+  return (await whatsappSent(env, m[1], String(body?.step ?? ""))) ? json({ ok: true }) : json({ error: "That one was already marked, or stopped." }, 409);
 });
 // The website's Chotu chats (web.ts): one row per visitor, then one visitor's whole chat. Opening a chat is logged.
 route("GET", /^web\/chats$/, "analytics", async ({ env, url }) => json({ chats: await listWebChats(env, page(url, 500)) }));
