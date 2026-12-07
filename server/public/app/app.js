@@ -479,6 +479,42 @@ loadConfig();
 // Welcome and language; sign in (Google); 18+ and consent; nickname; then "Meet Chotu", then Adda. Nothing about
 // stage, attempts, age or mood is asked here: those come later, one at a time, when they help.
 
+/**
+ * What a visitor came from the website for (owner, 7 Dec 2026: "the app's first screen doesn't match what the site
+ * promises"). aspiran.in's Join links say which button was pressed (utm_medium: feat-desk, lab-floor, gate-notes/...,
+ * tool-my-chances-next...), and the follow-up emails say which one (utm_content d1/d7). Kept for a week, so a Google
+ * redirect or a second visit still knows. Sign-up then opens on that promise, and the reveal offers that thing first.
+ */
+const WANTS = {
+  mark: { re: /desk|mark|mains|answer|essay|ethic|case|d7$/, href: "#mains",
+    h1: ["Write the answer. Get it marked in minutes.", "आंसर लिखिए। मिनटों में जँचवाइए।"],
+    line: ["Write on paper and take a photo, or type, in English or Hindi. 3 answers a week are marked free.", "काग़ज़ पर लिखकर फ़ोटो लीजिए, या टाइप कीजिए, हिंदी या इंग्लिश में। हफ़्ते में 3 आंसर फ़्री जँचते हैं।"],
+    go: ["Write your first answer", "पहला आंसर लिखिए"] },
+  pyq: { re: /pyq|prelims|paper|question|eligib|chance|maze|exam-explained|d1$/, href: "#prelims",
+    h1: ["Every PYQ, and where you guess.", "हर PYQ, और पता चले कहाँ तुक्का लगता है।"],
+    line: ["Real UPSC questions with UPSC's keys. Say how sure you are before each answer, and the guesses come back.", "UPSC की आंसर-की के साथ असली सवाल। हर जवाब से पहले बताइए कितने पक्के हैं, और तुक्के फिर लौटते हैं।"],
+    go: ["Practise real PYQs", "असली PYQ हल कीजिए"] },
+  ca: { re: /read|current|chai|-ca\b|^ca-/, href: "#chai",
+    h1: ["Current affairs: three cards with your chai.", "करंट अफ़ेयर्स: चाय के साथ तीन कार्ड।"],
+    line: ["Each story tied to a syllabus line, and the facts you keep come back before Prelims.", "हर ख़बर सिलेबस की लाइन से जुड़ी, और जो तथ्य आप रखें वो प्रीलिम्स से पहले लौटते हैं।"],
+    go: ["Read today's three cards", "आज के तीन कार्ड पढ़िए"] },
+  labs: { re: /lab|gov|play|tryit|civil-servants|compare-services/, href: "#tryit",
+    h1: ["Learn it by doing it.", "करके सीखिए।"],
+    line: ["Sit in the Governor's chair, sort the lists, run the numbers. What you decide stays longer than what you read.", "राज्यपाल की कुर्सी पर बैठिए, लिस्ट छाँटिए, आँकड़े चलाइए। जो फ़ैसला आप लेते हैं वो पढ़े हुए से ज़्यादा देर याद रहता है।"],
+    go: ["Play one now", "अभी एक खेलिए"] },
+};
+function joinWant() {
+  const q = new URLSearchParams(location.search);
+  const said = [q.get("utm_medium"), q.get("utm_content")].filter(Boolean).join(" ").toLowerCase();
+  if (said && !profile()) {
+    const id = Object.keys(WANTS).find((k) => WANTS[k].re.test(said)) ?? null;
+    if (id) store.set("join:want", { id, at: Date.now() });
+  }
+  const w = store.get("join:want");
+  return w && Date.now() - (w.at ?? 0) < 7 * 86400e3 && WANTS[w.id] ? { id: w.id, ...WANTS[w.id] } : null;
+}
+
+
 /** A visitor who tapped Join in the open demo (try.js) in the last three days: { path, title, n, lang }. */
 function fromTry() {
   const j = store.get("try:joining");
@@ -486,6 +522,9 @@ function fromTry() {
 }
 function onboarding() {
   // The language: the one picked in the demo (or carried from the Hindi website), else the browser's.
+  // The Hindi website's Join links carry ?lang=hi: before 7 Dec 2026 only the demo read it, so sign-up opened in English.
+  const siteLang = new URLSearchParams(location.search).get("lang");
+  if ((siteLang === "hi" || siteLang === "en") && !onboarding.state) store.set("try:lang", siteLang);
   const tj = fromTry(), picked = tj?.lang ?? store.get("try:lang", null);
   const first = picked && langOptions().some((x) => x.code === picked) ? picked
     : langOptions().some((x) => x.code === navigator.language?.slice(0, 2)) ? navigator.language.slice(0, 2) : "en";
@@ -505,6 +544,7 @@ function onboarding() {
       en: { q: "How many times has the Preamble to the Constitution been amended?", opts: ["Never", "Once", "Twice", "No idea"], right: 1,
         yes: "Right. Once, in 1976: the 42nd Amendment added socialist, secular and integrity.", no: "Once, in 1976: the 42nd Amendment added socialist, secular and integrity." } };
     const Q = hi ? QS.hi : QS.en;
+    const want = !tj && joinWant(), wl = hi ? 1 : 0;
     // The answer goes into the review queue with its real FSRS date (trailer claim 1): right comes back in 3 days, a
     // miss or "No idea" tomorrow. The line says the actual gap.
     const gap = o.due ? F.daysBetween(today(), o.due) : 0;
@@ -548,8 +588,10 @@ function onboarding() {
         h("p.small.muted.center", hi ? "आपका ईमेल सिर्फ़ साइन-इन के लिए है। सेंटर उसे कभी नहीं देखता।" : "Your email is only for signing in. Your centre never sees it.")];
     } else body = [
       h("div.row.between", h("strong", "Aspiran"), langPicker(() => o.lang, (v) => { o.lang = v; document.documentElement.lang = v; redraw(); })),
-      tj ? h("h1", tj.n ? (hi ? "बस sign in, और आपके cards आपके।" : "One sign-in, and your cards are yours.") : (hi ? "बस sign in, और जहाँ छोड़ा वहीं से आगे।" : "One sign-in, and you carry on from here.")) : h("h1", hi ? "जो पढ़ा, वह याद रहे।" : "Remember what you read."),
+      tj ? h("h1", tj.n ? (hi ? "बस sign in, और आपके cards आपके।" : "One sign-in, and your cards are yours.") : (hi ? "बस sign in, और जहाँ छोड़ा वहीं से आगे।" : "One sign-in, and you carry on from here."))
+        : want ? h("h1", want.h1[wl]) : h("h1", hi ? "जो पढ़ा, वह याद रहे।" : "Remember what you read."),
       tj ? welcome : null,
+      want && h("p", want.line[wl]),
       !tj && h("p", hi ? "UPSC की तैयारी, अकेले नहीं। पहले एक सवाल:" : "UPSC prep that sticks, and never alone. One question first:"),
       !tj && h("div.card", h("p", h("strong", Q.q)),
         h("div.col", Q.opts.map((label, i) => h("button" + (answered && i === Q.right ? ".primary" : ""), { disabled: answered, "aria-pressed": String(o.pick === i), onclick: () => pick(i) }, label))),
@@ -4419,7 +4461,7 @@ IT.init({ h, put, store, bi, lang, libraryOf, shuffle, today, signedIn: () => Au
 INST.init({ h, put, store, lang, profile, toast, render: () => render(), config: () => config, careBox: () => careBox(false), onLeave: (f) => cleanup.push(f) });
 
 GA.init({ h, store, config: () => config });
-FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
+FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), joinWant: () => joinWant(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
 WIN.init({ h, put, store, lang, today, addDays, nodes, putNode, addMiss, gotRight, library: () => data.library, render: () => render(), weakPaper: () => FR.weakPaper(), biteFor: (node) => BITES.forNode(node), nextBite: () => BITES.nextBite() });
 BITES.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), weakPaper: () => FR.weakPaper(), optional: () => P.value("optional_subject"), member: () => !!profile() });
 

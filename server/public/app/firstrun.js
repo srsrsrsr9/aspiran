@@ -182,6 +182,7 @@ export function viewReveal() {
   const papers = SY.papersFor(C.P.value("optional_subject"));
   const ds = D.depths(items(), papers), tot = D.totals(items(), papers);
   const s = startHere();
+  const want = C.joinWant?.();
   const counted = tot.pyqs > 0 || tot.pieces > 0;
   const rows = h("ol.fr-papers", ds.map((d, i) => h("li", { style: { animationDelay: reduced() ? "0s" : `${0.25 + i * 0.32}s` } },
     h("div.row.between", h("strong", d.paper.short), h("span.small.muted", d.paper.name.replace(/^Optional: /, ""))),
@@ -198,6 +199,11 @@ export function viewReveal() {
     h("p.muted", L("Every paper and every topic from UPSC's own syllabus, with the past questions under each.", "UPSC के अपने syllabus का हर पेपर और हर topic, हर एक के नीचे पिछले सवालों के साथ।")),
     rows,
     counted && h("p.fr-total", { style: { animationDelay: after } }, L(`${fmt(tot.pyqs)} past UPSC questions, each under its topic.`, `${fmt(tot.pyqs)} पिछले UPSC सवाल, हर एक अपने topic के नीचे।`)),
+    // What they came from the website for (app.js joinWant): that first, one tap away.
+    want && h("div.card.fr-start", { style: { animationDelay: after } },
+      h("div.small.muted", L("What you came for", "जिसके लिए आप आए")),
+      h("h2", { style: { margin: "4px 0 6px" } }, L(...want.h1)),
+      h("a.btn.primary", { href: want.href, onclick: () => { track("start_want", { want: want.id }); C.store.del("join:want"); } }, L(...want.go))),
     s && h("div.card.fr-start", { style: { animationDelay: after } },
       h("div.small.muted", L("Start here", "यहाँ से शुरू कीजिए")),
       h("p", { style: { margin: "4px 0 6px" } }, why),
