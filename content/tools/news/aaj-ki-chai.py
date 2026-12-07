@@ -201,7 +201,15 @@ def num_phrases(text, L):
     return [n for n in digits(t) if len(n) > 1 or n not in "0123456789"]
 
 
+def fold(w):
+    """Spelling the Hindi checkers differ on (बयालिसवें / बयालीसवें): nukta, chandrabindu, long and short vowels."""
+    return w.replace("़", "").replace("ँ", "ं").replace("ी", "ि").replace("ू", "ु")
+
+
 def numbers_ok(expected_spoken, heard, L):
+    if L == "hi":   # write each heard word the way the script spells it, when only the spelling differs
+        canon = {fold(w): w for w in re.findall(r"\S+", expected_spoken)}
+        heard = " ".join(canon.get(fold(w), w) for w in heard.split())
     exp = num_phrases(expected_spoken, L)
     got = num_phrases(heard, L)
     missing = []
@@ -258,6 +266,20 @@ def maya_tts(text, v, L, dest):
     if not r.get("ok"): raise RuntimeError(f"Maya failed: {r.get('error')}")
 
 
+def hear(path, L):
+    """Hear a take back. Hindi: IndicConformer on this Mac (free, from the Aspiran Studio kit). English, or if the kit
+    is missing: Fish speech-to-text (paid, a fraction of a rupee per part)."""
+    py, m = STUDIO / ".venv/bin/python", STUDIO / "models/indicconformer-hi"
+    if L == "hi" and py.exists() and (m / "model.int8-matmul.onnx").exists():
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(path), "-ac", "1", "-ar", "16000", f"{d}/in.wav"], check=True)
+            r = subprocess.run([str(py), str(STUDIO / "lib/aspiran_transcribe_hi.py"), "--audio", f"{d}/in.wav", "--out", f"{d}/o",
+                                "--model-dir", str(m), "--vad", str(STUDIO / "models/silero_vad.onnx")], capture_output=True, text=True)
+            if r.returncode == 0: return " ".join(Path(f"{d}/o.txt").read_text().split())
+    return prov.fish_asr(str(path), L)
+
+
 def tts(v, text, L, dest):
     if v["provider"] == "maya":
         maya_tts(text, v, L, dest)
@@ -292,7 +314,7 @@ def record(parts, L, v, out, prons):
         for n in range(3):
             tmp = out / f"{i:02d}.t{n}.mp3"
             tts(v, say, L, tmp)
-            try: heard = prov.fish_asr(str(tmp), L)
+            try: heard = hear(tmp, L)
             except Exception as e: heard = f"(checker failed: {e})"
             for f in out.glob(tmp.name + ".stt.*"): f.unlink()
             sc = round(build.score(text, heard, L), 3); miss = numbers_ok(say, heard, L)
