@@ -162,7 +162,7 @@ async function quiet(rows, { now = EARLY, ask = () => '{"verdict":"pass"}' } = {
   const db = new DatabaseSync(":memory:");
   db.exec("CREATE TABLE candidates (id TEXT PRIMARY KEY, day TEXT, source_name TEXT, source_url TEXT, title TEXT, source_text TEXT, score REAL, card_json TEXT, flags TEXT, status TEXT, en_editor TEXT, en_checked_on TEXT, hi_editor TEXT, hi_checked_on TEXT, position INTEGER, created_at TEXT); CREATE TABLE briefs (day TEXT PRIMARY KEY, json TEXT, published_at TEXT)");
   rows.forEach(([id, d, gs, o = {}], i) => db.prepare("INSERT INTO candidates VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run(id, d, "S", o.url ?? "https://e.org/" + id, id, "text of " + id, 50 - i,
-    JSON.stringify({ id, gsPaper: gs, tone: o.tone ?? "neutral", headline: id, summary: "s" }), JSON.stringify(o.flags ?? []), o.status ?? "draft", null, null, null, null, null, ""));
+    JSON.stringify({ id, gsPaper: gs, tone: o.tone ?? "neutral", headline: id, summary: "s", ...(o.nosource ? {} : { sources: [{ name: "S", url: o.url ?? "https://e.org/" + id }] }) }), JSON.stringify(o.flags ?? []), o.status ?? "draft", null, null, null, null, null, ""));
   const stmt = (sql, a = []) => ({ bind: (...b) => stmt(sql, b), all: async () => ({ results: db.prepare(sql).all(...a) }), first: async () => db.prepare(sql).get(...a) ?? null,
     run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...a).changes) } }) });
   const env = { DB: { prepare: (s) => stmt(s) } }, asked = [];
@@ -170,16 +170,28 @@ async function quiet(rows, { now = EARLY, ask = () => '{"verdict":"pass"}' } = {
   const r = await go();
   return { r, asked, env, go, row: (id) => db.prepare("SELECT * FROM candidates WHERE id = ?").get(id) };
 }
-const serious = ["t1", TODAY, "GS3", { tone: "serious" }];
+const serious = ["t1", TODAY, "GS3", { tone: "tragic" }]; // a today story that never goes out on its own
 let t = await quiet([serious, ["a", "2026-11-29", "GS3"], ["b", "2026-11-28", "GS1"], ["c", "2026-11-27", "GS2"], ["d", "2026-11-26", "GS2"]]);
 assert.deepEqual(t.r.picked, ["a", "b", "c"], "three days back, spread across the papers");
-assert.deepEqual([t.row("a").day, t.row("a").status, t.row("d").day, t.row("t1").status], [TODAY, "auto", "2026-11-26", "draft"], "moved to today; a fourth day back and the serious story stay put");
+assert.deepEqual([t.row("a").day, t.row("a").status, t.row("d").day, t.row("t1").status], [TODAY, "auto", "2026-11-26", "draft"], "moved to today; a fourth day back and the tragic story stay put");
 assert.ok(t.asked.every((q) => q.includes("It must still read correctly on 2026-11-30")), "the checker is told the story is older");
 assert.equal((await D.publish(t.env, TODAY)).cards, 3);
 assert.deepEqual((await t.go()).picked, [], "a second run adds nothing");
-t = await quiet([serious, ["s", "2026-11-29", "GS3", { tone: "serious" }], ["g", "2026-11-29", "GS3", { tone: "tragic" }], ["f", "2026-11-29", "GS3", { flags: ["Number not in source: 5"] }],
+t = await quiet([serious, ["g", "2026-11-29", "GS3", { tone: "tragic" }], ["f", "2026-11-29", "GS3", { flags: ["Number not in source: 5"] }],
   ["x", "2026-11-29", "GS3", { status: "rejected" }], ["u", "2026-11-28", "GS2", { status: "auto", url: "https://e.org/same" }], ["w", "2026-11-29", "GS2", { url: "https://e.org/same" }]]);
-assert.deepEqual([t.r.picked, t.asked.length], [[], 0], "serious, tragic, flagged, rejected and already-used stories are never even considered");
+assert.deepEqual([t.r.picked, t.asked.length], [[], 0], "tragic, flagged, rejected and already-used stories are never even considered");
+// Serious goes out too (owner, 7 Dec 2026), also when the keyword check raised it; tragic and a real flag still wait.
+const TN = "Tone raised to serious by keyword check";
+t = await quiet([["s1", TODAY, "GS3", { tone: "serious" }], ["s2", TODAY, "GS2", { tone: "serious", flags: [TN] }], ["tr", TODAY, "GS1", { tone: "tragic" }],
+  ["s3", TODAY, "GS1", { tone: "serious", flags: [TN, "Number not in source: 9"] }]]);
+assert.deepEqual([...t.r.picked].sort(), ["s1", "s2"], "serious cards pass; tragic and flagged wait");
+assert.deepEqual(t.r.why, { "tragic tone": 1, "Number not in source": 1 });
+const sent = JSON.parse((await D.publish(t.env, TODAY)) && t.row("s1").card_json);
+assert.deepEqual(sent.sources, [{ name: "S", url: "https://e.org/s1" }], "an automatic serious card carries its source");
+t = await quiet([["ns", TODAY, "GS3", { tone: "serious", nosource: true }]]);
+assert.deepEqual([t.r.picked, t.r.why], [[], { "no source link": 1 }], "no source link, no automatic card");
+t = await quiet([["tr", TODAY, "GS1", { tone: "tragic" }], ["o", "2026-11-29", "GS3", { tone: "serious", flags: [TN] }]], { now: LATE });
+assert.deepEqual([t.r.picked, t.row("o").day], [["o"], TODAY], "a serious leftover can fill a quiet day");
 t = await quiet([serious, ["old", "2026-11-29", "GS3"]], { ask: () => '{"verdict":"fail","reason":"the auction is over"}' });
 assert.deepEqual([t.r.picked, t.row("old").status, t.row("old").day], [[], "draft", "2026-11-29"]);
 assert.ok(t.row("old").flags.includes("the auction is over"), "a failed leftover is flagged, so it isn't asked about again");
@@ -196,13 +208,13 @@ assert.deepEqual((await quiet(wait)).r.picked, [], "today's stories still being 
 assert.deepEqual((await quiet(wait, { now: LATE })).r.picked, ["a"], "from 10:00 it stops waiting");
 assert.deepEqual((await quiet([["a", "2026-11-29", "GS3"]])).r.picked, [], "no feed read yet: the morning's retries come first");
 assert.deepEqual((await quiet([["a", "2026-11-29", "GS3"]], { now: LATE })).r.picked, ["a"]);
-step("quiet days: unused stories of the last three days, through both checks; serious and flagged ones still wait");
+step("quiet days: unused stories of the last three days, through both checks; tragic and flagged ones still wait");
 
 // Why drafts waited (7 Dec 2026: a week of "No Chai today" with no reason anyone could read): counted by kind.
-t = await quiet([["s1", TODAY, "GS3", { tone: "serious" }], ["s2", TODAY, "GS2", { tone: "serious" }], ["f1", TODAY, "GS1", { flags: ["Number not in source: 12"] }],
+t = await quiet([["s1", TODAY, "GS3", { tone: "tragic" }], ["s2", TODAY, "GS2", { tone: "tragic" }], ["f1", TODAY, "GS1", { flags: ["Number not in source: 12"] }],
   ["f2", TODAY, "GS3", { flags: ["Number not in source: 2026", "Name not in source: Asha Rao"] }], ["v", TODAY, "GS2"]], { ask: () => '{"verdict":"fail","reason":"wrong date"}' });
-assert.deepEqual(t.r.why, { "serious tone": 2, "Number not in source": 2, "Second check": 1 });
-assert.equal(D.whyLine(t.r.why), "2 serious tone, 2 Number not in source, 1 Second check");
+assert.deepEqual(t.r.why, { "tragic tone": 2, "Number not in source": 2, "Second check": 1 });
+assert.equal(D.whyLine(t.r.why), "2 tragic tone, 2 Number not in source, 1 Second check");
 assert.equal(D.heldReason("AI draft unavailable (timeout)"), "AI draft unavailable");
 assert.equal((await quiet(busy)).r.why, undefined, "nothing held, nothing to explain");
 step("the reasons drafts waited are counted, for the log and the owner's email");
