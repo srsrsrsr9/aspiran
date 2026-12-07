@@ -129,11 +129,17 @@ ${JSON.stringify({ headline: card.headline, summary: card.summary, whyForUpsc: c
  * cards have an editor's approval for the day, the best remaining drafts go out on their own: the best draft, then a
  * paper the day doesn't have yet (GS1 first, then GS2, GS3; pipeline.ts nextPick), then the best of the rest. If a GS1
  * draft fails a check the next GS1 draft is tried before the slot goes to another paper. A draft qualifies only
- * if the pipeline's own checks raised no flag, its tone is light or neutral (serious and tragic always wait for a
- * person), and a second model from a different family reads the card against its source and passes it. These rows get
+ * if the pipeline's own checks raised no flag, its tone is light, neutral or serious (tragic always waits for a person;
+ * the owner let serious stories go out on their own on 7 Dec 2026, and a serious card never carries a joke), and a second model from a different family reads the card against its source and passes it. These rows get
  * status 'auto', never an editor's name, so every app shows them as "Not yet checked by an editor". An editor can
  * still approve or reject any of them in the Desk afterwards and publish again.
  */
+/** Tones the automatic Chai may send (owner, 7 Dec 2026: serious too; tragic always waits for a person). */
+export const AUTO_TONES = ["light", "neutral", "serious"];
+/** The keyword check's note that it raised a card to serious: only a tone note, so it no longer holds a draft back. */
+const TONE_NOTE = "Tone raised to serious by keyword check";
+const TONE_NOTE_FLAGS = JSON.stringify([TONE_NOTE]);
+
 export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: typeof callChat = callChat) {
   const { results } = await env.DB.prepare("SELECT * FROM candidates WHERE day = ? AND status IN ('draft', 'approved', 'auto') ORDER BY score DESC").bind(day).all<CandidateRow>();
   const ready = results.filter((r) => (r.status === "approved" && r.en_editor) || r.status === "auto");
@@ -148,11 +154,12 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
   while (have < AUTO_CARDS && queue.length) {
     const [r] = queue.splice(nextPick(queue, papers, paperOf), 1);
     let card: any; let flagged: unknown[] = [];
-    try { card = JSON.parse(r.card_json); flagged = JSON.parse(r.flags || "[]"); } catch { continue; }
+    try { card = JSON.parse(r.card_json); flagged = JSON.parse(r.flags || "[]").filter((f: unknown) => f !== TONE_NOTE); } catch { continue; }
     // A draft the second check already turned down stays down (it isn't asked about again each hour).
-    if (flagged.length || !card.summary || !card.headline || !["light", "neutral"].includes(card.tone)) {
+    // Every card that goes out on its own names and links its source, shown under it in every app (owner, 7 Dec 2026).
+    if (flagged.length || !card.summary || !card.headline || !AUTO_TONES.includes(card.tone) || !hasSource(card)) {
       held.push(r.title);
-      hold(flagged.length ? heldReason(flagged[0]) : !card.summary || !card.headline ? "no summary" : `${card.tone} tone`);
+      hold(flagged.length ? heldReason(flagged[0]) : !card.summary || !card.headline ? "no summary" : !hasSource(card) ? "no source link" : `${card.tone} tone`);
       continue;
     }
     let verdict: { pass: boolean; reason: string };
@@ -178,24 +185,24 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
     papers.add(paperOf(r));
   }
   // A quiet day: the feeds had too little. Unused drafts of the last LEFTOVER_DAYS days fill the gap, through the same
-  // two checks (no flag, light or neutral, a pass from the second model) plus "does it still read right today". A
-  // serious or flagged draft is never taken: it keeps waiting for a person. Today's own stories come first, so this
+  // two checks (no flag, not tragic, a pass from the second model) plus "does it still read right today". A
+  // tragic or flagged draft is never taken: it keeps waiting for a person. Today's own stories come first, so this
   // waits while they're still being drafted, or the feeds may yet be read, until 10:00 IST.
   const late = new Date(now.getTime() + 5.5 * 3600e3).getUTCHours() >= 10;
   const settled = async () => results.length > 0 && !(await waitingDrafts(env, day)).length;
   if (have < AUTO_CARDS && !unchecked && (late || (await settled()))) {
     const old = await env.DB.prepare(
-      `SELECT * FROM candidates c WHERE day >= ? AND day < ? AND status = 'draft' AND flags = '[]' AND source_text != ''
-         AND json_extract(card_json, '$.tone') IN ('light', 'neutral')
+      `SELECT * FROM candidates c WHERE day >= ? AND day < ? AND status = 'draft' AND flags IN ('[]', ?) AND source_text != ''
+         AND json_extract(card_json, '$.tone') IN ('light', 'neutral', 'serious')
          AND NOT EXISTS (SELECT 1 FROM candidates u WHERE u.id != c.id AND u.status IN ('auto', 'approved', 'rejected') AND (u.source_url = c.source_url OR u.title = c.title))
        ORDER BY day DESC, score DESC`,
-    ).bind(daysBefore(day, LEFTOVER_DAYS), day).all<CandidateRow>();
+    ).bind(daysBefore(day, LEFTOVER_DAYS), day, TONE_NOTE_FLAGS).all<CandidateRow>();
     const rest = old.results;
     for (let checks = 0; have < AUTO_CARDS && rest.length && checks < LEFTOVER_CHECKS;) {
       const [r] = rest.splice(nextPick(rest, papers, paperOf), 1);
       let card: any;
       try { card = JSON.parse(r.card_json); } catch { continue; }
-      if (!card.summary || !card.headline) continue;
+      if (!card.summary || !card.headline || !hasSource(card)) continue;
       let verdict: { pass: boolean; reason: string };
       checks++;
       try {
@@ -210,8 +217,8 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
         continue;
       }
       // It moves to today, so it can't go out twice. An editor who touched it meanwhile keeps it.
-      const moved = await env.DB.prepare("UPDATE candidates SET status = 'auto', day = ?, position = NULL WHERE id = ? AND status = 'draft' AND flags = '[]' AND day = ? AND card_json = ?")
-        .bind(day, r.id, r.day, r.card_json).run();
+      const moved = await env.DB.prepare("UPDATE candidates SET status = 'auto', day = ?, position = NULL WHERE id = ? AND status = 'draft' AND flags IN ('[]', ?) AND day = ? AND card_json = ?")
+        .bind(day, r.id, TONE_NOTE_FLAGS, r.day, r.card_json).run();
       if (!moved.meta.changes) continue;
       picked.push(card.headline); reused.push(card.headline); have++;
       papers.add(paperOf(r));
@@ -219,6 +226,9 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
   }
   return { picked, held: held.length, ...(Object.keys(why).length ? { why } : {}), ...(reused.length ? { reused } : {}), ...(unchecked ? { unchecked } : {}) };
 }
+
+/** The card names its source with a link: the apps show it under every card. */
+const hasSource = (card: any) => Array.isArray(card.sources) && card.sources.some((s: any) => s?.name && /^https?:\/\//.test(s?.url ?? ""));
 
 /** A flag's kind, without its detail: "Number not in source: 12" counts as "Number not in source". */
 export const heldReason = (flag: unknown) => String(flag).split(/[:(]/)[0].trim().slice(0, 60) || "flagged";
