@@ -30,6 +30,9 @@ Writes audio/NN.mp3 + audio/check.json (each take checked by speech-to-text), au
 <id>.mp4 (720x1280 app cut, no captions), <id>.vtt (its subtitles), <id>.social.mp4 (1080x1920, captions burned in),
 <id>.jpg (poster), contact.jpg (12 frames to check by eye), length.json.
 All sound effects are made here from tones and noise: nothing to license.
+Paintings (default, 8 Dec 2026): every drawn-diagram segment gets a full-frame painted scene behind it, made on this Mac
+by Aspiran Studio (FLUX.2 klein, free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
+"art" if given, else built from the English narration. --no-paint skips painting (diagrams then sit on the plain sky).
 Punch (default, 8 Dec 2026): springy diagram items, a drifting glow behind diagrams, stronger photo zooms, number pops,
 a flash on hard cuts, and sound effects (pop per item, tick per timeline step, chime per number, whoosh per cut, riser
 and hit into the end card). Off for tone SERIOUS or TRAGIC, with "punch": false in the spec, or with --calm.
@@ -376,6 +379,23 @@ def _glow(r, col):
     return _GLOW[k]
 
 
+_PAINT = {}
+
+
+def _painted(path, t, L):
+    """The segment's painting, full frame, slowly pushing in and drifting, with a soft shade where the diagram sits."""
+    if path not in _PAINT:
+        big = cover(Image.open(path).convert("RGB"), int(W * 1.16), int(H * 1.16))
+        sh = np.zeros((H, W, 1), np.float32); ys = np.arange(H)[:, None, None] / H
+        sh[:] = 0.30 + 0.40 * np.exp(-((ys - 0.40) / 0.30) ** 2)           # darker band behind cards, lighter at the edges
+        _PAINT[path] = (big, sh)
+    big, sh = _PAINT[path]
+    k = min(1.0, t / max(L, 0.1)); z = 1.0 + 0.12 * (1 - (1 - k) ** 2)
+    w, h = int(W * 1.16 / z), int(H * 1.16 / z); x = (big.width - w) // 2 + int(24 * math.sin(k * math.pi)); y = (big.height - h) // 2
+    fr = np.asarray(big.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR), np.float32) * (1 - sh) + np.array(INK, np.float32) * sh
+    return Image.fromarray(fr.clip(0, 255).astype(np.uint8))
+
+
 def _backdrop(im, t):
     """Slow-drifting coloured glows and rising specks behind a diagram, so a still diagram never looks frozen."""
     base = im.convert("RGBA")
@@ -399,8 +419,10 @@ def _lines(d, text, f, width):
 def generic_frame(g, t, L):
     """Reusable diagrams, all schematic: cards, flow, compare, timeline, bars, ring. Items appear one by one over the
     first three-quarters of the segment (or at "at" seconds). Content stays between y=230 and y=B so captions fit below."""
-    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); _sky(d, (16, 20, 36), (30, 40, 66))
-    if PUNCH: im = _backdrop(im, t); d = ImageDraw.Draw(im)
+    if g.get("_bg"): im = _painted(g["_bg"], t, L); d = ImageDraw.Draw(im)
+    else:
+        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); _sky(d, (16, 20, 36), (30, 40, 66))
+        if PUNCH: im = _backdrop(im, t); d = ImageDraw.Draw(im)
     kind, items = g["type"], g.get("items", []); B = g.get("_bottom", 1130)
     n = max(1, len(items)); span = max(1.0, L * 0.72 - 0.6)
     at = lambda k: items[k].get("at", 0.5 + k * span / n) if isinstance(items[k], dict) else 0.5 + k * span / n
@@ -410,7 +432,8 @@ def generic_frame(g, t, L):
         a = _ease(t, 0.1)
         tl = _lines(d, g["title"], ft, W * 0.86)
         for k, l in enumerate(tl):
-            d.text((W / 2, top + k * 74 + (24 * (1 - _back(t, 0.1)) if PUNCH else 0)), l, font=ft, anchor="mm", fill=_mix(GOLD, a))
+            d.text((W / 2, top + k * 74 + (24 * (1 - _back(t, 0.1)) if PUNCH else 0)), l, font=ft, anchor="mm", fill=_mix(GOLD, a) if not g.get("_bg") else GOLD + (255,),
+                   **({"stroke_width": 5, "stroke_fill": INK} if g.get("_bg") else {}))
         if PUNCH:   # a gold rule sweeps out under the title
             u = _ease(t, 0.35, 0.6); hw = 160 * u; yb = top + 74 * (len(tl) - 1) + 50
             if u > 0: d.rounded_rectangle([W / 2 - hw, yb, W / 2 + hw, yb + 6], radius=3, fill=GOLD)
@@ -491,6 +514,28 @@ def generic_frame(g, t, L):
             for j, l in enumerate(_lines(d, g["below"], fi, W * 0.8)[:2]):
                 d.text((cx, cy + r + 90 + j * 58), l, font=fi, anchor="mm", fill=_mix((240, 244, 255), a))
     return im
+
+
+ART_STYLE = ("Painted illustration in soft gouache and watercolour, rich warm light, cinematic depth, gentle painted texture, "
+             "an Indian setting where it fits. Vertical 9:16 composition with a calm, uncluttered middle. "
+             "No text, letters, numbers, signs, logos, watermarks, borders, maps or flags. "
+             "People small, from behind or in silhouette, with no visible faces. No gods or religious symbols. Scene: ")
+
+
+def paint_art(folder, segs, en_segs, title):
+    """Paint art/NN.png for every drawn-diagram segment that has none, with FLUX.2 klein in Aspiran Studio (one call per picture)."""
+    art = folder / "art"; art.mkdir(exist_ok=True)
+    for i, s in enumerate(segs, 1):
+        if not isinstance(s.get("anim"), dict) or "src" in s: continue
+        dest = art / f"{i:02d}.png"
+        if dest.exists(): continue
+        en = en_segs[i - 1] if i - 1 < len(en_segs) else {}
+        scene = s.get("art") or en.get("art") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
+        print(f"  painting {i:02d}: {scene[:70]}", flush=True)
+        studio('mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
+               '--seed "$2" --width 768 --height 1360 --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i)
+        (art / "prompts.json").write_text(json.dumps({**(json.loads((art / "prompts.json").read_text()) if (art / "prompts.json").exists() else {}),
+                                                     f"{i:02d}": ART_STYLE + scene}, ensure_ascii=False, indent=1))
 
 
 def item_times(g, L):
@@ -754,6 +799,10 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
     PUNCH = (spec.get("punch", True) and str(spec.get("tone", "NEUTRAL")).upper() not in ("SERIOUS", "TRAGIC")
              and "--calm" not in sys.argv)
     events = []
+    en_spec = json.loads((folder / "explainer.json").read_text()) if (folder / "explainer.json").exists() else spec
+    if "--no-paint" not in sys.argv: paint_art(folder, spec["segments"], en_spec["segments"], en_spec.get("title", ""))
+    for i, s in enumerate(spec["segments"], 1):
+        if isinstance(s.get("anim"), dict) and (folder / "art" / f"{i:02d}.png").exists(): s["anim"]["_bg"] = str(folder / "art" / f"{i:02d}.png")
     adir = folder / "audio" / ("hi" if lang == "hi" else "")
     check = {} if no_voice else record(spec, adir, lang, eleven)
     if no_voice: check = json.loads((adir / "check.json").read_text())
@@ -871,6 +920,14 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
         b = dec.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
         tt = n / FPS; act = [l for l in layers if l.t0 <= tt < l.t1]
+        if PUNCH:     # story progress bar across the top, one dash per segment, like the CA videos
+            fr0 = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy(); x, gap = 60, 10; dw = (W - 120 - gap * (len(lens) - 1)) / len(lens); acc = 0.0
+            for L_ in lens:
+                f = min(1.0, max(0.0, (tt - acc) / L_)); x0 = int(x); x1 = int(x + dw)
+                fr0[52:60, x0:x1] = (fr0[52:60, x0:x1] * 0.55 + 255 * 0.45).astype(np.uint8)
+                if f > 0: fr0[52:60, x0:x0 + int((x1 - x0) * f)] = GOLD
+                x += dw + gap; acc += L_
+            b = fr0.tobytes()
         if act:
             fr = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
             for l in act:
