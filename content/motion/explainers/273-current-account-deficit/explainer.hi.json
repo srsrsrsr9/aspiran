@@ -1,0 +1,160 @@
+{
+ "n": 273,
+ "id": "current-account-deficit",
+ "title": "चालू खाता घाटा",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 3,
+  "line": "चित्र: Ian Kiptoo (CC BY 4.0)"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "bars",
+    "title": "भारत का चालू खाता घाटा (जीडीपी का %)",
+    "items": [
+     {
+      "label": "2022-23",
+      "value": 2.0,
+      "show": "2.0%"
+     },
+     {
+      "label": "2023-24",
+      "value": 0.7,
+      "show": "0.7%",
+      "hi": true
+     }
+    ]
+   },
+   "say": "दो हज़ार बाईस-तेईस में भारत का चालू खाता घाटा जीडीपी का दो प्रतिशत था। अगले साल यह एक प्रतिशत से नीचे आ गया। इसे किसने बदला?",
+   "numbers": [
+    {
+     "text": "2.0% → 0.7%",
+     "sub": "जीडीपी का",
+     "word": "दो प्रतिशत"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "चालू खाते में दर्ज होता है",
+    "items": [
+     "वस्तुओं का व्यापार",
+     "सेवाओं का व्यापार",
+     "निवेश पर आय",
+     "हस्तांतरण, जैसे घर भेजा गया पैसा"
+    ]
+   },
+   "say": "चालू खाता किसी देश का दुनिया के साथ वस्तुओं और सेवाओं का व्यापार, निवेश पर आय, और घर भेजे गए पैसे जैसे हस्तांतरण दर्ज करता है।"
+  },
+  {
+   "src": "../raw/273/Container-ship-exiting-Mombasa-port-Kenya-01.jpg",
+   "kb": "in",
+   "say": "भारत आमतौर पर जितना सामान बेचता है उससे ज़्यादा विदेश से खरीदता है। यही वस्तु व्यापार घाटा चालू खाते के घाटे में रहने की मुख्य वजह है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "दो ताकतें",
+    "left": {
+     "title": "नीचे खींचती हैं",
+     "items": [
+      "वस्तु व्यापार घाटा",
+      "बाहर जाने वाली निवेश आय"
+     ]
+    },
+    "right": {
+     "title": "ऊपर उठाती हैं",
+     "items": [
+      "सेवाओं का निर्यात",
+      "विदेश से भेजा गया पैसा"
+     ]
+    }
+   },
+   "say": "अदृश्य मदें उल्टी दिशा में धकेलती हैं: मुख्य रूप से सेवाओं का निर्यात और विदेश में बसे भारतीयों का घर भेजा पैसा। भारत को दो हज़ार चौबीस-पच्चीस में लगभग एक सौ पैंतीस अरब डॉलर का प्रेषण मिला, किसी भी देश से ज़्यादा।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "घाटे की भरपाई",
+    "items": [
+     "चालू खाता घाटा",
+     "पूँजी प्रवाह से भरपाई: निवेश और कर्ज़",
+     "या भंडार से"
+    ]
+   },
+   "say": "घाटे की भरपाई करनी पड़ती है, आने वाले विदेशी निवेश और कर्ज़ से, या विदेशी मुद्रा भंडार से।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "value": 0.35,
+    "big": "छोटा अंतर",
+    "below": "2023-24: कम वस्तु घाटा, ज़्यादा अदृश्य आय"
+   },
+   "say": "दो हज़ार तेईस-चौबीस में छोटे वस्तु घाटे और मज़बूत अदृश्य मदों ने मिलकर यह अंतर घटाया।"
+  },
+  {
+   "src": "../raw/273/Container-ship-exiting-Mombasa-port-Kenya-01.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए किसी भी चालू खाता घाटे को तीन हिस्सों में पढ़िए: वस्तुओं का अंतर, अदृश्य मदें, और बाकी की भरपाई कैसे हुई।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "RBI press release, Developments in India's Balance of Payments during Q4:2023-24: current account deficit moderated to US$23.2 billion (0.7% of GDP) in 2023-24 from US$67.0 billion (2.0% of GDP) in 2022-23 on the back of a lower merchandise trade deficit; net invisibles receipts higher, primarily services and transfers",
+  "RBI press release, BoP Q2:2022-23: the current account deficit was underlain by a wider merchandise trade deficit and higher net outgo under investment income",
+  "PIB (PRID 2219971), Economic Survey: India remained the world's largest recipient of remittances, with inflows of US$135.4 billion in FY25",
+  "Wikipedia, 'Balance of payments' (read): current account deficits are financed by capital account inflows such as loans and investments; reserves"
+ ],
+ "quiz": [
+  {
+   "q": "भारत आमतौर पर चालू खाता घाटे में क्यों रहता है?",
+   "options": [
+    "सेवाओं में बड़ा घाटा",
+    "कम प्रेषण",
+    "बहुत ज़्यादा विदेशी निवेश",
+    "वस्तु व्यापार घाटा"
+   ],
+   "answerIndex": 3,
+   "why": "आरबीआई घाटे को मुख्य रूप से वस्तु व्यापार घाटे से जोड़ता है।"
+  },
+  {
+   "q": "इनमें से कौन-सी 'अदृश्य' मद भारत के चालू खाते की मदद करती है?",
+   "options": [
+    "कच्चे तेल का आयात",
+    "विदेश में बसे भारतीयों का प्रेषण",
+    "सोने का आयात",
+    "विदेशी कर्ज़"
+   ],
+   "answerIndex": 1,
+   "why": "सेवा निर्यात और प्रेषण अदृश्य मदें हैं; कर्ज़ पूँजी खाते में आते हैं।"
+  },
+  {
+   "q": "2023-24 में भारत का चालू खाता घाटा लगभग कितना था?",
+   "options": [
+    "जीडीपी का 0.7%",
+    "जीडीपी का 4.4%",
+    "जीडीपी का 2.0%",
+    "जीडीपी का 7%"
+   ],
+   "answerIndex": 0,
+   "why": "आरबीआई: 23.2 अरब डॉलर, जीडीपी का 0.7%।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Figures are from RBI BoP press releases; the remittance figure is from a PIB release on the Economic Survey. The NCERT open-economy chapter (leec106) would not download here, so the financing point comes from Wikipedia; check it against NCERT before approval. The ring is decorative (no value). Moving facts: CAD numbers for 2024-25 and 2025-26 are out; consider swapping in the latest full year.",
+ "titleEn": "Current Account Deficit",
+ "lang": "hi",
+ "status": "draft"
+}

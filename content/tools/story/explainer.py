@@ -2,13 +2,19 @@
 """explainer: a 9:16 explainer short from licensed footage, stills, drawn diagrams and a narrator.
 
     python3 content/tools/story/explainer.py <folder with explainer.json> [--no-voice]     build one (or several) videos
-    python3 content/tools/story/explainer.py pack <pack folder> <explainer folders...>    copy into a shorts pack + manifest
+    python3 content/tools/story/explainer.py <folders...> --lang hi [--eleven]            the Hindi cut, from explainer.hi.json
+    python3 content/tools/story/explainer.py pack <pack folder> <explainer folders...> [--lang hi]   copy into a shorts pack + manifest
+
+Hindi (--lang hi): reads explainer.hi.json next to explainer.json, voices it on this Mac with Aspiran Studio
+(Maya 2, voice Ahana; ~/AspiranStudio, external drive plugged in), checks each take with IndicConformer, draws text in
+Mukta (content/tools/story/fonts, SIL OFL) and writes audio/hi/ and out/hi/. --eleven uses ElevenLabs Sumeet instead
+(costs credits). Fish Audio is no longer used for any voice.
 
 explainer.json:
   "n", "id" (kebab), "title", "format" (calm | fast | photo: sets captions, transitions and sound), "syllabusNodes",
   "gsPaper", "tone" (NEUTRAL etc.), "sources" (list of strings), "quiz" (3 x {"q", "options" (4), "answerIndex", "why"}),
   "reviewNote", "endcard" ({"from": segment no. for the background, "line": picture credits}).
-  "voice": "auto" (default: ElevenLabs Sumeet while the month's characters last, then Fish Shilpa) or {"provider", "id"}.
+  "voice": "auto" (default: ElevenLabs Sumeet; stops if the month's characters are short), "hi" (Aspiran Studio Maya 2) or {"provider", "id"}.
   Optional overrides: "captions" (lower | box | pop), "transition" (fade | cut), "bed" (none | pulse | drone), "whoosh".
   "segments": each has "say" (narration, one or two sentences) and one picture:
     "src": a video (with "t" start, optional "crop" [cx, cy, height share], "fit": cover | blur) or a still
@@ -42,8 +48,32 @@ AV = "/System/Library/Fonts/Avenir Next.ttc"
 WEIGHT = {"Bold": 0, "Demi Bold": 2, "Medium": 5, "Regular": 7, "Heavy": 8}
 
 
+MUKTA = HERE / "fonts"
+MUKTA_W = {"Bold": "Bold", "Demi Bold": "SemiBold", "Medium": "Medium", "Regular": "Regular", "Heavy": "ExtraBold"}
+LANG = "en"          # set by build_one: "hi" draws every on-screen word in Mukta
+_FONTS = {}
+
+
 def font(size, w="Demi Bold"):
-    return ImageFont.truetype(AV, size, index=WEIGHT[w])
+    k = (LANG, size, w)
+    if k not in _FONTS:
+        _FONTS[k] = (ImageFont.truetype(str(MUKTA / f"Mukta-{MUKTA_W[w]}.ttf"), size, layout_engine=ImageFont.Layout.RAQM)
+                     if LANG == "hi" else ImageFont.truetype(AV, size, index=WEIGHT[w]))
+    return _FONTS[k]
+
+
+def need_shaping():
+    """Devanagari needs Pillow's Raqm layout (with FriBiDi) or its vowel signs and conjuncts come out broken."""
+    import ctypes, os
+    from PIL import features
+    for lib in ("/opt/homebrew/lib/libfribidi.0.dylib", "/usr/local/lib/libfribidi.0.dylib"):
+        try: ctypes.CDLL(lib)
+        except OSError: pass
+    if features.check("raqm"): return
+    if not os.environ.get("ASPIRAN_FRIBIDI_RETRY"):
+        env = {**os.environ, "ASPIRAN_FRIBIDI_RETRY": "1", "DYLD_FALLBACK_LIBRARY_PATH": "/opt/homebrew/lib:/usr/local/lib:/usr/lib"}
+        os.execve(sys.executable, [sys.executable] + sys.argv, env)
+    sys.exit("Hindi text needs FriBiDi for Pillow. Run:  brew install fribidi   then run this command again.")
 
 
 def run(cmd, **kw):
@@ -67,19 +97,10 @@ def speech_span(p):
 
 # ---------------------------------------------------------------- voice
 
-def fish_curl(text, v, dest):
-    body = json.dumps({"text": text, "reference_id": v["id"], "format": "mp3", "mp3_bitrate": 128,
-                       "prosody": {"speed": v.get("speed", 0.95)}, "normalize": True, "latency": "normal"})
-    hdr = f"Authorization: Bearer {prov.key('fish-audio')}\nContent-Type: application/json\nmodel: {prov.FISH_MODEL}\n"
-    for _ in range(4):
-        r = subprocess.run(["curl", "-4", "-s", "-m", "180", "-H", "@-", "--data-binary", body, "-o", str(dest),
-                            "https://api.fish.audio/v1/tts"], input=hdr, capture_output=True, text=True)
-        if r.returncode == 0 and dest.exists() and dest.stat().st_size > 2000: return
-    raise RuntimeError("Fish (curl) failed")
-
-
 SUMEET = {"provider": "eleven", "id": "5x75eykrmdby4c1wlkAP", "name": "Sumeet (ElevenLabs)"}
-SHILPA = {"provider": "fish", "id": "d96e903b57be4742b105dfb0d3e26d51", "speed": 0.95, "name": "Shilpa (Fish)"}
+AHANA = {"provider": "studio", "engine": "maya", "voice": "Ahana", "name": "Ahana (Maya 2, Aspiran Studio)"}
+NEED = {"en": 0.9, "hi": 0.8}
+STUDIO_ENV = '. "$HOME/AspiranStudio/lib/common.sh" || exit 1; '
 
 
 def eleven_left():
@@ -89,48 +110,84 @@ def eleven_left():
     return r["character_limit"] - r["character_count"]
 
 
-def pick_voice(spec, folder):
-    """"voice": "auto" (the default): ElevenLabs Sumeet while the month's characters last, then Fish Shilpa (owner, 25 Nov 2026).
-    The choice is kept in audio/voice.json so one video never mixes two voices."""
-    vf = folder / "audio" / "voice.json"
+def pick_voice(spec, adir, eleven=False):
+    """English "auto": ElevenLabs Sumeet; if the month's characters are short it stops (no Fish fallback, owner 4 Dec 2026).
+    Hindi "hi": Aspiran Studio's Maya 2 voice Ahana, free and on this Mac; --eleven switches to Sumeet.
+    The choice is kept in audio[/hi]/voice.json so one video never mixes two voices."""
+    vf = adir / "voice.json"
     if vf.exists(): return json.loads(vf.read_text())
     v = spec.get("voice", "auto")
-    if v == "auto":
+    if v == "hi": v = SUMEET if eleven else AHANA
+    if v == "auto" or (v is SUMEET):
         need = sum(len(s.get("say", "")) for s in spec["segments"])
-        try: v = SUMEET if eleven_left() >= need * 1.6 + 500 else SHILPA   # room for a retake or two
-        except Exception: v = SHILPA
-    vf.parent.mkdir(exist_ok=True); vf.write_text(json.dumps(v)); return v
+        try: left = eleven_left()
+        except Exception as e: sys.exit(f"Could not read ElevenLabs credits ({e}).")
+        if left < need * 1.6 + 500: sys.exit(f"ElevenLabs has {left} characters left; this video needs about {int(need * 1.6)}. Top up or wait for the reset.")
+        v = SUMEET
+    if v.get("provider") == "fish": sys.exit("Fish Audio voices are retired. Use \"auto\" or \"hi\".")
+    vf.parent.mkdir(parents=True, exist_ok=True); vf.write_text(json.dumps(v)); return v
 
 
-def record(spec, folder):
-    v = pick_voice(spec, folder); out = folder / "audio"; out.mkdir(exist_ok=True)
+def studio(script, *args):
+    """Run a shell line inside Aspiran Studio's setup (its config, venv and drive check). $0, $1... are args."""
+    r = subprocess.run(["bash", "-c", STUDIO_ENV + script] + [str(a) for a in args], capture_output=True, text=True)
+    if r.returncode: sys.exit(f"Aspiran Studio failed:\n{(r.stderr or r.stdout)[-1500:]}")
+    return r.stdout
+
+
+def studio_say(jobs, voice):
+    """jobs: [(text, wav path)]. One model load for the whole list."""
+    jf = Path(tempfile.mkdtemp()) / "jobs.json"
+    jf.write_text(json.dumps({"voice": voice["voice"], "lang": "hi", "jobs": [[t, str(p)] for t, p in jobs]}, ensure_ascii=False))
+    studio('exec "$VENV_PY" "$0" "$1"', HERE / "studio_say.py", jf)
+
+
+def studio_heard(mp3):
+    t = Path(tempfile.mkdtemp()); wav = t / "in.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000", str(wav)])
+    studio('exec "$VENV_PY" "$STUDIO/lib/aspiran_transcribe_hi.py" --audio "$0" --out "$1" --model-dir "$STUDIO/models/indicconformer-hi" '
+           '--vad "$STUDIO/models/silero_vad.onnx"', wav, t / "heard")
+    txt = " ".join((t / "heard.txt").read_text(encoding="utf-8").split()); shutil.rmtree(t, ignore_errors=True)
+    return txt
+
+
+def record(spec, adir, lang="en", eleven=False):
+    v = pick_voice(spec, adir, eleven); out = adir; out.mkdir(parents=True, exist_ok=True)
     cp = out / "check.json"; check = json.loads(cp.read_text()) if cp.exists() else {}
-    for i, s in enumerate(spec["segments"], 1):
-        if "say" not in s: continue
-        dest = out / f"{i:02d}.mp3"
-        if dest.exists() and check.get(str(i), {}).get("text") == s["say"]: continue
-        best = None
-        for n in range(3):
+    todo = [(i, s) for i, s in enumerate(spec["segments"], 1)
+            if "say" in s and not ((out / f"{i:02d}.mp3").exists() and check.get(str(i), {}).get("text") == s["say"])]
+    if todo and v.get("provider") == "fish":
+        sys.exit(f"{adir}: this video was voiced with Fish Audio, now retired. Delete audio/voice.json to re-voice it with ElevenLabs.")
+    best = {}
+    for n in range(3):
+        if not todo: break
+        if v["provider"] == "studio":
+            studio_say([(s["say"], out / f"{i:02d}.t{n}.wav") for i, s in todo], v)
+            for i, s in todo:
+                run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / f"{i:02d}.t{n}.wav"), "-ar", "44100", "-q:a", "2", str(out / f"{i:02d}.t{n}.mp3")])
+                (out / f"{i:02d}.t{n}.wav").unlink()
+        for i, s in todo:
             tmp = out / f"{i:02d}.t{n}.mp3"; align = None
-            if v["provider"] == "fish":
-                try: prov.fish_tts(s["say"], "en", v["id"], str(tmp), speed=v.get("speed", 0.95))
-                except RuntimeError: fish_curl(s["say"], v, tmp)   # the proxy sometimes cuts Python's reads; curl over IPv4 gets through
-            else:
+            if v["provider"] == "eleven":
                 j = prov.post(f"https://api.elevenlabs.io/v1/text-to-speech/{v['id']}/with-timestamps?output_format=mp3_44100_128",
                               {"xi-api-key": prov.key("elevenlabs"), "Content-Type": "application/json"},
                               {"text": s["say"], "model_id": "eleven_multilingual_v2",
                                "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.2}})
                 tmp.write_bytes(base64.b64decode(j["audio_base64"])); align = j.get("alignment")
-            try: heard = prov.fish_asr(str(tmp), "en")
+            try: heard = studio_heard(tmp) if lang == "hi" else prov.fish_asr(str(tmp), "en")
+            except SystemExit as e: heard = f"(checker failed: {str(e)[-200:]})"
             except Exception as e: heard = f"(checker failed: {e})"
-            sc = round(build.score(s["say"], heard, "en"), 3)
-            if not best or sc > best["score"]: best = {"tmp": tmp, "score": sc, "heard": heard, "align": align}
-            if sc >= 0.9: break
-        shutil.copy(best["tmp"], dest)
-        for f in out.glob(f"{i:02d}.t*.mp3"): f.unlink()
-        check[str(i)] = {"text": s["say"], "score": best["score"], "heard": best["heard"], "align": best["align"]}
-        cp.write_text(json.dumps(check, ensure_ascii=False, indent=1))
-        print(f"  voice {i:02d}: {best['score']}", flush=True)
+            sc = round(build.score(s["say"], heard, lang), 3)
+            if i not in best or sc > best[i]["score"]: best[i] = {"tmp": tmp, "score": sc, "heard": heard, "align": align}
+            print(f"  voice {i:02d} take {n + 1}: {sc}", flush=True)
+        todo = [(i, s) for i, s in todo if best[i]["score"] < NEED[lang]]
+    for i, b in best.items():
+        shutil.copy(b["tmp"], out / f"{i:02d}.mp3")
+        check[str(i)] = {"text": spec["segments"][i - 1]["say"], "score": b["score"], "heard": b["heard"], "align": b["align"], "ok": b["score"] >= NEED[lang]}
+    for f in out.glob("*.t*.mp3"): f.unlink()
+    cp.write_text(json.dumps(check, ensure_ascii=False, indent=1))
+    low = [k for k, c in check.items() if c.get("score", 1) < NEED[lang]]
+    if low: print(f"  below the bar ({NEED[lang]}), listen to these: {', '.join(low)}", flush=True)
     return check
 
 
@@ -146,7 +203,7 @@ def word_times(text, take, align):
             out.append((st[j], en[j + len(w) - 1])); pos = j + len(w)
         if out: return out
     a, b = speech_span(take)
-    weights = [len(w) + (3 if w[-1] in ",.?!:;" else 1) for w in words]
+    weights = [len(w) + (3 if w[-1] in ",.?!:;।" else 1) for w in words]
     tot, t, out = sum(weights), a, []
     for w, k in zip(words, weights):
         d = (b - a) * k / tot; out.append((t, t + d)); t += d
@@ -157,7 +214,7 @@ def chunks(words, most):
     out, cur = [], []
     for k, w in enumerate(words):
         cur.append(k)
-        if len(cur) >= most or (w[-1] in ",.?!:;" and len(cur) >= max(2, most // 2)) or w[-1] in ".?!":
+        if len(cur) >= most or (w[-1] in ",.?!:;।" and len(cur) >= max(2, most // 2)) or w[-1] in ".?!।":
             out.append(cur); cur = []
     if cur: out.append(cur)
     return out
@@ -183,7 +240,7 @@ def wrap(d, text, f, width):
 def caption_img(text, style):
     """Returns (image, x, y)."""
     if style == "pop":
-        f = font(92, "Heavy"); text = text.upper().strip(",;:")
+        f = font(92, "Heavy"); text = text.upper().strip(",;:।")
         d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         lines = wrap(d, text, f, W * 0.84)
         lh = 108; im = Image.new("RGBA", (W, lh * len(lines) + 60), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
@@ -498,10 +555,10 @@ def seg_clip(folder, s, L, dest, tmp, fades):
 
 # ---------------------------------------------------------------- sound
 
-def sound(spec, folder, plan, T, cuts, dest, tmp):
+def sound(spec, adir, plan, T, cuts, dest, tmp):
     ins, fl, vparts = [], [], []
     for k, (i, start) in enumerate(plan):
-        ins += ["-i", str(folder / "audio" / f"{i:02d}.mp3")]
+        ins += ["-i", str(adir / f"{i:02d}.mp3")]
         fl.append(f"[{k}:a]aresample=44100,aformat=channel_layouts=mono,adelay={int(start * 1000)}:all=1[v{k}]"); vparts.append(f"[v{k}]")
     fl.append("".join(vparts) + f"amix=inputs={len(vparts)}:normalize=0,apad=whole_dur={T:.3f},atrim=0:{T:.3f},loudnorm=I=-15:TP=-1.5:LRA=11[voice]")
     extra = []
@@ -538,25 +595,30 @@ FORMATS = {   # the three formats the owner kept (25 Nov 2026); a spec may still
 
 
 GLYPHS = {"₹": "Rs ", "→": "›", "₂": "2", "₃": "3", "⁻": "-"}     # Avenir Next has no glyph for these
+GLYPHS_HI = {"→": "›", "⁻": "-"}                                  # Mukta has ₹ and subscript digits, not these
 
 
 def _glyphsafe(o):
     """Swap characters the font can't draw in on-screen text (diagrams, numbers, endcard); narration is untouched."""
     if isinstance(o, str):
-        for a, b in GLYPHS.items(): o = o.replace(a, b)
+        for a, b in (GLYPHS_HI if LANG == "hi" else GLYPHS).items(): o = o.replace(a, b)
         return re.sub(r"Rs (?=[,.;:)\]])", "Rs", o.replace("Rs  ", "Rs "))
     if isinstance(o, list): return [_glyphsafe(v) for v in o]
     if isinstance(o, dict): return {k: (v if k in ("say", "src", "word") else _glyphsafe(v)) for k, v in o.items()}
     return o
 
 
-def build_one(folder, no_voice=False):
-    spec = json.loads((folder / "explainer.json").read_text())
+def build_one(folder, no_voice=False, lang="en", eleven=False):
+    global LANG
+    LANG = lang
+    if lang == "hi": need_shaping()
+    spec = json.loads((folder / SPEC[lang]).read_text())
     spec = {**FORMATS.get(spec.get("format"), {}), **spec}
     spec["segments"], spec["endcard"] = _glyphsafe(spec["segments"]), _glyphsafe(spec.get("endcard", {}))
-    check = {} if no_voice else record(spec, folder)
-    if no_voice: check = json.loads((folder / "audio" / "check.json").read_text())
-    tmp = Path(tempfile.mkdtemp()); out = folder / "out"; out.mkdir(exist_ok=True)
+    adir = folder / "audio" / ("hi" if lang == "hi" else "")
+    check = {} if no_voice else record(spec, adir, lang, eleven)
+    if no_voice: check = json.loads((adir / "check.json").read_text())
+    tmp = Path(tempfile.mkdtemp()); out = folder / "out" / ("hi" if lang == "hi" else ""); out.mkdir(parents=True, exist_ok=True)
     segs, t, plan, layers, cuts = spec["segments"], 0.0, [], [], []
     fade = spec.get("transition") == "fade"
     clips, cues = [], []
@@ -564,12 +626,12 @@ def build_one(folder, no_voice=False):
     lens = []
     for i, s in enumerate(segs, 1):
         if s.get("end"): lens.append(END_LEN); continue
-        take = folder / "audio" / f"{i:02d}.mp3"
+        take = adir / f"{i:02d}.mp3"
         lens.append(LEAD + seconds(take) + PAD)
     for i, (s, L) in enumerate(zip(segs, lens), 1):
         if i > 1: cuts.append(t)
         if "say" in s:
-            take = folder / "audio" / f"{i:02d}.mp3"; plan.append((i, t + LEAD))
+            take = adir / f"{i:02d}.mp3"; plan.append((i, t + LEAD))
             words = s["say"].split(); wt = word_times(s["say"], take, check.get(str(i), {}).get("align"))
             style = spec.get("captions", "lower")
             groups = chunks(words, 3 if style == "pop" else 7)
@@ -594,7 +656,9 @@ def build_one(folder, no_voice=False):
             for k, nm in enumerate(nums):
                 st = t + 0.3
                 if nm.get("word"):
-                    hit = [j for j, w in enumerate(words) if w.strip(",.?!").lower().startswith(nm["word"].lower())]
+                    cue = nm["word"].lower().split()     # may be several words: "दो दशमलव चार"
+                    hit = [j for j in range(len(words) - len(cue) + 1)
+                           if all(words[j + m].strip(",.?!।").lower().startswith(c) for m, c in enumerate(cue))]
                     if hit: st = t + LEAD + wt[hit[0]][0]
                 starts.append(st)
             for k, nm in enumerate(nums):
@@ -627,7 +691,7 @@ def build_one(folder, no_voice=False):
                 cover(Image.open(grab), W, H).save(grab)
             elif "src" in src: cover(Image.open(folder / src["src"]).convert("RGB"), W, H, tuple(src.get("focus", (0.5, 0.5)))).save(grab)
             else: anim_frame(src["anim"], 99, 100).save(grab)
-            card = tmp / "endcard.png"; endcard.card(grab, spec["endcard"]["line"], "en", card, tmp)
+            card = tmp / "endcard.png"; endcard.card(grab, spec["endcard"]["line"], lang, card, tmp)
             seg_clip(folder, {"src": str(card), "kb": "in"}, L, dest, tmp, fades)
         else:
             seg_clip(folder, s, L, dest, tmp, fades)
@@ -635,7 +699,7 @@ def build_one(folder, no_voice=False):
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{c}'\n" for c in clips))
     base = tmp / "base.mp4"; run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(base)])
     # 3. sound
-    wav = tmp / "mix.wav"; sound(spec, folder, plan, T, cuts, wav, tmp)
+    wav = tmp / "mix.wav"; sound(spec, adir, plan, T, cuts, wav, tmp)
     # 4. two cuts: social (1080x1920, captions burned in) and app (720x1280, numbers only; the app shows the VTT)
     final, app = out / f"{spec['id']}.social.mp4", out / f"{spec['id']}.mp4"
     dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(base), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -677,7 +741,10 @@ def build_one(folder, no_voice=False):
 PAPER = {"gs1": "mains-gs1", "gs2": "mains-gs2", "gs3": "mains-gs3", "gs4": "mains-gs4", "prelims": "prelims-gs1", "essay": "mains-essay"}
 
 
-def pack(dest, folders, today=None):
+SPEC = {"en": "explainer.json", "hi": "explainer.hi.json"}
+
+
+def pack(dest, folders, today=None, lang="en"):
     """Copy built explainers into a shorts pack (content/motion/shorts/2001-NN) and write its manifest.json.
     Each explainer.json carries n, id, title, syllabusNodes, gsPaper, format, tone, sources, quiz and reviewNote."""
     import datetime
@@ -685,14 +752,17 @@ def pack(dest, folders, today=None):
     today = today or datetime.date.today().isoformat()
     eps, voices = [], set()
     for f in folders:
-        spec = json.loads((f / "explainer.json").read_text()); out = f / "out"; stem = f"{spec['n']:03d}-{spec['id']}"
+        spec = json.loads((f / SPEC[lang]).read_text()); out = f / "out" / ("hi" if lang == "hi" else ""); stem = f"{spec['n']:03d}-{spec['id']}"
         for k in ("n", "id", "title", "syllabusNodes", "gsPaper", "format", "tone", "sources", "quiz", "reviewNote"):
-            if not spec.get(k): raise SystemExit(f"{f.name}: explainer.json needs {k}")
+            if not spec.get(k): raise SystemExit(f"{f.name}: {SPEC[lang]} needs {k}")
+        if spec.get("status") == "draft" and "--owner-ok" not in sys.argv:
+            raise SystemExit(f"{f.name}: {SPEC[lang]} is still a draft. Read it, then set \"status\": \"approved\" (or pass --owner-ok).")
         if len(spec["quiz"]) != 3: raise SystemExit(f"{f.name}: quiz needs 3 questions")
         for ext in (".mp4", ".social.mp4", ".vtt", ".jpg"):
             shutil.copy(out / f"{spec['id']}{ext}", dest / f"{stem}{ext}")
-        v = json.loads((f / "audio" / "voice.json").read_text()) if (f / "audio" / "voice.json").exists() else {}
-        voices.add("elevenlabs" if v.get("provider") == "eleven" else "fish-audio")
+        vf = f / "audio" / ("hi" if lang == "hi" else "") / "voice.json"
+        v = json.loads(vf.read_text()) if vf.exists() else {}
+        voices.add({"eleven": "elevenlabs", "studio": "aspiran-studio"}.get(v.get("provider"), "fish-audio"))
         quiz = [{"id": f"{spec['id']}-q{k}", **{x: q[x] for x in ("q", "options", "answerIndex", "why")}} for k, q in enumerate(spec["quiz"], 1)]
         eps.append({"n": spec["n"], "id": spec["id"], "title": spec["title"],
                     "durationSec": json.loads((out / "length.json").read_text())["durationSec"],
@@ -702,7 +772,7 @@ def pack(dest, folders, today=None):
                     "review": {"status": "approved", "checkedBy": "Aspiran (owner publish)", "checkedOn": today, "note": spec["reviewNote"]}})
     eps.sort(key=lambda e: e["n"])
     first, last = eps[0]["n"], eps[-1]["n"]
-    m = {"schema": "upsc-pods/ca-week@1", "week": dest.name, "lang": "en",
+    m = {"schema": "upsc-pods/ca-week@1", "week": dest.name, "lang": lang,
          "generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
          "series": "illustrated-shorts", "title": f"Explainers, {first} to {last}" if first != last else f"Explainer {first}",
          "titleHi": f"समझिए, {first} से {last}" if first != last else f"समझिए, {first}",
@@ -712,7 +782,12 @@ def pack(dest, folders, today=None):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["pack"]:     # python3 explainer.py pack <pack folder> <explainer folders...>
-        pack(Path(sys.argv[2]).resolve(), [Path(a).resolve() for a in sys.argv[3:]]); sys.exit()
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    for a in args: build_one(Path(a).resolve(), "--no-voice" in sys.argv)
+    argv = sys.argv[1:]; lang = "en"
+    if "--lang" in argv:
+        k = argv.index("--lang"); lang = argv[k + 1]; argv = argv[:k] + argv[k + 2:]
+        if lang not in SPEC: sys.exit("--lang is en or hi")
+    if argv[:1] == ["pack"]:     # python3 explainer.py pack <pack folder> <explainer folders...> [--lang hi]
+        paths = [a for a in argv[1:] if not a.startswith("--")]
+        pack(Path(paths[0]).resolve(), [Path(a).resolve() for a in paths[1:]], lang=lang); sys.exit()
+    for a in [a for a in argv if not a.startswith("--")]:
+        build_one(Path(a).resolve(), "--no-voice" in argv, lang, "--eleven" in argv)

@@ -1,0 +1,166 @@
+{
+ "n": 269,
+ "id": "space-debris",
+ "title": "अंतरिक्ष मलबा: कक्षा में कबाड़",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 3,
+  "line": "चित्र: NASA (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/269/pace-debris-is-pictured-from-the-International-Space-Station-iss074e0540224-.jpg",
+   "kb": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "say": "कोई नहीं जानता यह चीज़ क्या है। इसे अंतरिक्ष स्टेशन से खींचा गया था, कक्षा में घूमते अनगिनत कबाड़ के टुकड़ों में से एक।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "मलबा किसे कहते हैं",
+    "items": [
+     "बेकार उपग्रह",
+     "इस्तेमाल हो चुके रॉकेट चरण",
+     "धमाकों और टक्करों के टुकड़े",
+     "पेंट की परतें तक"
+    ]
+   },
+   "say": "अंतरिक्ष मलबा वहाँ ऊपर की हर वह चीज़ है जो अब काम नहीं करती: बेकार उपग्रह, इस्तेमाल हो चुके रॉकेट चरण, टुकड़े, यहाँ तक कि पेंट के कण भी।"
+  },
+  {
+   "src": "../raw/269/LEO-SpaceDebris-Nov2020.png",
+   "kb": "in",
+   "fit": "blur",
+   "say": "अमेरिका के अंतरिक्ष निगरानी नेटवर्क ने चौंतीस हज़ार से ज़्यादा वस्तुएँ दर्ज की हैं। यह लगभग दस सेंटीमीटर से बड़े टुकड़ों पर नज़र रखता है; छोटे ज़्यादातर दिखते ही नहीं।",
+   "numbers": [
+    {
+     "text": "34,000+",
+     "sub": "दर्ज वस्तुएँ",
+     "word": "चौंतीस",
+     "count": true
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "गति (किमी प्रति सेकंड)",
+    "items": [
+     {
+      "label": "निम्न कक्षा में",
+      "value": 8,
+      "show": "7–8"
+     },
+     {
+      "label": "औसत टक्कर",
+      "value": 10,
+      "show": "10"
+     },
+     {
+      "label": "सबसे तेज़ टक्कर",
+      "value": 15,
+      "show": "15",
+      "hi": true
+     }
+    ]
+   },
+   "say": "निम्न कक्षा में मलबा सात से आठ किलोमीटर प्रति सेकंड चलता है। टक्करें औसतन दस की गति पर होती हैं, इसलिए छोटा-सा टुकड़ा भी ज़ोर से लगता है।"
+  },
+  {
+   "src": "../raw/269/Debris-impacts-on-a-LDEF-panel.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "ये गड्ढे बहुत छोटे कणों ने बनाए, एक पैनल पर जिसे नासा कक्षा से वापस लाया।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "दो बड़े झटके",
+    "items": [
+     {
+      "year": "2007",
+      "text": "एक मौसम उपग्रह जानबूझकर नष्ट"
+     },
+     {
+      "year": "2009",
+      "text": "दो उपग्रह दुर्घटना में टकराए"
+     }
+    ]
+   },
+   "say": "दो घटनाओं ने हालत बहुत बिगाड़ी: दो हज़ार सात में जानबूझकर नष्ट किया गया एक उपग्रह, और दो हज़ार नौ में एक दुर्घटनावश टक्कर।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "इसके साथ जीना",
+    "items": [
+     "टक्कर का जोखिम 10,000 में 1 से ज़्यादा हो तो आईएसएस रास्ता बदलता है",
+     "600 किमी से नीचे मलबा कुछ वर्षों में गिर जाता है"
+    ]
+   },
+   "say": "टक्कर का जोखिम दस हज़ार में एक से ज़्यादा हो तो अंतरिक्ष स्टेशन रास्ता बदल लेता है। छह सौ किलोमीटर से नीचे का मलबा कुछ ही वर्षों में वापस गिर जाता है।"
+  },
+  {
+   "src": "../raw/269/LEO-SpaceDebris-Nov2020.png",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए इसे अंतरिक्ष की स्थिरता से जोड़िए: बेकार उपकरण कहाँ छोड़ा गया, यही तय करता है कि वह कितने समय रहेगा।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NASA Orbital Debris Program Office, FAQ (orbitaldebris.jsc.nasa.gov/faq): kinds of debris (derelict spacecraft, upper stages, fragments from explosions and collisions, paint flecks); the US Space Surveillance Network had catalogued more than 34,000 objects; routinely tracks objects larger than about 10 cm; debris in low Earth orbit travels at 7–8 km/s; average impact speed about 10 km/s, up to about 15 km/s; Fengyun-1C destruction (2007) and Iridium 33–Cosmos 2251 collision (2009) greatly increased large debris; the ISS manoeuvres when collision risk exceeds 1 in 10,000 (41 times since 1999); debris below 600 km normally falls back within several years"
+ ],
+ "quiz": [
+  {
+   "q": "निम्न पृथ्वी कक्षा में मलबा लगभग कितनी तेज़ चलता है?",
+   "options": [
+    "7-8 किमी प्रति सेकंड",
+    "7-8 किमी प्रति घंटा",
+    "70-80 मीटर प्रति सेकंड",
+    "700-800 किमी प्रति सेकंड"
+   ],
+   "answerIndex": 0,
+   "why": "नासा ओडीपीओ: लगभग 7 से 8 किमी प्रति सेकंड।"
+  },
+  {
+   "q": "अमेरिकी नेटवर्क किस आकार की वस्तुओं पर नियमित नज़र रखता है?",
+   "options": [
+    "1 मिमी से छोटी",
+    "केवल पूरे उपग्रह",
+    "लगभग 10 सेमी से बड़ी",
+    "केवल 600 किमी से ऊपर की"
+   ],
+   "answerIndex": 2,
+   "why": "नियमित निगरानी लगभग 10 सेमी से बड़ी वस्तुओं की होती है।"
+  },
+  {
+   "q": "लगभग 600 किमी से नीचे के मलबे का क्या होता है?",
+   "options": [
+    "लाखों साल रहता है",
+    "चंद्रमा की ओर बह जाता है",
+    "आईएसएस उसे इकट्ठा करता है",
+    "आमतौर पर कुछ वर्षों में वापस गिर जाता है"
+   ],
+   "answerIndex": 3,
+   "why": "वायु का घर्षण निचले मलबे को कुछ वर्षों में नीचे खींच लेता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: All facts are from the NASA ODPO FAQ. Countries are not named on purpose. Moving facts: the catalogued count (34,000+) and the ISS manoeuvre count rise over time; the count of manoeuvres is left out of the script. No India angle was sourced in time; ISRO's debris-free missions goal could be added with a PIB source.",
+ "titleEn": "Space Debris: Junk in Orbit",
+ "lang": "hi",
+ "status": "draft"
+}

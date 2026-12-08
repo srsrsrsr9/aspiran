@@ -1,0 +1,166 @@
+{
+ "n": 274,
+ "id": "banks-create-money",
+ "title": "बैंक पैसा कैसे बनाते हैं",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Роман Рябенко (CC0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/274/A-pile-of-Ukrainian-currency-coins.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "आधुनिक अर्थव्यवस्था का ज़्यादातर पैसा नोट या सिक्के नहीं है। वह बैंक खातों में लिखे अंक हैं।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "value": 0.97,
+    "big": "97%",
+    "below": "ब्रिटेन के व्यापक धन में बैंक जमा (बैंक ऑफ़ इंग्लैंड, 2014)"
+   },
+   "say": "बैंक ऑफ़ इंग्लैंड ने पाया कि ब्रिटेन के व्यापक धन का सत्तानवे प्रतिशत बैंक जमा था।",
+   "numbers": [
+    {
+     "text": "97%",
+     "sub": "बैंक जमा",
+     "word": "सत्तानवे",
+     "count": true
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "कर्ज़ से जमा बनती है",
+    "items": [
+     "बैंक कर्ज़ मंज़ूर करता है",
+     "उधार लेने वाले के खाते में रकम डालता है",
+     "नई जमा, यानी नया पैसा, बन जाता है"
+    ]
+   },
+   "say": "ये जमा आती कहाँ से हैं? बड़े पैमाने पर कर्ज़ देने से। जब बैंक कर्ज़ देता है, तो उधार लेने वाले के खाते में रकम डालता है, और नया पैसा बन जाता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "ब्रेक",
+    "items": [
+     "बैंकों को जमा का कुछ हिस्सा भंडार में रखना होता है",
+     "नकद आरक्षित अनुपात (सीआरआर), आरबीआई तय करता है"
+    ]
+   },
+   "say": "इस पर एक ब्रेक है। बैंकों को अपनी जमा का एक हिस्सा नकद भंडार के रूप में रखना होता है। भारत में रिज़र्व बैंक यह नकद आरक्षित अनुपात तय करता है।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "एनसीईआरटी उदाहरण: सीआरआर 20%, पहली जमा ₹100",
+    "items": [
+     {
+      "label": "पहला दौर",
+      "value": 100,
+      "show": "₹100"
+     },
+     {
+      "label": "दूसरा दौर",
+      "value": 80,
+      "show": "₹80"
+     },
+     {
+      "label": "तीसरा दौर",
+      "value": 64,
+      "show": "₹64"
+     },
+     {
+      "label": "चौथा दौर",
+      "value": 51.2,
+      "show": "₹51.2"
+     }
+    ]
+   },
+   "say": "एनसीईआरटी का उदाहरण लीजिए। बीस प्रतिशत आरक्षित अनुपात पर, सौ रुपये जमा हों तो अस्सी उधार दिए जा सकते हैं। वह अस्सी फिर जमा बनकर लौटता है, और यह सिलसिला हर दौर में छोटा होते हुए चलता रहता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "मुद्रा गुणक",
+    "items": [
+     "1 ÷ सीआरआर",
+     "सीआरआर 20% → गुणक 5",
+     "₹100 से ₹500 तक की जमा बन सकती है"
+    ]
+   },
+   "say": "सारे दौर जोड़िए, तो सौ रुपये से पाँच सौ रुपये तक की जमा बन सकती है। गुणक है एक बटा आरक्षित अनुपात।",
+   "numbers": [
+    {
+     "text": "₹500",
+     "sub": "कुल जमा",
+     "word": "पाँच सौ"
+    }
+   ]
+  },
+  {
+   "src": "../raw/274/A-pile-of-Ukrainian-currency-coins.jpg",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए: आरक्षित अनुपात बढ़ाइए, तो बैंक कम कर्ज़ दे पाते हैं और पैसा धीरे बढ़ता है। यह आरबीआई का मुद्रा आपूर्ति नियंत्रित करने का एक तरीका है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NCERT Class 12, Introductory Macroeconomics, ch. 3 (Money and Banking): money comprises cash and bank deposits; banks accept deposits and lend part of them; Cash Reserve Ratio is the percentage of deposits a bank must keep as cash reserves; example with CRR 20% and deposits of Rs 100 (table of rounds 100, 80, 64…; loans cannot exceed Rs 400); RBI controls money supply through bank rate, open market operations and reserve ratios",
+  "Bank of England Quarterly Bulletin 2014 Q1, 'Money creation in the modern economy': most money is created by commercial banks making loans; whenever a bank makes a loan it simultaneously creates a matching deposit, creating new money; bank deposits are about 97% of broad money in circulation (UK)"
+ ],
+ "quiz": [
+  {
+   "q": "20% नकद आरक्षित अनुपात पर मुद्रा गुणक कितना होगा?",
+   "options": [
+    "2",
+    "5",
+    "20",
+    "80"
+   ],
+   "answerIndex": 1,
+   "why": "गुणक = 1 ÷ सीआरआर = 1 ÷ 0.2 = 5।"
+  },
+  {
+   "q": "बैंक ऑफ़ इंग्लैंड के अनुसार, कर्ज़ देते समय बैंक…",
+   "options": [
+    "नए नोट छापता है",
+    "पहले सोना इकट्ठा करता है",
+    "उतनी ही जमा बनाता है, जो नया पैसा है",
+    "कुल पैसा घटाता है"
+   ],
+   "answerIndex": 2,
+   "why": "कर्ज़ से जमा बनती है।"
+  },
+  {
+   "q": "अगर आरबीआई सीआरआर बढ़ाए, तो बैंक…",
+   "options": [
+    "ज़्यादा कर्ज़ दे सकते हैं",
+    "मुद्रा छाप सकते हैं",
+    "जमा को अनदेखा कर सकते हैं",
+    "कम कर्ज़ दे सकते हैं"
+   ],
+   "answerIndex": 3,
+   "why": "ज़्यादा हिस्सा भंडार में रखना पड़ता है, इसलिए कम उधार दिया जा सकता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts are from NCERT Class 12 Macroeconomics ch. 3 and the Bank of England's 2014 bulletin. The 97% figure is for the UK, and the ring says so. The coin photo shows foreign coins (generic); swap it for a neutral picture if it reads oddly. No current CRR value is given. Moving facts: RBI's CRR changes.",
+ "titleEn": "How Banks Create Money",
+ "lang": "hi",
+ "status": "draft"
+}

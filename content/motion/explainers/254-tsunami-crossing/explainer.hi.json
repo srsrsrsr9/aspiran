@@ -1,0 +1,150 @@
+{
+ "n": 254,
+ "id": "tsunami-crossing",
+ "title": "सुनामी महासागर कैसे पार करती है",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs1-9"
+ ],
+ "gsPaper": [
+  "gs1"
+ ],
+ "tone": "SERIOUS",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "फ़ुटेज: Ocean Observatories Initiative (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/254/Irminger-waves-without-sound-OOI-.webm",
+   "t": 1.0,
+   "say": "आठ सौ किलोमीटर प्रति घंटा। गहरे समुद्र में सुनामी इतनी तेज़ दौड़ सकती है, जेट विमान जितनी।",
+   "numbers": [
+    {
+     "text": "800 किमी/घंटा",
+     "sub": "गहरे पानी में",
+     "word": "आठ"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "शुरुआत कैसे होती है",
+    "items": [
+     "समुद्र तल अचानक ऊपर या नीचे खिसकता है",
+     "ऊपर का पूरा जल-स्तंभ हिलता है",
+     "लहरें हर दिशा में फैलती हैं"
+    ]
+   },
+   "say": "यह तब शुरू होती है जब भूकंप या ज्वालामुखी से समुद्र तल अचानक खिसकता है। ऊपर का पूरा जल-स्तंभ धकेला जाता है, और लहरें फैल जाती हैं।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "गहरे समुद्र में",
+    "left": {
+     "title": "तरंगदैर्ध्य",
+     "items": [
+      "लगभग 100 से 500 किमी"
+     ]
+    },
+    "right": {
+     "title": "ऊँचाई",
+     "items": [
+      "शायद ही कभी 1 मीटर से ज़्यादा"
+     ]
+    }
+   },
+   "say": "गहरे पानी में ये लहरें बहुत लंबी पर बहुत नीची होती हैं। जहाज़ मुश्किल से एक मीटर उठता है, इतनी धीरे कि चालक दल को पता भी नहीं चलता।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "तट के पास",
+    "items": [
+     "पानी उथला होता है",
+     "लहर धीमी पड़ती है",
+     "उसकी लंबाई घटती है",
+     "उसकी ऊँचाई बढ़ती है"
+    ]
+   },
+   "say": "तट के पास पानी उथला हो जाता है। लहर धीमी पड़ती है, उसकी लंबाई घटती है और ऊँचाई बढ़ती है, कभी-कभी पानी की दीवार बन जाती है।"
+  },
+  {
+   "src": "../raw/254/Irminger-waves-without-sound-OOI-.webm",
+   "t": 8.0,
+   "fit": "blur",
+   "say": "इसीलिए सुनामी खुले समुद्र में कम नुकसान करती है, और तट पर बहुत ज़्यादा, जहाँ लोग रहते और काम करते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भारत की निगरानी",
+    "items": [
+     "हिंद महासागर सुनामी, 26 दिसंबर 2004",
+     "भारत अंतरराष्ट्रीय चेतावनी प्रणाली से जुड़ा",
+     "चेतावनी इनकॉइस, हैदराबाद से"
+    ]
+   },
+   "say": "दिसंबर दो हज़ार चार की हिंद महासागर सुनामी के बाद भारत अंतरराष्ट्रीय चेतावनी प्रणाली से जुड़ा। अब इसकी चेतावनी हैदराबाद के इनकॉइस से आती है।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "value": 1.0,
+    "big": "तेज़ और नीची",
+    "below": "गहरे पानी में; तट पर धीमी और ऊँची"
+   },
+   "say": "जीएस पेपर एक और आपदा प्रबंधन के लिए: गहरा पानी, यानी तेज़ और नीची। उथला पानी, यानी धीमी और ऊँची।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NOAA/NWS Tsunami.gov FAQ: in the deep ocean tsunamis can move over 500 mph, like a jet plane, and cross oceans in less than a day; wavelength 60–300 miles; deep-ocean waves rarely more than three feet high",
+  "NCERT Class 11, India: Physical Environment, ch. 6 (Natural Hazards and Disasters): tsunamis caused by sudden sea-floor movement from earthquakes and volcanic eruptions; a ship rises only a metre or two and each rise and fall takes several minutes; in shallow water wavelength reduces and height increases; India joined the International Tsunami Warning System after the December 2004 tsunami",
+  "INCOIS (Indian National Centre for Ocean Information Services, Ministry of Earth Sciences) is in Hyderabad and runs India's tsunami early warning (Wikipedia summary of INCOIS)"
+ ],
+ "quiz": [
+  {
+   "q": "गहरे समुद्र में सुनामी कितनी तेज़ चल सकती है?",
+   "options": [
+    "लगभग 50 किमी/घंटा",
+    "लगभग 800 किमी/घंटा, जेट जितनी",
+    "लगभग 5 किमी/घंटा",
+    "ज़मीन तक पहुँचने से पहले नहीं चलती"
+   ],
+   "answerIndex": 1,
+   "why": "गहरे पानी में सुनामी 800 किमी प्रति घंटे से भी तेज़ चल सकती है।"
+  },
+  {
+   "q": "उथले पानी में आने पर सुनामी का क्या होता है?",
+   "options": [
+    "तेज़ होकर सपाट हो जाती है",
+    "गायब हो जाती है",
+    "धीमी होकर ऊँची हो जाती है",
+    "धारा बन जाती है"
+   ],
+   "answerIndex": 2,
+   "why": "उथला पानी लहर को छोटा और ऊँचा कर देता है।"
+  },
+  {
+   "q": "भारत में सुनामी चेतावनी कौन-सी संस्था जारी करती है?",
+   "options": [
+    "आईएमडी, नई दिल्ली",
+    "इसरो, बेंगलुरु",
+    "एनडीएमए, नई दिल्ली",
+    "इनकॉइस, हैदराबाद"
+   ],
+   "answerIndex": 3,
+   "why": "भारत की सुनामी पूर्व चेतावनी हैदराबाद के इनकॉइस से आती है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Tone SERIOUS: the video names the 2004 tsunami but is about how the wave travels; it gives no death toll and shows no damage. Facts were read against NOAA's Tsunami.gov FAQ and NCERT Class 11 India: Physical Environment ch. 6. INCOIS's own portal page did not load from this computer; its role was checked on a summary page, so confirm on incois.gov.in before approval. On screen, 500 mph is shown as about 800 km/h and 60–300 miles as about 100–500 km. A NOAA tsunami-energy map was considered and left out (world map). Moving facts: none known.",
+ "titleEn": "How a Tsunami Crosses an Ocean",
+ "lang": "hi",
+ "status": "draft"
+}

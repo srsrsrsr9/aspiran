@@ -1,0 +1,145 @@
+{
+ "n": 281,
+ "id": "the-speakers-chair",
+ "title": "लोकसभा अध्यक्ष की कुर्सी",
+ "format": "photo",
+ "syllabusNodes": [
+  "gs2-3"
+ ],
+ "gsPaper": [
+  "gs2"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: David Castor (सार्वजनिक डोमेन); अज्ञात फ़ोटोग्राफ़र (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/281/Sansad-Bhavan-1.jpg",
+   "kb": "in",
+   "say": "लोकसभा की हर बैठक एक कुर्सी से चलती है। उस पर कौन बैठता है, और उसके पास कितनी शक्ति है?"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "अध्यक्ष का चुनाव",
+    "items": [
+     "अनुच्छेद 93: सदन अपना अध्यक्ष चुनता है",
+     "अपने ही सदस्यों में से",
+     "भंग होने के बाद नए सदन की बैठक तक पद पर रहता है"
+    ]
+   },
+   "say": "अनुच्छेद तिरानवे के तहत लोकसभा अपने सदस्यों में से अध्यक्ष चुनती है। सदन भंग हो जाए, तो भी अध्यक्ष नए सदन की बैठक तक पद पर रहता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "मतदान",
+    "left": {
+     "title": "सदस्य",
+     "items": [
+      "हर प्रश्न पर मत देते हैं"
+     ]
+    },
+    "right": {
+     "title": "अध्यक्ष",
+     "items": [
+      "पहली बार में मत नहीं देता",
+      "बराबरी होने पर निर्णायक मत"
+     ]
+    }
+   },
+   "say": "अध्यक्ष पहली बार में मत नहीं देता। पर अगर मत बराबर हों, तो अनुच्छेद सौ के तहत उसके पास निर्णायक मत होता है।"
+  },
+  {
+   "src": "../raw/281/A-Constituent-Assembly-of-India-meeting-in-1950.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "दो फ़ैसले खास वज़न रखते हैं। कोई विधेयक धन विधेयक है या नहीं, यह अध्यक्ष तय करता है, और वह फ़ैसला अंतिम होता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "दल-बदल विरोधी कानून",
+    "items": [
+     "दसवीं अनुसूची, पैराग्राफ़ 6",
+     "क्या सदस्य दल-बदल के कारण अयोग्य है?",
+     "अध्यक्ष तय करता है"
+    ]
+   },
+   "say": "दसवीं अनुसूची के तहत अध्यक्ष यह भी तय करता है कि कोई सदस्य दल-बदल के कारण अयोग्य है या नहीं।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "अध्यक्ष को हटाना",
+    "items": [
+     "14 दिन की सूचना",
+     "सदन में संकल्प",
+     "तत्कालीन सभी सदस्यों के बहुमत से पारित",
+     "इस दौरान अध्यक्ष पीठासीन नहीं होता"
+    ]
+   },
+   "say": "हटाने के लिए चौदह दिन की सूचना और तत्कालीन सभी सदस्यों के बहुमत से पारित संकल्प चाहिए। उस बहस के दौरान अध्यक्ष पीठासीन नहीं होता।",
+   "numbers": [
+    {
+     "text": "14 दिन",
+     "sub": "अध्यक्ष को हटाने की सूचना",
+     "word": "चौदह"
+    }
+   ]
+  },
+  {
+   "src": "../raw/281/Sansad-Bhavan-1.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर दो के लिए अध्यक्ष को अनुच्छेद तिरानवे, निर्णायक मत, धन विधेयक और दल-बदल विरोधी कानून से जोड़िए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Constitution of India, official English text (Legislative Department diglot PDF, legislative.gov.in, 'as on' 2024 edition): Art. 93 (House chooses Speaker and Deputy Speaker); Art. 94 (removal by resolution passed by a majority of all the then members, at least 14 days' notice; Speaker does not vacate office on dissolution until immediately before the first meeting of the new House); Art. 96 (not to preside while a removal resolution is under consideration); Art. 100(1) (no vote in the first instance, casting vote on equality of votes); Art. 110(3) (Speaker's decision on whether a Bill is a Money Bill is final); Tenth Schedule para 6 (Speaker decides questions of disqualification on ground of defection)"
+ ],
+ "quiz": [
+  {
+   "q": "लोकसभा अध्यक्ष किसी प्रश्न पर कब मत दे सकता है?",
+   "options": [
+    "हर प्रश्न पर",
+    "केवल मत बराबर होने पर",
+    "केवल धन विधेयक पर",
+    "कभी नहीं"
+   ],
+   "answerIndex": 1,
+   "why": "अनु. 100(1): पहली बार में मत नहीं; बराबरी पर निर्णायक मत।"
+  },
+  {
+   "q": "अध्यक्ष को हटाने का संकल्प लाने के लिए कितनी सूचना चाहिए?",
+   "options": [
+    "7 दिन",
+    "30 दिन",
+    "14 दिन",
+    "कोई सूचना नहीं"
+   ],
+   "answerIndex": 2,
+   "why": "अनु. 94: कम से कम चौदह दिन की सूचना।"
+  },
+  {
+   "q": "कोई विधेयक धन विधेयक है या नहीं, यह कौन तय करता है?",
+   "options": [
+    "लोकसभा अध्यक्ष",
+    "राष्ट्रपति",
+    "वित्त मंत्री",
+    "सर्वोच्च न्यायालय"
+   ],
+   "answerIndex": 0,
+   "why": "अनु. 110(3): अध्यक्ष का फ़ैसला अंतिम है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: All facts are from the official Constitution text. The script does not repeat Tenth Schedule paragraph 7 (the bar on courts), because courts have reviewed Speakers' decisions since; don't add it. The 1950 Assembly photo shows a crowd of members, all historical. Moving facts: none.",
+ "titleEn": "The Speaker's Chair",
+ "lang": "hi",
+ "status": "draft"
+}

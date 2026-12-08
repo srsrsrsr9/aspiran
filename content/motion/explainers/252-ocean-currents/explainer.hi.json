@@ -1,0 +1,156 @@
+{
+ "n": 252,
+ "id": "ocean-currents",
+ "title": "एक मिनट में महासागरीय धाराएँ",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs1-7"
+ ],
+ "gsPaper": [
+  "gs1"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "फ़ुटेज: NASA Scientific Visualization Studio (सार्वजनिक डोमेन); Ocean Observatories Initiative (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/252/Perpetual-ocean2-CLOSE-093-clean-noDate-2160p60-FULL-001.webm",
+   "t": 3.0,
+   "crop": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "say": "कुछ रेगिस्तानी तटों पर कोहरा क्यों रहता है, और पश्चिमी यूरोप की सर्दियाँ हल्की क्यों होती हैं? जवाब है, समुद्र के भीतर बहती नदियाँ।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "धारा को क्या चलाता है",
+    "items": [
+     "सूर्य की गर्मी",
+     "पवन",
+     "गुरुत्वाकर्षण",
+     "कोरिऑलिस बल"
+    ]
+   },
+   "say": "महासागरीय धाराएँ समुद्र में एक तय दिशा में बहती विशाल जलराशि हैं। इन्हें सूर्य की गर्मी, पवन, गुरुत्वाकर्षण और कोरिऑलिस बल चलाते हैं।"
+  },
+  {
+   "src": "../raw/252/Irminger-waves-without-sound-OOI-.webm",
+   "t": 2.0,
+   "fit": "blur",
+   "say": "लहरें अलग होती हैं। लहर में पानी लगभग अपनी जगह रहता है, सिर्फ़ लहर आगे बढ़ती है। धारा में पानी खुद आगे जाता है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "कोरिऑलिस का मोड़",
+    "items": [
+     "पृथ्वी घूमती है",
+     "उत्तरी गोलार्ध: पानी दाईं ओर मुड़ता है",
+     "दक्षिणी गोलार्ध: पानी बाईं ओर मुड़ता है",
+     "हर महासागर में बड़े घेरे बनते हैं"
+    ]
+   },
+   "say": "पृथ्वी घूमती है, इसलिए बहता पानी उत्तरी गोलार्ध में दाईं ओर और दक्षिणी गोलार्ध में बाईं ओर मुड़ता है। इससे हर महासागर में धाराओं के विशाल घेरे बनते हैं।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "गर्म और ठंडी",
+    "left": {
+     "title": "गर्म धाराएँ",
+     "items": [
+      "भूमध्य रेखा से",
+      "पूर्वी तट, निम्न और मध्य अक्षांश"
+     ]
+    },
+    "right": {
+     "title": "ठंडी धाराएँ",
+     "items": [
+      "ध्रुवों से",
+      "पश्चिमी तट, निम्न और मध्य अक्षांश"
+     ]
+    }
+   },
+   "say": "गर्म धाराएँ उष्ण कटिबंध का पानी ध्रुवों की ओर ले जाती हैं। ठंडी धाराएँ ध्रुवीय पानी भूमध्य रेखा की ओर लाती हैं, अक्सर महाद्वीपों के पश्चिमी तटों के साथ, जहाँ वे कोहरा तो लाती हैं पर बारिश कम।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "value": 0.1,
+    "big": "10%",
+    "below": "समुद्री जल सतही धाराओं में"
+   },
+   "say": "सतही धाराओं में समुद्र का केवल दसवाँ हिस्सा पानी होता है। बाकी नब्बे प्रतिशत गहराई में धीरे-धीरे बहता है।",
+   "numbers": [
+    {
+     "text": "90%",
+     "sub": "गहरी धाराओं में बहता है",
+     "word": "नब्बे"
+    }
+   ]
+  },
+  {
+   "src": "../raw/252/Perpetual-ocean2-CLOSE-093-clean-noDate-2160p60-FULL-001.webm",
+   "t": 12.0,
+   "kb": "out",
+   "crop": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "say": "जहाँ गर्म और ठंडी धाराएँ मिलती हैं, वहाँ पानी घुलता-मिलता है, और वहीं दुनिया के सबसे अच्छे मत्स्य क्षेत्र मिलते हैं। जीएस पेपर एक के लिए यह कड़ी याद रखिए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NCERT Class 11, Fundamentals of Physical Geography, ch. 13 (Movements of Ocean Water): definition of currents vs waves; primary forces (solar heating, wind, gravity, Coriolis); Coriolis turns water right in the north, left in the south, making large circular currents; surface currents about 10% of ocean water, deep currents 90%; cold currents on west coasts and warm on east coasts in low and middle latitudes; west coasts bordered by cool water have fog but are arid; west coasts in middle and higher latitudes bordered by warm water have a marine climate; best fishing grounds in mixing zones",
+  "NOAA Ocean Service, 'What is the global ocean conveyor belt?': deep circulation driven by temperature and salinity"
+ ],
+ "quiz": [
+  {
+   "q": "उत्तरी गोलार्ध में कोरिऑलिस बल बहते पानी को किस ओर मोड़ता है?",
+   "options": [
+    "बाईं ओर",
+    "दाईं ओर",
+    "सीधे नीचे",
+    "कोई असर नहीं"
+   ],
+   "answerIndex": 1,
+   "why": "उत्तरी गोलार्ध में दाईं ओर, दक्षिणी में बाईं ओर।"
+  },
+  {
+   "q": "समुद्र का लगभग कितना पानी सतही धाराओं में बहता है?",
+   "options": [
+    "लगभग 10%",
+    "लगभग 50%",
+    "लगभग 75%",
+    "लगभग 90%"
+   ],
+   "answerIndex": 0,
+   "why": "सतही धाराओं में लगभग दसवाँ हिस्सा; गहरी धाराओं में बाकी नब्बे प्रतिशत।"
+  },
+  {
+   "q": "दुनिया के सबसे अच्छे मत्स्य क्षेत्र आमतौर पर कहाँ मिलते हैं?",
+   "options": [
+    "गर्म धाराओं के बीच में",
+    "समुद्री बर्फ़ के नीचे",
+    "जहाँ गर्म और ठंडी धाराएँ मिलती हैं",
+    "केवल ज्वालामुखी द्वीपों के पास"
+   ],
+   "answerIndex": 2,
+   "why": "वीडियो गर्म और ठंडी धाराओं के मिलन क्षेत्रों पर खत्म होता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against NCERT Class 11 Fundamentals of Physical Geography ch. 13 and NOAA Ocean Service's conveyor-belt page. The NASA flow visualisation shows coastlines but no national borders; crop to open ocean and check before publishing. Moving facts: none known.",
+ "titleEn": "Ocean Currents in 60 Seconds",
+ "lang": "hi",
+ "status": "draft"
+}

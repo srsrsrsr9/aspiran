@@ -1,0 +1,144 @@
+{
+ "n": 257,
+ "id": "glaciers-rivers",
+ "title": "हिमनद और उनसे बनी नदियाँ",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs1-7"
+ ],
+ "gsPaper": [
+  "gs1"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 3,
+  "line": "फ़ुटेज: NASA, Jesse Allen (सार्वजनिक डोमेन). चित्र: Arpit Rawat (CC0); Anshulsawant (सार्वजनिक डोमेन); NASA Earth Observatory (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/257/Glacier-capped-Mountains-in-Tibet.ogv",
+   "t": 1.0,
+   "say": "तीस किलोमीटर बर्फ़। इतना लंबा है गंगोत्री हिमनद, हिमालय के सबसे बड़े हिमनदों में से एक।",
+   "numbers": [
+    {
+     "text": "30.2 किमी",
+     "sub": "गंगोत्री हिमनद",
+     "word": "तीस"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "हिमनद क्या है",
+    "items": [
+     "बर्फ़ साल-दर-साल जमती है",
+     "दबकर ठोस हिम बनती है",
+     "हिम धीरे-धीरे नीचे बहता है"
+    ]
+   },
+   "say": "हिमनद बर्फ़ का एक विशाल पिंड है जो गुरुत्वाकर्षण से धीरे-धीरे नीचे खिसकता है। यह एक दिन में कुछ सेंटीमीटर से लेकर कुछ मीटर तक चल सकता है।"
+  },
+  {
+   "src": "../raw/257/Gangotri-Glacier.jpg",
+   "kb": "pan",
+   "say": "चलते हुए यह अपनी घाटी को घिसकर चौड़े यू आकार की बना देता है, और पीछे चट्टान और मलबे के ढेर छोड़ जाता है।"
+  },
+  {
+   "src": "../raw/257/Gaumukh-gangotri-glaciar-may-28-2007.JPG",
+   "kb": "in",
+   "focus": [
+    0.5,
+    0.55
+   ],
+   "say": "इसके मुहाने पर, जिसे गोमुख कहते हैं, बर्फ़ पिघलती है। यहीं गंगा की एक शीर्ष धारा, भागीरथी, जन्म लेती है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "दो तरह की नदियाँ",
+    "left": {
+     "title": "हिमालयी",
+     "items": [
+      "बर्फ़ और बारिश से पोषित",
+      "साल भर बहती हैं"
+     ]
+    },
+    "right": {
+     "title": "प्रायद्वीपीय",
+     "items": [
+      "मुख्य रूप से बारिश से पोषित",
+      "कई सूखे मौसम में सिकुड़ जाती हैं"
+     ]
+    }
+   },
+   "say": "हिमालयी नदियों को पिघलती बर्फ़ और बारिश दोनों पानी देते हैं, इसलिए वे साल भर बहती हैं। इन्हें बारहमासी नदियाँ कहते हैं।"
+  },
+  {
+   "src": "../raw/257/Gangotri-Glacier-retreat-from-1780-to-2001.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "पर गंगोत्री सत्रह सौ अस्सी से सिकुड़ रहा है। नासा ने पाया कि यह पच्चीस वर्षों में आठ सौ पचास मीटर से ज़्यादा पीछे हटा।",
+   "numbers": [
+    {
+     "text": "850 मीटर+",
+     "sub": "25 वर्षों में पीछे हटा",
+     "word": "आठ"
+    }
+   ]
+  },
+  {
+   "src": "../raw/257/Gangotri-Glacier.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर एक के लिए: हिमनद बर्फ़ की धीमी नदियाँ हैं, और यही सूखे महीनों में भी बड़ी हिमालयी नदियों को बहता रखते हैं।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NASA Earth Observatory, 'Retreat of the Gangotri Glacier': 30.2 km long, 0.5–2.5 km wide, one of the largest in the Himalaya; receding since 1780, faster after 1971; retreated more than 850 m over the last 25 years (to 2001)",
+  "NCERT Class 11, India: Physical Environment, ch. 3 (Drainage System): the Bhagirathi rises in the Gangotri glacier near Gaumukh (3,900 m); Himalayan rivers are perennial because they are fed by melting snow and precipitation",
+  "NCERT Class 11, Fundamentals of Physical Geography, ch. 6 (Landforms and their Evolution): glaciers move because of gravity, a few centimetres to a few metres a day; glacial erosion and deposition landforms"
+ ],
+ "quiz": [
+  {
+   "q": "गंगोत्री हिमनद के मुहाने गोमुख से कौन-सी नदी निकलती है?",
+   "options": [
+    "यमुना",
+    "अलकनंदा",
+    "भागीरथी",
+    "सतलुज"
+   ],
+   "answerIndex": 2,
+   "why": "भागीरथी गोमुख से निकलती है; अलकनंदा सतोपंथ हिमनद से।"
+  },
+  {
+   "q": "हिमालयी नदियाँ साल भर क्यों बहती हैं?",
+   "options": [
+    "इन्हें बर्फ़ के पिघलने और बारिश दोनों से पानी मिलता है",
+    "इन्हें केवल भूजल मिलता है",
+    "इन पर स्रोत पर बाँध है",
+    "हिमालय में रोज़ बारिश होती है"
+   ],
+   "answerIndex": 0,
+   "why": "पिघलती बर्फ़ और बारिश मिलकर इन्हें बारहमासी बनाती हैं।"
+  },
+  {
+   "q": "हिमनद किस आकार की घाटी बनाता है?",
+   "options": [
+    "वी आकार",
+    "समतल",
+    "गोल",
+    "यू आकार"
+   ],
+   "answerIndex": 3,
+   "why": "हिमनदीय अपरदन घाटी को चौड़ा करके यू आकार देता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against NASA Earth Observatory's Gangotri page and NCERT Class 11 (India: Physical Environment ch. 3; Fundamentals of Physical Geography ch. 6). The U-shaped valley is standard NCERT glacial-landform content; confirm the wording in ch. 6 if needed. The NASA retreat image shows terminus lines but no borders. Moving facts: Gangotri's length and retreat figures are from NASA's 2001-era analysis; newer studies give other numbers.",
+ "titleEn": "Glaciers and the Rivers They Feed",
+ "lang": "hi",
+ "status": "draft"
+}
