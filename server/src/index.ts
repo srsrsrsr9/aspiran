@@ -333,9 +333,8 @@ export default {
     const hm = OLD[event.cron] ?? ist.toISOString().slice(11, 16);
     const log = (name: string) => (r: unknown) => console.log(name, JSON.stringify(r));
     const fail = (name: string) => (e: unknown) => console.log(name, "failed", String(e));
-    // The day's Chai drafts get a run to themselves at 05:00: sharing 05:30 with the backup, the fact watch and the
+    // The day's Chai drafts get a run to themselves (04:00, below): sharing 05:30 with the backup, the fact watch and the
     // rest, the run was cut short and left nothing (14 and 15 Nov 2026). The catch-up below covers a bad morning.
-    if (hm === "05:00") ctx.waitUntil(chaiDrafts(env, hm, true));
     // Marketing: yesterday's lead-magnet and sign-up counts, and new leads and sign-ups onto the people list (marketing.ts).
     // Mail to the owner when a care alert, a report or a run of errors is waiting (alerts.ts).
     ctx.waitUntil(opsAlerts(env, at).then(log("alerts"), fail("alerts")));
@@ -368,11 +367,13 @@ export default {
     // Monday 06:00 IST: the weekly batch match, so pods start together.
     if (hm === "06:00" && ist.getUTCDay() === 1) ctx.waitUntil(runJob(env, "match", at).then(log("match"), fail("match")));
     // Drafting goes a few stories per slot (pipeline.ts DRAFTS_PER_RUN, to stay under Cloudflare's 50 outside calls per
-    // run): 05:00 reads the feeds, queues the day's 12 and drafts the first few; each catch-up slot drafts the next few
+    // run): 04:00 reads the feeds, queues the day's 12 and drafts the first few; each catch-up slot drafts the next few
     // and tries a failed draft once more. A day with nothing at all (a feed down, the run cut short) reads the feeds
     // again. 05:30 is left out: it already carries the backup and the fact watch, which make outside calls too.
-    // A day with no Chai yet gets the 07:00 step again on the hour until noon, so one bad run doesn't cost the day.
-    const CATCH_UP = ["06:00", "06:30", "07:30", "08:30", "09:30", "10:30"], LATE = ["08:00", "09:00", "10:00", "11:00", "12:00"];
+    // The Chai publishes at 06:00 IST (owner, 8 Dec 2026: the marketer posts it by 06:30), so drafting starts at 04:00.
+    // A day with no Chai yet gets the publish step again until noon, so one bad run doesn't cost the day.
+    if (hm === "04:00") ctx.waitUntil(chaiDrafts(env, hm, true));
+    const CATCH_UP = ["04:30", "05:00", "07:00", "07:30", "08:30", "09:30", "10:30"], LATE = ["06:30", "08:00", "09:00", "10:00", "11:00", "12:00"];
     if (CATCH_UP.includes(hm)) {
       const day = istDay();
       const n = await env.DB.prepare("SELECT COUNT(*) n FROM candidates WHERE day = ?").bind(day).first<{ n: number }>().catch(() => null);
@@ -380,20 +381,20 @@ export default {
       else if (n && (await waitingDrafts(env, day).catch(() => [])).length) ctx.waitUntil(chaiDrafts(env, hm, false));
     }
     const noBriefYet = async () => !(await env.DB.prepare("SELECT 1 FROM briefs WHERE day = ?").bind(istDay()).first().catch(() => 1));
-    if (hm === "07:00" || (LATE.includes(hm) && (await flags(env)).chai_auto && (await noBriefYet()))) {
-      // Publish what the editor approved, then tell the pods (through the host gate).
+    // Pods hear about the Chai at 07:00 at the earliest: Chotu is quiet until then.
+    const podsAndPins = () => postRitual(env, "chai").then(() => runJob(env, "pins", at)).then(log("pins"), fail("pins"));
+    if (hm === "06:00" || (LATE.includes(hm) && (await flags(env)).chai_auto && (await noBriefYet()))) {
+      // Publish what the editor approved (or, with flag chai_auto, fill the day from checked drafts).
       ctx.waitUntil((async () => {
-        // The automatic Chai (flag chai_auto): fills the day from checked drafts when no editor has been in.
         const auto = (await flags(env)).chai_auto ? await autoPick(env).catch((e) => { console.log("auto chai failed", String(e)); return null; }) : null;
         const r = await publish(env);
         console.log(JSON.stringify({ ...r, auto }));
-        if (r.published) await postRitual(env, "chai");
-        // The owner's email goes once: at 07:00, or later when a late run is the one that publishes.
-        if (hm === "07:00" ? true : r.published) await chaiDigest(env, istDay(), auto, r).catch(() => {});
-      })()
-        // Then each open room's pinned question, from what was just published.
-        .then(() => runJob(env, "pins", at)).then(log("pins"), fail("pins")));
+        // The owner's email goes once: at 06:00, or later when a late run is the one that publishes.
+        if (hm === "06:00" ? true : r.published) await chaiDigest(env, istDay(), auto, r).catch(() => {});
+        if (r.published && hm >= "07:00") await podsAndPins();
+      })());
     }
+    if (hm === "07:00" && !(await noBriefYet())) ctx.waitUntil(podsAndPins());
     // The open demo's day-3 emails (try-recall.ts): late morning, outside the quiet hours, a few slots so a busy day
     // (or a Resend hiccup) catches up. Each run sends at most 40.
     if (["09:00", "09:30", "10:00", "11:00", "12:00", "17:00"].includes(hm)) ctx.waitUntil(sendRecalls(env).then(log("day-3 emails"), fail("day-3 emails")).then(() => sendSeries(env)).then(log("K4 series emails"), fail("K4 series emails")).then(() => sendLeadFollowups(env)).then(log("lead follow-up emails"), fail("lead follow-up emails")));

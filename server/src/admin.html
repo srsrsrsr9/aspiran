@@ -1252,7 +1252,7 @@ function cmpPostRow(p, d, redraw) {
       h("div", { style: "flex:1;min-width:240px" },
         h("div", {}, h("span.chip.brand", {}, CMP_CH[p.channel] || p.channel), " ", h("span.chip", {}, d.formats[p.format] || p.format), " ",
           h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null,
-          p.fill === "filled" ? h("span.chip.ok", { title: "The day's three stories are filled in from the published Chai" }, "ready: today's stories in") : p.fill === "waiting" ? h("span.chip", { title: "The day's three stories fill in once that day's Chai is published (7 am)" }, "stories fill in at 7 am") : null,
+          p.fill === "filled" ? h("span.chip.ok", { title: "The day's three stories are filled in from the published Chai" }, "ready: today's stories in") : p.fill === "waiting" ? h("span.chip", { title: "The day's three stories fill in once that day's Chai is published (6 am)" }, "stories fill in at 6 am") : null,
           " ", h("b", {}, cmpTitle(p.title) || p.title)),
         h("div.small.muted", {}, (d.campaigns.find((c) => c.id === p.campaign) || {}).name || p.campaign, res || views ? " · " : "", res ? h("b", {}, res) : null, res && views ? " · " : "", views)),
       h("div.row", { style: "gap:4px;flex-wrap:wrap" },

@@ -28,8 +28,8 @@ import { ensureSchema } from "./staff";
 export const PROFILE = {
   /** Members written per cron slot. Each is one model call (two or three on a fallback), under Cloudflare's 50 outside calls per run. */
   perSlot: 10,
-  /** The slots, IST. 00:30 and 01:00 are taken (marketing, stats), and 04:30 (provider check). */
-  slots: ["01:30", "02:00", "02:30", "03:00", "03:30", "04:00"],
+  /** The slots, IST. 00:30 and 01:00 are taken (marketing, stats), 04:00 onwards by the Chai drafting (published 06:00). */
+  slots: ["00:00", "01:30", "02:00", "02:30", "03:00", "03:30"],
   maxChars: 1200,
   days: 14,
   chatLines: 20,

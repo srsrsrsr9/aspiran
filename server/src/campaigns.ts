@@ -261,7 +261,7 @@ export const planDay = (d: number) => oneTelegramADay(planPostsFor(d)).map((p) =
 
 /**
  * Current affairs posts (आज की चाय): the plan is written ahead, so its text has gaps for the day's three stories
- * ([ख़बर 1], [story 1]...). Once that day's Chai is published (07:00 IST), the gaps fill with its headlines, so the post
+ * ([ख़बर 1], [story 1]...). Once that day's Chai is published (06:00 IST), the gaps fill with its headlines, so the post
  * is ready to copy as it is (Pooja, 8 Dec 2026: "scripts are provided, not posts"). Before that the post says when.
  */
 export async function fillChai(env: Env, posts: any[]) {
