@@ -1,0 +1,94 @@
+{
+ "batch": "PS2",
+ "made": "2026-12-06",
+ "model": "Claude Opus 5.5",
+ "files": [
+  {
+   "path": "optionals/psir/nodes/psir-p1-20.json",
+   "id": "psir-p1-20",
+   "items": 1,
+   "noteWords": 415,
+   "whyWords": 56,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-21.json",
+   "id": "psir-p1-21",
+   "items": 1,
+   "noteWords": 405,
+   "whyWords": 51,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-23.json",
+   "id": "psir-p1-23",
+   "items": 1,
+   "noteWords": 430,
+   "whyWords": 49,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-24.json",
+   "id": "psir-p1-24",
+   "items": 1,
+   "noteWords": 426,
+   "whyWords": 50,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-27.json",
+   "id": "psir-p1-27",
+   "items": 1,
+   "noteWords": 411,
+   "whyWords": 58,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-29.json",
+   "id": "psir-p1-29",
+   "items": 1,
+   "noteWords": 430,
+   "whyWords": 53,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-30.json",
+   "id": "psir-p1-30",
+   "items": 1,
+   "noteWords": 415,
+   "whyWords": 53,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-33.json",
+   "id": "psir-p1-33",
+   "items": 1,
+   "noteWords": 426,
+   "whyWords": 51,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "check": "pass"
+  }
+ ],
+ "counts": {
+  "nodeFiles": 8
+ },
+ "checker": "tools/check.py: no issues for these files",
+ "openQuestions": [
+  "Dates, figures and attributions in each node's factsToCheck need a check against the named source before review."
+ ]
+}
