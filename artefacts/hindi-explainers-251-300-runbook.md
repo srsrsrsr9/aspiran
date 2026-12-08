@@ -25,7 +25,7 @@ read, or add `--owner-ok`, then:
 ```
 cd ~/Documents/app && python3 content/tools/story/explainer.py pack ~/Documents/app/content/motion/shorts/2002-25 ~/Documents/app/content/motion/explainers/25[1-9]-* ~/Documents/app/content/motion/explainers/260-* --lang hi
 ```
-(2002-25 to 2002-29 pair with the English packs 2001-25 to 2001-29, ten explainers each.)
+(Use 2002-25 for 251-260, 2002-26 for 261-270, up to 2002-29 for 291-300, to pair with the English packs 2001-25 onward. In the repo only English 2001-25 and 2001-26 are packed so far.)
 
 ## English fixes in this change (re-voice only the changed lines with ElevenLabs)
 254 ship rise, 255 quiet years, 264 Tejas Mk-1A deliveries not begun, 267 CRISPR approval (Casgevy, 2023),
