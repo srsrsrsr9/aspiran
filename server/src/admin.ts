@@ -32,6 +32,7 @@ import { ensureInstSchema } from "./institutes";
 import { setTesterEmails, testerEmails } from "./testers";
 import { marketingRoutes } from "./marketing";
 import { campaignRoutes } from "./campaigns";
+import { abmRoutes } from "./abm";
 import { INPACK, LANG_CODES, type LangStatus, clearDistressCache, distressList, goLiveGaps, isLang, langName, languageState, languageStatus } from "./langs";
 
 /**
@@ -68,6 +69,8 @@ export async function adminApi(req: Request, env: Env, path: string): Promise<Re
 marketingRoutes(route);
 // Campaigns: posts with tagged links, what each brought in, and insights (campaigns.ts).
 campaignRoutes(route);
+// Centre marketing: coaching centres as accounts (ABM), with stages, touches, scripts and per-centre links (abm.ts).
+abmRoutes(route);
 
 const page = (url: URL, max = 200) => Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), max);
 const like = (q: string) => `%${q.replace(/[%_]/g, "")}%`;

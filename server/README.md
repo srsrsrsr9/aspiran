@@ -480,6 +480,25 @@ those parts say "not connected" and everything else still shows. Answers are cac
 backups bucket under `_cache/insights/`); if PostHog fails, the last answer shows with a note. `POSTHOG_PROJECT_ID`
 (default 729724) is a plain var.
 
+## Centre marketing (admin → Marketing → Centre marketing)
+
+Account-based marketing to coaching centres (8 Dec 2026, `src/abm.ts`). Students stay in Campaigns; centres are accounts here.
+- Tables `abm_centres` (one row per centre: contacts, owner, stage, follow-up) and `abm_touches` (every call or message, with
+  outcome, who picked up and the marketer's notes). Migration 0024 makes them and loads the researched list (sources in
+  `artefacts/centre-marketing-2026-12-08/`); the server also makes the tables on first use.
+- Stages: identified → owner found → contacted → replied → demo booked → trial → won, or lost (with a reason). Logging a
+  touch moves the stage forward from its outcome and sets the follow-up; filling in an owner's name moves it to owner found.
+- `nextFor()` suggests the next step (find the owner, ask for them by name, WhatsApp them, go round the front desk, try a
+  teacher, park it); `scriptsFor()` gives copy-ready Hinglish and English scripts. Nothing is sent from the server.
+- Each centre has its own short links in its campaign (a campaign whose short name starts with `abm-`):
+  `/go/<campaign>-<centre>-wa|fd|em|li`, pointing at aspiran.in/for-coaching. Clicks, landings and website leads that carry
+  those tags (a demo booked there arrives with source `coaching:demo:...`) show on the centre. These link rows live in
+  `mkt_posts` but are left off the Campaigns list.
+- API (`/admin/api/abm...`): GET `abm`, `abm/funnel?days=`, `abm/centres/<id>?lang=hi|en`; POST `abm/centres` (new, or
+  `{id, field: value}` to change fields), `abm/centres/<id>/touch|stage|delete`, `abm/import` (`{data: [rows]}`),
+  `abm/bulk`, `abm/campaigns`. Looking needs `analytics`; changing needs `campaigns` (admins and the Marketer role).
+- Test: `npm run test:abm` (in `npm run test:all`).
+
 ## Coaching centres (institutes)
 
 A coaching centre ("institute") runs its own students inside Aspiran: batches, a batch chat with announcements,

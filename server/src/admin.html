@@ -164,7 +164,7 @@ const GROUPS = [
   ["Look after people", [["safety", "Safety queue", "shield", "safety"], ["moderation", "Moderation", "flag", "moderate"], ["members", "Members", "users", "members"], ["privacy", "Data requests", "lock", "privacy"]]],
   ["Content", [["content", "Content", "book", "content"], ["coverage", "Coverage and review", "check", "content"], ["announcements", "Announcements", "megaphone", "announce"], ["languages", "Languages", "globe", "staff"]]],
   ["Growth", [["insights", "Insights", "spark", "analytics"], ["analytics", "Daily counts", "chart", "analytics"], ["growth", "Growth", "growth", "analytics"], ["leads", "Website leads", "inbox", "analytics"], ["trytopic", "Try one topic", "target", "analytics"], ["posts", "Daily posts", "calendar", "flags"], ["institutes", "Coaching centres", "building", "staff"]]],
-  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
+  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
   ["Money", [["payments", "Payments", "coin", "flags"]]],
   ["Running Aspiran", [["flags", "Feature flags", "layers", "flags"], ["llm", "Helpers and usage", "activity", "llm:view"], ["incidents", "Status and incidents", "alert", "incidents"], ["backups", "Backups", "database", "backups"]]],
   ["Team", [["staff", "Staff and roles", "key", "staff"], ["audit", "Audit log", "list", "audit"]]],
@@ -1427,6 +1427,343 @@ function mktAdd() {
       close(); toast("Added.", "ok"); await show("people");
     }) }, "Add")]);
 }
+
+// --- Centre marketing (abm.ts): coaching centres as accounts. Up to 1,000 centres from public research, the gaps the
+// marketer fills in, a next step and ready-to-copy scripts for each, a log of every touch, and the funnel per campaign
+// and city. Each centre has its own short links (app.aspiran.in/go/abm-...-c0001-wa) so clicks and demo bookings on
+// aspiran.in/for-coaching come back to it. Nothing is sent from here: scripts are copied and sent by hand.
+const ABM_TONE = { identified: "", owner_found: "info", contacted: "info", replied: "brand", demo_booked: "brand", trial: "ok", won: "ok", lost: "warn" };
+const ABM_NEXT_TONE = { now: "brand", soon: "info", wait: "", done: "ok" };
+const abmCan = () => can("campaigns");
+const abmToday = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+const abmStage = (d, s) => h("span.chip" + (ABM_TONE[s] ? "." + ABM_TONE[s] : ""), {}, d.stages[s] || s);
+const abmContactBits = (c) => [c.owner_phone ? "owner ☎" : null, c.whatsapp ? "WhatsApp" : null, c.phone ? "☎" : null, c.email || c.owner_email ? "✉" : null].filter(Boolean).join(" · ") || "–";
+const ABM_CSV = ["id", "name", "brand", "city", "state", "locality", "tier", "owner_name", "owner_role", "owner_phone", "owner_email", "phone", "whatsapp", "email", "website", "linkedin", "instagram", "youtube", "facebook", "size", "langs", "mode", "source_url", "confidence", "priority", "assigned", "follow_up", "campaign"];
+const abmPct = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
+const ABM_TIPS = [
+  ["Find the owner's name first", "Website About page, Google Maps (owners reply to reviews), the centre's YouTube channel, LinkedIn (\"founder <centre> <city>\"). The \"Owner on Google\" button on each centre runs the search."],
+  ["Ask for the owner by name", "\"Vikas ji se baat karni thi\" gets further than \"owner se baat karni hai\". Calls without a name stop at the front desk."],
+  ["WhatsApp the owner directly", "A short message with the 2-minute look and one line on what their students get. Then call the next day."],
+  ["Give the front desk a reason to pass it up", "\"Free 30-day pilot for your students, no cost to the centre\" is easy to forward. Send the forward message right after the call."],
+  ["Go through teachers", "Many teachers teach at 2-3 centres and know the owners. Ask them for an intro (the \"Ask a teacher\" script)."],
+  ["Tier-2 cities first", "Patna, Prayagraj, Jaipur, Indore, Lucknow, Bhopal and similar: owners pick up their own phones more often than in Delhi or Mumbai."],
+  ["Log every touch, even \"no answer\"", "The next step, follow-up date and the funnel all come from the log. Write how it went in your own words: that feedback shapes the scripts."],
+];
+
+function abmCentreForm(d, c, onDone) {
+  const K = Kit, f = {}, isNew = !c.id;
+  const inp = (key, attrs = {}) => (f[key] = h("input", { value: c[key] ?? "", ...attrs }));
+  const sel = (key, opts) => (f[key] = h("select", {}, opts.map(([v, l]) => h("option", { value: v, selected: String(c[key] ?? "") === String(v) }, l))));
+  const fl = (label, el, hint) => h("label.field", {}, h("span", {}, label), el, hint ? h("span.hint", {}, hint) : null);
+  const body = h("div", {},
+    h("div.fields", {},
+      fl("Centre name", inp("name", { maxlength: 120 })), fl("Brand / chain", inp("brand", { maxlength: 80, placeholder: "if it's a branch of a chain" })),
+      fl("City", inp("city", { maxlength: 60 })), fl("State", inp("state", { maxlength: 40 })), fl("Area", inp("locality", { maxlength: 80, placeholder: "e.g. Mukherjee Nagar, Boring Road" })),
+      fl("Tier", sel("tier", [["", "Work it out from the city"], ["1", "Tier 1 (metro)"], ["2", "Tier 2"], ["3", "Tier 3 / small town"]]))),
+    h("h4", {}, "The owner"),
+    h("div.fields", {},
+      fl("Owner / founder name", inp("owner_name", { maxlength: 80, placeholder: "only a name you found or were told" })), fl("Their role", inp("owner_role", { maxlength: 60, placeholder: "Founder, Director, MD..." })),
+      fl("Owner's own phone / WhatsApp", inp("owner_phone", { inputmode: "tel", maxlength: 40 })), fl("Owner's email", inp("owner_email", { type: "email", maxlength: 120 }))),
+    h("h4", {}, "The centre's public contacts"),
+    h("div.fields", {},
+      fl("Phone (front desk)", inp("phone", { inputmode: "tel", maxlength: 40 })), fl("WhatsApp", inp("whatsapp", { inputmode: "tel", maxlength: 40 })), fl("Email", inp("email", { type: "email", maxlength: 120 })),
+      fl("Website", inp("website", { maxlength: 300 })), fl("Google Maps link", inp("maps", { maxlength: 300 })), fl("LinkedIn", inp("linkedin", { maxlength: 300 })),
+      fl("Instagram", inp("instagram", { maxlength: 300 })), fl("YouTube", inp("youtube", { maxlength: 300 })), fl("Facebook", inp("facebook", { maxlength: 300 })), fl("Telegram", inp("telegram", { maxlength: 300 }))),
+    h("h4", {}, "About the centre"),
+    h("div.fields", {},
+      fl("Size (a guess is fine)", sel("size", [["", "Don't know"], ["small", "Small (under 100 students)"], ["medium", "Medium (100-500)"], ["large", "Large (500+)"]])),
+      fl("Medium", sel("langs", [["", "Don't know"], ["hi", "Hindi"], ["en", "English"], ["both", "Both"]])), fl("Classes", sel("mode", [["", "Don't know"], ["offline", "Classroom"], ["online", "Online"], ["both", "Both"]])),
+      fl("Courses", inp("courses", { maxlength: 200, placeholder: "GS foundation, optional, test series, state PCS..." })),
+      fl("Priority", sel("priority", [["", "Normal"], ["1", "1 · do first"], ["2", "2"], ["3", "3 · later"]])), fl("Who's on it", inp("assigned", { maxlength: 60 })),
+      fl("Campaign", sel("campaign", [["", "Default (" + d.defaultCampaign + ")"], ...d.campaigns.map((x) => [x.id, x.name])])),
+      fl("Where this came from", inp("source_url", { maxlength: 300 })), fl("How sure", sel("confidence", [["", "–"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]]))),
+    fl("People: teachers, managers, who knows whom", (f.people = h("textarea", { rows: 3, maxlength: 1500 }, c.people || "")), "e.g. \"Rakesh sir teaches Polity here and at Xyz IAS\""),
+    fl("Notes", (f.notes = h("textarea", { rows: 3, maxlength: 3000 }, c.notes || ""))));
+  K.modal(isNew ? "Add a centre" : "Edit " + c.name, body, [(close) => h("button.primary", { onclick: K.busy(async () => {
+    const b = isNew ? {} : { id: c.id };
+    for (const [k, el] of Object.entries(f)) { const v = el.value.trim(); if (isNew ? v : v !== String(c[k] ?? "")) b[k] = v; }
+    if (!isNew && Object.keys(b).length === 1) { close(); return; }
+    const r = await api("abm/centres", { body: b }); close(); toast(isNew ? "Added." : "Saved.", "ok"); onDone && onDone(r.id || c.id);
+  }) }, isNew ? "Add" : "Save")]);
+}
+
+async function abmOpen(d, id, onChange) {
+  const K = Kit, st = (abmOpen.st ??= { lang: "hi" });
+  const m = K.modal("", h("div", {}, K.loading()), []);
+  m.el.style.maxWidth = "1040px";
+  // The page behind is redrawn once, when the window closes, if anything changed.
+  let dirty = false;
+  const changed = () => { dirty = true; };
+  m.el.addEventListener("close", () => { if (dirty && onChange) onChange(); });
+  async function draw() {
+    let x;
+    try { x = await api(`abm/centres/${id}?lang=${st.lang}`); } catch (e) { put(m.el, h("div.banner.err", {}, e.message), h("button", { onclick: m.close }, "Close")); return; }
+    const c = x.centre, n = x.next;
+    const scriptsFirst = [...x.scripts].sort((a, b) => (n.scripts.indexOf(b.id) >= 0) - (n.scripts.indexOf(a.id) >= 0) || (n.scripts.indexOf(a.id) - n.scripts.indexOf(b.id)));
+    // Log a touch.
+    const t = { channel: h("select", {}, Object.entries(d.channels).map(([v, l]) => h("option", { value: v }, l))),
+      person: h("select", {}, h("option", { value: "" }, "Who picked up?"), Object.entries(d.people).map(([v, l]) => h("option", { value: v }, l))),
+      outcome: h("select", {}, h("option", { value: "" }, "How did it go?"), Object.entries(d.outcomes).map(([v, l]) => h("option", { value: v }, l))),
+      script: h("select", {}, h("option", { value: "" }, "Script used (optional)"), x.scripts.map((s) => h("option", { value: s.id }, s.label))),
+      reason: h("select", { hidden: true }, d.lostReasons.map((r) => h("option", { value: r }, r))),
+      follow: h("input", { type: "date" }), note: h("textarea", { rows: 3, maxlength: 2000, placeholder: "How it went, in your words: what they said, objections, who to ask for next time..." }) };
+    t.outcome.onchange = () => { t.reason.hidden = t.outcome.value !== "not_interested"; };
+    const logBtn = abmCan() ? h("button.primary", { onclick: K.busy(async () => {
+      if (!t.outcome.value) throw new Error("Pick how it went.");
+      const r = await api(`abm/centres/${id}/touch`, { body: { channel: t.channel.value, person: t.person.value || null, outcome: t.outcome.value, script: t.script.value || null, follow_up: t.follow.value || null, note: t.note.value, reason: t.reason.value } });
+      toast(`Logged. Stage: ${d.stages[r.stage]}${r.follow_up ? ", follow up " + K.day(r.follow_up) : ""}.`, "ok"); changed(); draw();
+    }) }, "Log it") : null;
+    const stageSel = h("select", { disabled: !abmCan(), "aria-label": "Stage", onchange: K.busy(async (e) => {
+      let reason = null;
+      if (e.target.value === "lost") { reason = window.prompt("Why lost? (" + d.lostReasons.join(", ") + ")", "Not interested"); if (reason == null) { e.target.value = c.stage; return; } }
+      await api(`abm/centres/${id}/stage`, { body: { stage: e.target.value, reason } }); toast("Stage changed.", "ok"); changed(); draw();
+    }) }, Object.entries(d.stages).map(([v, l]) => h("option", { value: v, selected: v === c.stage }, l)));
+    const scriptCard = (s) => h("div.card", { style: "margin:0 0 10px" + (n.scripts.includes(s.id) ? ";border-color:var(--brand)" : "") },
+      h("div.row", { style: "justify-content:space-between;align-items:flex-start" },
+        h("div", {}, h("b", {}, s.label), n.scripts.includes(s.id) ? h("span.chip.brand", { style: "margin-left:6px" }, "suggested") : null, h("div.small.muted", {}, d.channels[s.channel] || s.channel, " · ", s.when)),
+        h("div.row", {}, s.subject ? h("button.sm", { onclick: () => K.copy(s.subject, "Subject copied") }, "Copy subject") : null, h("button.sm.primary", { onclick: () => K.copy(s.text, "Copied") }, K.icon("copy"), "Copy"))),
+      s.subject ? h("div.small", { style: "margin-top:6px" }, h("b", {}, "Subject: "), s.subject) : null,
+      h("pre", { style: "white-space:pre-wrap;font:inherit;font-size:13.5px;margin:8px 0 0;max-height:220px;overflow:auto" }, s.text));
+    const contact = (lab, v, kind) => v ? h("div.small", {}, h("span.muted", {}, lab + ": "),
+      kind === "tel" ? h("a", { href: "tel:" + v }, v) : kind === "wa" ? h("a", { href: "https://wa.me/" + v.replace(/[^\d]/g, ""), target: "_blank", rel: "noopener" }, v) : kind === "mail" ? h("a", { href: "mailto:" + v }, v) : h("a", { href: v, target: "_blank", rel: "noopener" }, v.replace(/^https?:\/\/(www\.)?/, "").slice(0, 48)),
+      " ", h("button.sm.ghost", { onclick: () => K.copy(v, "Copied"), "aria-label": "Copy " + lab }, K.icon("copy"))) : null;
+    put(m.el,
+      h("div.row", { style: "justify-content:space-between;align-items:flex-start;gap:12px" },
+        h("div", {}, h("h3", { style: "margin:0" }, c.name), h("div.muted", {}, [c.locality, c.city, c.state].filter(Boolean).join(", "), c.brand ? ` · ${c.brand}` : "", ` · Tier ${c.tier || "?"}`, ` · ${c.id}`),
+          h("div", { style: "margin-top:6px" }, abmStage(d, c.stage), c.confidence ? h("span.chip", {}, "research: " + c.confidence) : null, c.missing.length ? h("span.chip.warn", {}, "needs: " + c.missing.join(", ")) : h("span.chip.ok", {}, "enriched"),
+            c.follow_up ? h("span.chip" + (c.follow_up <= abmToday() ? ".warn" : ""), {}, "follow up " + K.day(c.follow_up)) : null)),
+        h("div.row", {}, h("label.small", {}, "Stage ", stageSel), abmCan() ? h("button.sm", { onclick: () => abmCentreForm(d, c, () => { changed(); draw(); }) }, K.icon("edit"), "Edit details") : null,
+          h("button.sm", { onclick: m.close }, "Close"))),
+      h("div.banner." + (n.tone === "now" ? "info" : n.tone === "done" ? "ok" : "warn"), { style: "margin:12px 0" }, h("b", {}, "Next: " + n.title), h("div", {}, n.why),
+        n.research ? h("div.row", { style: "margin-top:6px;flex-wrap:wrap" }, x.research.map(([l, u]) => h("a.k-btn.sm", { href: u, target: "_blank", rel: "noopener" }, l))) : null),
+      h("div.grid2", {},
+        h("div", {},
+          K.card({ title: "Contacts" },
+            c.owner_name ? h("div.small", {}, h("span.muted", {}, "Owner: "), h("b", {}, c.owner_name), c.owner_role ? ` (${c.owner_role})` : "") : h("div.small.muted", {}, "Owner: not found yet"),
+            contact("Owner's phone", c.owner_phone, "tel"), contact("Owner on WhatsApp", c.owner_phone, "wa"), contact("Owner's email", c.owner_email, "mail"),
+            contact("Phone", c.phone, "tel"), contact("WhatsApp", c.whatsapp, "wa"), contact("Email", c.email, "mail"), contact("Website", c.website), contact("Maps", c.maps),
+            contact("LinkedIn", c.linkedin), contact("Instagram", c.instagram), contact("YouTube", c.youtube), contact("Facebook", c.facebook), contact("Telegram", c.telegram),
+            c.people ? h("div.small", { style: "margin-top:6px;white-space:pre-wrap" }, h("span.muted", {}, "People: "), c.people) : null,
+            c.notes ? h("div.small", { style: "margin-top:6px;white-space:pre-wrap" }, h("span.muted", {}, "Notes: "), c.notes) : null,
+            c.source_url ? h("div.small.muted", { style: "margin-top:6px" }, "Source: ", h("a", { href: c.source_url, target: "_blank", rel: "noopener" }, c.source_url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60)), c.research_note ? " · " + c.research_note : "") : null,
+            h("details", { style: "margin-top:8px" }, h("summary.small", {}, "Find more (Google, Maps, Justdial, LinkedIn...)"), h("div.row", { style: "flex-wrap:wrap;margin-top:6px" }, x.research.map(([l, u]) => h("a.k-btn.sm", { href: u, target: "_blank", rel: "noopener" }, l))))),
+          K.card({ title: "This centre's links", sub: `Campaign ${x.campaign}. Use these, not the bare website, so clicks and demo bookings show up here.` },
+            Object.entries(x.links).map(([k, u]) => h("div.small", { style: "margin-bottom:4px" }, h("span.muted", {}, (x.linkLabels[k] || k) + ": "), h("span.mono", {}, u), " ", h("button.sm.ghost", { onclick: () => K.copy(u, "Link copied") }, K.icon("copy")))),
+            h("div.small", { style: "margin-top:6px" }, `${num(x.signals.click)} clicks · ${num(x.signals.land)} landed on the website · ${num(x.signals.leads)} left their details${x.signals.demo ? " · booked a demo" : ""}`),
+            x.leads.length ? h("div", { style: "margin-top:6px" }, x.leads.map((l) => h("div.small", {}, h("span.chip.brand", {}, /demo/.test(l.source || "") ? "demo booked" : "contact"), " ", [l.name, l.role, l.centre, l.contact].filter(Boolean).join(" · "), " · ", K.day(l.first_seen)))) : null)),
+        h("div", {},
+          abmCan() ? K.card({ title: "Log a touch", sub: "Every call, message or email, even \"no answer\". The stage and follow-up move by themselves." },
+            h("div.fields", {}, h("label.field", {}, h("span", {}, "How"), t.channel), h("label.field", {}, h("span", {}, "Who"), t.person), h("label.field", {}, h("span", {}, "Outcome"), t.outcome, t.reason),
+              h("label.field", {}, h("span", {}, "Follow up on"), t.follow, h("span.hint", {}, "Empty: picked from the outcome")), h("label.field", {}, h("span", {}, "Script"), t.script)),
+            h("label.field", {}, h("span", {}, "How it went (your feedback)"), t.note), h("div.row", {}, logBtn)) : null,
+          K.card({ title: "History", sub: x.touches.length ? `${x.touches.length} entries` : null },
+            x.touches.length ? h("ul.k-list", {}, x.touches.map((tt) => h("li", {}, h("div.k-li-b", {},
+              h("div.k-li-t", {}, h("b", {}, d.outcomes[tt.outcome] || tt.outcome), " · ", d.channels[tt.channel] || tt.channel, tt.person ? " · " + (d.people[tt.person] || tt.person) : "", tt.stage_after && tt.stage_after !== tt.stage_before ? h("span", {}, " → ", abmStage(d, tt.stage_after)) : null),
+              h("div.small.muted", {}, K.when(tt.at), tt.by ? " · " + tt.by : "", tt.follow_up ? " · follow up " + K.day(tt.follow_up) : ""),
+              tt.note ? h("div.small", { style: "white-space:pre-wrap" }, tt.note) : null)))) : K.empty({ icon: "list", title: "No touches yet", text: "Log the first call or message here." })))),
+      h("div.section", {}, h("div.row", { style: "justify-content:space-between" }, h("h3", {}, "Scripts"),
+        K.seg([["hi", "Hinglish"], ["en", "English"]], st.lang, (v) => { st.lang = v; draw(); })),
+        h("p.small.muted", {}, "Plain text to copy into WhatsApp, email or your call notes. Change any word you like. Nothing is sent from here."),
+        h("div.grid2", {}, scriptsFirst.map(scriptCard))),
+      abmCan() && !c.touches ? h("div.row", { style: "justify-content:flex-end;margin-top:8px" }, h("button.sm.ghost", { onclick: K.busy(async () => {
+        if (!(await K.confirm({ title: "Remove this centre?", text: "Only for a duplicate or a centre that isn't UPSC. Anything else: set the stage to Lost.", ok: "Remove", danger: true }))) return;
+        await api(`abm/centres/${id}/delete`, { body: {} }); toast("Removed.", "ok"); m.close(); changed();
+      }) }, K.icon("trash"), "Remove (duplicate / not UPSC)")) : null);
+  }
+  await draw();
+}
+
+function abmImport(onDone) {
+  const K = Kit;
+  const ta = h("textarea", { rows: 10, placeholder: "id,name,city,state,owner_name,owner_phone,phone,whatsapp,email,website,..." });
+  const file = h("input", { type: "file", accept: ".csv,text/csv", onchange: async (e) => { const f = e.target.files[0]; if (f) ta.value = await f.text(); } });
+  const parse = (txt) => {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const ch = txt[i];
+      if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true; else if (ch === ",") { row.push(cell); cell = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && txt[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; } else cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const head = (rows.shift() || []).map((x) => x.replace(/^﻿/, "").trim().toLowerCase().replace(/[^a-z_]/g, "_"));
+    return rows.filter((r) => r.some((x) => x.trim())).map((r) => Object.fromEntries(head.map((k, i) => [k, (r[i] || "").replace(/^'(?=[=+\-@])/, "")])));
+  };
+  K.modal("Add or update centres from a spreadsheet", h("div", {},
+    h("p.small", {}, "Save your sheet as CSV with a header row. Columns it reads: id, name, brand, city, state, locality, tier, owner_name, owner_role, owner_phone, owner_email, phone, whatsapp, email, website, maps, linkedin, instagram, youtube, facebook, telegram, size, langs, mode, courses, source_url, confidence, people, notes, priority, assigned, follow_up, campaign."),
+    h("p.small.muted", {}, "A row with an id (or the same name and city) updates that centre, and only the cells you filled in. Empty cells never wipe anything. Tip: download the list as CSV from \"All centres\", fill it in, and upload it here."),
+    file, ta), [(close) => h("button.primary", { onclick: K.busy(async () => {
+      const rows = parse(ta.value);
+      if (!rows.length) throw new Error("Paste a CSV with a header row, or pick a file.");
+      const r = await api("abm/import", { body: { data: rows } });
+      close(); toast(`${num(r.added)} added, ${num(r.changed)} updated${r.problems.length ? `. ${r.problems.length} rows skipped: ${r.problems.slice(0, 3).join(" ")}` : "."}`, r.problems.length ? "info" : "ok"); onDone();
+    }) }, "Upload")]);
+}
+
+function abmCampaignForm(onDone) {
+  const K = Kit, f = { id: h("input", { placeholder: "abm-patna-jan", maxlength: 32 }), name: h("input", { placeholder: "Patna owners, January", maxlength: 80 }),
+    target: h("input", { value: "https://aspiran.in/for-coaching/", maxlength: 300 }), aim: h("textarea", { rows: 2, maxlength: 400 }) };
+  K.modal("New centre campaign", h("div", {}, h("div.fields", {}, h("label.field", {}, h("span", {}, "Short name (in the link)"), f.id, h("span.hint", {}, "Starts with abm-. Becomes utm_campaign.")),
+    h("label.field", {}, h("span", {}, "Name"), f.name), h("label.field", {}, h("span", {}, "Where links go"), f.target)), h("label.field", {}, h("span", {}, "Aim"), f.aim)),
+    [(close) => h("button.primary", { onclick: K.busy(async () => { await api("abm/campaigns", { body: { id: f.id.value, name: f.name.value, target: f.target.value, aim: f.aim.value, isNew: true } }); close(); toast("Made.", "ok"); onDone(); }) }, "Make")]);
+}
+
+views.abm = async () => {
+  const K = Kit, st = (views.abm.st ??= { view: "today", tst: {}, est: {}, city: "", enrichCity: "", fdays: 90, assign: {} });
+  const redraw = () => show("abm");
+  const d = await api("abm");
+  const C = d.centres, today = abmToday();
+  const open = (id) => abmOpen(d, id, () => { if (current === "abm") redraw(); });
+  const live = C.filter((c) => c.stage !== "won" && c.stage !== "lost");
+  const count = (s) => C.filter((c) => c.stage === s).length;
+  const needs = C.filter((c) => c.missing.length && c.stage !== "lost");
+  const nameCell = (c) => h("div", {}, h("button.linkish", { style: "background:none;border:0;padding:0;color:var(--brand);font-weight:600;cursor:pointer;text-align:left", onclick: () => open(c.id) }, c.name),
+    h("div.small.muted", {}, [c.locality, c.brand && c.brand !== c.name ? c.brand : null].filter(Boolean).join(" · ")));
+  const nextCell = (c) => h("div.small", {}, h("span.chip" + (ABM_NEXT_TONE[c.next.tone] ? "." + ABM_NEXT_TONE[c.next.tone] : ""), {}, c.next.title));
+  const head = K.pageHead("Centre marketing", "Coaching centres as accounts: find the owner, reach them, log how it went. Students are in Campaigns; centres are here.",
+    abmCan() ? h("button", { onclick: () => abmImport(redraw) }, K.icon("download"), "Import CSV") : null,
+    abmCan() ? h("button.primary", { onclick: () => abmCentreForm(d, { city: st.city }, (id) => { redraw(); open(id); }) }, K.icon("plus"), "Add a centre") : null);
+  const tabs = K.seg([["today", "Today"], ["centres", "All centres", C.length], ["enrich", "Needs enrichment", needs.length], ["pipeline", "Pipeline"], ["funnel", "Funnel"], ["campaigns", "Campaigns"], ["playbook", "How to reach owners"]], st.view, (v) => { st.view = v; redraw(); });
+  const tiles = h("div.tiles", {},
+    K.kpi({ label: "Centres", value: num(C.length), sub: `${num(C.filter((c) => c.tier === 2).length)} in tier-2 cities` }),
+    K.kpi({ label: "Owner known", value: num(C.filter((c) => c.owner_name).length), sub: `${num(needs.length)} need details`, go: () => { st.view = "enrich"; redraw(); } }),
+    K.kpi({ label: "Contacted", value: num(C.filter((c) => !["identified", "owner_found"].includes(c.stage)).length), sub: `${num(count("replied"))} replied now` }),
+    K.kpi({ label: "Demos and pilots", value: num(count("demo_booked") + count("trial")), sub: `${num(count("demo_booked"))} demos · ${num(count("trial"))} pilots` }),
+    K.kpi({ label: "Won", value: num(count("won")), sub: `${num(count("lost"))} lost`, tone: count("won") ? "good" : null }));
+  const out = [head, tabs, h("div", { style: "height:12px" })];
+
+  if (!C.length) {
+    out.push(K.card({}, K.empty({ icon: "building", title: "No centres yet", text: "The researched list comes with migration 0024 (npx wrangler d1 execute upsc-pods --env production --remote --file=migrations/0024_centre_marketing.sql). You can also add centres one by one or import a CSV." })));
+    return out;
+  }
+
+  if (st.view === "today") {
+    const due = live.filter((c) => c.follow_up && c.follow_up <= today).sort((a, b) => a.follow_up.localeCompare(b.follow_up));
+    const warm = live.filter((c) => (c.signals.click || c.signals.land || c.signals.leads) && !["demo_booked", "trial"].includes(c.stage));
+    const score = (c) => (c.priority === 1 ? -10 : c.priority === 3 ? 10 : 0) + (c.tier === 2 ? -4 : c.tier === 3 ? -2 : 0) + (c.owner_name ? -3 : 0) + (c.owner_phone || c.whatsapp ? -2 : 0) + (c.phone ? -1 : 0) + (c.confidence === "high" ? -1 : 0);
+    const fresh = live.filter((c) => ["identified", "owner_found"].includes(c.stage) && !(c.follow_up && c.follow_up > today) && (c.phone || c.whatsapp || c.owner_phone || c.email || c.owner_email)).sort((a, b) => score(a) - score(b)).slice(0, 15);
+    const row = (c, right) => ({ icon: "building", title: h("span", {}, h("button", { style: "background:none;border:0;padding:0;color:var(--brand);font-weight:600;cursor:pointer", onclick: () => open(c.id) }, c.name), " · ", c.city, " ", abmStage(d, c.stage)),
+      sub: h("span", {}, h("b", {}, c.next.title), " — ", c.next.why), right: right || h("button.sm.primary", { onclick: () => open(c.id) }, "Open") });
+    out.push(tiles,
+      K.card({ title: "Follow-ups due", sub: due.length ? `${due.length} today or overdue` : null }, due.length ? K.list(due.slice(0, 40).map((c) => row(c, h("span.chip" + (c.follow_up < today ? ".warn" : ".info"), {}, c.follow_up < today ? "since " + K.day(c.follow_up) : "today")))) : K.empty({ icon: "check", title: "Nothing due", text: "No follow-ups for today. Start some new ones below." })),
+      warm.length ? K.card({ title: "They looked", sub: "Opened a centre link or left details on the website" }, K.list(warm.slice(0, 20).map((c) => row(c, h("span.small", {}, `${c.signals.click + c.signals.land} opens${c.signals.leads ? ` · ${c.signals.leads} form` : ""}`))))) : null,
+      K.card({ title: "Start next", sub: "Not yet contacted, with a way to reach them. Tier-2, owner known and a direct number first." }, fresh.length ? K.list(fresh.map((c) => row(c))) : K.empty({ icon: "search", title: "Nobody ready to start", text: "Fill in owner names and numbers under \"Needs enrichment\"." })));
+    return out;
+  }
+
+  if (st.view === "playbook") {
+    out.push(K.card({ title: "How to reach owners (no visits)" }, h("ol", {}, ABM_TIPS.map(([a, b]) => h("li", { style: "margin-bottom:10px" }, h("b", {}, a), h("div", {}, b))))),
+      K.card({ title: "The flow", sub: "What each stage means" }, h("ul", {},
+        h("li", {}, h("b", {}, "Identified"), ": on the list, owner not known yet."),
+        h("li", {}, h("b", {}, "Owner found"), ": you know the owner's name (it moves here when you fill it in)."),
+        h("li", {}, h("b", {}, "Contacted"), ": at least one call or message went out."),
+        h("li", {}, h("b", {}, "Replied"), ": the owner (not the front desk) answered, yes or later."),
+        h("li", {}, h("b", {}, "Demo booked"), ": a time is fixed for the 15-minute screen-share."),
+        h("li", {}, h("b", {}, "Trial"), ": they have the owner code and the 30-day pilot is on (Admin → Coaching centres makes the code)."),
+        h("li", {}, h("b", {}, "Won / Lost"), ": paying or signed; or not now, with a reason."))),
+      K.card({ title: "Rules" }, h("ul", {}, h("li", {}, "Never guess a name or number. Only what you found or were told."), h("li", {}, "Messages go from your own WhatsApp or email; nothing is sent from the admin."), h("li", {}, "If someone says stop, log \"Not interested\" and don't message again."))));
+    return out;
+  }
+
+  if (st.view === "funnel") {
+    const f = await api("abm/funnel?days=" + st.fdays), T = f.total;
+    const stepCols = [["owner_found", "Owner found"], ["contacted", "Contacted"], ["replied", "Replied"], ["demo_booked", "Demo"], ["trial", "Pilot"], ["won", "Won"]];
+    const ftable = (rows, firstLabel, nameOf = (r) => r.id, extra = []) => h("div.k-scroll", {}, h("table", {}, h("tr", {}, h("th", {}, firstLabel), h("th.n", {}, "Centres"), stepCols.map(([, l]) => h("th.n", {}, l)), h("th.n", {}, "Lost"), h("th.n", {}, "Touches"), extra.map((e) => h("th.n", {}, e[0]))),
+      rows.map((r) => h("tr", {}, h("td", {}, nameOf(r)), h("td.n", {}, num(r.centres)), stepCols.map(([k]) => h("td.n", {}, num(r[k]), r[k] && k !== "owner_found" ? h("div.small.muted", {}, abmPct(r[k], r.contacted || r.centres)) : null)), h("td.n", {}, num(r.lost)), h("td.n", {}, num(r.touches)), extra.map((e) => h("td.n", {}, e[1](r)))))));
+    const campName = Object.fromEntries(d.campaigns.map((x) => [x.id, x.name]));
+    out.push(h("div.row", { style: "margin-bottom:10px" }, K.seg([[30, "30 days"], [90, "90 days"], [365, "A year"]], st.fdays, (v) => { st.fdays = v; redraw(); }), h("span.small.muted", {}, "Touches and channels are for this period; stages are where centres are now.")),
+      h("div.tiles", {}, K.kpi({ label: "Touches", value: num(f.touchCount), sub: `last ${f.days} days` }), K.kpi({ label: "Reached the owner", value: num(f.reachedOwner), sub: "centres where the owner picked up" }),
+        K.kpi({ label: "Contacted → replied", value: abmPct(T.replied, T.contacted), sub: `${num(T.replied)} of ${num(T.contacted)}` }), K.kpi({ label: "Replied → demo", value: abmPct(T.demo_booked, T.replied), sub: `${num(T.demo_booked)} of ${num(T.replied)}` }),
+        K.kpi({ label: "Demo → pilot", value: abmPct(T.trial, T.demo_booked), sub: `${num(T.trial)} of ${num(T.demo_booked)}` })),
+      K.bars("Touches each day", f.touchesPerDay.map((x) => ({ label: K.day(x.day), v: x.n })), num, { sub: "Calls, messages and emails logged" }),
+      K.card({ title: "By campaign", sub: "Percentages are of centres contacted. Link numbers come from the centres' own short links." }, ftable(f.campaigns, "Campaign", (r) => campName[r.id] || r.id, [["Link clicks", (r) => num(r.links.click)], ["Landed", (r) => num(r.links.land)]])),
+      K.card({ title: "By city tier" }, ftable(f.tiers, "Tier")),
+      K.card({ title: "By city", sub: "Cities with the most contacted centres first" }, ftable(f.cities.slice(0, 40), "City")),
+      h("div.grid2", {},
+        K.card({ title: "Which way in works", sub: "Per channel, this period" }, f.channels.length ? h("table", {}, h("tr", {}, h("th", {}, "How"), h("th.n", {}, "Touches"), h("th.n", {}, "Got the owner"), h("th.n", {}, "Good outcome"), h("th.n", {}, "Front desk stopped"), h("th.n", {}, "No answer / no reply")),
+          f.channels.map((r) => h("tr", {}, h("td", {}, d.channels[r.id] || r.id), h("td.n", {}, num(r.touches)), h("td.n", {}, abmPct(r.owner, r.touches)), h("td.n", {}, abmPct(r.positive, r.touches)), h("td.n", {}, abmPct(r.gatekept, r.touches)), h("td.n", {}, abmPct(r.silent, r.touches))))) : K.empty({ icon: "list", title: "No touches logged yet" })),
+        K.card({ title: "How touches went" }, Object.keys(f.outcomes).length ? h("table", {}, Object.entries(f.outcomes).sort((a, b) => b[1] - a[1]).map(([k, v]) => h("tr", {}, h("td", {}, d.outcomes[k] || k), h("td.n", {}, num(v))))) : K.empty({ icon: "list", title: "No touches logged yet" }),
+          Object.keys(f.lost).length ? [h("h4", {}, "Why centres were lost"), h("table", {}, Object.entries(f.lost).sort((a, b) => b[1] - a[1]).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td.n", {}, num(v)))))] : null)));
+    return out;
+  }
+
+  if (st.view === "campaigns") {
+    const cities = [...new Set(C.map((c) => c.city))].sort();
+    const states = [...new Set(C.map((c) => c.state).filter(Boolean))].sort();
+    const a = st.assign;
+    const pick = { campaign: h("select", { onchange: (e) => (a.campaign = e.target.value) }, d.campaigns.map((x) => h("option", { value: x.id, selected: a.campaign === x.id }, x.name))),
+      by: h("select", { onchange: (e) => { a.by = e.target.value; redraw(); } }, [["city", "City"], ["state", "State"], ["tier", "Tier"]].map(([v, l]) => h("option", { value: v, selected: (a.by || "city") === v }, l))),
+      val: h("select", { onchange: (e) => (a.val = e.target.value) }, ((a.by || "city") === "city" ? cities : a.by === "state" ? states : ["1", "2", "3"]).map((v) => h("option", { value: v, selected: a.val === v }, a.by === "tier" ? "Tier " + v : v))) };
+    a.campaign ??= d.campaigns[0]?.id;
+    out.push(K.card({ title: "Centre campaigns", sub: "Each is a normal campaign whose short name starts with abm-. Every centre gets its own links in its campaign.", actions: abmCan() ? [h("button.sm.primary", { onclick: () => abmCampaignForm(redraw) }, K.icon("plus"), "New campaign")] : null },
+      h("table", {}, h("tr", {}, h("th", {}, "Campaign"), h("th", {}, "Short name"), h("th.n", {}, "Centres"), h("th.n", {}, "Contacted"), h("th.n", {}, "Won")),
+        d.campaigns.map((x) => { const list = C.filter((c) => (c.campaign || d.defaultCampaign) === x.id); return h("tr", {}, h("td", {}, h("b", {}, x.name), x.aim ? h("div.small.muted", {}, x.aim) : null), h("td.mono", {}, x.id), h("td.n", {}, num(list.length)), h("td.n", {}, num(list.filter((c) => !["identified", "owner_found"].includes(c.stage)).length)), h("td.n", {}, num(list.filter((c) => c.stage === "won").length))); }))),
+      abmCan() ? K.card({ title: "Put centres in a campaign", sub: "For example all of Patna, or every tier-2 centre. Links already sent keep counting for their old campaign." },
+        h("div.row", { style: "flex-wrap:wrap" }, "Move every centre in ", pick.by, " ", pick.val, " to ", pick.campaign,
+          h("button.primary", { onclick: K.busy(async () => {
+            const by = a.by || "city", val = pick.val.value;
+            const ids = C.filter((c) => (by === "tier" ? String(c.tier) === val : c[by] === val)).map((c) => c.id);
+            const r = await api("abm/bulk", { body: { ids, set: { campaign: pick.campaign.value } } }); toast(`${num(r.changed)} centres moved.`, "ok"); redraw();
+          }) }, "Move"))) : null);
+    return out;
+  }
+
+  if (st.view === "pipeline") {
+    const cols = Object.keys(d.stages);
+    out.push(h("div", { style: "display:grid;grid-template-columns:repeat(" + cols.length + ", minmax(170px, 1fr));gap:10px;overflow-x:auto" }, cols.map((s) => {
+      const list = C.filter((c) => c.stage === s).sort((a, b) => (a.follow_up || "9").localeCompare(b.follow_up || "9"));
+      return h("div.card", { style: "margin:0;padding:10px" }, h("div.row", { style: "justify-content:space-between" }, abmStage(d, s), h("b", {}, num(list.length))),
+        list.slice(0, 40).map((c) => h("button", { style: "display:block;width:100%;text-align:left;margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer", onclick: () => open(c.id) },
+          h("div.small", {}, h("b", {}, c.name)), h("div.small.muted", {}, c.city, c.follow_up ? " · " + K.day(c.follow_up) : ""))),
+        list.length > 40 ? h("div.small.muted", { style: "margin-top:6px" }, `and ${list.length - 40} more (see All centres)`) : null);
+    })));
+    return out;
+  }
+
+  const states = [...new Set(C.map((c) => c.state).filter(Boolean))].sort().map((s) => [s, s]);
+  const cities = [...new Set(C.map((c) => c.city))].sort().map((s) => [s, s]);
+
+  if (st.view === "enrich") {
+    const fields = [["owner_name", "Owner name", 150], ["owner_phone", "Owner phone", 120], ["whatsapp", "WhatsApp", 120], ["phone", "Phone", 120], ["email", "Email", 160], ["website", "Website", 160]];
+    const cellIn = (c, k, w) => {
+      const el = h("input", { value: c[k] || "", style: `width:${w}px;padding:4px 6px`, "aria-label": k + " for " + c.name, disabled: !abmCan() });
+      el.addEventListener("change", K.busy(async () => {
+        try { const r = await api("abm/centres", { body: { id: c.id, [k]: el.value.trim() } }); Object.assign(c, r.centre); el.style.borderColor = "var(--okInk)"; el.value = r.centre[k] || ""; }
+        catch (e) { el.style.borderColor = "var(--badInk)"; throw e; }
+      }));
+      return el;
+    };
+    const rows = needs.sort((a, b) => (a.tier === 2 ? 0 : 1) - (b.tier === 2 ? 0 : 1) || a.city.localeCompare(b.city));
+    out.push(h("p.muted", {}, "Fill in what research couldn't find. Each box saves when you leave it (a green edge means saved). Only names and numbers you found or were told; never a guess. Use \"Find\" to search for the owner."),
+      K.table([
+        { key: "name", label: "Centre", render: (c) => h("div", {}, nameCell(c), h("div.small", {}, c.city, c.state ? ", " + c.state : "")) },
+        ...fields.map(([k, l, w]) => ({ key: k, label: l, sort: false, csv: (c) => c[k] || "", render: (c) => cellIn(c, k, w) })),
+        { key: "missing", label: "Still missing", value: (c) => c.missing.length, render: (c) => h("span.small.muted", {}, c.missing.join(", ")) },
+        { key: "find", label: "", sort: false, csv: false, render: (c) => h("a.k-btn.sm", { href: `https://www.google.com/search?q=${encodeURIComponent(`"${c.name}" ${c.city} founder OR director OR owner`)}`, target: "_blank", rel: "noopener" }, "Find") },
+      ], { rows, state: st.est, noun: "centres", pageSize: 50, csv: `centres-to-enrich-${today}.csv`, search: (c) => [c.name, c.city, c.brand, c.locality].join(" "), searchLabel: "Search centres",
+        filters: [{ label: "City", options: cities, test: (c, v) => c.city === v }, { label: "State", options: states, test: (c, v) => c.state === v },
+          { label: "Missing", all: "Missing anything", options: [["owner name", "Owner name"], ["phone or WhatsApp", "Phone or WhatsApp"], ["owner's direct contact", "Owner's direct contact"], ["email", "Email"]], test: (c, v) => c.missing.includes(v) },
+          { label: "Tier", options: [["1", "Tier 1"], ["2", "Tier 2"], ["3", "Tier 3"]], test: (c, v) => String(c.tier) === v }] }));
+    return out;
+  }
+
+  // All centres.
+  out.push(K.table([
+    { key: "name", label: "Centre", render: nameCell, csv: (c) => c.name },
+    { key: "id", label: "id", render: (c) => h("span.small.muted.mono", {}, c.id) },
+    { key: "city", label: "City", render: (c) => h("div", {}, c.city, h("div.small.muted", {}, `${c.state || ""} · tier ${c.tier || "?"}`)) },
+    { key: "owner_name", label: "Owner", render: (c) => c.owner_name ? h("span", {}, c.owner_name, c.owner_role ? h("div.small.muted", {}, c.owner_role) : null) : h("span.muted", {}, "–") },
+    { key: "contact", label: "Reach", value: (c) => abmContactBits(c), render: (c) => h("span.small", {}, abmContactBits(c)) },
+    { key: "stage", label: "Stage", value: (c) => Object.keys(d.stages).indexOf(c.stage), render: (c) => abmStage(d, c.stage), csv: (c) => d.stages[c.stage] },
+    { key: "next", label: "Next", value: (c) => c.next.title, render: nextCell },
+    { key: "follow_up", label: "Follow up", render: (c) => c.follow_up ? h("span" + (c.follow_up <= today ? ".chip.warn" : ""), {}, K.day(c.follow_up)) : "" },
+    { key: "touches", label: "Touches", num: true },
+  ], { rows: C, toolbar: [h("button.sm", { type: "button", title: "Every field, with the column names Import reads: fill it in and upload it back", onclick: () => K.csvDownload(`aspiran-centres-full-${today}.csv`, ABM_CSV, C.map((c) => ABM_CSV.map((k) => c[k] ?? ""))) }, K.icon("download"), "Full sheet")], state: st.tst, noun: "centres", pageSize: 100, csv: `aspiran-centres-${today}.csv`, search: (c) => [c.name, c.city, c.brand, c.owner_name, c.locality, c.id].join(" "), searchLabel: "Search name, city, owner",
+    filters: [{ label: "Stage", options: Object.entries(d.stages), test: (c, v) => c.stage === v }, { label: "City", options: cities, test: (c, v) => c.city === v }, { label: "State", options: states, test: (c, v) => c.state === v },
+      { label: "Tier", options: [["1", "Tier 1"], ["2", "Tier 2"], ["3", "Tier 3"]], test: (c, v) => String(c.tier) === v },
+      { label: "Campaign", options: d.campaigns.map((x) => [x.id, x.name]), test: (c, v) => (c.campaign || d.defaultCampaign) === v },
+      { label: "Next", all: "Any next step", options: [["now", "Do now"], ["due", "Follow-up due"], ["research", "Needs research"]], test: (c, v) => v === "due" ? !!(c.follow_up && c.follow_up <= today) : v === "research" ? !!c.next.research : c.next.tone === "now" }] }));
+  return out;
+};
 
 views.people = async () => {
   const K = Kit, first = !views.people.s, st = (views.people.s ??= { show: "due", kind: "", q: "" });
