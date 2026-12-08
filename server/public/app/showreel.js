@@ -657,7 +657,10 @@ async function sVideo(body, tok) {
   const q = st.questions?.find((x) => x.fromVideo) ?? st.questions?.[0];
   const caps = L(v.transcript).split(/(?<=[.?!।])\s+/).slice(0, 5);
   const cap = h("p.sr-cap");
-  const screen = h("div.sr-screen", h("img", { src: v.poster, alt: "" }), cap);
+  // The explainer can be a tall (9:16) short: the frame takes the picture's shape, so nothing is cut off
+  // (Pooja, 8 Dec 2026: the Watch step showed only a slice of the video's text).
+  const shape = (w, hgt) => { if (w && hgt) frame.classList.toggle("tall", hgt > w * 1.05); };
+  const screen = h("div.sr-screen", h("img", { src: v.poster, alt: "", onload: (e) => shape(e.target.naturalWidth, e.target.naturalHeight) }), cap);
   const playBtn = h("button.sr-vplay", { type: "button", onclick: () => watch() }, icon("play", 22), h("span", t("watch")), h("small", t("secs", v.seconds ?? 52)));
   const frame = h("div.sr-film", screen, playBtn);
   const { card, opts } = q ? qcard(q, { label: t("endsOn"), cls: ".hidden.compact" }) : { card: null, opts: [] };
@@ -667,6 +670,7 @@ async function sVideo(body, tok) {
     setPaused(true);
     const el = h("video", { controls: true, playsinline: true, preload: "auto", poster: v.poster, "aria-label": L(v.title) },
       h("source", { src: v.mp4, type: "video/mp4" }), v.vtt && h("track", { kind: "captions", src: v.vtt, srclang: "en", label: "English", default: true }));
+    el.addEventListener("loadedmetadata", () => shape(el.videoWidth, el.videoHeight));
     el.addEventListener("ended", () => { if (rootEl.isConnected && paused) setPaused(false); });
     put(screen, el); playBtn.remove();
     el.play?.()?.catch?.(() => {});
@@ -1097,7 +1101,8 @@ html[lang=hi] .sr-trophy h2 { line-height: 1.3; }
 .sr-film { position: relative; width: min(100%, 720px); transition: width .6s; }
 .sr-film.small { width: min(100%, 420px); }
 .sr-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #ffffff22, 0 30px 80px #000c, 0 0 60px #9FB4FF33; }
-.sr-screen img, .sr-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sr-screen img, .sr-screen video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sr-film.tall { width: min(100%, 320px, 34vh); } .sr-film.tall .sr-screen { aspect-ratio: 9 / 16; } .sr-film.tall.small { width: min(100%, 220px, 26vh); }
 .sr-screen img { animation: srKen 14s ease-out both; }
 @keyframes srKen { from { transform: scale(1.12); } }
 .sr-cap { position: absolute; left: 8%; right: 8%; bottom: 8%; margin: 0; text-align: center; font-weight: 700; font-size: clamp(14px, 1.6vw, 18px); background: #000c; padding: 6px 10px; border-radius: 8px; opacity: 0; }
@@ -1339,7 +1344,7 @@ html[lang=hi] .sr-trophy h2 { line-height: 1.3; }
   .sr-choices .sr-qlabel { display: none; }
   .sr-choice.dim { display: none; }
   .sr-stamp.big { font-size: 26px; top: 66%; }
-  .sr-video { gap: 8px; } .sr-film.small { width: 52%; } .sr-film.small .sr-cap, .sr-film.small .sr-vplay small { display: none; }
+  .sr-video { gap: 8px; } .sr-film.small { width: 52%; } .sr-film.tall.small { width: min(40%, 26vh); } .sr-film.small .sr-cap, .sr-film.small .sr-vplay small { display: none; }
   .sr-film.small .sr-vplay { left: 6px; top: 6px; padding: 5px 9px 5px 6px; font-size: 12px; }
   .sr-sort { gap: 10px; } .sr-chip { padding: 6px 10px; font-size: 13px; border-radius: 12px; text-align: center; max-width: 100%; } .sr-bin { min-height: 120px; padding: 8px 4px; } .sr-bin > p { font-size: 11.5px; }
   .sr-house { grid-template-columns: 88px 1fr; gap: 8px; } .sr-grid { grid-template-columns: repeat(8, 1fr); gap: 4px; }

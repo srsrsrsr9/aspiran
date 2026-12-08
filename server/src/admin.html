@@ -1176,6 +1176,67 @@ function cmpCopyTo(p, d, onDone) {
     [(close) => h("button.primary", { onclick: K.busy(async () => { await api(`campaigns/posts/${p.id}/copy`, { body: { channel: ch.value, format: fm.value } }); close(); toast("Copied with a new link.", "ok"); onDone(); }) }, "Make the copy")]);
 }
 
+// A ready image for a post (Pooja, 8 Dec 2026: Telegram, Instagram, Facebook and LinkedIn posts do better with a picture).
+// Drawn in the browser from the post's own words, in Aspiran's colours; nothing is uploaded anywhere.
+const CMP_IMG_SIZES = { post: [1080, 1350, "Post 4:5"], square: [1080, 1080, "Square"], story: [1080, 1920, "Story 9:16"] };
+const cmpTitle = (t) => String(t || "").replace(/^Day \d+ · /, "").replace(/ · (Telegram|Instagram|Facebook|LinkedIn|X|YouTube|WhatsApp|Reel|Short|Post|Channel|Group|Josh|Moj|ShareChat|Story|Thread|Poll|Carousel|Video|Quora|Reddit|Pinterest)[^·]*$/i, "").trim();
+function cmpImgLines(p) {
+  return String(p.body || "").split("\n").map((l) => l.replace(/\{link\}/g, "").replace(/https?:\/\/\S+/g, "").trim())
+    .filter((l) => l.length > 2 && !/^#/.test(l) && !/^\[.*\]$/.test(l) && !/(बायो|bio|link in|लिंक|STOP)/i.test(l) && l !== cmpTitle(p.title)).slice(0, 7);
+}
+function cmpDrawImage(canvas, p, size) {
+  const [W, H] = CMP_IMG_SIZES[size], c = canvas.getContext("2d"), hi = p.lang !== "en";
+  canvas.width = W; canvas.height = H;
+  const FONT = '"Mukta", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", system-ui, sans-serif';
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1A1733"); g.addColorStop(1, "#0E0C1C");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#F0A04B22"; c.beginPath(); c.arc(W * 0.92, H * 0.08, W * 0.42, 0, Math.PI * 2); c.fill();
+  const pad = 84; let y = pad + (size === "story" ? 120 : 0);
+  // Mark and name.
+  c.fillStyle = "#F0A04B"; c.beginPath(); c.roundRect ? c.roundRect(pad, y, 72, 72, 18) : c.rect(pad, y, 72, 72); c.fill();
+  c.fillStyle = "#1B1205"; c.font = `800 48px ${FONT}`; c.textBaseline = "middle"; c.textAlign = "center"; c.fillText("A", pad + 36, y + 39);
+  c.textAlign = "left"; c.fillStyle = "#FFFFFF"; c.font = `800 44px ${FONT}`; c.fillText("Aspiran", pad + 96, y + 38);
+  y += 140;
+  const wrap = (text, font, lh, color, max = 99) => {
+    c.font = font; c.fillStyle = color; c.textBaseline = "alphabetic";
+    const words = String(text).split(/\s+/); let line = "", n = 0;
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (c.measureText(t).width > W - pad * 2 && line) { if (n < max) c.fillText(line, pad, y); y += lh; n++; line = w; } else line = t;
+    }
+    if (line && n < max) { c.fillText(line, pad, y); y += lh; }
+  };
+  const camp = (p.campaignName || "").replace(/:.*/, "");
+  if (camp) { wrap(camp.toUpperCase(), `800 30px ${FONT}`, 44, "#F0A04B", 1); y += 10; }
+  const title = cmpTitle(p.title) || "Aspiran";
+  const big = title.length > 60 ? 64 : 80;
+  y += big * 0.6; wrap(title, `800 ${big}px ${FONT}`, big * 1.22, "#FFFFFF", 5); y += 20;
+  c.fillStyle = "#F0A04B"; c.fillRect(pad, y, 120, 8); y += 70;
+  const footY = H - pad - (size === "story" ? 160 : 0);
+  for (const l of cmpImgLines(p)) {
+    if (y > footY - 140) break;
+    wrap(l, `500 40px ${FONT}`, 56, "#E6E4F2", 3); y += 14;
+  }
+  c.fillStyle = "#FFFFFF22"; c.fillRect(pad, footY - 70, W - pad * 2, 2);
+  c.font = `700 36px ${FONT}`; c.fillStyle = "#FFFFFF"; c.fillText("aspiran.in", pad, footY - 10);
+  c.textAlign = "right"; c.fillStyle = "#B9B6D3"; c.font = `500 32px ${FONT}`;
+  c.fillText(hi ? "UPSC की तैयारी, हिंदी में · मुफ़्त" : "UPSC prep, free to start", W - pad, footY - 10); c.textAlign = "left";
+}
+function cmpImage(p, d) {
+  const K = Kit, st = { size: p.channel === "telegram" ? "story" : p.channel === "instagram" ? "post" : "square" };
+  const camp = (d.campaigns.find((c) => c.id === p.campaign) || {}).name || "";
+  const canvas = h("canvas", { style: "width:100%;max-width:360px;border-radius:12px;display:block;margin:8px auto;box-shadow:0 6px 24px #0004" });
+  const draw = () => cmpDrawImage(canvas, { ...p, campaignName: camp }, st.size);
+  const sizes = h("div.row", {}, Object.entries(CMP_IMG_SIZES).map(([k, [, , l]]) => h("button.sm" + (k === st.size ? ".primary" : ""), { onclick: (e) => { st.size = k; [...e.currentTarget.parentNode.children].forEach((b) => b.classList.toggle("primary", b === e.currentTarget)); draw(); } }, l)));
+  const file = () => `aspiran-${p.id}-${st.size}.png`;
+  K.modal("Image for this post", h("div", {}, h("p.small.muted", {}, "Made from the post's own words. Download it, or copy it and paste it into the app with the text."), sizes, canvas),
+    [() => h("button.primary", { onclick: () => canvas.toBlob((b) => { const a = h("a", { href: URL.createObjectURL(b), download: file() }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }) }, K.icon("download"), "Download"),
+     () => h("button", { onclick: () => canvas.toBlob(async (b) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": b })]); toast("Image copied. Paste it into the post.", "ok"); } catch { toast("This browser can't copy images: use Download.", "err"); } }) }, K.icon("copy"), "Copy image")]);
+  (document.fonts?.ready ?? Promise.resolve()).then(draw); draw();
+}
+// Notes with links you can open (the video files the plan points at).
+const cmpLinkify = (text) => String(text).split(/(https?:\/\/[^\s),;]+)/g).map((bit, i) => (i % 2 ? h("a", { href: bit, target: "_blank", rel: "noopener" }, bit) : bit));
+
 function cmpPostRow(p, d, redraw) {
   const K = Kit, [stLabel, stTone] = CMP_STATUS[p.status] || [p.status, ""];
   const res = cmpResults(p.results);
@@ -1184,17 +1245,20 @@ function cmpPostRow(p, d, redraw) {
     h("pre", { style: "white-space:pre-wrap;font-family:inherit;margin:6px 0;padding:8px;background:var(--soft, rgba(0,0,0,.03));border-radius:8px" }, cmpText(p)),
     h("div.small", {}, "Short link: ", h("span.mono", {}, p.short)),
     h("div.small", { style: "word-break:break-all" }, "Long link: ", h("span.mono", {}, p.long)),
-    p.notes ? h("p.small.muted", {}, p.notes) : null,
+    p.notes ? h("p.small.muted", { style: "word-break:break-word" }, cmpLinkify(p.notes)) : null,
     p.post_url ? h("div.small", {}, "Posted at: ", h("a", { href: p.post_url, target: "_blank", rel: "noopener" }, p.post_url)) : null);
   return h("div.card", { style: "margin:6px 0;padding:10px 12px" },
     h("div.row", { style: "justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap" },
       h("div", { style: "flex:1;min-width:240px" },
         h("div", {}, h("span.chip.brand", {}, CMP_CH[p.channel] || p.channel), " ", h("span.chip", {}, d.formats[p.format] || p.format), " ",
-          h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null, " ", h("b", {}, p.title)),
+          h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null,
+          p.fill === "filled" ? h("span.chip.ok", { title: "The day's three stories are filled in from the published Chai" }, "ready: today's stories in") : p.fill === "waiting" ? h("span.chip", { title: "The day's three stories fill in once that day's Chai is published (7 am)" }, "stories fill in at 7 am") : null,
+          " ", h("b", {}, cmpTitle(p.title) || p.title)),
         h("div.small.muted", {}, (d.campaigns.find((c) => c.id === p.campaign) || {}).name || p.campaign, res || views ? " · " : "", res ? h("b", {}, res) : null, res && views ? " · " : "", views)),
       h("div.row", { style: "gap:4px;flex-wrap:wrap" },
         h("button.sm", { onclick: () => K.copy(cmpText(p), "Words and link copied") }, K.icon("copy"), "Copy post"),
         h("button.sm.ghost", { onclick: () => K.copy(p.short, "Link copied") }, K.icon("link"), "Link"),
+        h("button.sm.ghost", { title: "A ready picture for this post", onclick: () => cmpImage(p, d) }, K.icon("download"), "Image"),
         cmpCan() && p.status !== "posted" ? h("button.sm.primary", { onclick: () => cmpMark(p, redraw) }, K.icon("check"), "Posted") : null,
         cmpCan() && p.status === "posted" ? h("button.sm.ghost", { onclick: () => cmpNumbers(p, redraw) }, K.icon("chart"), "Numbers") : null,
         h("button.sm.ghost", { onclick: () => cmpPostForm(p, d, redraw) }, K.icon("edit"), cmpCan() ? "Edit" : "Open"),
@@ -1280,7 +1344,7 @@ views.campaigns = async () => {
       const out = own.filter((p) => p.status === "posted").length;
       const pd = Math.round((Date.parse(day) - Date.parse("2026-12-05")) / 864e5) + 1;
       return h("div", { style: "margin-top:14px" },
-        h("h3", { style: day === cmpToday() ? "color:var(--brand)" : "" }, cmpDayLabel(day), day === cmpToday() ? " · today" : "", pd >= 1 && pd <= 100 ? h("span.muted", {}, ` · day ${pd} of the plan`) : null,
+        h("h3", { style: day === cmpToday() ? "color:var(--brand)" : "" }, cmpDayLabel(day), day === cmpToday() ? " · today" : "", pd >= 1 && pd <= 100 ? h("span.muted", { title: "The 100-day plan is set to dates: its day 1 was Sat 5 Dec 2026, whenever posting began." }, ` · plan day ${pd} (day 1 was Sat 5 Dec)`) : null,
           own.length ? h("span.muted", {}, ` · ${out} of ${own.length} posted`) : null),
         own.length ? own.map((p) => cmpPostRow(p, d, redraw)) : h("p.small.muted", {}, "Nothing planned."));
     })];
@@ -1561,9 +1625,11 @@ async function abmOpen(d, id, onChange) {
       script: h("select", {}, h("option", { value: "" }, "Script used (optional)"), x.scripts.map((s) => h("option", { value: s.id }, s.label))),
       reason: h("select", { hidden: true }, d.lostReasons.map((r) => h("option", { value: r }, r))),
       follow: h("input", { type: "date" }), note: h("textarea", { rows: 3, maxlength: 2000, placeholder: "How it went, in your words: what they said, objections, who to ask for next time..." }) };
-    t.outcome.onchange = () => { t.reason.hidden = t.outcome.value !== "not_interested"; };
+    t.outcome.onchange = () => { t.reason.hidden = t.outcome.value !== "not_interested"; t.outcome.style.outline = ""; };
+    // "Nobody (no answer)" can only have gone one way.
+    t.person.onchange = () => { if (t.person.value === "nobody" && !t.outcome.value) { t.outcome.value = "no_answer"; t.outcome.onchange(); } };
     const logBtn = abmCan() ? h("button.primary", { onclick: K.busy(async () => {
-      if (!t.outcome.value) throw new Error("Pick how it went.");
+      if (!t.outcome.value) { t.outcome.style.outline = "2px solid #C2412F"; t.outcome.focus(); throw new Error("Pick how it went (the \"How did it go?\" box), then press Log it."); }
       const r = await api(`abm/centres/${id}/touch`, { body: { channel: t.channel.value, person: t.person.value || null, outcome: t.outcome.value, script: t.script.value || null, follow_up: t.follow.value || null, note: t.note.value, reason: t.reason.value } });
       toast(`Logged. Stage: ${d.stages[r.stage]}${r.follow_up ? ", follow up " + K.day(r.follow_up) : ""}.`, "ok"); changed(); draw();
     }) }, "Log it") : null;

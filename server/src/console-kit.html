@@ -317,6 +317,10 @@ window.Kit = (() => {
   function toast(text, kind = "ok") {
     let e = $("#toast");
     if (!e) { e = h("div#toast", { role: "status", "aria-live": "polite" }); document.body.append(e); }
+    // An open dialog sits in the top layer, above everything in the page: the toast goes inside it, or nobody sees it
+    // (Pooja, 8 Dec 2026: "Log it" looked like it did nothing, because its "Pick how it went." was hidden behind the dialog).
+    const dlg = [...document.querySelectorAll("dialog[open]")].pop();
+    if ((dlg || document.body) !== e.parentNode) (dlg || document.body).append(e);
     put(e, h("span.ic", { "aria-hidden": "true" }, kind === "ok" ? "✓" : kind === "err" ? "!" : "i"), h("span.t", text),
       h("button", { type: "button", "aria-label": "Close", onclick: () => (e.style.display = "none") }, "×"));
     e.className = kind; e.setAttribute("role", kind === "err" ? "alert" : "status"); e.style.display = "flex";
