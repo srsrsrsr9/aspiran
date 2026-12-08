@@ -73,6 +73,11 @@ def need_shaping():
     if not os.environ.get("ASPIRAN_FRIBIDI_RETRY"):
         env = {**os.environ, "ASPIRAN_FRIBIDI_RETRY": "1", "DYLD_FALLBACK_LIBRARY_PATH": "/opt/homebrew/lib:/usr/local/lib:/usr/lib"}
         os.execve(sys.executable, [sys.executable] + sys.argv, env)
+    if features.version("raqm") is None and not features.check_feature("raqm"):
+        sys.exit("This Python's Pillow has no Hindi text shaping (Anaconda's Pillow is built without it). Use the video Python:\n"
+                 "  cd ~/Documents/app && .venv-video/bin/python content/tools/story/explainer.py <folder> --lang hi\n"
+                 "Set it up once with:  /opt/homebrew/bin/python3 -m venv ~/Documents/app/.venv-video && "
+                 "~/Documents/app/.venv-video/bin/pip install pillow numpy pyobjc-framework-Cocoa")
     sys.exit("Hindi text needs FriBiDi for Pillow. Run:  brew install fribidi   then run this command again.")
 
 
