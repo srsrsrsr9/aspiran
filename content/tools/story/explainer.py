@@ -38,7 +38,7 @@ a flash on hard cuts, and sound effects (pop per item, tick per timeline step, c
 and hit into the end card). Off for tone SERIOUS or TRAGIC, with "punch": false in the spec, or with --calm.
 Keys come from the macOS Keychain inside the process and are never printed.
 """
-import base64, json, math, re, shutil, subprocess, sys, tempfile
+import base64, hashlib, json, math, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -390,8 +390,13 @@ def _painted(path, t, L):
         sh[:] = 0.30 + 0.40 * np.exp(-((ys - 0.40) / 0.30) ** 2)           # darker band behind cards, lighter at the edges
         _PAINT[path] = (big, sh)
     big, sh = _PAINT[path]
-    k = min(1.0, t / max(L, 0.1)); z = 1.0 + 0.12 * (1 - (1 - k) ** 2)
-    w, h = int(W * 1.16 / z), int(H * 1.16 / z); x = (big.width - w) // 2 + int(24 * math.sin(k * math.pi)); y = (big.height - h) // 2
+    k = min(1.0, t / max(L, 0.1)); e = 1 - (1 - k) ** 2
+    move = int(hashlib.md5(path.encode()).hexdigest(), 16) % 4        # a different camera move for each painting
+    z = (1.0 + 0.30 * e) if move != 3 else (1.30 - 0.30 * e)          # strong push in (or pull out)
+    w, h = int(W * 1.16 / z), int(H * 1.16 / z)
+    px, py = [(-1, 0), (1, 0), (0, -1), (0, 1)][move]
+    x = (big.width - w) // 2 + int(px * (big.width - w) * 0.45 * (e - 0.5)) + int(10 * math.sin(t * 1.7))
+    y = (big.height - h) // 2 + int(py * (big.height - h) * 0.45 * (e - 0.5)) + int(8 * math.cos(t * 1.3))
     fr = np.asarray(big.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR), np.float32) * (1 - sh) + np.array(INK, np.float32) * sh
     return Image.fromarray(fr.clip(0, 255).astype(np.uint8))
 
