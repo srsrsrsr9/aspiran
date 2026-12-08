@@ -30,9 +30,15 @@ Writes audio/NN.mp3 + audio/check.json (each take checked by speech-to-text), au
 <id>.mp4 (720x1280 app cut, no captions), <id>.vtt (its subtitles), <id>.social.mp4 (1080x1920, captions burned in),
 <id>.jpg (poster), contact.jpg (12 frames to check by eye), length.json.
 All sound effects are made here from tones and noise: nothing to license.
+Paintings (default, 8 Dec 2026): every drawn-diagram segment gets a full-frame painted scene behind it, made on this Mac
+by Aspiran Studio (FLUX.2 klein, free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
+"art" if given, else built from the English narration. --no-paint skips painting (diagrams then sit on the plain sky).
+Punch (default, 8 Dec 2026): springy diagram items, a drifting glow behind diagrams, stronger photo zooms, number pops,
+a flash on hard cuts, and sound effects (pop per item, tick per timeline step, chime per number, whoosh per cut, riser
+and hit into the end card). Off for tone SERIOUS or TRAGIC, with "punch": false in the spec, or with --calm.
 Keys come from the macOS Keychain inside the process and are never printed.
 """
-import base64, json, math, re, shutil, subprocess, sys, tempfile
+import base64, hashlib, json, math, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -351,6 +357,66 @@ def _ease(t, start, dur=0.45):
     x = max(0.0, min(1.0, (t - start) / dur)); return 1 - (1 - x) ** 3
 
 
+PUNCH = True          # set per video by build_one
+
+
+def _back(t, start, dur=0.5, c=1.9):
+    """Overshoot then settle (0 -> ~1.1 -> 1): springy entrances."""
+    x = max(0.0, min(1.0, (t - start) / dur)) - 1
+    return 1 + (c + 1) * x ** 3 + c * x ** 2
+
+
+_GLOW = {}
+
+
+def _glow(r, col):
+    k = (r, col)
+    if k not in _GLOW:
+        yy, xx = np.mgrid[-r:r, -r:r]; d = np.sqrt(xx ** 2 + yy ** 2) / r
+        a = np.clip(1 - d, 0, 1) ** 2.2 * 70
+        g = np.zeros((2 * r, 2 * r, 4), np.uint8); g[..., :3] = col; g[..., 3] = a.astype(np.uint8)
+        _GLOW[k] = Image.fromarray(g, "RGBA")
+    return _GLOW[k]
+
+
+_PAINT = {}
+
+
+def _painted(path, t, L):
+    """The segment's painting, full frame, slowly pushing in and drifting, with a soft shade where the diagram sits."""
+    if path not in _PAINT:
+        big = cover(Image.open(path).convert("RGB"), int(W * 1.16), int(H * 1.16))
+        sh = np.zeros((H, W, 1), np.float32); ys = np.arange(H)[:, None, None] / H
+        sh[:] = 0.30 + 0.40 * np.exp(-((ys - 0.40) / 0.30) ** 2)           # darker band behind cards, lighter at the edges
+        _PAINT[path] = (big, sh)
+    big, sh = _PAINT[path]
+    k = min(1.0, t / max(L, 0.1)); e = 1 - (1 - k) ** 2
+    move = int(hashlib.md5(path.encode()).hexdigest(), 16) % 4        # a different camera move for each painting
+    z = (1.0 + 0.30 * e) if move != 3 else (1.30 - 0.30 * e)          # strong push in (or pull out)
+    w, h = int(W * 1.16 / z), int(H * 1.16 / z)
+    px, py = [(-1, 0), (1, 0), (0, -1), (0, 1)][move]
+    x = (big.width - w) // 2 + int(px * (big.width - w) * 0.45 * (e - 0.5)) + int(10 * math.sin(t * 1.7))
+    y = (big.height - h) // 2 + int(py * (big.height - h) * 0.45 * (e - 0.5)) + int(8 * math.cos(t * 1.3))
+    fr = np.asarray(big.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR), np.float32) * (1 - sh) + np.array(INK, np.float32) * sh
+    return Image.fromarray(fr.clip(0, 255).astype(np.uint8))
+
+
+def _backdrop(im, t):
+    """Slow-drifting coloured glows and rising specks behind a diagram, so a still diagram never looks frozen."""
+    base = im.convert("RGBA")
+    for (r, col, x0, y0, ax, ay, sp) in ((520, (70, 110, 200), 220, 520, 160, 120, 0.21),
+                                         (460, (200, 140, 60), 860, 1350, 140, 160, 0.17),
+                                         (380, (120, 80, 190), 700, 300, 120, 90, 0.27)):
+        x = int(x0 + ax * math.sin(t * sp * 2 * math.pi / 3) - r); y = int(y0 + ay * math.cos(t * sp * 2 * math.pi / 4) - r)
+        g = _glow(r, col); base.paste(g, (x, y), g)
+    d = ImageDraw.Draw(base)
+    for k in range(26):
+        sx = (k * 397) % W; sp = 18 + (k * 37) % 40; sy = (H - ((t * sp + k * 151) % (H + 40)))
+        rr = 2 + (k % 3); a = 60 + (k * 23) % 80
+        d.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], fill=(220, 230, 255, a))
+    return base.convert("RGB")
+
+
 def _lines(d, text, f, width):
     return wrap(d, text, f, width)
 
@@ -358,7 +424,10 @@ def _lines(d, text, f, width):
 def generic_frame(g, t, L):
     """Reusable diagrams, all schematic: cards, flow, compare, timeline, bars, ring. Items appear one by one over the
     first three-quarters of the segment (or at "at" seconds). Content stays between y=230 and y=B so captions fit below."""
-    im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); _sky(d, (16, 20, 36), (30, 40, 66))
+    if g.get("_bg"): im = _painted(g["_bg"], t, L); d = ImageDraw.Draw(im)
+    else:
+        im = Image.new("RGB", (W, H)); d = ImageDraw.Draw(im); _sky(d, (16, 20, 36), (30, 40, 66))
+        if PUNCH: im = _backdrop(im, t); d = ImageDraw.Draw(im)
     kind, items = g["type"], g.get("items", []); B = g.get("_bottom", 1130)
     n = max(1, len(items)); span = max(1.0, L * 0.72 - 0.6)
     at = lambda k: items[k].get("at", 0.5 + k * span / n) if isinstance(items[k], dict) else 0.5 + k * span / n
@@ -366,24 +435,30 @@ def generic_frame(g, t, L):
     top = 250
     if g.get("title"):
         a = _ease(t, 0.1)
-        for k, l in enumerate(_lines(d, g["title"], ft, W * 0.86)):
-            d.text((W / 2, top + k * 74), l, font=ft, anchor="mm", fill=_mix(GOLD, a))
-        top += 74 * len(_lines(d, g["title"], ft, W * 0.86)) + 40
+        tl = _lines(d, g["title"], ft, W * 0.86)
+        for k, l in enumerate(tl):
+            d.text((W / 2, top + k * 74 + (24 * (1 - _back(t, 0.1)) if PUNCH else 0)), l, font=ft, anchor="mm", fill=_mix(GOLD, a) if not g.get("_bg") else GOLD + (255,),
+                   **({"stroke_width": 5, "stroke_fill": INK} if g.get("_bg") else {}))
+        if PUNCH:   # a gold rule sweeps out under the title
+            u = _ease(t, 0.35, 0.6); hw = 160 * u; yb = top + 74 * (len(tl) - 1) + 50
+            if u > 0: d.rounded_rectangle([W / 2 - hw, yb, W / 2 + hw, yb + 6], radius=3, fill=GOLD)
+        top += 74 * len(tl) + 40
     txt = lambda it: it["text"] if isinstance(it, dict) else it
     if kind == "cards":
         h = min(190, (B - top) / n - 24)
         for k, it in enumerate(items):
-            a = _ease(t, at(k)); y = top + k * (h + 24) + 30 * (1 - a)
+            a = _ease(t, at(k)); y = top + k * (h + 24) + (0 if PUNCH else 30 * (1 - a))
             if a <= 0: continue
-            d.rounded_rectangle([90, y, W - 90, y + h], radius=26, fill=_mix(PANEL, a))
-            d.rounded_rectangle([90, y, 104, y + h], radius=6, fill=_mix(GOLD, a))
+            dx = (1 - _back(t, at(k), 0.55)) * (260 if k % 2 else -260) if PUNCH else 0
+            d.rounded_rectangle([90 + dx, y, W - 90 + dx, y + h], radius=26, fill=_mix(PANEL, a))
+            d.rounded_rectangle([90 + dx, y, 104 + dx, y + h], radius=6, fill=_mix(GOLD, a))
             ls = _lines(d, txt(it), fi, W - 280)[:3]
             for j, l in enumerate(ls):
-                d.text((140, y + h / 2 + (j - (len(ls) - 1) / 2) * 56), l, font=fi, anchor="lm", fill=_mix((255, 255, 255), a, PANEL))
+                d.text((140 + dx, y + h / 2 + (j - (len(ls) - 1) / 2) * 56), l, font=fi, anchor="lm", fill=_mix((255, 255, 255), a, PANEL))
     elif kind == "flow":
         h = min(150, ((B - top) - (n - 1) * 70) / n)
         for k, it in enumerate(items):
-            a = _ease(t, at(k)); y = top + k * (h + 70)
+            a = _ease(t, at(k)); y = top + k * (h + 70) + ((1 - _back(t, at(k), 0.5)) * 90 if PUNCH else 0)
             if a <= 0: continue
             col = GOLD if k == n - 1 else BLUE
             d.rounded_rectangle([140, y, W - 140, y + h], radius=30, outline=_mix(col, a), width=6, fill=_mix(PANEL, a))
@@ -414,17 +489,22 @@ def generic_frame(g, t, L):
         for k, it in enumerate(items):
             a = _ease(t, at(k)); y = top + k * step + 20
             if a <= 0: continue
-            d.ellipse([x - 18, y - 18, x + 18, y + 18], fill=_mix(GOLD, a))
-            d.text((x + 50, y), str(it["year"]), font=font(56, "Heavy"), anchor="lm", fill=_mix(GOLD, a))
+            rr = 18 * (_back(t, at(k), 0.4, 3.0) if PUNCH else 1)
+            if PUNCH and 0 < t - at(k) < 0.6:   # a ring ripples out from the dot
+                q = (t - at(k)) / 0.6; R = 18 + 50 * q
+                d.ellipse([x - R, y - R, x + R, y + R], outline=_mix(GOLD, 1 - q), width=4)
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=_mix(GOLD, a))
+            sx = (1 - _back(t, at(k), 0.5)) * 120 if PUNCH else 0
+            d.text((x + 50 + sx, y), str(it["year"]), font=font(56, "Heavy"), anchor="lm", fill=_mix(GOLD, a))
             for j, l in enumerate(_lines(d, it["text"], fs, W - x - 120)[:2]):
                 d.text((x + 50, y + 50 + j * 46), l, font=fs, anchor="lt", fill=_mix((240, 244, 255), a))
     elif kind == "bars":
         vmax = max(float(it["value"]) for it in items); h = min(150, (B - top) / n)
         for k, it in enumerate(items):
-            a = _ease(t, at(k), 0.9); y = top + k * h
+            a = (_back(t, at(k), 0.9, 1.2) if PUNCH else _ease(t, at(k), 0.9)); y = top + k * h
             if a <= 0: continue
             d.text((100, y + 20), it["label"], font=fs, anchor="lt", fill=_mix((240, 244, 255), min(1, a * 2)))
-            wbar = (W - 360) * float(it["value"]) / vmax * a
+            wbar = (W - 360) * float(it["value"]) / vmax * max(0.0, a)
             d.rounded_rectangle([100, y + 72, 100 + max(16, wbar), y + 72 + 50], radius=14, fill=_mix(GOLD if it.get("hi") else BLUE, min(1, a * 2)))
             d.text((120 + max(16, wbar), y + 97), it.get("show", str(it["value"])), font=fi, anchor="lm", fill=_mix((255, 255, 255), min(1, a * 2)))
     elif kind == "ring":
@@ -432,12 +512,51 @@ def generic_frame(g, t, L):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(70, 86, 120), width=64)
         sweep = 360 * float(g["value"]) * _ease(t, 0.4, max(1.0, span * 0.6))
         if sweep > 1: d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + sweep, fill=BLUE, width=64)
-        d.text((cx, cy), g.get("big", ""), font=font(150, "Heavy"), anchor="mm", fill=(255, 255, 255))
+        big = int(150 * (0.6 + 0.4 * _back(t, 0.4 + span * 0.6, 0.5))) if PUNCH else 150
+        d.text((cx, cy), g.get("big", ""), font=font(max(60, big), "Heavy"), anchor="mm", fill=(255, 255, 255))
         if g.get("below"):
             a = _ease(t, span * 0.6)
             for j, l in enumerate(_lines(d, g["below"], fi, W * 0.8)[:2]):
                 d.text((cx, cy + r + 90 + j * 58), l, font=fi, anchor="mm", fill=_mix((240, 244, 255), a))
     return im
+
+
+ART_STYLE = ("Painted illustration in soft gouache and watercolour, rich warm light, cinematic depth, gentle painted texture, "
+             "an Indian setting where it fits. Vertical 9:16 composition with a calm, uncluttered middle. "
+             "No text, letters, numbers, signs, logos, watermarks, borders, maps or flags. "
+             "People small, from behind or in silhouette, with no visible faces. No gods or religious symbols. Scene: ")
+
+
+def paint_art(folder, segs, en_segs, title):
+    """Paint art/NN.png for every drawn-diagram segment that has none, with FLUX.2 klein in Aspiran Studio (one call per picture)."""
+    art = folder / "art"; art.mkdir(exist_ok=True)
+    for i, s in enumerate(segs, 1):
+        if not isinstance(s.get("anim"), dict) or "src" in s: continue
+        dest = art / f"{i:02d}.png"
+        if dest.exists(): continue
+        en = en_segs[i - 1] if i - 1 < len(en_segs) else {}
+        scene = s.get("art") or en.get("art") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
+        print(f"  painting {i:02d}: {scene[:70]}", flush=True)
+        studio('mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
+               '--seed "$2" --width 768 --height 1360 --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i)
+        (art / "prompts.json").write_text(json.dumps({**(json.loads((art / "prompts.json").read_text()) if (art / "prompts.json").exists() else {}),
+                                                     f"{i:02d}": ART_STYLE + scene}, ensure_ascii=False, indent=1))
+
+
+def item_times(g, L):
+    """When each diagram item enters (seconds into the segment), for the sound effects: [(t, kind)]."""
+    if not isinstance(g, dict): return []
+    items = g.get("items", []); n = max(1, len(items)); span = max(1.0, L * 0.72 - 0.6)
+    at = lambda k: items[k].get("at", 0.5 + k * span / n) if isinstance(items[k], dict) else 0.5 + k * span / n
+    kind = g.get("type"); out = [(0.35, "swish")] if g.get("title") else []
+    if kind in ("cards", "flow", "bars"): out += [(at(k), "pop") for k in range(len(items))]
+    elif kind == "timeline": out += [(at(k), "tick") for k in range(len(items))]
+    elif kind == "compare":
+        m = max(len(g["left"].get("items", [])), len(g["right"].get("items", [])), 1)
+        out += [(0.3, "pop"), (0.7, "pop")]
+        out += [(1.0 + (k * 2 + c) * (span - 0.6) / (2 * m), "tick") for c, side in enumerate((g["left"], g["right"])) for k in range(len(side.get("items", [])))]
+    elif kind == "ring": out += [(0.4, "swell"), (0.4 + span * 0.6, "chime")]
+    return [(x, k) for x, k in out if x < L - 0.2]
 
 
 def anim_frame(kind, t, L):
@@ -553,14 +672,73 @@ def seg_clip(folder, s, L, dest, tmp, fades):
              "-vf", f"crop={W}:{H}:{mv}" + tail, *enc]); return
     big = blur_fit(im, 2160, 3840) if s.get("fit") == "blur" else cover(im, 2160, 3840, tuple(s.get("focus", (0.5, 0.5))))
     f = tmp / f"{dest.stem}.png"; big.save(f)
-    z = f"1+0.10*on/{n}" if kb == "in" else f"1.10-0.10*on/{n}"
+    amp = 0.18 if PUNCH else 0.10
+    z = f"1+{amp}*on/{n}" if kb == "in" else f"{1 + amp}-{amp}*on/{n}"
+    if PUNCH and kb == "in": z = f"1+{amp}*(1-pow(1-on/{n},2))"          # eases out: a quick push that settles
+    drift = f"+iw*0.025*sin(on/{n}*3.14159)" if PUNCH else ""
     run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(f), "-t", f"{L:.3f}",
-         "-vf", f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}" + tail, *enc])
+         "-vf", f"zoompan=z='{z}':x='iw/2-(iw/zoom/2){drift}':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}" + tail, *enc])
 
 
 # ---------------------------------------------------------------- sound
 
-def sound(spec, adir, plan, T, cuts, dest, tmp):
+SR = 44100
+
+
+def _lp(x, k):   # crude low-pass: moving average over k samples
+    return np.convolve(x, np.ones(k) / k, mode="same")
+
+
+def _noise(d, seed):
+    return np.random.default_rng(seed).standard_normal(int(d * SR))
+
+
+def sfx(kind, seed=0):
+    """Every effect is made here from sine waves and noise (nothing to license). Returns mono float32 at 44.1 kHz."""
+    if kind == "pop":       # a short bubbly pop for a card or bar
+        t = np.arange(int(0.13 * SR)) / SR; f = 420 + 980 * np.exp(-t * 42)
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30) * 0.42
+    elif kind == "tick":    # a woody tick for timeline steps
+        t = np.arange(int(0.09 * SR)) / SR
+        y = (np.sin(2 * np.pi * 1850 * t) * 0.5 + _lp(_noise(0.09, seed), 6) * 0.6) * np.exp(-t * 70) * 0.45
+    elif kind == "chime":   # a bright two-note chime when a number lands
+        t = np.arange(int(0.9 * SR)) / SR; env = np.minimum(1, t / 0.004) * np.exp(-t * 5.5)
+        y = (np.sin(2 * np.pi * 1318.5 * t) + 0.55 * np.sin(2 * np.pi * 1975.5 * t) + 0.2 * np.sin(2 * np.pi * 2637 * t)) * env * 0.16
+        y[int(0.07 * SR):] += (np.sin(2 * np.pi * 1975.5 * t) * env * 0.12)[:len(y) - int(0.07 * SR)]
+    elif kind == "swish":   # a light airy swish as a title comes in
+        d = 0.35; t = np.arange(int(d * SR)) / SR; nz = _noise(d, seed + 7)
+        y = (_lp(nz, 3) - _lp(nz, 30)) * np.sin(np.pi * t / d) ** 2 * 0.22
+    elif kind == "whoosh":  # a cut: band-limited noise that swells and dies, peaking at 0.42 s
+        d = 0.7; t = np.arange(int(d * SR)) / SR; nz = _noise(d, seed + 3)
+        env = np.where(t < 0.42, (t / 0.42) ** 3, np.exp(-(t - 0.42) * 14))
+        y = (_lp(nz, 4) - _lp(nz, 60)) * env * 0.5
+    elif kind == "swell":   # a soft rising tone under a ring filling
+        d = 1.2; t = np.arange(int(d * SR)) / SR; f = 220 + 220 * t / d
+        y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) * 0.12
+    elif kind == "riser":   # 1.4 s of rising noise and tone into the end card
+        d = 1.4; t = np.arange(int(d * SR)) / SR; nz = _noise(d, seed + 11); f = 180 + 700 * (t / d) ** 2
+        y = ((_lp(nz, 5) - _lp(nz, 40)) * 0.35 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.12) * (t / d) ** 2.5
+    elif kind == "hit":     # the end-card landing: a low boom with a short noise crack
+        d = 1.6; t = np.arange(int(d * SR)) / SR
+        y = np.sin(2 * np.pi * (48 + 40 * np.exp(-t * 18)) * t) * np.exp(-t * 3.2) * 0.7 + _lp(_noise(d, seed + 5), 8) * np.exp(-t * 28) * 0.35
+    else: raise ValueError(kind)
+    return y.astype(np.float32)
+
+
+def sfx_track(events, T, dest, calmer=False):
+    """events: [(seconds, kind)]. Writes one stereo wav the length of the video."""
+    import wave
+    out = np.zeros(int(T * SR) + SR, np.float32)
+    for k, (at, kind) in enumerate(sorted(events)):
+        y = sfx(kind, k) * (0.6 if calmer else 1.0); i = max(0, int(at * SR))
+        if i >= len(out): continue
+        out[i:i + len(y)] += y[:len(out) - i]
+    out = np.clip(out[:int(T * SR)], -1, 1)
+    pcm = (np.repeat(out[:, None], 2, axis=1) * 32767).astype("<i2")
+    with wave.open(str(dest), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+
+def sound(spec, adir, plan, T, cuts, dest, tmp, sfx_wav=None):
     ins, fl, vparts = [], [], []
     for k, (i, start) in enumerate(plan):
         ins += ["-i", str(adir / f"{i:02d}.mp3")]
@@ -576,17 +754,19 @@ def sound(spec, adir, plan, T, cuts, dest, tmp):
         for fr in (110, 165, 220):
             ins += ["-f", "lavfi", "-i", f"sine=f={fr}:d={T:.3f}"]
             fl.append(f"[{n}:a]volume=0.035,tremolo=f=0.2:d=0.35[p{n}]"); extra.append(f"[p{n}]"); n += 1
-    if spec.get("whoosh"):
+    if spec.get("whoosh") and not sfx_wav:   # with punch, the cut whooshes are in the effects track
         for c in cuts:
             ins += ["-f", "lavfi", "-i", "anoisesrc=c=pink:d=0.7:a=0.6"]
             fl.append(f"[{n}:a]highpass=f=500,lowpass=f=5000,afade=t=in:d=0.42:curve=exp,afade=t=out:st=0.42:d=0.28,"
                       f"volume=0.35,adelay={max(0, int((c - 0.42) * 1000))}:all=1[p{n}]"); extra.append(f"[p{n}]"); n += 1
+    mixin = ["[voice]"]
     if extra:
         fl.append("".join(extra) + f"amix=inputs={len(extra)}:normalize=0,apad=whole_dur={T:.3f},atrim=0:{T:.3f},"
-                  f"afade=t=in:d=1.0,afade=t=out:st={T - 2.5:.3f}:d=2.5[fx]")
-        fl.append("[voice][fx]amix=inputs=2:normalize=0,alimiter=limit=0.89[out]")
-    else:
-        fl.append("[voice]alimiter=limit=0.89[out]")
+                  f"afade=t=in:d=1.0,afade=t=out:st={T - 2.5:.3f}:d=2.5[fx]"); mixin.append("[fx]")
+    if sfx_wav:
+        ins += ["-i", str(sfx_wav)]; fl.append(f"[{n}:a]aformat=channel_layouts=mono,volume=1.0[sfx]"); mixin.append("[sfx]"); n += 1
+    if len(mixin) > 1: fl.append("".join(mixin) + f"amix=inputs={len(mixin)}:normalize=0,alimiter=limit=0.89[out]")
+    else: fl.append("[voice]alimiter=limit=0.89[out]")
     run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(fl), "-map", "[out]", "-ar", "44100", "-ac", "2", str(dest)])
 
 
@@ -620,6 +800,14 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
     spec = json.loads((folder / SPEC[lang]).read_text())
     spec = {**FORMATS.get(spec.get("format"), {}), **spec}
     spec["segments"], spec["endcard"] = _glyphsafe(spec["segments"]), _glyphsafe(spec.get("endcard", {}))
+    global PUNCH
+    PUNCH = (spec.get("punch", True) and str(spec.get("tone", "NEUTRAL")).upper() not in ("SERIOUS", "TRAGIC")
+             and "--calm" not in sys.argv)
+    events = []
+    en_spec = json.loads((folder / "explainer.json").read_text()) if (folder / "explainer.json").exists() else spec
+    if "--no-paint" not in sys.argv: paint_art(folder, spec["segments"], en_spec["segments"], en_spec.get("title", ""))
+    for i, s in enumerate(spec["segments"], 1):
+        if isinstance(s.get("anim"), dict) and (folder / "art" / f"{i:02d}.png").exists(): s["anim"]["_bg"] = str(folder / "art" / f"{i:02d}.png")
     adir = folder / "audio" / ("hi" if lang == "hi" else "")
     check = {} if no_voice else record(spec, adir, lang, eleven)
     if no_voice: check = json.loads((adir / "check.json").read_text())
@@ -635,6 +823,13 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
         lens.append(LEAD + seconds(take) + PAD)
     for i, (s, L) in enumerate(zip(segs, lens), 1):
         if i > 1: cuts.append(t)
+        if PUNCH:
+            if i > 1: events.append((max(0, t - 0.42), "whoosh"))
+            events += [(t + x, k) for x, k in item_times(s.get("anim"), L)]
+            if s.get("end"): events += [(max(0, t - 1.4), "riser"), (t, "hit")]
+            if i > 1 and not fade:     # a quick flash on a hard cut
+                fl_img = Image.new("RGBA", (W, H), (255, 248, 235, 110))
+                layers.append(Layer(fl_img, 0, 0, t, t + 0.16, 0, 0.14))
         if "say" in s:
             take = adir / f"{i:02d}.mp3"; plan.append((i, t + LEAD))
             words = s["say"].split(); wt = word_times(s["say"], take, check.get(str(i), {}).get("align"))
@@ -648,6 +843,7 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
                 a = t + LEAD + wt[g[0]][0]; b = t + LEAD + wt[g[-1]][1] + (0.12 if style == "pop" else 0.25)
                 if gi + 1 < len(groups): b = min(b, t + LEAD + wt[groups[gi + 1][0]][0])   # never two captions at once
                 img, x, y = caption_img(" ".join(words[k] for k in g), style)
+                if style == "pop" and isinstance(s.get("anim"), dict) and s.get("numbers"): y += 120   # clear of the number below a diagram
                 if style == "pop":    # a quick pop: slightly larger for the first frames
                     big = img.resize((int(img.width * 1.12), int(img.height * 1.12)), Image.LANCZOS)
                     layers.append(Layer(big, x - (big.width - img.width) // 2, y - (big.height - img.height) // 2, a, a + 0.08, 0.04, 0, cap=True))
@@ -680,7 +876,14 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
                     layers.append(Layer(img, x, y, st + steps * 0.05, en, 0, 0.2))
                 else:
                     img, x, y = number_img(nm["text"], nm.get("sub"), accent, compact)
-                    layers.append(Layer(img, x, y, st, en, 0.25, 0.2))
+                    if PUNCH:   # lands big, then settles
+                        for sc, a0, a1 in ((1.28, 0, 0.05), (1.12, 0.05, 0.1)):
+                            bi = img.resize((int(img.width * sc), int(img.height * sc)), Image.LANCZOS)
+                            layers.append(Layer(bi, x - (bi.width - img.width) // 2, y - (bi.height - img.height) // 2, st + a0, st + a1, 0.04 if a0 == 0 else 0, 0))
+                        layers.append(Layer(img, x, y, st + 0.1, en, 0, 0.2))
+                    else:
+                        layers.append(Layer(img, x, y, st, en, 0.25, 0.2))
+                if PUNCH: events.append((st + (0.7 if nm.get("count") and digits else 0), "chime"))
         t += L
     T = t
     # 2. pictures
@@ -704,7 +907,10 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
     lst = tmp / "list.txt"; lst.write_text("".join(f"file '{c}'\n" for c in clips))
     base = tmp / "base.mp4"; run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(base)])
     # 3. sound
-    wav = tmp / "mix.wav"; sound(spec, adir, plan, T, cuts, wav, tmp)
+    wav = tmp / "mix.wav"; fxw = None
+    if PUNCH and events:
+        fxw = tmp / "sfx.wav"; sfx_track(events, T, fxw, calmer=spec.get("format") == "calm")
+    sound(spec, adir, plan, T, cuts, wav, tmp, fxw)
     # 4. two cuts: social (1080x1920, captions burned in) and app (720x1280, numbers only; the app shows the VTT)
     final, app = out / f"{spec['id']}.social.mp4", out / f"{spec['id']}.mp4"
     dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(base), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -719,6 +925,14 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
         b = dec.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
         tt = n / FPS; act = [l for l in layers if l.t0 <= tt < l.t1]
+        if PUNCH:     # story progress bar across the top, one dash per segment, like the CA videos
+            fr0 = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy(); x, gap = 60, 10; dw = (W - 120 - gap * (len(lens) - 1)) / len(lens); acc = 0.0
+            for L_ in lens:
+                f = min(1.0, max(0.0, (tt - acc) / L_)); x0 = int(x); x1 = int(x + dw)
+                fr0[52:60, x0:x1] = (fr0[52:60, x0:x1] * 0.55 + 255 * 0.45).astype(np.uint8)
+                if f > 0: fr0[52:60, x0:x0 + int((x1 - x0) * f)] = GOLD
+                x += dw + gap; acc += L_
+            b = fr0.tobytes()
         if act:
             fr = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
             for l in act:
