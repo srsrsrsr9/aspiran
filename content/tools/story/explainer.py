@@ -139,9 +139,11 @@ def pick_voice(spec, adir, eleven=False):
     vf.parent.mkdir(parents=True, exist_ok=True); vf.write_text(json.dumps(v)); return v
 
 
-def studio(script, *args):
-    """Run a shell line inside Aspiran Studio's setup (its config, venv and drive check). $0, $1... are args."""
+def studio(script, *args, check=True):
+    """Run a shell line inside Aspiran Studio's setup (its config, venv and drive check). $0, $1... are args.
+    check=False returns None on failure instead of stopping the build."""
     r = subprocess.run(["bash", "-c", STUDIO_ENV + script] + [str(a) for a in args], capture_output=True, text=True)
+    if r.returncode and not check: return None
     if r.returncode: sys.exit(f"Aspiran Studio failed:\n{(r.stderr or r.stdout)[-1500:]}")
     return r.stdout
 
@@ -527,18 +529,30 @@ ART_STYLE = ("Painted illustration in soft gouache and watercolour, rich warm li
              "People small, from behind or in silhouette, with no visible faces. No gods or religious symbols. Scene: ")
 
 
+ART_SIZES = [(576, 1024), (432, 768)]   # 768x1360 timed out the Mac's GPU (8 Dec); the frame scales the picture up anyway
+
+
 def paint_art(folder, segs, en_segs, title):
-    """Paint art/NN.png for every drawn-diagram segment that has none, with FLUX.2 klein in Aspiran Studio (one call per picture)."""
+    """Paint art/NN.png for every drawn-diagram segment that has none, with FLUX.2 klein in Aspiran Studio (one call per picture).
+    If the Mac's GPU times out it retries smaller; if that fails too, the video is built without paintings for the rest."""
     art = folder / "art"; art.mkdir(exist_ok=True)
+    sizes = list(ART_SIZES)
     for i, s in enumerate(segs, 1):
         if not isinstance(s.get("anim"), dict) or "src" in s: continue
         dest = art / f"{i:02d}.png"
         if dest.exists(): continue
+        if not sizes: continue
         en = en_segs[i - 1] if i - 1 < len(en_segs) else {}
         scene = s.get("art") or en.get("art") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
         print(f"  painting {i:02d}: {scene[:70]}", flush=True)
-        studio('mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
-               '--seed "$2" --width 768 --height 1360 --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i)
+        while sizes:
+            w, h = sizes[0]
+            ok = studio('mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
+                        '--seed "$2" --width "$3" --height "$4" --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i, w, h, check=False)
+            if ok is not None and dest.exists(): break
+            sizes.pop(0)
+            print(f"    painting at {w}x{h} failed" + (f", trying {sizes[0][0]}x{sizes[0][1]}" if sizes else "; building the rest without paintings"), flush=True)
+        if not dest.exists(): continue
         (art / "prompts.json").write_text(json.dumps({**(json.loads((art / "prompts.json").read_text()) if (art / "prompts.json").exists() else {}),
                                                      f"{i:02d}": ART_STYLE + scene}, ensure_ascii=False, indent=1))
 
