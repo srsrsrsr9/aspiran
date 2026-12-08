@@ -419,9 +419,17 @@ function podVisitTrack(name) {
 addEventListener("pagehide", () => podVisitTrack(null));
 
 let cleanup = [];
+// The tour (#tour/...) is drawn once per visit. Start-up redraws the app up to four times in its first seconds (settings
+// arrive, sign-in check, access check), and each redraw replaced the tour, so its opening title faded in again and again
+// (the "flicker" on open, 8 Dec 2026), and a redraw during the tour restarted the scene. Same tour: keep what is on screen.
+let tourShown = null;
 function render() {
-  cleanup.forEach((f) => f()); cleanup = [];
   const root = $("#root");
+  if (route().name === "tour") {
+    if (tourShown === location.hash && root.querySelector(".sr")) return;
+    tourShown = location.hash;
+  } else tourShown = null;
+  cleanup.forEach((f) => f()); cleanup = [];
   applyLang();
   const r = route();
   // A centre's invite link (#inst/<code>): keep the code through sign-up and the first-run screen (institute.js).
