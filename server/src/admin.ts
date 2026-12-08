@@ -33,6 +33,7 @@ import { setTesterEmails, testerEmails } from "./testers";
 import { marketingRoutes } from "./marketing";
 import { campaignRoutes } from "./campaigns";
 import { abmRoutes } from "./abm";
+import { socialRoutes } from "./social";
 import { INPACK, LANG_CODES, type LangStatus, clearDistressCache, distressList, goLiveGaps, isLang, langName, languageState, languageStatus } from "./langs";
 
 /**
@@ -71,6 +72,8 @@ marketingRoutes(route);
 campaignRoutes(route);
 // Centre marketing: coaching centres as accounts (ABM), with stages, touches, scripts and per-centre links (abm.ts).
 abmRoutes(route);
+// Social reach: views, reach and followers from YouTube, Facebook, Instagram, X and Telegram, pulled daily (social.ts).
+socialRoutes(route);
 
 const page = (url: URL, max = 200) => Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), max);
 const like = (q: string) => `%${q.replace(/[%_]/g, "")}%`;
