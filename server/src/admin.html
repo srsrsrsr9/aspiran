@@ -164,7 +164,7 @@ const GROUPS = [
   ["Look after people", [["safety", "Safety queue", "shield", "safety"], ["moderation", "Moderation", "flag", "moderate"], ["members", "Members", "users", "members"], ["privacy", "Data requests", "lock", "privacy"]]],
   ["Content", [["content", "Content", "book", "content"], ["coverage", "Coverage and review", "check", "content"], ["announcements", "Announcements", "megaphone", "announce"], ["languages", "Languages", "globe", "staff"]]],
   ["Growth", [["insights", "Insights", "spark", "analytics"], ["analytics", "Daily counts", "chart", "analytics"], ["growth", "Growth", "growth", "analytics"], ["leads", "Website leads", "inbox", "analytics"], ["trytopic", "Try one topic", "target", "analytics"], ["posts", "Daily posts", "calendar", "flags"], ["institutes", "Coaching centres", "building", "staff"]]],
-  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
+  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["social", "Social reach", "growth", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
   ["Money", [["payments", "Payments", "coin", "flags"]]],
   ["Running Aspiran", [["flags", "Feature flags", "layers", "flags"], ["llm", "Helpers and usage", "activity", "llm:view"], ["incidents", "Status and incidents", "alert", "incidents"], ["backups", "Backups", "database", "backups"]]],
   ["Team", [["staff", "Staff and roles", "key", "staff"], ["audit", "Audit log", "list", "audit"]]],
@@ -1345,6 +1345,60 @@ views.results = async () => {
       h("table", {}, h("tr", {}, h("th", {}, "utm_campaign"), h("th.n", {}, "App visits"), h("th.n", {}, "Contacts"), h("th.n", {}, "Sign-ups")), d.strays.map((s) => h("tr", {}, h("td.mono", {}, s.id), h("td.n", {}, num(s.visit)), h("td.n", {}, num(s.lead)), h("td.n", {}, num(s.signup)))))) : null,
     K.card({ title: "How a result reaches a post" },
       h("p.small", {}, "Each post's short link (app.aspiran.in/go/…) counts the click and opens the page with the post's tags. aspiran.in remembers the tags for 30 days in that browser, adds them to every button into the app and to any form the visitor fills, so the first app visit, a contact left, the sign-up and Plus all count for that post. Clicks and website landings count at once; app visits, contacts, sign-ups and Plus count in the nightly count (Count now adds today). Link previews from WhatsApp, X and others are not counted as clicks.")),
+  ];
+};
+
+// --- Social reach (social.ts): numbers pulled daily from the platforms' own APIs -----------------------------------
+const SOC_ITEM = { youtube: "YouTube", facebook: "Facebook", instagram: "Instagram", x: "X", telegram: "Telegram" };
+views.social = async () => {
+  const K = Kit, st = (views.social.st ??= { days: 30, t1: {}, plat: "" });
+  const d = await api("social?days=" + st.days);
+  const series = (p, m) => d.daily.filter((r) => r.platform === p && r.metric === m);
+  const latest = (p, m) => { const l = series(p, m); return l.length ? l[l.length - 1].value : null; };
+  const sum = (p, m) => series(p, m).reduce((a, r) => a + r.value, 0);
+  const items = (k) => d.items.filter((i) => i.platform === k);
+  const sumItems = (k, f) => items(k).reduce((a, i) => a + (i[f] || 0), 0);
+  const P = Object.fromEntries(d.platforms.map((p) => [p.id, p]));
+  const fol = (p, m, label) => P[p].connected || latest(p, m) != null ? K.kpi({ label, value: latest(p, m) == null ? "–" : num(latest(p, m)), sub: "followers", trend: series(p, m).map((r) => r.value) }) : null;
+  const status = (p) => {
+    const ok = p.connected && !p.last_error, gap = p.missing.length;
+    const tone = gap ? "warn" : p.last_error ? "warn" : ok && p.last_ok_at ? "ok" : "info";
+    const said = gap ? "Not set up yet" : p.oauth && !p.connected ? "Not connected" : p.last_error ? "Problem" : p.last_ok_at ? "Working" : "Connected, first pull to come";
+    return K.card({ title: p.name, sub: [p.handle, p.sub_handle ? "Instagram @" + p.sub_handle : null].filter(Boolean).join(" · ") || null,
+      actions: [
+        p.oauth && !gap ? h("button.sm" + (p.connected ? "" : ".primary"), { onclick: K.busy(async () => { const r = await api(`social/${p.id}/connect`, { body: {} }); location.href = r.url; }) }, p.connected ? "Connect again" : "Connect") : null,
+        !gap && p.connected ? h("button.sm", { onclick: K.busy(async () => { const r = await api(`social/${p.id}/pull`, { body: {} }); toast(r.ok ? `Pulled: ${r.items} posts, ${r.matched} matched to Campaigns` : (r.error || r.skipped), r.ok ? "ok" : "err"); await show("social"); }) }, "Pull now") : null] },
+      h("div", {}, h("span.chip." + tone, {}, said), " ", h("span.small.muted", {}, `Pulls daily at ${p.slot} IST`, p.last_ok_at ? ` · last ${K.ago(p.last_ok_at)}` : "")),
+      p.last_error ? h("div.small", { style: "margin-top:6px;color:var(--warn, #b45309)" }, p.last_error) : null,
+      gap ? h("div.small.muted", { style: "margin-top:6px" }, "Waiting for the owner to add: ", h("span.mono", {}, p.missing.join(", ")), p.redirect ? h("div", {}, "Sign-in return address to register: ", h("span.mono", {}, p.redirect)) : null) : null);
+  };
+  const shown = st.plat ? d.items.filter((i) => i.platform === st.plat) : d.items;
+  return [
+    K.pageHead("Social reach", "Followers, views and reach from YouTube, Facebook, Instagram, X and Telegram, pulled every afternoon from each platform's own reports. Posts whose link is saved in Campaigns get their views filled in there too.",
+      K.seg([[7, "7 days"], [30, "30 days"], [90, "90 days"]], st.days, (v) => { st.days = v; show("social"); })),
+    h("div.tiles", {},
+      fol("youtube", "followers", "YouTube"), fol("meta", "ig_followers", "Instagram"), fol("meta", "fb_followers", "Facebook"), fol("x", "followers", "X"), fol("telegram", "followers", "Telegram")),
+    h("div.tiles", {},
+      K.kpi({ label: "YouTube views", value: num(sum("youtube", "views")), sub: `${num(Math.round(sum("youtube", "watch_min") / 60))} hours watched`, trend: series("youtube", "views").map((r) => r.value) }),
+      K.kpi({ label: "Instagram reach", value: num(sum("meta", "ig_reach")), sub: "accounts reached, added up by day", trend: series("meta", "ig_reach").map((r) => r.value) }),
+      K.kpi({ label: "Facebook views", value: num(sum("meta", "fb_views")), sub: "Page content views", trend: series("meta", "fb_views").map((r) => r.value) }),
+      K.kpi({ label: "X impressions", value: num(sumItems("x", "views")), sub: `on ${num(items("x").length)} posts in these days` }),
+      K.kpi({ label: "Telegram views", value: num(sumItems("telegram", "views")), sub: `on ${num(items("telegram").length)} channel posts` })),
+    series("youtube", "views").length ? bars("YouTube views a day", series("youtube", "views").map((r) => ({ label: K.day(r.day), v: r.value })), num) : null,
+    series("meta", "ig_reach").length ? bars("Instagram accounts reached a day", series("meta", "ig_reach").map((r) => ({ label: K.day(r.day), v: r.value })), num) : null,
+    h("h3", {}, "Each post"),
+    K.seg([["", "All"], ...Object.entries(SOC_ITEM).map(([k, v]) => [k, v, items(k).length])], st.plat, (v) => { st.plat = v; show("social"); }),
+    K.table([
+      { key: "title", label: "Post", render: (i) => h("div", {}, h("b", {}, i.title || "(no text)"), h("div.small.muted", {}, SOC_ITEM[i.platform], i.kind ? " · " + i.kind : "", i.published_at ? " · " + K.day(i.published_at.slice(0, 10)) : ""),
+        i.url ? h("a.small", { href: i.url, target: "_blank", rel: "noopener" }, "open") : null, i.post_id ? h("div.small", {}, h("span.chip.brand", {}, "Campaigns"), " ", i.post_title || i.post_id) : null) },
+      { key: "views", label: "Views", num: true }, { key: "reach", label: "Reach", num: true }, { key: "likes", label: "Likes", num: true },
+      { key: "comments", label: "Comments", num: true }, { key: "shares", label: "Shares", num: true }, { key: "saves", label: "Saves", num: true },
+      { key: "watch_min", label: "Hours watched", num: true, value: (i) => i.watch_min, render: (i) => (i.watch_min == null ? "–" : num(Math.round(i.watch_min / 6) / 10)) },
+    ], { rows: shown, state: st.t1, search: (i) => (i.title || "") + " " + i.ext_id, searchLabel: "Search posts", noun: "posts", csv: `social-posts-${st.days}-days.csv`, sort: ["views", "desc"],
+      empty: { icon: "growth", title: "No posts pulled yet", text: "Connect a platform below, then press Pull now." } }),
+    h("h3", {}, "Platforms"),
+    h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px" }, d.platforms.map(status)),
+    K.card({ title: "Not covered here" }, h("p.small", {}, "LinkedIn page analytics need LinkedIn's approval for a company app; Quora, Reddit, ShareChat, Moj and Josh offer no analytics API for our account. For those, type a post's numbers in Campaigns (Numbers on the post). Nothing here signs in with a password or reads a logged-in page: each platform is connected once with its own sign-in and read-only access.")),
   ];
 };
 
