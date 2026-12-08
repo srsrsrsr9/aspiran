@@ -26,6 +26,8 @@ export const TOPICS = ["path-pol-federalism"];
 // Each scene: lines (side comments, spoken in order) and help (the plain "how it helps", spoken last). `say` is what the
 // voice reads when it differs from the text on screen (numbers spelt out). Facts here match the topic file and the
 // Plus page (free: 3 answer reviews a week, one mock a month, 15 Chotu turns a day; Plus: no limits, 100 turns).
+// Refreshed 8 Dec 2026 to match the app: marks out of 10 on five parts and the Marks Back win-back (desk), the 108 labs
+// and one-minute Bites (variety, finale). Changed lines were re-recorded (desk-2, desk-h, variety-1, finale-1).
 
 export const LINES = {
   intro: { lines: [
@@ -94,14 +96,14 @@ export const LINES = {
   desk: { lines: [
     { en: "Nobody writes an essay in the middle of a demo, so here's a page we wrote earlier.", hi: "Demo के बीच कोई निबंध नहीं लिखता, इसलिए ये रहा पहले से लिखा एक पन्ना।",
       say: { en: "Nobody writes an essay in the middle of a demo, so here's a page we wrote earlier.", hi: "डेमो के बीच कोई निबंध नहीं लिखता, इसलिए ये रहा पहले से लिखा एक पन्ना।" } },
-    { en: "In the app, you write by hand and snap a photo, and Chotu marks it right in the margin. Like a strict teacher, minus the scolding.",
-      hi: "App में आप हाथ से लिखकर फ़ोटो लेते हैं, और Chotu हाशिये में ही जाँच कर देता है। सख़्त टीचर जैसा, पर डाँट के बिना।",
-      say: { en: "In the app, you write by hand and snap a photo, and Chotu marks it right in the margin. Like a strict teacher, minus the scolding.",
-        hi: "ऐप में आप हाथ से लिखकर फ़ोटो लेते हैं, और छोटू हाशिये में ही जाँच कर देता है। सख़्त टीचर जैसा, पर डाँट के बिना।" } }],
-    help: { en: "Answer writing only improves with feedback. Three pages a week are marked free, and on Plus, every page.",
-      hi: "उत्तर-लेखन फ़ीडबैक से ही सुधरता है। हर हफ़्ते तीन पन्ने मुफ़्त जाँचे जाते हैं, और Plus पर हर पन्ना।",
-      say: { en: "Answer writing only improves with feedback. Three pages a week are marked free, and on Plus, every page.",
-        hi: "उत्तर-लेखन फ़ीडबैक से ही सुधरता है। हर हफ़्ते तीन पन्ने मुफ़्त जाँचे जाते हैं, और प्लस पर हर पन्ना।" } } },
+    { en: "In the app, you write by hand and snap a photo. In minutes you get marks out of ten, on five parts, with one clear fix for each. Like a strict teacher, minus the scolding.",
+      hi: "App में आप हाथ से लिखकर फ़ोटो लेते हैं। मिनटों में दस में से marks मिलते हैं, पाँच हिस्सों पर, और हर हिस्से के लिए एक साफ़ सुधार। सख़्त टीचर जैसा, पर डाँट के बिना।",
+      say: { en: "In the app, you write by hand and snap a photo. In minutes you get marks out of ten, on five parts, with one clear fix for each. Like a strict teacher, minus the scolding.",
+        hi: "ऐप में आप हाथ से लिखकर फ़ोटो लेते हैं। मिनटों में दस में से मार्क्स मिलते हैं, पाँच हिस्सों पर, और हर हिस्से के लिए एक साफ़ सुधार। सख़्त टीचर जैसा, पर डाँट के बिना।" } }],
+    help: { en: "A short lab fixes what lost you marks. Rewrite and win them back. Three free a week, every answer on Plus.",
+      hi: "छोटा lab वही सिखाता है जहाँ marks कटे। दोबारा लिखिए, marks वापस जीतिए। हफ़्ते में 3 फ़्री, Plus पर हर answer।",
+      say: { en: "A short lab fixes what lost you marks. Rewrite, and win them back. Three free a week, and every answer on Plus.",
+        hi: "छोटा लैब वही सिखाता है जहाँ मार्क्स कटे। दोबारा लिखिए, मार्क्स वापस जीतिए। हफ़्ते में तीन फ़्री, और प्लस पर हर आंसर।" } } },
   essay: { lines: [
     { en: "And the Essay paper? One topic and three pages: the skeleton, the outline, and the first paragraph, written out.",
       hi: "और Essay paper? एक विषय और तीन पन्ने: ढाँचा, रूपरेखा, और लिखा हुआ पहला पैराग्राफ़।",
@@ -138,15 +140,15 @@ export const LINES = {
       hi: "वो इशारा देता है, जवाब नहीं, और साढ़े ग्यारह के बाद चुप हो जाता है ताकि आप सो सकें। ऐसा होता है सच्चा साथी।" }],
     help: { en: "Help the moment you're stuck, and the thinking stays yours.", hi: "अटकते ही मदद, और सोचने का काम आपका ही रहता है।" } },
   variety: { lines: [
-    { en: "And all of that was just one topic. There's so much more: Chai news cards, mocks, maps, videos, games and past papers.",
-      hi: "और ये सब सिर्फ़ एक topic था। और भी बहुत कुछ है: Chai news cards, mock, नक़्शे, video, खेल और पिछले papers।",
-      say: { en: "And all of that was just one topic. There's so much more: Chai news cards, mocks, maps, videos, games and past papers.",
-        hi: "और ये सब सिर्फ़ एक टॉपिक था। और भी बहुत कुछ है: चाय न्यूज़ कार्ड, मॉक टेस्ट, नक़्शे, वीडियो, खेल और पिछले साल के पेपर।" } }] },
+    { en: "And all of that was just one topic. There's so much more: 108 labs, one-minute Bites, daily Chai news cards, mocks, maps, videos and past papers.",
+      hi: "और ये सब सिर्फ़ एक topic था। और भी बहुत कुछ है: 108 labs, एक मिनट की Bites, रोज़ के Chai news cards, mock, नक़्शे, video और पिछले papers।",
+      say: { en: "And all of that was just one topic. There's so much more: a hundred and eight labs, one-minute Bites, daily Chai news cards, mocks, maps, videos and past papers.",
+        hi: "और ये सब सिर्फ़ एक टॉपिक था। और भी बहुत कुछ है: एक सौ आठ लैब, एक मिनट की बाइट्स, रोज़ के चाय न्यूज़ कार्ड, मॉक टेस्ट, नक़्शे, वीडियो और पिछले साल के पेपर।" } }] },
   finale: { lines: [
-    { en: "So here's the deal: join free, today. Your pod, Chai, practice, games and Chotu, all free.",
-      hi: "तो सौदा ये है: आज ही मुफ़्त जुड़िए। आपका pod, Chai, अभ्यास, खेल और Chotu, सब मुफ़्त।",
-      say: { en: "So here's the deal: join free, today. Your pod, Chai, practice, games and Chotu, all free.",
-        hi: "तो सौदा ये है: आज ही मुफ़्त जुड़िए। आपका पॉड, चाय, अभ्यास, खेल और छोटू, सब मुफ़्त।" } },
+    { en: "So here's the deal: join free, today. Your pod, Chai, the labs, practice and Chotu, all free.",
+      hi: "तो सौदा ये है: आज ही मुफ़्त जुड़िए। आपका pod, Chai, labs, अभ्यास और Chotu, सब मुफ़्त।",
+      say: { en: "So here's the deal: join free, today. Your pod, Chai, the labs, practice and Chotu, all free.",
+        hi: "तो सौदा ये है: आज ही मुफ़्त जुड़िए। आपका पॉड, चाय, लैब, अभ्यास और छोटू, सब मुफ़्त।" } },
     { en: "Want every answer marked and every mock? Plus is ₹3,999 a year, about eleven rupees a day, the price of a cup of chai.",
       hi: "हर उत्तर की जाँच और हर mock चाहिए? Plus है ₹3,999 साल का, यानी लगभग ग्यारह रुपये रोज़, एक कप चाय जितना।",
       say: { en: "Want every answer marked and every mock? Plus is three thousand, nine hundred and ninety-nine rupees a year, about eleven rupees a day, the price of a cup of chai.",
@@ -182,10 +184,11 @@ const W = {
     podActs: ["Shared a Mains plan", "Finished today's Chai", "Asked a doubt", "Marked a page"],
     chotuQ: "Article 356 is confusing me. What happens to the state's laws?", chotuA: "Here's a nudge: under President's Rule, who takes over the state's law-making? Look at Article 356(1)(b) and tell me what you find.",
     quiet: "Quiet from 11:30 pm to 7 am", buddy: "Chotu · study buddy",
-    trophies: ["Guess first", "Smart reads", "Short videos", "Games", "Real PYQs", "Mains plans", "Marking desk", "Essays", "Memory cards", "Pods", "Chotu", "Chai news cards", "Mocks", "Maps"],
+    trophies: ["Guess first", "Smart reads", "Short videos", "108 labs", "Real PYQs", "Mains plans", "Marks out of 10", "Essays", "Memory cards", "Pods", "Chotu", "Chai news cards", "Mocks", "Maps", "1-minute Bites"],
+    score: "Marks", won: (n) => `+${n} won back`, winBack: "Weakest part → a 2-minute lab → rewrite",
     oneTopic: "All of that was <em>one</em> topic.",
     finTitle: "Start free <em>today.</em>", free: "Free", plus: "Plus", perYear: "/year", perDay: "about ₹11 a day",
-    freeList: ["Your pod of 6 to 8 aspirants", "Chai news cards, every day", "Practice, games and past papers", "3 answers marked a week", "One full mock a month", "Chotu, 15 turns a day"],
+    freeList: ["Your pod of 6 to 8 aspirants", "Chai news cards, every day", "108 labs, Bites and past papers", "3 answers checked a week", "One full mock a month", "Chotu, 15 turns a day"],
     plusList: ["Everything in Free", "Every answer marked", "Every mock", "Chotu, 100 turns a day"], plusNote: "Upgrade inside the app, whenever you're ready.",
     noCard: "Free to join. No card needed.", again: "Watch again", yourself: "Try the topic yourself",
     names: { intro: "Welcome", guess: "Guess first", read: "Read smart", video: "Watch", gov: "The Governor's desk", sort: "Sort the lists", gst: "The GST vote",
@@ -206,10 +209,11 @@ const W = {
     podActs: ["Mains का ढाँचा साझा किया", "आज की Chai पूरी की", "एक doubt पूछा", "एक पन्ना जँचवाया"],
     chotuQ: "अनुच्छेद 356 समझ नहीं आ रहा। राज्य के क़ानूनों का क्या होता है?", chotuA: "एक इशारा: राष्ट्रपति शासन में राज्य का क़ानून बनाने का काम कौन सँभालता है? अनुच्छेद 356(1)(ख) देखिए और बताइए क्या मिला।",
     quiet: "रात 11:30 से सुबह 7 बजे तक चुप", buddy: "Chotu · study साथी",
-    trophies: ["पहले अंदाज़ा", "समझकर पढ़ाई", "छोटे video", "खेल", "असली PYQ", "Mains ढाँचे", "जाँच की मेज़", "निबंध", "Memory cards", "Pods", "Chotu", "Chai news cards", "Mocks", "नक़्शे"],
+    trophies: ["पहले अंदाज़ा", "समझकर पढ़ाई", "छोटे video", "108 labs", "असली PYQ", "Mains ढाँचे", "10 में से marks", "निबंध", "Memory cards", "Pods", "Chotu", "Chai news cards", "Mocks", "नक़्शे", "1 मिनट की Bites"],
+    score: "Marks", won: (n) => `+${n} वापस जीते`, winBack: "सबसे कमज़ोर हिस्सा → 2 मिनट का lab → दोबारा लिखिए",
     oneTopic: "ये सब <em>एक</em> topic था।",
     finTitle: "आज ही <em>मुफ़्त</em> शुरू कीजिए।", free: "Free", plus: "Plus", perYear: "/साल", perDay: "लगभग ₹11 रोज़",
-    freeList: ["6 से 8 उम्मीदवारों का आपका pod", "रोज़ Chai news cards", "अभ्यास, खेल और पिछले papers", "हर हफ़्ते 3 उत्तरों की जाँच", "हर महीने एक पूरा mock", "Chotu, रोज़ 15 बातें"],
+    freeList: ["6 से 8 उम्मीदवारों का आपका pod", "रोज़ Chai news cards", "108 labs, Bites और पिछले papers", "हर हफ़्ते 3 answers की जाँच", "हर महीने एक पूरा mock", "Chotu, रोज़ 15 बातें"],
     plusList: ["Free में जो है, सब", "हर उत्तर की जाँच", "सारे mock", "Chotu, रोज़ 100 बातें"], plusNote: "जब चाहें, app के अंदर से upgrade कीजिए।",
     noCard: "जुड़ना मुफ़्त। कोई card नहीं चाहिए।", again: "फिर से देखिए", yourself: "Topic ख़ुद करके देखिए",
     names: { intro: "स्वागत", guess: "पहले अंदाज़ा", read: "समझकर पढ़िए", video: "देखिए", gov: "राज्यपाल की मेज़", sort: "सूचियाँ छाँटिए", gst: "GST का वोट",
@@ -813,7 +817,11 @@ async function sDesk(body, tok) {
   const st = step("essay"), snap = st.snaps[0];
   const page = paper(snap);
   const flash = h("div.sr-flash"), scan = h("div.sr-scan");
-  const phone = h("div.sr-cam", page, scan, flash, h("span.sr-corner.a"), h("span.sr-corner.b"), h("span.sr-corner.c"), h("span.sr-corner.d"));
+  // Marks out of 10 and the win-back (Marks Back, 4 Dec 2026): illustrative numbers on the demo page.
+  const num = h("b", "6"), won = h("small");
+  const score = h("span.sr-score", h("span", t("score")), h("span.sr-score-n", num, " / 10"), won);
+  const back = h("span.sr-winback", t("winBack"));
+  const phone = h("div.sr-cam", page, scan, flash, score, back, h("span.sr-corner.a"), h("span.sr-corner.b"), h("span.sr-corner.c"), h("span.sr-corner.d"));
   const legend = h("div.sr-legend", t("legend").map(([k, v]) => h("span", h("b.k" + k, k), v)));
   put(body, h("div.sr-desk", phone, h("div.sr-deskside", legend, h("p.sr-small", t("madeFor")))));
   const sp = say("desk", 0, tok);
@@ -831,7 +839,14 @@ async function sDesk(body, tok) {
     ln.append(h("span.sr-margin.k" + (n.level ?? "S"), h("b", n.level ?? "S"), L(n.text).replace(/^[SCE] · /, "")));
     SFX.tap();
   }
+  await wait(500, tok);
+  score.classList.add("in"); SFX.stamp();
   await sp2;
+  // The help line ("a short lab ... win them back") plays next: show the lab and the rewrite's new marks.
+  quiet((async () => {
+    await wait(1400, tok); back.classList.add("in"); SFX.whoosh();
+    await wait(3600, tok); num.textContent = "8"; won.textContent = t("won", 2); score.classList.add("up"); SFX.right(); burst(score, 14);
+  })());
 }
 
 async function sEssay(body, tok) {
@@ -898,7 +913,7 @@ async function sChotu(body, tok) {
 }
 
 async function sVariety(body, tok) {
-  const names = t("trophies"), ics = ["guess", "read", "video", "gov", "pyq", "mains", "desk", "essay", "cards", "pods", "chotu", "read", "pyq", "sort"];
+  const names = t("trophies"), ics = ["guess", "read", "video", "gov", "pyq", "mains", "desk", "essay", "cards", "pods", "chotu", "read", "pyq", "sort", "cards"];
   const tiles = names.map((n, i) => h("div.sr-tile", h("span.sr-medal.sm", icon(ics[i], 18)), h("span", n)));
   put(body, h("div.sr-variety", h("h2.sr-big", { html: t("oneTopic") }), h("div.sr-tiles", tiles)));
   const sp = say("variety", 0, tok);
@@ -1183,6 +1198,14 @@ html[lang=hi] .sr-trophy h2 { line-height: 1.3; }
 .sr-margin { font-family: system-ui, sans-serif; font-size: 12.5px; line-height: 1.3; color: #7a1e12; background: #FFF0EC; border: 1px solid #F3B7AA; border-radius: 8px; padding: 3px 8px; margin: 2px 0 4px; animation: srPop .4s both; }
 .sr-margin b { margin-right: 6px; } .sr-ln.good .sr-margin { color: #0E5A37; background: #E9FBF2; border-color: #9EE0BF; }
 .sr-legend { display: flex; flex-direction: column; gap: 8px; }
+.sr-score { position: absolute; right: 12px; top: 12px; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 6px 12px; border-radius: 12px;
+  background: #FFF8EC; color: #2A1B12; box-shadow: 0 8px 24px #0008; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: 0; transform: scale(.6) rotate(-6deg); transition: opacity .3s, transform .4s cubic-bezier(.2,1.5,.4,1); }
+.sr-score.in { opacity: 1; transform: rotate(-4deg); }
+.sr-score-n { font-family: var(--head-font, Georgia); font-size: 15px; text-transform: none; letter-spacing: 0; } .sr-score-n b { font-size: 30px; color: #B4502A; }
+.sr-score.up .sr-score-n b { color: #17804F; } .sr-score small { color: #17804F; text-transform: none; letter-spacing: 0; font-size: 12.5px; } .sr-score small:empty { display: none; }
+.sr-winback { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; padding: 8px 12px; border-radius: 10px; background: var(--gold); color: #2A1B12; font-weight: 800; font-size: 14px; text-align: center;
+  opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s; }
+.sr-winback.in { opacity: 1; transform: none; }
 .sr-legend span { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .sr-legend b { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--gold); color: #2A1B12; }
 .sr-essay { display: flex; flex-direction: column; gap: 14px; align-items: center; }
