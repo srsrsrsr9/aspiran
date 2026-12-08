@@ -290,11 +290,12 @@ export async function listPosts(env: Env, url: URL, origin: string) {
   const to = isDay(url.searchParams.get("to")) ? url.searchParams.get("to")! : addDays(today, 7);
   const campaign = url.searchParams.get("campaign");
   const binds: unknown[] = [from, to, from + "T", addDays(to, 1) + "T"];
-  let sql = `SELECT * FROM mkt_posts WHERE ((due >= ? AND due <= ?) OR (due IS NULL AND created_at >= ? AND created_at < ?))`;
+  // Centre marketing's per-centre links (campaigns abm-...) live in Admin → Centre marketing, not on this list.
+  let sql = `SELECT * FROM mkt_posts WHERE ((due >= ? AND due <= ?) OR (due IS NULL AND created_at >= ? AND created_at < ?)) AND campaign NOT LIKE 'abm-%'`;
   if (campaign && codeOk(campaign)) { sql += " AND campaign = ?"; binds.push(campaign); }
   const rows = (await env.DB.prepare(sql + " ORDER BY COALESCE(due, substr(created_at, 1, 10)), campaign, channel LIMIT 600").bind(...binds).all<any>()).results ?? [];
   // Unposted drafts from before the range still need doing: show the last 14 days of them as overdue.
-  const overdue = (await env.DB.prepare("SELECT * FROM mkt_posts WHERE due >= ? AND due < ? AND status IN ('draft', 'ready') ORDER BY due LIMIT 100")
+  const overdue = (await env.DB.prepare("SELECT * FROM mkt_posts WHERE due >= ? AND due < ? AND status IN ('draft', 'ready') AND campaign NOT LIKE 'abm-%' ORDER BY due LIMIT 100")
     .bind(addDays(from, -14), from < today ? from : today).all<any>()).results ?? [];
   const all = [...overdue.map((p) => ({ ...p, overdue: true })), ...rows];
   const totals = await totalsFor(env, all.map((p) => p.id));
