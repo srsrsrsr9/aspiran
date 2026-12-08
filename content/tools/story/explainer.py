@@ -141,9 +141,11 @@ def pick_voice(spec, adir, eleven=False):
 
 def studio(script, *args, check=True):
     """Run a shell line inside Aspiran Studio's setup (its config, venv and drive check). $0, $1... are args.
-    check=False returns None on failure instead of stopping the build."""
+    check=False prints the last error line and returns None on failure instead of stopping the build."""
     r = subprocess.run(["bash", "-c", STUDIO_ENV + script] + [str(a) for a in args], capture_output=True, text=True)
-    if r.returncode and not check: return None
+    if r.returncode and not check:
+        last = [l for l in (r.stderr or r.stdout).splitlines() if l.strip()][-1:] or ["(no output)"]
+        print(f"    studio: {last[0][:200]}", flush=True); return None
     if r.returncode: sys.exit(f"Aspiran Studio failed:\n{(r.stderr or r.stdout)[-1500:]}")
     return r.stdout
 
@@ -547,7 +549,8 @@ def paint_art(folder, segs, en_segs, title):
         print(f"  painting {i:02d}: {scene[:70]}", flush=True)
         while sizes:
             w, h = sizes[0]
-            ok = studio('mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
+            # AGX_RELAX_CDM_CTXSTORE_TIMEOUT: Apple's GPU watchdog kills long MLX jobs while the screen is on (ml-explore/mlx#3267)
+            ok = studio('AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
                         '--seed "$2" --width "$3" --height "$4" --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i, w, h, check=False)
             if ok is not None and dest.exists(): break
             sizes.pop(0)
