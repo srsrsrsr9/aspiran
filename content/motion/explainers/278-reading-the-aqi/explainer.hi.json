@@ -1,0 +1,183 @@
+{
+ "n": 278,
+ "id": "reading-the-aqi",
+ "title": "एक्यूआई कैसे पढ़ें",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-6"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: wili hybrid (CC BY 2.0); Onewhohelps (CC BY 2.0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/278/Smog-in-the-skies-of-Delhi-India.jpg",
+   "kb": "in",
+   "say": "आपका फ़ोन कहता है कि वायु गुणवत्ता सूचकांक तीन सौ बीस है। इस संख्या का असल मतलब क्या है?"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "आठ प्रदूषक",
+    "items": [
+     "पीएम10 और पीएम2.5",
+     "नाइट्रोजन डाइऑक्साइड और सल्फ़र डाइऑक्साइड",
+     "कार्बन मोनोऑक्साइड और ओज़ोन",
+     "अमोनिया और सीसा"
+    ]
+   },
+   "say": "भारत का सूचकांक आठ प्रदूषकों को देखता है: दो आकार के कण, नाइट्रोजन डाइऑक्साइड, सल्फ़र डाइऑक्साइड, कार्बन मोनोऑक्साइड, ओज़ोन, अमोनिया और सीसा।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "आठ से एक संख्या",
+    "items": [
+     "हर प्रदूषक मापें",
+     "हर एक को उप-सूचकांक दें",
+     "सबसे खराब उप-सूचकांक ही एक्यूआई बनता है"
+    ]
+   },
+   "say": "हर प्रदूषक को उसका अपना अंक मिलता है, जिसे उप-सूचकांक कहते हैं। जो एक्यूआई आप देखते हैं, वह बस इनमें सबसे खराब अंक है।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "छह श्रेणियाँ (हर पट्टी की ऊपरी सीमा)",
+    "items": [
+     {
+      "label": "अच्छा",
+      "value": 50,
+      "show": "0–50"
+     },
+     {
+      "label": "संतोषजनक",
+      "value": 100,
+      "show": "51–100"
+     },
+     {
+      "label": "मध्यम",
+      "value": 200,
+      "show": "101–200"
+     },
+     {
+      "label": "खराब",
+      "value": 300,
+      "show": "201–300"
+     },
+     {
+      "label": "बहुत खराब",
+      "value": 400,
+      "show": "301–400",
+      "hi": true
+     },
+     {
+      "label": "गंभीर",
+      "value": 500,
+      "show": "401–500"
+     }
+    ]
+   },
+   "say": "पैमाना शून्य से पाँच सौ तक छह पट्टियों में चलता है, अच्छा से गंभीर तक। तो तीन सौ बीस बहुत खराब है।"
+  },
+  {
+   "src": "../raw/278/A-view-of-Delhi.jpg",
+   "kb": "pan",
+   "say": "हर पट्टी के साथ सेहत की सलाह आती है। बहुत खराब हवा में लंबे समय तक रहने से साँस की बीमारी हो सकती है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "पट्टियाँ क्या चेताती हैं",
+    "left": {
+     "title": "मध्यम प्रदूषित",
+     "items": [
+      "दमा या हृदय रोग वालों को तकलीफ़",
+      "बच्चे और बुज़ुर्ग"
+     ]
+    },
+    "right": {
+     "title": "गंभीर",
+     "items": [
+      "स्वस्थ लोगों पर भी असर",
+      "फेफड़े और हृदय रोगियों के लिए गंभीर"
+     ]
+    }
+   },
+   "say": "मध्यम प्रदूषित हवा दमा या हृदय रोग वालों, बच्चों और बुज़ुर्गों को परेशान करती है। गंभीर हवा स्वस्थ लोगों पर भी असर डालती है।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "सूचकांक",
+    "items": [
+     {
+      "year": "अक्टूबर 2014",
+      "text": "राष्ट्रीय एक्यूआई शुरू"
+     },
+     {
+      "year": "विचार",
+      "text": "एक संख्या, एक रंग, एक विवरण"
+     }
+    ]
+   },
+   "say": "भारत ने यह सूचकांक अक्टूबर दो हज़ार चौदह में एक सीधे लक्ष्य के साथ शुरू किया: एक संख्या, एक रंग, एक विवरण।"
+  },
+  {
+   "src": "../raw/278/Smog-in-the-skies-of-Delhi-India.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए याद रखिए: आठ प्रदूषक, छह श्रेणियाँ, और सबसे खराब उप-सूचकांक एक्यूआई तय करता है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "PIB, 17 October 2014 (relid 110654): National Air Quality Index launched in New Delhi as 'One Number - One Colour - One Description'; eight pollutants (PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb) with short-term standards; a sub-index for each pollutant; the worst sub-index reflects the overall AQI; six categories with ranges Good (0–50), Satisfactory (51–100), Moderately polluted (101–200), Poor (201–300), Very poor (301–400), Severe (401–500), and the health impacts for each"
+ ],
+ "quiz": [
+  {
+   "q": "कुल एक्यूआई कैसे तय होता है?",
+   "options": [
+    "आठों प्रदूषकों का औसत",
+    "केवल पीएम2.5 से",
+    "सभी उप-सूचकांकों का जोड़",
+    "सबसे खराब उप-सूचकांक"
+   ],
+   "answerIndex": 3,
+   "why": "पीआईबी: सबसे खराब उप-सूचकांक कुल एक्यूआई दर्शाता है।"
+  },
+  {
+   "q": "250 का एक्यूआई किस श्रेणी में आता है?",
+   "options": [
+    "मध्यम प्रदूषित",
+    "खराब",
+    "बहुत खराब",
+    "गंभीर"
+   ],
+   "answerIndex": 1,
+   "why": "खराब श्रेणी 201 से 300 है।"
+  },
+  {
+   "q": "इनमें से कौन आठ एक्यूआई प्रदूषकों में है?",
+   "options": [
+    "अमोनिया",
+    "मीथेन",
+    "कार्बन डाइऑक्साइड",
+    "रेडॉन"
+   ],
+   "answerIndex": 0,
+   "why": "आठ में NH3 (अमोनिया) और Pb (सीसा) शामिल हैं।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: All facts are from the 2014 PIB launch release (it also gives health breakpoints). 'Your phone says' is an illustration. The bar labelled 'Moderate' is short for 'Moderately polluted'. Avoid any identifiable faces in the Delhi photos. Moving facts: none for the method; city AQI values are not quoted.",
+ "titleEn": "Reading the AQI",
+ "lang": "hi",
+ "status": "draft"
+}

@@ -1,0 +1,145 @@
+{
+ "n": 255,
+ "id": "barren-island",
+ "title": "बैरन द्वीप: भारत का जीवित ज्वालामुखी",
+ "format": "photo",
+ "syllabusNodes": [
+  "gs1-9"
+ ],
+ "gsPaper": [
+  "gs1"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: NASA (सार्वजनिक डोमेन); Geological Survey of India, 1885 (सार्वजनिक डोमेन); 1789 का रेखाचित्र, अज्ञात कलाकार (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/255/Ile-Barren-1995.jpg",
+   "kb": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "say": "अंडमान सागर में धूसर चट्टानों का एक घेरा, पोर्ट ब्लेयर से लगभग एक सौ अड़तीस किलोमीटर दूर। यह है बैरन द्वीप।",
+   "numbers": [
+    {
+     "text": "138 किमी",
+     "sub": "पोर्ट ब्लेयर से उत्तर-पूर्व",
+     "word": "अड़तीस"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "बैरन द्वीप",
+    "items": [
+     "भारत का एकमात्र पुष्ट सक्रिय ज्वालामुखी",
+     "सुमात्रा से म्यांमार तक की ज्वालामुखी शृंखला पर",
+     "उस शृंखला का एकमात्र सक्रिय ज्वालामुखी"
+    ]
+   },
+   "say": "यह भारतीय उपमहाद्वीप का एकमात्र पुष्ट सक्रिय ज्वालामुखी है, और सुमात्रा से म्यांमार तक फैली ज्वालामुखी शृंखला में अकेला जीवित ज्वालामुखी।"
+  },
+  {
+   "src": "../raw/255/Barren-Island-1789.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "पहला दर्ज विस्फोट सत्रह सौ सत्तासी में हुआ। कुछ ही समय बाद यात्रियों ने इसके धुआँ छोड़ते शंकु के चित्र बनाए।"
+  },
+  {
+   "src": "../raw/255/Barren-Island-1885.jpg",
+   "kb": "in",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "say": "फिर अठारह सौ बावन के बाद यह लगभग एक सौ चालीस साल शांत रहा। भूवैज्ञानिक फिर भी इसका सर्वेक्षण करने और चित्र बनाने आते रहे।"
+  },
+  {
+   "src": "../raw/255/Eruption-on-Barren-Island-15448-.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "उन्नीस सौ इक्यानवे में यह फिर जागा, और वह विस्फोट छह महीने चला। उसके बाद और विस्फोट हुए, कुछ तो अंतरिक्ष से भी दिखे।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "विस्फोट",
+    "items": [
+     {
+      "year": "1787",
+      "text": "पहला दर्ज"
+     },
+     {
+      "year": "1852",
+      "text": "शुरुआती दौर का आखिरी"
+     },
+     {
+      "year": "1991",
+      "text": "छह महीने का विस्फोट"
+     },
+     {
+      "year": "2017–19",
+      "text": "फिर विस्फोट"
+     }
+    ]
+   },
+   "say": "तो यह रिकॉर्ड सत्रह सौ सत्तासी से शुरू होता है, लंबी नींद से गुज़रता है, और हमारे समय के बार-बार के विस्फोटों तक आता है।"
+  },
+  {
+   "src": "../raw/255/Ile-Barren-1995.jpg",
+   "kb": "out",
+   "say": "प्रारंभिक परीक्षा के लिए याद रखिए: अंडमान सागर का बैरन द्वीप भारत का एकमात्र पुष्ट सक्रिय ज्वालामुखी है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Wikipedia, 'Barren Island (Andaman Islands)' (which cites the Smithsonian Global Volcanism Program and the Geological Survey of India): only confirmed active volcano in the Indian subcontinent and the only active one on the Sumatra–Myanmar chain; about 138 km north-east of Port Blair; first recorded eruption 1787, further eruptions in 1789, 1795, 1803–04 and 1852; nearly a century and a half of dormancy; 1991 eruption lasting six months; eruptions 2017–2019",
+  "Commons file pages for the 1789 and 1885 illustrations (dates and makers of the drawings)"
+ ],
+ "quiz": [
+  {
+   "q": "बैरन द्वीप किस सागर में है?",
+   "options": [
+    "अरब सागर",
+    "अंडमान सागर",
+    "लक्षद्वीप सागर",
+    "मन्नार की खाड़ी"
+   ],
+   "answerIndex": 1,
+   "why": "यह अंडमान सागर में, पोर्ट ब्लेयर से लगभग 138 किमी दूर है।"
+  },
+  {
+   "q": "बैरन द्वीप का पहला दर्ज विस्फोट कब हुआ?",
+   "options": [
+    "1991",
+    "1852",
+    "1787",
+    "2005"
+   ],
+   "answerIndex": 2,
+   "why": "रिकॉर्ड 1787 से शुरू होता है।"
+  },
+  {
+   "q": "बैरन द्वीप की खासियत क्या है?",
+   "options": [
+    "यह भारत का एकमात्र पुष्ट सक्रिय ज्वालामुखी है",
+    "यह भारत का सबसे बड़ा द्वीप है",
+    "यहाँ भारत की सबसे ऊँची चोटी है",
+    "यह एक प्रवाल एटॉल है"
+   ],
+   "answerIndex": 0,
+   "why": "वीडियो इसे भारत का एकमात्र पुष्ट सक्रिय ज्वालामुखी बताता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against the Wikipedia article on Barren Island, which cites the Smithsonian Global Volcanism Program and GSI. The GVP page itself showed a verification wall to this computer, so check the eruption list on volcano.si.edu (vn=260010) before approval. Moving facts: eruptions continue (the summary lists one in 2025), so the script says 'repeated eruptions in our own time' rather than a latest date.",
+ "titleEn": "Barren Island: India's Live Volcano",
+ "lang": "hi",
+ "status": "draft"
+}

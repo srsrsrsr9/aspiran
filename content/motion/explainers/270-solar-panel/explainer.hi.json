@@ -1,0 +1,129 @@
+{
+ "n": 270,
+ "id": "solar-panel",
+ "title": "सोलर पैनल बिजली कैसे बनाता है",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-4"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Dr. Chinchu C. (CC BY 4.0); Wikideas1 (CC0). फ़ुटेज: CSU/CIRA and NOAA (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/270/Rooftop-Solar-Panels-3KW.jpg",
+   "kb": "in",
+   "say": "छत पर धूप पड़ती है, और नीचे कमरे में पंखा घूमने लगता है। इसमें एक भी हिलने वाला पुर्ज़ा शामिल नहीं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "जब रोशनी सेल पर पड़ती है",
+    "items": [
+     "कुछ लौट जाती है",
+     "कुछ आर-पार निकल जाती है",
+     "कुछ सोख ली जाती है: बस यही बिजली बनाती है"
+    ]
+   },
+   "say": "जब धूप सोलर सेल पर पड़ती है, कुछ लौट जाती है और कुछ आर-पार निकल जाती है। सिर्फ़ सोखी गई रोशनी ही बिजली बनाती है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "सेल के भीतर",
+    "items": [
+     "अर्धचालक रोशनी सोखता है",
+     "इलेक्ट्रॉन आज़ाद होते हैं",
+     "वे सामने की सतह पर जमा होते हैं",
+     "धातु संपर्क धारा इकट्ठा करते हैं"
+    ]
+   },
+   "say": "सेल अर्धचालक से बना होता है। सोखी गई रोशनी इलेक्ट्रॉनों को आज़ाद करती है; वे सामने की सतह पर जमा होते हैं, और धातु के संपर्क उन्हें धारा के रूप में इकट्ठा करते हैं।"
+  },
+  {
+   "src": "../raw/270/Hexagon-solar-cells.webp",
+   "kb": "pan",
+   "say": "कई सेल मिलकर एक पैनल बनाते हैं, जिसे मॉड्यूल भी कहते हैं। आपस में जुड़े पैनल एक ऐरे बनाते हैं, छत से लेकर सोलर पार्क तक।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "एक और कदम",
+    "left": {
+     "title": "पैनल देता है",
+     "items": [
+      "दिष्ट धारा (डीसी)"
+     ]
+    },
+    "right": {
+     "title": "घर और ग्रिड इस्तेमाल करते हैं",
+     "items": [
+      "प्रत्यावर्ती धारा (एसी)"
+     ]
+    }
+   },
+   "say": "एक पेच है। सेल दिष्ट धारा बनाते हैं, पर घर और ग्रिड प्रत्यावर्ती धारा इस्तेमाल करते हैं। इन्वर्टर नाम का डिब्बा एक को दूसरी में बदलता है।"
+  },
+  {
+   "src": "../raw/270/-and-Solar-Panel-Sunglint-Over-Florida-CIRA-2025-05-20---nolabels-portrait-.webm",
+   "t": 1.0,
+   "say": "बड़े सोलर फ़ार्म इतने विशाल होते हैं कि मौसम उपग्रह उन्हें धूप में चमकते देख सकते हैं।"
+  },
+  {
+   "src": "../raw/270/Rooftop-Solar-Panels-3KW.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए यह कड़ी याद रखिए: रोशनी, आज़ाद इलेक्ट्रॉन, दिष्ट धारा, इन्वर्टर, प्रत्यावर्ती धारा।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "US EIA, 'Photovoltaics and electricity': PV cells are made of semiconductor material; photons are reflected, pass through or are absorbed; absorbed energy dislodges electrons, which migrate to the front surface, creating a charge imbalance; conductors collect the current; cells make panels (modules), panels make arrays; PV cells produce direct current, and inverters convert it to alternating current used by the grid"
+ ],
+ "quiz": [
+  {
+   "q": "सोलर सेल में कौन-सी धूप बिजली बनाती है?",
+   "options": [
+    "जो लौट जाती है",
+    "जो आर-पार निकल जाती है",
+    "जो सोख ली जाती है",
+    "सारी रोशनी बराबर"
+   ],
+   "answerIndex": 2,
+   "why": "केवल सोखे गए फ़ोटॉन इलेक्ट्रॉन आज़ाद करते हैं।"
+  },
+  {
+   "q": "इन्वर्टर क्या करता है?",
+   "options": [
+    "रात के लिए बिजली जमा करता है",
+    "पैनल को सूरज की ओर घुमाता है",
+    "पैनल साफ़ करता है",
+    "डीसी को एसी में बदलता है"
+   ],
+   "answerIndex": 3,
+   "why": "सेल दिष्ट धारा बनाते हैं; इन्वर्टर उसे प्रत्यावर्ती धारा में बदलता है।"
+  },
+  {
+   "q": "आपस में जुड़े सोलर पैनलों के समूह को क्या कहते हैं?",
+   "options": [
+    "ऐरे",
+    "सेल",
+    "डायोड",
+    "ग्रिड"
+   ],
+   "answerIndex": 0,
+   "why": "सेल से पैनल (मॉड्यूल), पैनलों से ऐरे बनता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: All facts are from the US EIA photovoltaics page. 'Weather satellites can see them' is drawn from the CIRA/NOAA footage title itself; check the clip shows a solar farm glint before approval. The fan in the opening is an illustration, not a claim. Moving facts: none.",
+ "titleEn": "How a Solar Panel Makes Electricity",
+ "lang": "hi",
+ "status": "draft"
+}

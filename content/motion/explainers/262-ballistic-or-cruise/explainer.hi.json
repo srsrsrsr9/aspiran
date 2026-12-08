@@ -1,0 +1,151 @@
+{
+ "n": 262,
+ "id": "ballistic-or-cruise",
+ "title": "बैलिस्टिक या क्रूज़: दो तरह की मिसाइलें",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: San Diego Air and Space Museum Archives (कोई ज्ञात प्रतिबंध नहीं)"
+ },
+ "segments": [
+  {
+   "src": "../raw/262/air-Negative-Image---Tomahawk-missile-test-launch-from-aircraft-53806545579-.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "दो मिसाइलें एक ही दूर के लक्ष्य तक बिल्कुल अलग तरीकों से पहुँच सकती हैं। एक गेंद की तरह फेंकी जाती है, दूसरी छोटे विमान की तरह उड़ती है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "बैलिस्टिक उड़ान",
+    "items": [
+     "बूस्ट: रॉकेट थोड़ी देर जलता है",
+     "मध्य चरण: बिना ईंधन, ऊँचा चाप",
+     "अंतिम चरण: लक्ष्य पर गिरती है"
+    ]
+   },
+   "say": "बैलिस्टिक मिसाइल को शुरू में थोड़ी ही देर ताकत मिलती है। उसकी ज़्यादातर उड़ान बिना इंजन के होती है: वह ऊँचे चाप पर चलती है और फिर लक्ष्य पर गिरती है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "कितनी ऊँची?",
+    "items": [
+     "लंबी दूरी की बैलिस्टिक मिसाइलें वायुमंडल से बाहर जाती हैं",
+     "अधिकतम ऊँचाई: लगभग 4,500 किमी"
+    ]
+   },
+   "say": "अंतरमहाद्वीपीय बैलिस्टिक मिसाइल लगभग साढ़े चार हज़ार किलोमीटर ऊपर तक जा सकती है, हवा से बहुत ऊपर।",
+   "numbers": [
+    {
+     "text": "4,500 किमी",
+     "sub": "लंबी दूरी की बैलिस्टिक मिसाइल की अधिकतम ऊँचाई",
+     "word": "हज़ार"
+    }
+   ]
+  },
+  {
+   "src": "../raw/262/air-Negative-Image---Tomahawk-missile-test-launch-from-aircraft-53806545579-.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "क्रूज़ मिसाइल अलग तरह से काम करती है। उसका इंजन पूरी उड़ान चलता है, पंख उसे उठाते हैं, और वह खुद रास्ता बदलती है, अक्सर बहुत नीचे उड़ते हुए।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "आमने-सामने",
+    "left": {
+     "title": "बैलिस्टिक",
+     "items": [
+      "थोड़ी देर इंजन",
+      "ऊँचा चाप, हवा से बाहर जा सकती है",
+      "लक्ष्य पर गिरती है"
+     ]
+    },
+    "right": {
+     "title": "क्रूज़",
+     "items": [
+      "पूरे रास्ते इंजन",
+      "वायुमंडल के भीतर रहती है",
+      "विमान की तरह नीचे उड़ती है"
+     ]
+    }
+   },
+   "say": "तो बैलिस्टिक मिसाइल ऊँचा उठती है और तेज़ी से गिरती है। क्रूज़ मिसाइल वायुमंडल के भीतर रहती है और उसे आते देखना ज़्यादा मुश्किल होता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भारत के पास दोनों हैं",
+    "items": [
+     "अग्नि: बैलिस्टिक",
+     "मिशन दिव्यास्त्र, 2024: कई वारहेड के साथ अग्नि-5",
+     "ब्रह्मोस: क्रूज़, रूस के साथ बनी"
+    ]
+   },
+   "say": "भारत के पास दोनों हैं। मार्च दो हज़ार चौबीस में मिशन दिव्यास्त्र ने अलग-अलग लक्ष्यों के लिए कई वारहेड ले जाने वाली अग्नि-पाँच का परीक्षण किया। ब्रह्मोस रूस के साथ विकसित क्रूज़ मिसाइल है।"
+  },
+  {
+   "src": "../raw/262/air-Negative-Image---Tomahawk-missile-test-launch-from-aircraft-53806545579-.jpg",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए किसी भी मिसाइल से दो सवाल पूछिए: क्या उसका इंजन पूरे रास्ते चलता है, और क्या वह वायुमंडल से बाहर जाती है?"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Wikipedia, 'Ballistic missile' (summary read): powered only for a short initial period, most of the flight unpowered; boost, mid-course and terminal phases; an ICBM's apogee is about 4,500 km",
+  "Wikipedia, 'Cruise missile' (summary read): self-navigating, flies a non-ballistic, often very low path; aerodynamically guided in powered flight and stays within the atmosphere",
+  "PIB, 11 March 2024 (PRID 2013549): Mission Divyastra, the first flight test of Agni-5 with Multiple Independently Targetable Re-entry Vehicle technology, from Dr APJ Abdul Kalam Island, Odisha",
+  "DRDO, BrahMos page: BrahMos is a joint venture of DRDO (India) and NPOM (Russia); inducted into the Indian Navy and Army"
+ ],
+ "quiz": [
+  {
+   "q": "अपनी ज़्यादातर उड़ान में बैलिस्टिक मिसाइल…",
+   "options": [
+    "बिना इंजन के, एक चाप पर चलती है",
+    "जेट इंजन से चलती है",
+    "पंखों के सहारे टिकी रहती है",
+    "पायलट चलाता है"
+   ],
+   "answerIndex": 0,
+   "why": "यह शुरू में थोड़ी देर जलती है, फिर बैलिस्टिक पथ पर चलती है।"
+  },
+  {
+   "q": "मिशन दिव्यास्त्र (मार्च 2024) में किसका परीक्षण हुआ?",
+   "options": [
+    "एक नई क्रूज़ मिसाइल",
+    "स्वतंत्र रूप से निशाना साधने वाले कई वारहेड के साथ अग्नि-5",
+    "मिसाइल रक्षा कवच",
+    "जहाज़ से छोड़ी गई ब्रह्मोस"
+   ],
+   "answerIndex": 1,
+   "why": "पीआईबी: एमआईआरवी तकनीक के साथ अग्नि-5 का पहला उड़ान परीक्षण।"
+  },
+  {
+   "q": "क्रूज़ मिसाइलों के बारे में कौन-सा कथन सही है?",
+   "options": [
+    "वे हमेशा वायुमंडल से बाहर जाती हैं",
+    "प्रक्षेपण के बाद उनमें इंजन नहीं चलता",
+    "वे वायुमंडल में रहती हैं और पूरी उड़ान इंजन से चलती हैं",
+    "उन्हें मोड़ा नहीं जा सकता"
+   ],
+   "answerIndex": 2,
+   "why": "क्रूज़ मिसाइलें छोटे विमानों की तरह, इंजन के साथ, हवा के भीतर उड़ती हैं।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Physics of the two types comes from Wikipedia summaries; official confirmation is from PIB (Divyastra) and DRDO (BrahMos). No BrahMos speed is given because the figure was not read from an official page. The archive photo is from the SDASM negative collection; check it reads correctly (not an inverted negative) and that no logo shows. Only one picture was found under an allowed licence, so the video leans on diagrams. Moving facts: missile tests are frequent; check nothing newer changes the India card.",
+ "titleEn": "Ballistic or Cruise: Two Kinds of Missile",
+ "lang": "hi",
+ "status": "draft"
+}

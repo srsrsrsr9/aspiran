@@ -1,0 +1,146 @@
+{
+ "n": 266,
+ "id": "quantum-computing",
+ "title": "क्वांटम कंप्यूटिंग, आसान भाषा में",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: National Institute of Standards and Technology (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/266/Quantum-Computing-Ion-Trapping-5941055642-.jpg",
+   "kb": "in",
+   "say": "यह प्रयोगशाला उपकरण अकेले आवेशित परमाणुओं को थामे रखता है, और हर परमाणु एक क्वांटम बिट का काम कर सकता है। यह क्यों मायने रखता है, आइए देखें।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "बिट और क्यूबिट",
+    "left": {
+     "title": "बिट",
+     "items": [
+      "0 या 1",
+      "एक समय में एक मान"
+     ]
+    },
+    "right": {
+     "title": "क्यूबिट",
+     "items": [
+      "0, 1, या दोनों का मिश्रण",
+      "अध्यारोपण"
+     ]
+    }
+   },
+   "say": "साधारण बिट एक स्विच जैसा है: शून्य या एक। क्यूबिट एक साथ दोनों के मिश्रण में हो सकता है। भौतिकविद इसे अध्यारोपण, यानी सुपरपोज़िशन, कहते हैं।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "उलझाव",
+    "items": [
+     "दो क्यूबिट जुड़े हैं",
+     "एक को मापिए",
+     "दूसरे के बारे में पता चलता है"
+    ]
+   },
+   "say": "क्यूबिट उलझे भी हो सकते हैं, यानी एंटैंगल्ड, ऐसे जुड़े कि एक को मापने से दूसरे के बारे में पता चल जाए। इन दोनों से कुछ समस्याएँ नए तरीकों से हल हो सकती हैं।"
+  },
+  {
+   "src": "../raw/266/Planar-Ion-Trap-5941086002-.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "पर क्यूबिट नाज़ुक होते हैं। गर्मी और शोर उन्हें उनकी अवस्था से हटा देते हैं, इसलिए आज की मशीनें बहुत गलतियाँ करती हैं, और कई को बेहद ठंडा रखना पड़ता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "कहाँ मदद मिल सकती है",
+    "items": [
+     "नए पदार्थ",
+     "दवाओं की खोज",
+     "साइबर सुरक्षा"
+    ]
+   },
+   "say": "उम्मीद है कि ये साधारण कंप्यूटरों की जगह नहीं लेंगे, बल्कि उनके साथ काम करेंगे, नए पदार्थों, दवाओं और सुरक्षा जैसी समस्याओं पर। ये आज के कुछ एन्क्रिप्शन को तोड़ भी सकते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "राष्ट्रीय क्वांटम मिशन, 2023",
+    "items": [
+     "₹6,003.65 करोड़, 2030-31 तक",
+     "8 वर्षों में 50 से 1,000 क्यूबिट",
+     "उपग्रह से 2,000 किमी से ज़्यादा सुरक्षित लिंक"
+    ]
+   },
+   "say": "भारत ने दो हज़ार तेईस में लगभग छह हज़ार करोड़ रुपये का राष्ट्रीय क्वांटम मिशन मंज़ूर किया, जिसका लक्ष्य आठ वर्षों में पचास से एक हज़ार क्यूबिट के कंप्यूटर बनाना है।",
+   "numbers": [
+    {
+     "text": "₹6,003.65 करोड़",
+     "sub": "2023-24 से 2030-31",
+     "word": "छह हज़ार"
+    }
+   ]
+  },
+  {
+   "src": "../raw/266/Quantum-Computing-Ion-Trapping-5941055642-.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए अध्यारोपण, उलझाव, और यह जानिए कि दुनिया अब पोस्ट-क्वांटम क्रिप्टोग्राफ़ी क्यों बना रही है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NIST, 'Quantum computing explained': bits are 0 or 1; qubits can be in superposition; entanglement; qubits are fragile and today's machines are error-prone; many need very cold temperatures; quantum computers would work alongside classical ones on materials, drug discovery and cybersecurity; threat to current encryption and the move to post-quantum cryptography",
+  "PIB, 19 April 2023 (PRID 1917888): National Quantum Mission approved at ₹6003.65 crore for 2023-24 to 2030-31; intermediate-scale quantum computers with 50–1000 physical qubits in 8 years; satellite-based secure quantum communication over 2000 km; four thematic hubs"
+ ],
+ "quiz": [
+  {
+   "q": "अध्यारोपण (सुपरपोज़िशन) क्या है?",
+   "options": [
+    "दो कंप्यूटरों का साथ काम करना",
+    "क्यूबिट का 0 और 1 के मिश्रण में होना",
+    "चिप को परम शून्य तक ठंडा करना",
+    "एक तरह का एन्क्रिप्शन"
+   ],
+   "answerIndex": 1,
+   "why": "बिट के उलट, क्यूबिट 0 और 1 के मेल में हो सकता है।"
+  },
+  {
+   "q": "भारत का राष्ट्रीय क्वांटम मिशन 8 वर्षों में कितने क्यूबिट का लक्ष्य रखता है?",
+   "options": [
+    "5 से 10",
+    "10 लाख या ज़्यादा",
+    "ठीक 100",
+    "50 से 1,000"
+   ],
+   "answerIndex": 3,
+   "why": "पीआईबी: 50 से 1000 भौतिक क्यूबिट वाले मध्यम पैमाने के कंप्यूटर।"
+  },
+  {
+   "q": "कई क्वांटम कंप्यूटरों को बेहद ठंड क्यों चाहिए?",
+   "options": [
+    "क्यूबिट नाज़ुक हैं और गर्मी व शोर से अपनी अवस्था खो देते हैं",
+    "बिजली बचाने के लिए",
+    "क्योंकि वे तरल ईंधन से चलते हैं",
+    "ज़्यादा डेटा रखने के लिए"
+   ],
+   "answerIndex": 0,
+   "why": "गर्मी और शोर क्यूबिट को बिगाड़ते हैं; ठंड उन्हें स्थिर रखती है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against NIST's explainer and PIB's NQM release. The analogy 'like a switch' is a simplification NIST itself uses for bits. Moving facts: qubit counts worldwide change fast; none are quoted.",
+ "titleEn": "Quantum Computing, Simply",
+ "lang": "hi",
+ "status": "draft"
+}

@@ -1,0 +1,164 @@
+{
+ "n": 275,
+ "id": "buffer-stocks-fci",
+ "title": "बफ़र स्टॉक और एफ़सीआई",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-3"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Youngbloodlab (सार्वजनिक डोमेन); Sai Ganesh1 (CC0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/275/Wheat.jpg",
+   "kb": "in",
+   "say": "अच्छे सालों में भी सरकार लाखों टन अनाज भंडार में क्यों रखती है?"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "केंद्रीय पूल में अनाज",
+    "items": [
+     "किसान न्यूनतम समर्थन मूल्य पर बेचते हैं",
+     "एफ़सीआई और राज्य एजेंसियाँ खरीदकर रखती हैं",
+     "योजनाओं के लिए जारी, या खुले बाज़ार में बिक्री"
+    ]
+   },
+   "say": "किसान गेहूँ और चावल न्यूनतम समर्थन मूल्य पर बेचते हैं। भारतीय खाद्य निगम और राज्य एजेंसियाँ उसे खरीदकर केंद्रीय पूल में रखती हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "बफ़र के दो हिस्से",
+    "items": [
+     "परिचालन स्टॉक: नियमित ज़रूरतों के लिए",
+     "रणनीतिक भंडार: 20 लाख टन चावल + 30 लाख टन गेहूँ"
+    ]
+   },
+   "say": "सरकार बफ़र मानदंड दो हिस्सों में तय करती है: नियमित ज़रूरतों के लिए परिचालन स्टॉक, और बीस लाख टन चावल व तीस लाख टन गेहूँ का रणनीतिक भंडार।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "बफ़र मानदंड (लाख टन)",
+    "items": [
+     {
+      "label": "1 अप्रैल",
+      "value": 210.4,
+      "show": "210"
+     },
+     {
+      "label": "1 जुलाई",
+      "value": 411.2,
+      "show": "411",
+      "hi": true
+     },
+     {
+      "label": "1 अक्टूबर",
+      "value": 307.7,
+      "show": "308"
+     },
+     {
+      "label": "1 जनवरी",
+      "value": 214.1,
+      "show": "214"
+     }
+    ]
+   },
+   "say": "मानदंड साल भर बदलता है। यह एक जुलाई को, रबी की गेहूँ खरीद के बाद, सबसे ऊँचा होता है, लगभग चार सौ ग्यारह लाख टन।",
+   "numbers": [
+    {
+     "text": "411 लाख टन",
+     "sub": "1 जुलाई का मानदंड",
+     "word": "चार सौ"
+    }
+   ]
+  },
+  {
+   "src": "../raw/275/FOOD-CORPORATION-OF-INDIA-Khammam.jpg",
+   "kb": "pan",
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "say": "अनाज एफ़सीआई, केंद्रीय भंडारण निगम और राज्य एजेंसियों के गोदामों और ढके हुए ढेरों में रखा जाता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "1 जुलाई 2025",
+    "left": {
+     "title": "मानदंड",
+     "items": [
+      "411 लाख टन"
+     ]
+    },
+    "right": {
+     "title": "वास्तविक स्टॉक",
+     "items": [
+      "737 लाख टन"
+     ]
+    }
+   },
+   "say": "स्टॉक अक्सर इससे बहुत ऊपर रहता है: एक जुलाई दो हज़ार पच्चीस को लगभग सात सौ सैंतीस लाख टन। अतिरिक्त अनाज खुले बाज़ार में बेचकर कीमतें ठंडी की जा सकती हैं।"
+  },
+  {
+   "src": "../raw/275/Wheat.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए, बफ़र स्टॉक दो काम करता है: बुरे साल में खाद्य सुरक्षा, और हर साल कीमतों पर लगाम।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "PIB, 7 February 2020 (PRID 1602455): stocking norms for the central pool (operational stock plus strategic reserve of 20 LMT rice and 30 LMT wheat), totals 210.40 LMT on 1 April, 411.20 on 1 July, 307.70 on 1 October, 214.10 on 1 January; storage capacity with FCI, CWC and state agencies including covered and plinth (CAP) storage; under OMSS(D) FCI sells excess stock in the open market at pre-determined prices, decided with reference to MSP, economic cost and surplus stocks",
+  "PIB, 22 July 2025 (PRID 2146811): buffer norm on 1 July 2025 of 411.20 lakh tonnes against central pool stocks of 736.61 lakh tonnes; stocks above buffer norms"
+ ],
+ "quiz": [
+  {
+   "q": "भारत के बफ़र मानदंड में रणनीतिक भंडार कितना है?",
+   "options": [
+    "30 लाख टन चावल और 20 लाख टन गेहूँ",
+    "20 लाख टन चावल और 30 लाख टन गेहूँ",
+    "50 लाख टन दालें",
+    "केवल 100 लाख टन गेहूँ"
+   ],
+   "answerIndex": 1,
+   "why": "पीआईबी: हर तारीख पर 20 लाख टन चावल और 30 लाख टन गेहूँ।"
+  },
+  {
+   "q": "बफ़र मानदंड किस तारीख को सबसे ऊँचा होता है?",
+   "options": [
+    "1 अप्रैल",
+    "1 अक्टूबर",
+    "1 जुलाई",
+    "1 जनवरी"
+   ],
+   "answerIndex": 2,
+   "why": "1 जुलाई को 411.20 लाख टन।"
+  },
+  {
+   "q": "खुला बाज़ार बिक्री योजना (घरेलू) के तहत एफ़सीआई…",
+   "options": [
+    "अतिरिक्त अनाज खुले बाज़ार में बेचता है",
+    "विदेश से अनाज खरीदता है",
+    "एमएसपी तय करता है",
+    "राशन की दुकानें बनाता है"
+   ],
+   "answerIndex": 0,
+   "why": "ओएमएसएस (डी) केंद्रीय पूल का अतिरिक्त स्टॉक तय कीमतों पर बेचती है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts are from two PIB releases. 'After the spring wheat purchases' explains the July peak; it is an inference, not a quote. 'Issued for schemes' in the flow is general; NFSA and PMGKAY are not named because no source for them was read. The FCI depot photo may show the FCI logo on its board; crop it out. Moving facts: stock levels change monthly; the norms date from 2017.",
+ "titleEn": "Buffer Stocks and FCI",
+ "lang": "hi",
+ "status": "draft"
+}

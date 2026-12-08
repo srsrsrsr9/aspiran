@@ -1,0 +1,152 @@
+{
+ "n": 276,
+ "id": "drip-irrigation",
+ "title": "टपक सिंचाई",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-3"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: USAID (सार्वजनिक डोमेन); Alan.ca (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/276/Drip-Irrigation-5683731277-.jpg",
+   "kb": "in",
+   "say": "भारत के उपलब्ध पानी का अस्सी प्रतिशत से ज़्यादा सिंचाई में जाता है। इसलिए खेत में फ़सल को पानी कैसे दिया जाता है, यह सबके लिए मायने रखता है।",
+   "numbers": [
+    {
+     "text": "80%+",
+     "sub": "भारत का पानी सिंचाई में",
+     "word": "अस्सी",
+     "count": true
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "पानी देने के दो तरीके",
+    "left": {
+     "title": "बाढ़ सिंचाई",
+     "items": [
+      "पूरा खेत भिगोया जाता है",
+      "बहुत पानी बर्बाद"
+     ]
+    },
+    "right": {
+     "title": "टपक",
+     "items": [
+      "पानी हर पौधे की जड़ तक",
+      "कम बर्बादी"
+     ]
+    }
+   },
+   "say": "बाढ़ सिंचाई में पूरा खेत भिगोया जाता है और बहुत पानी बर्बाद होता है। टपक सिंचाई पानी सिर्फ़ वहीं भेजती है जहाँ पौधे को ज़रूरत है।"
+  },
+  {
+   "src": "../raw/276/Drip-emitter.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "यह कतारों के साथ बिछे पाइपों से काम करती है, जिनमें लगे छोटे ड्रिपर पानी सीधे जड़ क्षेत्र में छोड़ते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "किसानों का फ़ायदा",
+    "items": [
+     "पानी की बचत",
+     "कम उर्वरक",
+     "कम मज़दूरी खर्च",
+     "बेहतर उपज"
+    ]
+   },
+   "say": "पानी बचाने के अलावा टपक सिंचाई उर्वरक का इस्तेमाल घटाती है, मज़दूरी का खर्च कम करती है, और अध्ययन बेहतर उपज और आय बताते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "प्रति बूँद अधिक फ़सल",
+    "items": [
+     "2015-16 में पीएमकेएसवाई के तहत शुरू",
+     "छोटे और सीमांत किसानों को 55% मदद",
+     "अन्य को 45%"
+    ]
+   },
+   "say": "दो हज़ार पंद्रह से प्रति बूँद अधिक फ़सल योजना लागत का एक हिस्सा देती है: छोटे और सीमांत किसानों को पचपन प्रतिशत, बाकियों को पैंतालीस।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "value": 0.0811,
+    "big": "8.11%",
+    "below": "शुद्ध बोए गए क्षेत्र में सूक्ष्म सिंचाई (जुलाई 2026)"
+   },
+   "say": "जुलाई दो हज़ार छब्बीस तक यह लगभग एक सौ पंद्रह लाख हेक्टेयर को सूक्ष्म सिंचाई में ला चुकी थी। यह अब भी भारत के शुद्ध बोए गए क्षेत्र का सिर्फ़ लगभग आठ प्रतिशत है।",
+   "numbers": [
+    {
+     "text": "115 लाख हेक्टेयर",
+     "sub": "सूक्ष्म सिंचाई में",
+     "word": "पंद्रह"
+    }
+   ]
+  },
+  {
+   "src": "../raw/276/Drip-Irrigation-5683731277-.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए टपक सिंचाई को जल-उपयोग दक्षता से जोड़िए, और योजना का अपना नारा याद रखिए: प्रति बूँद अधिक फ़सल।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "PIB backgrounder, August 2026, 'Water-Smart Farming with Per Drop More Crop': more than 80% of India's available water resources are used for irrigation; about 50% of net sown area irrigated; micro-irrigation delivers water directly to the root zone; drip irrigates the root zone through emitters on lateral tubes; 55% assistance for small and marginal farmers and 45% for others; PDMC named so from 2015-16 to 2021-22 under PMKSY; 115 lakh hectares under micro-irrigation as of July 2026, about 8.11% of net sown area; independent studies report higher yields, water savings, lower costs and higher incomes",
+  "PIB, 2020 (PRID 1630606): PMKSY-PDMC focuses on water-use efficiency through drip and sprinkler systems; drip saves water and reduces fertiliser use, labour and other input costs"
+ ],
+ "quiz": [
+  {
+   "q": "भारत के उपलब्ध पानी का लगभग कितना हिस्सा सिंचाई में जाता है?",
+   "options": [
+    "लगभग 20%",
+    "लगभग 40%",
+    "लगभग 60%",
+    "80% से ज़्यादा"
+   ],
+   "answerIndex": 3,
+   "why": "पीआईबी: 80% से ज़्यादा।"
+  },
+  {
+   "q": "प्रति बूँद अधिक फ़सल में छोटे और सीमांत किसानों को सूक्ष्म सिंचाई के लिए कितनी मदद मिलती है?",
+   "options": [
+    "55%",
+    "25%",
+    "75%",
+    "100%"
+   ],
+   "answerIndex": 0,
+   "why": "छोटे और सीमांत किसानों को 55%, बाकियों को 45%।"
+  },
+  {
+   "q": "टपक सिंचाई पानी कहाँ पहुँचाती है?",
+   "options": [
+    "पूरे खेत में",
+    "नहरों में",
+    "सीधे जड़ क्षेत्र में",
+    "पत्तियों पर"
+   ],
+   "answerIndex": 2,
+   "why": "ड्रिपर पानी सीधे जड़ क्षेत्र में छोड़ते हैं।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts are from two PIB documents; the 2026 backgrounder is the main source. Flooding 'loses much water' is a plain-words summary of the PIB point that micro-irrigation reduces wastage. Moving facts: area under micro-irrigation, and the scheme's current home (PIB says it is now within a wider scheme).",
+ "titleEn": "Drip Irrigation",
+ "lang": "hi",
+ "status": "draft"
+}

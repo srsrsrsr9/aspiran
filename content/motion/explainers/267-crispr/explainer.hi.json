@@ -1,0 +1,141 @@
+{
+ "n": 267,
+ "id": "crispr",
+ "title": "क्रिस्पर: जीन संपादन",
+ "format": "fast",
+ "syllabusNodes": [
+  "pre-7"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: NIH Image Gallery (सार्वजनिक डोमेन); PantheraLeo1359531 (CC0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/267/DNA-Double-Helix-20468181866-.jpg",
+   "kb": "in",
+   "say": "इस सदी में जीव विज्ञान का सबसे चर्चित औज़ार बैक्टीरिया से उधार लिया गया है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "बैक्टीरिया यह कैसे करते हैं",
+    "items": [
+     "वायरस हमला करता है",
+     "बैक्टीरिया उसके डीएनए का टुकड़ा रख लेते हैं",
+     "उससे मेल खाता आरएनए बनाते हैं",
+     "कैस9 वायरस का डीएनए काटता है"
+    ]
+   },
+   "say": "जब वायरस हमला करता है, कुछ बैक्टीरिया उसके डीएनए का एक टुकड़ा सहेज लेते हैं। वह लौटे, तो वे उससे मेल खाता आरएनए बनाते हैं, और कैस-नौ नाम का एंज़ाइम वायरस को काट देता है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "प्रयोगशाला में",
+    "items": [
+     "वैज्ञानिक गाइड आरएनए लिखते हैं",
+     "यह कैस9 को एक जगह ले जाता है",
+     "कैस9 वहाँ डीएनए काटता है",
+     "कोशिका मरम्मत करती है: जोड़ना, हटाना या बदलना"
+    ]
+   },
+   "say": "वैज्ञानिकों ने यही तरकीब अपनाई। वे मनचाहे जीन के लिए गाइड आरएनए लिखते हैं, कैस-नौ वहाँ काटता है, और कोशिका की अपनी मरम्मत प्रणाली डीएनए जोड़ती, हटाती या बदलती है।"
+  },
+  {
+   "src": "../raw/267/DNA-Helix-Rendering-20220603.png",
+   "kb": "pan",
+   "say": "इसीलिए क्रिस्पर पुराने जीन-संपादन तरीकों से आसान, तेज़, सस्ता और ज़्यादा सटीक है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "परीक्षण चल रहे हैं",
+    "items": [
+     "सिकल सेल रोग",
+     "हीमोफ़ीलिया",
+     "सिस्टिक फ़ाइब्रोसिस"
+    ]
+   },
+   "say": "सिकल सेल रोग के लिए पहला क्रिस्पर उपचार दो हज़ार तेईस में मंज़ूर हुआ, और हीमोफ़ीलिया और सिस्टिक फ़ाइब्रोसिस जैसे आनुवंशिक रोगों पर परीक्षण चल रहे हैं। भारत के कुछ हिस्सों में सिकल सेल बड़ी चिंता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "दो तरह के संपादन",
+    "left": {
+     "title": "कायिक (सोमैटिक)",
+     "items": [
+      "शरीर की कोशिकाएँ",
+      "एक व्यक्ति पर असर"
+     ]
+    },
+    "right": {
+     "title": "जननिक (जर्मलाइन)",
+     "items": [
+      "अंडाणु, शुक्राणु, भ्रूण",
+      "बच्चों तक जाता है",
+      "नैतिक सवाल उठाता है"
+     ]
+    }
+   },
+   "say": "ज़्यादातर काम शरीर की साधारण कोशिकाओं पर होता है, जिसका असर सिर्फ़ उसी व्यक्ति पर होता है। अंडाणु, शुक्राणु या भ्रूण का संपादन बदलाव को आने वाली पीढ़ियों तक पहुँचा देगा, और यह कठिन नैतिक सवाल उठाता है।"
+  },
+  {
+   "src": "../raw/267/DNA-Double-Helix-20468181866-.jpg",
+   "kb": "out",
+   "say": "प्रारंभिक परीक्षा और जीएस पेपर तीन के लिए यह जोड़ी याद रखिए: गाइड आरएनए जगह ढूँढता है, और कैस-नौ उसे काटता है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "MedlinePlus Genetics (US National Library of Medicine), 'What are genome editing and CRISPR-Cas9?': adapted from a bacterial defence; bacteria store virus DNA in CRISPR arrays, make matching RNA, and Cas9 cuts the virus DNA; researchers make a guide RNA plus Cas9 to cut a target, and the cell's repair machinery adds, deletes or replaces DNA; faster, cheaper, more accurate and more efficient than other methods; studied for cystic fibrosis, haemophilia and sickle cell disease; most changes are in somatic cells; germline editing raises ethical concerns",
+  "NHGRI, genome editing page: CRISPR is simpler, faster and cheaper than earlier methods"
+ ],
+ "quiz": [
+  {
+   "q": "क्रिस्पर-कैस9 में कैस9 क्या करता है?",
+   "options": [
+    "खुद लक्ष्य ढूँढता है",
+    "डीएनए की नकल करता है",
+    "लक्ष्य पर डीएनए काटता है",
+    "कटे हिस्से की मरम्मत करता है"
+   ],
+   "answerIndex": 2,
+   "why": "गाइड आरएनए जगह ढूँढता है; कैस9 काटता है; कोशिका मरम्मत करती है।"
+  },
+  {
+   "q": "क्रिस्पर का विचार कहाँ से आया?",
+   "options": [
+    "बैक्टीरिया की रक्षा प्रणाली से",
+    "पौधों के प्रकाश संश्लेषण से",
+    "मानव एंटीबॉडी से",
+    "वायरस के प्रजनन से"
+   ],
+   "answerIndex": 0,
+   "why": "यह बैक्टीरिया के वायरस से लड़ने के तरीके से लिया गया है।"
+  },
+  {
+   "q": "जननिक (जर्मलाइन) संपादन नैतिक चिंता क्यों पैदा करता है?",
+   "options": [
+    "यह कायिक संपादन से धीमा है",
+    "यह केवल बैक्टीरिया में काम करता है",
+    "यह ज़्यादा महँगा है",
+    "इसके बदलाव आने वाली पीढ़ियों तक जा सकते हैं"
+   ],
+   "answerIndex": 3,
+   "why": "अंडाणु, शुक्राणु या भ्रूण के बदलाव विरासत में जाते हैं।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against MedlinePlus Genetics and NHGRI. 'Sickle cell is a big concern in parts of India' is general knowledge, not from those sources; cut it or add a source (for example the National Sickle Cell Anaemia Elimination Mission on PIB) before approval. Moving facts: approved CRISPR therapies are changing; none is named.",
+ "titleEn": "CRISPR: Editing Genes",
+ "lang": "hi",
+ "status": "draft"
+}

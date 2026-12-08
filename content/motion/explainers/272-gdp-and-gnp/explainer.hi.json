@@ -1,0 +1,142 @@
+{
+ "n": 272,
+ "id": "gdp-and-gnp",
+ "title": "जीडीपी और जीएनपी",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Trougnouf (CC BY 4.0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/272/-in-the-Scheldt-towards-the-Port-of-Antwerp-seen-from-Doel-Belgium-DSCF3880-.jpg",
+   "kb": "in",
+   "say": "एक भारतीय कंपनी विदेश की फ़ैक्टरी से मुनाफ़ा कमाती है। एक विदेशी कंपनी भारत की फ़ैक्टरी से मुनाफ़ा कमाती है। इनमें से कौन भारत की आय में गिना जाए?"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "जीडीपी",
+    "items": [
+     "अंतिम वस्तुएँ और सेवाएँ",
+     "देश के भीतर उत्पादित",
+     "एक साल में"
+    ]
+   },
+   "say": "सकल घरेलू उत्पाद, यानी जीडीपी, एक साल में देश की सीमाओं के भीतर बनी सभी अंतिम वस्तुओं और सेवाओं को मापता है, चाहे उन्हें किसी ने भी बनाया हो।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "जीडीपी से जीएनपी",
+    "items": [
+     "जीडीपी से शुरू करें",
+     "भारतीयों की विदेश से कमाई जोड़ें",
+     "विदेशियों की यहाँ की कमाई घटाएँ",
+     "= जीएनपी"
+    ]
+   },
+   "say": "सकल राष्ट्रीय उत्पाद, यानी जीएनपी, जीडीपी से शुरू होता है। इसमें भारतीय स्वामित्व वाले साधनों की विदेश से कमाई जोड़ी जाती है, और विदेशी स्वामित्व वाले साधनों की यहाँ की कमाई घटाई जाती है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "हर एक का सवाल",
+    "left": {
+     "title": "जीडीपी",
+     "items": [
+      "कहाँ बना?"
+     ]
+    },
+    "right": {
+     "title": "जीएनपी",
+     "items": [
+      "किसने बनाया?"
+     ]
+    }
+   },
+   "say": "तो जीडीपी पूछता है कि चीज़ कहाँ बनी। जीएनपी पूछता है कि उसे किसने बनाया।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "पुल",
+    "items": [
+     "विदेश से शुद्ध कारक आय",
+     "जीएनपी = जीडीपी + शुद्ध कारक आय"
+    ]
+   },
+   "say": "इस अंतर का एक नाम है: विदेश से शुद्ध कारक आय। अगर भारतीय विदेश में उससे ज़्यादा कमाएँ जितना विदेशी यहाँ कमाते हैं, तो जीएनपी जीडीपी से बड़ा होगा। वरना छोटा।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "एक कदम आगे",
+    "items": [
+     "जीएनपी",
+     "में से मूल्यह्रास घटाएँ",
+     "= एनएनपी"
+    ]
+   },
+   "say": "इसमें से मूल्यह्रास, यानी मशीनों और इमारतों की घिसावट, घटा दीजिए, तो मिलता है शुद्ध राष्ट्रीय उत्पाद।"
+  },
+  {
+   "src": "../raw/272/-in-the-Scheldt-towards-the-Port-of-Antwerp-seen-from-Doel-Belgium-DSCF3880-.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर तीन के लिए याद रखिए: जीडीपी पूछता है कहाँ, जीएनपी पूछता है कौन, और विदेश से शुद्ध कारक आय दोनों के बीच का पुल है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NCERT Class 12, Introductory Macroeconomics, ch. 2 (National Income Accounting): GDP measures the aggregate production of final goods and services within the domestic economy in a year; GNP ≡ GDP + net factor income from abroad (factor income earned by domestic factors employed in the rest of the world minus factor income earned by foreign factors employed in the domestic economy); NNP ≡ GNP − depreciation"
+ ],
+ "quiz": [
+  {
+   "q": "जीएनपी बराबर है…",
+   "options": [
+    "जीडीपी घटा मूल्यह्रास",
+    "जीडीपी जमा अप्रत्यक्ष कर",
+    "जीडीपी घटा सब्सिडी",
+    "जीडीपी जमा विदेश से शुद्ध कारक आय"
+   ],
+   "answerIndex": 3,
+   "why": "एनसीईआरटी: जीएनपी ≡ जीडीपी + विदेश से शुद्ध कारक आय।"
+  },
+  {
+   "q": "एनएनपी पाने के लिए जीएनपी से क्या घटाते हैं?",
+   "options": [
+    "मूल्यह्रास",
+    "निर्यात",
+    "कर",
+    "आयात"
+   ],
+   "answerIndex": 0,
+   "why": "एनएनपी ≡ जीएनपी − मूल्यह्रास।"
+  },
+  {
+   "q": "कौन-सा माप उत्पादन को इस आधार पर गिनता है कि वह कहाँ हुआ?",
+   "options": [
+    "जीएनपी",
+    "एनएनपी",
+    "जीडीपी",
+    "व्यक्तिगत आय"
+   ],
+   "answerIndex": 2,
+   "why": "जीडीपी घरेलू अर्थव्यवस्था के भीतर के उत्पादन को गिनता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: All facts are from NCERT Class 12 Introductory Macroeconomics ch. 2. The opening uses company profits on purpose: money sent home by workers settled abroad is a transfer, not factor income, so it isn't used as an example. Moving facts: none (no figures quoted).",
+ "titleEn": "GDP and GNP",
+ "lang": "hi",
+ "status": "draft"
+}

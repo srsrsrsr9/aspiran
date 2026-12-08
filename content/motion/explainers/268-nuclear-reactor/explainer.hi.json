@@ -1,0 +1,152 @@
+{
+ "n": 268,
+ "id": "nuclear-reactor",
+ "title": "परमाणु रिएक्टर बिजली कैसे बनाता है",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-4"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "फ़ुटेज: Tennessee Valley Authority (सार्वजनिक डोमेन). चित्र: Trougnouf (CC BY 4.0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/268/BWR-nuclear-power-plant-animation.webm",
+   "t": 2.0,
+   "say": "परमाणु बिजलीघर भी कोयले वाले की तरह पानी उबालकर टर्बाइन घुमाता है। फ़र्क सिर्फ़ गर्मी के स्रोत का है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "विखंडन",
+    "items": [
+     "न्यूट्रॉन यूरेनियम परमाणु से टकराता है",
+     "परमाणु टूटता है और गर्मी छोड़ता है",
+     "साथ में और न्यूट्रॉन निकलते हैं",
+     "वे और परमाणु तोड़ते हैं: शृंखला अभिक्रिया"
+    ]
+   },
+   "say": "कोर के भीतर एक न्यूट्रॉन यूरेनियम परमाणु से टकराकर उसे तोड़ देता है। इससे गर्मी और नए न्यूट्रॉन निकलते हैं, जो और परमाणु तोड़ते हैं। इसे शृंखला अभिक्रिया कहते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "ईंधन",
+    "items": [
+     "छोटी सिरेमिक गोलियों में यूरेनियम",
+     "गोलियाँ लंबी ईंधन छड़ों में",
+     "छड़ें कोर में गट्ठर में"
+    ]
+   },
+   "say": "ईंधन यूरेनियम है, जिसे छोटी सिरेमिक गोलियों में भरकर लंबी धातु की छड़ों में रखा जाता है, और ये छड़ें कोर में गट्ठर बनाकर लगाई जाती हैं।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "अभिक्रिया को स्थिर रखना",
+    "left": {
+     "title": "नियंत्रण छड़ें",
+     "items": [
+      "न्यूट्रॉन सोखती हैं",
+      "अंदर डालें तो धीमी",
+      "पूरी अंदर: रुक जाती है"
+     ]
+    },
+    "right": {
+     "title": "मंदक",
+     "items": [
+      "न्यूट्रॉन धीमे करता है",
+      "ताकि वे यूरेनियम तोड़ें",
+      "पानी या भारी पानी"
+     ]
+    }
+   },
+   "say": "नियंत्रण छड़ें न्यूट्रॉन सोखती हैं: अंदर डालें तो अभिक्रिया धीमी, पूरी अंदर डालें तो बंद। मंदक न्यूट्रॉनों को धीमा करता है ताकि वे परमाणु तोड़ते रहें।"
+  },
+  {
+   "src": "../raw/268/BWR-nuclear-power-plant-animation.webm",
+   "t": 20.0,
+   "say": "गर्मी पानी को भाप बनाती है। भाप टर्बाइन घुमाती है, टर्बाइन जनरेटर चलाता है, और भाप ठंडी होकर फिर पानी बन जाती है।"
+  },
+  {
+   "src": "../raw/268/windmill-and-the-nuclear-power-plant-cooling-tower-in-Doel-Belgium-DSCF3859-.jpg",
+   "kb": "in",
+   "focus": [
+    0.7,
+    0.4
+   ],
+   "say": "यह काम ऐसे शीतलन टावर करते हैं, या नदी और समुद्र का पानी।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भारत का मुख्य रिएक्टर: पीएचडब्ल्यूआर",
+    "items": [
+     "भारी पानी शीतलक और मंदक",
+     "प्राकृतिक यूरेनियम ईंधन",
+     "भारतीय डिज़ाइन: 220 और 700 मेगावाट"
+    ]
+   },
+   "say": "भारत के ज़्यादातर रिएक्टर दाबित भारी पानी रिएक्टर हैं। भारी पानी इतना अच्छा मंदक है कि ये बिना संवर्धन के प्राकृतिक यूरेनियम पर चल सकते हैं।"
+  },
+  {
+   "src": "../raw/268/BWR-nuclear-power-plant-animation.webm",
+   "t": 40.0,
+   "say": "जीएस पेपर तीन के लिए: विखंडन, गर्मी, भाप, टर्बाइन। और भारी पानी ही भारत को प्राकृतिक यूरेनियम इस्तेमाल करने देता है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "US EIA, 'Nuclear power plants': fission splits uranium atoms, releasing heat and neutrons in a chain reaction; fuel is uranium ceramic pellets stacked in 12-foot fuel rods; heat makes steam that spins turbines driving generators; cooling towers or water from lakes, rivers or the ocean",
+  "US EIA, 'Types of reactors': boiling-water and pressurized-water reactors",
+  "Wikipedia, 'Control rod' (read): control rods contain neutron absorbers such as boron or cadmium; inserting them controls the chain reaction; fully inserted they shut the reactor down",
+  "Wikipedia, 'Pressurized heavy-water reactor' (read): heavy water as coolant and moderator; natural uranium fuel; IPHWR-220 and IPHWR-700 are Indian designs"
+ ],
+ "quiz": [
+  {
+   "q": "नियंत्रण छड़ें क्या करती हैं?",
+   "options": [
+    "न्यूट्रॉन सोखकर शृंखला अभिक्रिया धीमी या बंद करती हैं",
+    "भाप बनाती हैं",
+    "यूरेनियम ईंधन ले जाती हैं",
+    "टर्बाइन ठंडा करती हैं"
+   ],
+   "answerIndex": 0,
+   "why": "ये न्यूट्रॉन सोखती हैं; पूरी अंदर डालने पर अभिक्रिया रुक जाती है।"
+  },
+  {
+   "q": "भारत के पीएचडब्ल्यूआर प्राकृतिक यूरेनियम पर कैसे चल पाते हैं?",
+   "options": [
+    "बहुत ऊँचे शीतलन टावरों से",
+    "समुद्री पानी को ईंधन बनाकर",
+    "भारी पानी को मंदक बनाकर",
+    "ज़्यादा नियंत्रण छड़ों से"
+   ],
+   "answerIndex": 2,
+   "why": "भारी पानी कुशल मंदक है, इसलिए संवर्धन की ज़रूरत नहीं।"
+  },
+  {
+   "q": "परमाणु बिजलीघर में टर्बाइन कौन घुमाता है?",
+   "options": [
+    "न्यूट्रॉन",
+    "भाप",
+    "गिरता पानी",
+    "यूरेनियम गोलियाँ"
+   ],
+   "answerIndex": 1,
+   "why": "विखंडन की गर्मी भाप बनाती है; भाप टर्बाइन घुमाती है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Basics were read against two US EIA pages; control rods and the PHWR come from Wikipedia articles because NRC and NPCIL pages didn't return readable text here. 'Most of India's reactors are PHWRs' is not stated in those sources; check it against NPCIL's plant list before approval. The TVA animation is of a boiling-water reactor, which India doesn't use; it illustrates the steam cycle only. Start times (t) were chosen blind. Moving facts: India's reactor count.",
+ "titleEn": "How a Nuclear Reactor Makes Power",
+ "lang": "hi",
+ "status": "draft"
+}

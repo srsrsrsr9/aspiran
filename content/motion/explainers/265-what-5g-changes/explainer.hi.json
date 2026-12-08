@@ -1,0 +1,168 @@
+{
+ "n": 265,
+ "id": "what-5g-changes",
+ "title": "5जी असल में क्या बदलता है",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Jeffrey Beall (CC BY 4.0); Benoit77931 (CC0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/265/5G-cell-tower.JPG",
+   "kb": "in",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "say": "क्या फ़ाइव-जी बस फ़ोन पर तेज़ इंटरनेट है? गति उन तीन चीज़ों में से सिर्फ़ एक है जिन्हें बदलने के लिए इसे बनाया गया।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "5जी के तीन काम",
+    "items": [
+     "बेहतर मोबाइल ब्रॉडबैंड",
+     "बेहद भरोसेमंद, कम देरी वाले लिंक",
+     "बहुत बड़ी संख्या में मशीनों का जुड़ाव"
+    ]
+   },
+   "say": "वैश्विक दूरसंचार संस्था, आईटीयू, ने तीन उपयोग तय किए: कहीं तेज़ मोबाइल ब्रॉडबैंड, लगभग बिना देरी वाले बेहद भरोसेमंद लिंक, और बहुत बड़ी संख्या में जुड़ी मशीनें।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "देरी के लक्ष्य (मिलीसेकंड)",
+    "items": [
+     {
+      "label": "ब्रॉडबैंड",
+      "value": 4,
+      "show": "4 मिलीसेकंड"
+     },
+     {
+      "label": "महत्वपूर्ण लिंक",
+      "value": 1,
+      "show": "1 मिलीसेकंड",
+      "hi": true
+     }
+    ]
+   },
+   "say": "इसके लक्ष्यों में बीस गीगाबिट प्रति सेकंड तक की डाउनलोड गति, और महत्वपूर्ण लिंक के लिए सिर्फ़ एक मिलीसेकंड की देरी शामिल है, जो मशीनों को दूर से चलाने के लिए काफ़ी तेज़ है।",
+   "numbers": [
+    {
+     "text": "20 गीगाबिट/सेकंड",
+     "sub": "अधिकतम डाउनलोड लक्ष्य",
+     "word": "बीस"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "value": 1.0,
+    "big": "10,00,000",
+    "below": "उपकरण प्रति वर्ग किलोमीटर"
+   },
+   "say": "और इसका लक्ष्य एक वर्ग किलोमीटर में दस लाख उपकरण जोड़ना है।",
+   "numbers": [
+    {
+     "text": "10 लाख",
+     "sub": "उपकरण प्रति वर्ग किमी",
+     "word": "लाख",
+     "count": true
+    }
+   ]
+  },
+  {
+   "src": "../raw/265/Antenne-de-T-l-communication.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "इसी घनत्व से कारखाने, खेत और शहर सिर्फ़ लोगों को नहीं, सेंसर और मशीनों को भी जोड़ पाते हैं। इसे इंटरनेट ऑफ़ थिंग्स कहते हैं।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "भारत में 5जी",
+    "items": [
+     {
+      "year": "2018",
+      "text": "आईआईटी, आईआईएससी और समीर के साथ टेस्ट बेड"
+     },
+     {
+      "year": "2022",
+      "text": "स्पेक्ट्रम नीलामी: 51,236 मेगाहर्ट्ज़ आवंटित"
+     },
+     {
+      "year": "1 अक्टूबर 2022",
+      "text": "सेवाएँ शुरू"
+     }
+    ]
+   },
+   "say": "भारत ने दो हज़ार अठारह से आईआईटी के साथ फ़ाइव-जी टेस्ट बेड बनाया, दो हज़ार बाईस में स्पेक्ट्रम नीलाम किया, और उसी साल एक अक्टूबर को सेवाएँ शुरू कीं।"
+  },
+  {
+   "src": "../raw/265/5G-cell-tower.JPG",
+   "kb": "out",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "say": "जीएस पेपर तीन के लिए फ़ाइव-जी को तीन शब्दों से जोड़िए: स्पेक्ट्रम, लेटेंसी यानी देरी, और इंटरनेट ऑफ़ थिंग्स।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "ITU-R Report M.2410-0, minimum requirements for IMT-2020: downlink peak data rate 20 Gbit/s; user-plane latency 4 ms for eMBB and 1 ms for URLLC; connection density 1,000,000 devices per km²",
+  "ITU-R Recommendation M.2083: three usage scenarios, eMBB, URLLC and mMTC",
+  "PIB (PRID 1863659): 5G launched on 1 October 2022 at India Mobile Congress, Pragati Maidan; 51,236 MHz allocated; DoT 5G test bed with IITs, IISc and SAMEER from 2018; IoT, M2M and edge-computing use cases"
+ ],
+ "quiz": [
+  {
+   "q": "इनमें से कौन आईटीयू के तीन 5जी उपयोगों में नहीं है?",
+   "options": [
+    "बेहतर मोबाइल ब्रॉडबैंड",
+    "बेहद भरोसेमंद कम-देरी संचार",
+    "उपग्रह टेलीविज़न प्रसारण",
+    "बड़े पैमाने पर मशीन संचार"
+   ],
+   "answerIndex": 2,
+   "why": "तीन उपयोग हैं eMBB, URLLC और mMTC।"
+  },
+  {
+   "q": "बेहद भरोसेमंद 5जी लिंक के लिए आईटीयू देरी का क्या लक्ष्य रखता है?",
+   "options": [
+    "100 मिलीसेकंड",
+    "50 मिलीसेकंड",
+    "10 मिलीसेकंड",
+    "1 मिलीसेकंड"
+   ],
+   "answerIndex": 3,
+   "why": "URLLC के लिए 1 मिलीसेकंड (ब्रॉडबैंड के लिए 4)।"
+  },
+  {
+   "q": "भारत में 5जी सेवाएँ कब शुरू हुईं?",
+   "options": [
+    "1 अक्टूबर 2022",
+    "15 अगस्त 2020",
+    "26 जनवरी 2023",
+    "1 अप्रैल 2021"
+   ],
+   "answerIndex": 0,
+   "why": "पीआईबी: 1 अक्टूबर 2022 को इंडिया मोबाइल कांग्रेस में शुरू।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Targets come from ITU-R M.2410-0 and M.2083, India facts from PIB. These are design targets, not speeds users see; the script says 'targets'. The 2022 auction year is inferred from the PIB launch release, which gives the spectrum allotted; check. Avoid any brand name on the tower photos. The million-devices ring is decorative (full ring). Moving facts: India's 5G coverage and user numbers (none given).",
+ "titleEn": "What 5G Actually Changes",
+ "lang": "hi",
+ "status": "draft"
+}

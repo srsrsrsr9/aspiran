@@ -1,0 +1,136 @@
+{
+ "n": 258,
+ "id": "oxbow-lake",
+ "title": "नदी गोखुर झील कैसे छोड़ जाती है",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs1-7"
+ ],
+ "gsPaper": [
+  "gs1"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Koonarta5899 (CC0); USGS Landsat (सार्वजनिक डोमेन); Dennis Cowals, US National Archives (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/258/Oxbow-lake-as-viewed-from-Airplane.jpg",
+   "kb": "in",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "say": "हवाई जहाज़ से कभी-कभी नदी के ठीक बगल में घोड़े की नाल जैसी झील दिखती है। नदी ने इसे बनाया, और फिर पीछे छोड़ दिया।"
+  },
+  {
+   "src": "../raw/258/CREEK-MEANDERS-AND-OXBOWS-TYPICAL-OF-THIS-GENERAL-AREA---NARA---550543.jpg",
+   "kb": "pan",
+   "say": "समतल मैदान में नदी सीधी नहीं बहती। वह दाएँ-बाएँ लहराती है, इन घुमावों को विसर्प कहते हैं।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "मोड़ के दो किनारे",
+    "left": {
+     "title": "बाहरी (अवतल) किनारा",
+     "items": [
+      "तेज़ पानी",
+      "कटाव, खड़ा किनारा"
+     ]
+    },
+    "right": {
+     "title": "भीतरी (उत्तल) किनारा",
+     "items": [
+      "धीमा पानी",
+      "रेत और गाद जमती है"
+     ]
+    }
+   },
+   "say": "हर मोड़ के बाहरी किनारे पर पानी तेज़ होता है और किनारे को काटता है। भीतरी किनारे पर वह धीमा होकर रेत और गाद जमा करता है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "घेरा बंद होता है",
+    "items": [
+     "मोड़ बढ़कर गहरा घेरा बनता है",
+     "उसकी गर्दन पतली होती है",
+     "नदी गर्दन को काट देती है",
+     "छोटा रास्ता पकड़ लेती है"
+    ]
+   },
+   "say": "साल-दर-साल घेरा गहरा होता जाता है और उसकी गर्दन पतली। आखिर में नदी गर्दन को सीधा काटकर निकल जाती है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "पीछे छूटी झील",
+    "items": [
+     "पुराना घेरा कट जाता है",
+     "एक घुमावदार झील बचती है",
+     "यही गोखुर झील है"
+    ]
+   },
+   "say": "पुराना घेरा कटकर अलग हो जाता है। बचती है नदी से कटी एक घुमावदार झील। यही गोखुर झील है।"
+  },
+  {
+   "src": "../raw/258/Landsat-2015---Hokkaido-Teshio-river-near-Horonobe.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "उपग्रह से देखें तो पुराने बाढ़ के मैदान ऐसी झीलों से भरे होते हैं, जो बताती हैं कि नदी कभी कहाँ बहती थी।"
+  },
+  {
+   "src": "../raw/258/Oxbow-lake-as-viewed-from-Airplane.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर एक के लिए: अवतल किनारे पर अपरदन, उत्तल किनारे पर निक्षेपण, फिर कटान, और गोखुर झील। इसे चार चरणों में बनाकर दिखाइए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NCERT Class 11, Fundamentals of Physical Geography, ch. 6 (Landforms and their Evolution): streams on gentle slopes develop meandering courses; active deposition along the convex bank and undercutting along the concave bank; as meanders grow into deep loops they may get cut off by erosion at the inflection points and are left as ox-bow lakes; floodplains show natural levees and oxbow lakes; channels in plains leave cut-off courses that fill up gradually"
+ ],
+ "quiz": [
+  {
+   "q": "विसर्प के किस किनारे पर नदी सबसे ज़्यादा कटाव करती है?",
+   "options": [
+    "भीतरी, उत्तल किनारा",
+    "बाहरी, अवतल किनारा",
+    "दोनों पर बराबर",
+    "किसी पर नहीं: विसर्प केवल जमा करते हैं"
+   ],
+   "answerIndex": 1,
+   "why": "तेज़ पानी अवतल (बाहरी) किनारे को काटता है।"
+  },
+  {
+   "q": "आखिर में गोखुर झील कैसे बनती है?",
+   "options": [
+    "सूखे से",
+    "भूकंप से",
+    "हिमनद से",
+    "नदी के घेरे की पतली गर्दन काट देने से"
+   ],
+   "answerIndex": 3,
+   "why": "गर्दन पतली होती जाती है, नदी उसे काटकर घेरा छोड़ देती है।"
+  },
+  {
+   "q": "गोखुर झीलें सबसे ज़्यादा कहाँ मिलती हैं?",
+   "options": [
+    "समतल बाढ़ के मैदानों में",
+    "खड़ी पहाड़ी ढलानों पर",
+    "रेगिस्तान में",
+    "हिमनदों पर"
+   ],
+   "answerIndex": 0,
+   "why": "विसर्प और गोखुर झीलें कम ढाल वाले बाढ़ के मैदानों में बनती हैं।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against NCERT Class 11 Fundamentals of Physical Geography ch. 6. Diagrams are schematic. Moving facts: none.",
+ "titleEn": "How a River Leaves an Oxbow Lake",
+ "lang": "hi",
+ "status": "draft"
+}

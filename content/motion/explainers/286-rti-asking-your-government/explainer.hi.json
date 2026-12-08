@@ -1,0 +1,146 @@
+{
+ "n": 286,
+ "id": "rti-asking-your-government",
+ "title": "आरटीआई: अपनी सरकार से पूछना",
+ "format": "photo",
+ "syllabusNodes": [
+  "gs2-7"
+ ],
+ "gsPaper": [
+  "gs2"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 2,
+  "line": "चित्र: The National Archives UK (CC BY 3.0); Ankur Panchbudhe from Pune, India (CC BY 2.0)"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "ring",
+    "value": 1.0,
+    "big": "30 दिन",
+    "below": "सूचना के अनुरोध का जवाब देने के लिए"
+   },
+   "say": "किसी सरकारी दफ़्तर से सूचना माँगिए, और उसे तीस दिन के भीतर जवाब देना होगा। यह वादा सूचना का अधिकार अधिनियम से आता है।",
+   "numbers": [
+    {
+     "text": "30 दिन",
+     "sub": "जवाब के लिए",
+     "word": "तीस"
+    }
+   ]
+  },
+  {
+   "src": "../raw/286/A-corridor-of-files-at-The-National-Archives.jpg",
+   "kb": "in",
+   "say": "संसद ने यह अधिनियम मई दो हज़ार पाँच में पारित किया, और पंद्रह जून को राष्ट्रपति की अनुमति से यह क़ानून बना। इसका मकसद हर लोक प्राधिकरण के कामकाज में पारदर्शिता और जवाबदेही है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "अनुरोध कैसे आगे बढ़ता है",
+    "items": [
+     "आप लोक सूचना अधिकारी को लिखते हैं",
+     "निर्धारित शुल्क देते हैं",
+     "30 दिन में: सूचना, या इनकार के कारण"
+    ]
+   },
+   "say": "आप दफ़्तर के लोक सूचना अधिकारी को लिखते हैं और निर्धारित शुल्क देते हैं। तीस दिन के भीतर अधिकारी को सूचना देनी होगी, या अधिनियम में दिए किसी कारण से इनकार करना होगा।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "समय सीमाएँ",
+    "left": {
+     "title": "साधारण अनुरोध",
+     "items": [
+      "30 दिन"
+     ]
+    },
+    "right": {
+     "title": "जीवन या स्वतंत्रता का सवाल",
+     "items": [
+      "48 घंटे"
+     ]
+    }
+   },
+   "say": "अगर सूचना किसी के जीवन या स्वतंत्रता से जुड़ी हो, तो समय सीमा अड़तालीस घंटे है।",
+   "numbers": [
+    {
+     "text": "48 घंटे",
+     "sub": "जीवन या स्वतंत्रता",
+     "word": "अड़तालीस"
+    }
+   ]
+  },
+  {
+   "src": "../raw/286/North-South-Block-New-Delhi-29473953240-.jpg",
+   "kb": "pan",
+   "say": "गरीबी रेखा से नीचे के लोग कोई शुल्क नहीं देते। और अगर दफ़्तर समय सीमा चूक जाए, तो सूचना मुफ़्त देनी होगी।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "अगर जवाब काफ़ी न हो",
+    "items": [
+     "अपील",
+     "दूसरी अपील: केंद्रीय या राज्य सूचना आयोग",
+     "90 दिन के भीतर"
+    ]
+   },
+   "say": "अगर आप संतुष्ट नहीं हैं, तो अपील कर सकते हैं। दूसरी अपील नब्बे दिन के भीतर केंद्रीय या राज्य सूचना आयोग में जाती है।"
+  },
+  {
+   "src": "../raw/286/A-corridor-of-files-at-The-National-Archives.jpg",
+   "kb": "out",
+   "say": "जीएस पेपर दो के लिए संख्याएँ याद रखिए: तीस दिन, अड़तालीस घंटे, और दो हज़ार पाँच का वह अधिनियम जिसने सूचना को नागरिक का अधिकार बनाया।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Right to Information Act, 2005 (Act 22 of 2005), official text on cic.gov.in: enacted 15 June 2005; preamble on transparency and accountability in the working of every public authority; s.7(1) reply within thirty days, forty-eight hours where information concerns the life or liberty of a person; s.7(5) no fee from persons below the poverty line; s.7(6) information free of charge where time limits are not met; s.19(3) second appeal within ninety days to the Central or State Information Commission"
+ ],
+ "quiz": [
+  {
+   "q": "अगर सूचना किसी व्यक्ति के जीवन या स्वतंत्रता से जुड़ी हो, तो कितने समय में देनी होगी?",
+   "options": [
+    "48 घंटे",
+    "7 दिन",
+    "30 दिन",
+    "90 दिन"
+   ],
+   "answerIndex": 0,
+   "why": "आरटीआई अधिनियम धारा 7(1) का परंतुक।"
+  },
+  {
+   "q": "अगर लोक प्राधिकरण आरटीआई की समय सीमा चूक जाए तो क्या होता है?",
+   "options": [
+    "अनुरोध रद्द हो जाता है",
+    "आवेदक जुर्माना देता है",
+    "सूचना मुफ़्त देनी होती है",
+    "अनुरोध अदालत जाता है"
+   ],
+   "answerIndex": 2,
+   "why": "धारा 7(6): समय सीमा न मानने पर मुफ़्त।"
+  },
+  {
+   "q": "आरटीआई अधिनियम के तहत दूसरी अपील कहाँ जाती है?",
+   "options": [
+    "उच्च न्यायालय",
+    "सूचना आयोग",
+    "लोकपाल",
+    "नियंत्रक एवं महालेखा परीक्षक"
+   ],
+   "answerIndex": 1,
+   "why": "धारा 19(3): नब्बे दिन के भीतर केंद्रीय या राज्य सूचना आयोग।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, revised on 8 Dec 2026 for terms, spoken rhythm and facts; every change is listed in CHANGES.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback. Narration text is in narration.hi.txt, one segment per line. English review note: All facts are from the Act's official text. The script doesn't give the fee amount (it is set by rules, not the Act) or the first-appeal officer's details. The files photo is from the UK National Archives (a generic shelf view); swap it for an Indian office photo if one is cleared. Moving facts: the 2019 amendment on Information Commissioners' terms isn't covered here.",
+ "titleEn": "RTI: Asking Your Government",
+ "lang": "hi",
+ "status": "draft"
+}
