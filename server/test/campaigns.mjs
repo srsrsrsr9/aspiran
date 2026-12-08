@@ -46,6 +46,18 @@ step("the plan's posts load once, with words, short links and campaigns");
 }
 step("WhatsApp, X and Reddit posts open the English website");
 
+// Telegram gets one post a day; the Dispatch posts point at the ready trailer; Chai posts wait for the day's Chai.
+r = await admin("campaigns/plan", { from: 1, to: 14 });
+r = await admin("campaigns/posts?from=2026-12-05&to=2026-12-18");
+const tgDays = {};
+for (const p of r.data.posts.filter((p) => p.channel === "telegram" && p.created_by === "plan")) tgDays[p.due] = (tgDays[p.due] ?? 0) + 1;
+assert.ok(Object.keys(tgDays).length >= 10 && Object.values(tgDays).every((n) => n === 1), JSON.stringify(tgDays));
+const disp = r.data.posts.filter((p) => p.campaign === "dispatch" && p.notes);
+assert.ok(disp.length && disp.every((p) => !/stitch oath/.test(p.notes)) && disp.some((p) => p.notes.includes("/dispatch/video/trailer.mp4")));
+const chai = r.data.posts.find((p) => p.campaign === "aaj-ki-chai" && p.channel === "telegram");
+assert.ok(chai && ["waiting", "filled"].includes(chai.fill), JSON.stringify(chai));
+step("one Telegram post a day, the Dispatch trailer linked, Chai posts fill from the day's Chai");
+
 // A new campaign and a post in it.
 const cid = "test-" + tag;
 r = await admin("campaigns", { id: cid, name: "Test " + tag, target: "https://aspiran.in/pyq/", isNew: true });

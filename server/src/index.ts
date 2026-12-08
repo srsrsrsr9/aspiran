@@ -1,4 +1,5 @@
 import { goLink } from "./campaigns";
+import { dueSocial, pull as pullSocial, socialCallback } from "./social";
 import { checkProviders } from "./ai";
 import { runFactWatch } from "./factwatch";
 import { publicLibrary, serveMedia } from "./content";
@@ -306,6 +307,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     // --- Admin console
     if (path === "/admin") return new Response(ADMIN_HTML, { headers: { "content-type": "text/html; charset=utf-8", ...STAFF_PAGE } });
     if (path.startsWith("/admin/api/")) return adminApi(req, env, path.slice("/admin/api/".length));
+    // Social reach sign-in: Google and Meta send the owner back here after they approve read-only access (social.ts).
+    if (path.startsWith("/admin/social/callback/") && req.method === "GET") return socialCallback(req, env, path.slice("/admin/social/callback/".length));
 
     return bad("Not found", 404);}
 
@@ -341,6 +344,9 @@ export default {
     if (hm === "01:00") ctx.waitUntil(statNightly(env, at).then(log("stats"), fail("stats")));
     // A provider set aside after a billing or key error gets one tiny test call a day, in a run of its own, before the
     // morning's drafting and chats; if it answers it's back in every route (ai.ts checkProviders).
+    // Social reach (social.ts): one platform per quiet afternoon slot, from the platforms' official APIs.
+    const social = dueSocial(hm);
+    if (social) ctx.waitUntil(pullSocial(env, social).then(log("social " + social), fail("social " + social)));
     if (hm === "04:30") ctx.waitUntil(checkProviders(env).then(log("providers"), fail("providers")));
     // Plus study profiles (profile.ts): a few members per slot through the small hours, oldest profile first.
     if (PROFILE.slots.includes(hm)) ctx.waitUntil(profilesNightly(env, at).then(log("profiles"), fail("profiles")));

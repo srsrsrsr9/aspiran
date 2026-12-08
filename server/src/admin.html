@@ -164,7 +164,7 @@ const GROUPS = [
   ["Look after people", [["safety", "Safety queue", "shield", "safety"], ["moderation", "Moderation", "flag", "moderate"], ["members", "Members", "users", "members"], ["privacy", "Data requests", "lock", "privacy"]]],
   ["Content", [["content", "Content", "book", "content"], ["coverage", "Coverage and review", "check", "content"], ["announcements", "Announcements", "megaphone", "announce"], ["languages", "Languages", "globe", "staff"]]],
   ["Growth", [["insights", "Insights", "spark", "analytics"], ["analytics", "Daily counts", "chart", "analytics"], ["growth", "Growth", "growth", "analytics"], ["leads", "Website leads", "inbox", "analytics"], ["trytopic", "Try one topic", "target", "analytics"], ["posts", "Daily posts", "calendar", "flags"], ["institutes", "Coaching centres", "building", "staff"]]],
-  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["brand", "Brand assets", "palette", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
+  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["social", "Social reach", "growth", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["brand", "Brand assets", "palette", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
   ["Money", [["payments", "Payments", "coin", "flags"]]],
   ["Running Aspiran", [["flags", "Feature flags", "layers", "flags"], ["llm", "Helpers and usage", "activity", "llm:view"], ["incidents", "Status and incidents", "alert", "incidents"], ["backups", "Backups", "database", "backups"]]],
   ["Team", [["staff", "Staff and roles", "key", "staff"], ["audit", "Audit log", "list", "audit"]]],
@@ -1191,6 +1191,67 @@ function cmpCopyTo(p, d, onDone) {
     [(close) => h("button.primary", { onclick: K.busy(async () => { await api(`campaigns/posts/${p.id}/copy`, { body: { channel: ch.value, format: fm.value } }); close(); toast("Copied with a new link.", "ok"); onDone(); }) }, "Make the copy")]);
 }
 
+// A ready image for a post (Pooja, 8 Dec 2026: Telegram, Instagram, Facebook and LinkedIn posts do better with a picture).
+// Drawn in the browser from the post's own words, in Aspiran's colours; nothing is uploaded anywhere.
+const CMP_IMG_SIZES = { post: [1080, 1350, "Post 4:5"], square: [1080, 1080, "Square"], story: [1080, 1920, "Story 9:16"] };
+const cmpTitle = (t) => String(t || "").replace(/^Day \d+ · /, "").replace(/ · (Telegram|Instagram|Facebook|LinkedIn|X|YouTube|WhatsApp|Reel|Short|Post|Channel|Group|Josh|Moj|ShareChat|Story|Thread|Poll|Carousel|Video|Quora|Reddit|Pinterest)[^·]*$/i, "").trim();
+function cmpImgLines(p) {
+  return String(p.body || "").split("\n").map((l) => l.replace(/\{link\}/g, "").replace(/https?:\/\/\S+/g, "").trim())
+    .filter((l) => l.length > 2 && !/^#/.test(l) && !/^\[.*\]$/.test(l) && !/(बायो|bio|link in|लिंक|STOP)/i.test(l) && l !== cmpTitle(p.title)).slice(0, 7);
+}
+function cmpDrawImage(canvas, p, size) {
+  const [W, H] = CMP_IMG_SIZES[size], c = canvas.getContext("2d"), hi = p.lang !== "en";
+  canvas.width = W; canvas.height = H;
+  const FONT = '"Mukta", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", system-ui, sans-serif';
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1A1733"); g.addColorStop(1, "#0E0C1C");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#F0A04B22"; c.beginPath(); c.arc(W * 0.92, H * 0.08, W * 0.42, 0, Math.PI * 2); c.fill();
+  const pad = 84; let y = pad + (size === "story" ? 120 : 0);
+  // Mark and name.
+  c.fillStyle = "#F0A04B"; c.beginPath(); c.roundRect ? c.roundRect(pad, y, 72, 72, 18) : c.rect(pad, y, 72, 72); c.fill();
+  c.fillStyle = "#1B1205"; c.font = `800 48px ${FONT}`; c.textBaseline = "middle"; c.textAlign = "center"; c.fillText("A", pad + 36, y + 39);
+  c.textAlign = "left"; c.fillStyle = "#FFFFFF"; c.font = `800 44px ${FONT}`; c.fillText("Aspiran", pad + 96, y + 38);
+  y += 140;
+  const wrap = (text, font, lh, color, max = 99) => {
+    c.font = font; c.fillStyle = color; c.textBaseline = "alphabetic";
+    const words = String(text).split(/\s+/); let line = "", n = 0;
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (c.measureText(t).width > W - pad * 2 && line) { if (n < max) c.fillText(line, pad, y); y += lh; n++; line = w; } else line = t;
+    }
+    if (line && n < max) { c.fillText(line, pad, y); y += lh; }
+  };
+  const camp = (p.campaignName || "").replace(/:.*/, "");
+  if (camp) { wrap(camp.toUpperCase(), `800 30px ${FONT}`, 44, "#F0A04B", 1); y += 10; }
+  const title = cmpTitle(p.title) || "Aspiran";
+  const big = title.length > 60 ? 64 : 80;
+  y += big * 0.6; wrap(title, `800 ${big}px ${FONT}`, big * 1.22, "#FFFFFF", 5); y += 20;
+  c.fillStyle = "#F0A04B"; c.fillRect(pad, y, 120, 8); y += 70;
+  const footY = H - pad - (size === "story" ? 160 : 0);
+  for (const l of cmpImgLines(p)) {
+    if (y > footY - 140) break;
+    wrap(l, `500 40px ${FONT}`, 56, "#E6E4F2", 3); y += 14;
+  }
+  c.fillStyle = "#FFFFFF22"; c.fillRect(pad, footY - 70, W - pad * 2, 2);
+  c.font = `700 36px ${FONT}`; c.fillStyle = "#FFFFFF"; c.fillText("aspiran.in", pad, footY - 10);
+  c.textAlign = "right"; c.fillStyle = "#B9B6D3"; c.font = `500 32px ${FONT}`;
+  c.fillText(hi ? "UPSC की तैयारी, हिंदी में · मुफ़्त" : "UPSC prep, free to start", W - pad, footY - 10); c.textAlign = "left";
+}
+function cmpImage(p, d) {
+  const K = Kit, st = { size: p.channel === "telegram" ? "story" : p.channel === "instagram" ? "post" : "square" };
+  const camp = (d.campaigns.find((c) => c.id === p.campaign) || {}).name || "";
+  const canvas = h("canvas", { style: "width:100%;max-width:360px;border-radius:12px;display:block;margin:8px auto;box-shadow:0 6px 24px #0004" });
+  const draw = () => cmpDrawImage(canvas, { ...p, campaignName: camp }, st.size);
+  const sizes = h("div.row", {}, Object.entries(CMP_IMG_SIZES).map(([k, [, , l]]) => h("button.sm" + (k === st.size ? ".primary" : ""), { onclick: (e) => { st.size = k; [...e.currentTarget.parentNode.children].forEach((b) => b.classList.toggle("primary", b === e.currentTarget)); draw(); } }, l)));
+  const file = () => `aspiran-${p.id}-${st.size}.png`;
+  K.modal("Image for this post", h("div", {}, h("p.small.muted", {}, "Made from the post's own words. Download it, or copy it and paste it into the app with the text."), sizes, canvas),
+    [() => h("button.primary", { onclick: () => canvas.toBlob((b) => { const a = h("a", { href: URL.createObjectURL(b), download: file() }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }) }, K.icon("download"), "Download"),
+     () => h("button", { onclick: () => canvas.toBlob(async (b) => { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": b })]); toast("Image copied. Paste it into the post.", "ok"); } catch { toast("This browser can't copy images: use Download.", "err"); } }) }, K.icon("copy"), "Copy image")]);
+  (document.fonts?.ready ?? Promise.resolve()).then(draw); draw();
+}
+// Notes with links you can open (the video files the plan points at).
+const cmpLinkify = (text) => String(text).split(/(https?:\/\/[^\s),;]+)/g).map((bit, i) => (i % 2 ? h("a", { href: bit, target: "_blank", rel: "noopener" }, bit) : bit));
+
 function cmpPostRow(p, d, redraw) {
   const K = Kit, [stLabel, stTone] = CMP_STATUS[p.status] || [p.status, ""];
   const res = cmpResults(p.results);
@@ -1200,18 +1261,21 @@ function cmpPostRow(p, d, redraw) {
     h("div.small", {}, "Short link: ", h("span.mono", {}, p.short), p.site ? h("span.muted", {}, " (opens the " + CMP_SITE[p.site] + ")") : null),
     p.site ? h("div.small", {}, `Same post, ${CMP_SITE[p.site === "hi" ? "en" : "hi"]}: `, h("span.mono", {}, p.short + "/" + (p.site === "hi" ? "en" : "hi")), h("span.muted", {}, " (counts for this post too)")) : null,
     h("div.small", { style: "word-break:break-all" }, "Long link: ", h("span.mono", {}, p.long)),
-    p.notes ? h("p.small.muted", {}, p.notes) : null,
+    p.notes ? h("p.small.muted", { style: "word-break:break-word" }, cmpLinkify(p.notes)) : null,
     p.post_url ? h("div.small", {}, "Posted at: ", h("a", { href: p.post_url, target: "_blank", rel: "noopener" }, p.post_url)) : null);
   return h("div.card", { style: "margin:6px 0;padding:10px 12px" },
     h("div.row", { style: "justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap" },
       h("div", { style: "flex:1;min-width:240px" },
         h("div", {}, h("span.chip.brand", {}, CMP_CH[p.channel] || p.channel), " ", h("span.chip", {}, d.formats[p.format] || p.format), " ",
-          h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null, " ", h("b", {}, p.title)),
+          h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null,
+          p.fill === "filled" ? h("span.chip.ok", { title: "The day's three stories are filled in from the published Chai" }, "ready: today's stories in") : p.fill === "waiting" ? h("span.chip", { title: "The day's three stories fill in once that day's Chai is published (7 am)" }, "stories fill in at 7 am") : null,
+          " ", h("b", {}, cmpTitle(p.title) || p.title)),
         h("div.small.muted", {}, (d.campaigns.find((c) => c.id === p.campaign) || {}).name || p.campaign, res || views ? " · " : "", res ? h("b", {}, res) : null, res && views ? " · " : "", views)),
       h("div.row", { style: "gap:4px;flex-wrap:wrap" },
         h("button.sm", { onclick: () => K.copy(cmpText(p), "Words and link copied") }, K.icon("copy"), "Copy post"),
         h("button.sm.ghost", { title: p.site ? "Opens the " + CMP_SITE[p.site] : "", onclick: () => K.copy(p.short, "Link copied") }, K.icon("link"), p.site ? (p.site === "en" ? "English link" : "Hindi link") : "Link"),
         p.site ? h("button.sm.ghost", { title: `The same post's link, opening the ${CMP_SITE[p.site === "hi" ? "en" : "hi"]}`, onclick: () => K.copy(p.short + "/" + (p.site === "hi" ? "en" : "hi"), "Link copied") }, K.icon("link"), p.site === "hi" ? "English link" : "Hindi link") : null,
+        h("button.sm.ghost", { title: "A ready picture for this post", onclick: () => cmpImage(p, d) }, K.icon("download"), "Image"),
         cmpCan() && p.status !== "posted" ? h("button.sm.primary", { onclick: () => cmpMark(p, redraw) }, K.icon("check"), "Posted") : null,
         cmpCan() && p.status === "posted" ? h("button.sm.ghost", { onclick: () => cmpNumbers(p, redraw) }, K.icon("chart"), "Numbers") : null,
         h("button.sm.ghost", { onclick: () => cmpPostForm(p, d, redraw) }, K.icon("edit"), cmpCan() ? "Edit" : "Open"),
@@ -1297,7 +1361,7 @@ views.campaigns = async () => {
       const out = own.filter((p) => p.status === "posted").length;
       const pd = Math.round((Date.parse(day) - Date.parse("2026-12-05")) / 864e5) + 1;
       return h("div", { style: "margin-top:14px" },
-        h("h3", { style: day === cmpToday() ? "color:var(--brand)" : "" }, cmpDayLabel(day), day === cmpToday() ? " · today" : "", pd >= 1 && pd <= 100 ? h("span.muted", {}, ` · day ${pd} of the plan`) : null,
+        h("h3", { style: day === cmpToday() ? "color:var(--brand)" : "" }, cmpDayLabel(day), day === cmpToday() ? " · today" : "", pd >= 1 && pd <= 100 ? h("span.muted", { title: "The 100-day plan is set to dates: its day 1 was Sat 5 Dec 2026, whenever posting began." }, ` · plan day ${pd} (day 1 was Sat 5 Dec)`) : null,
           own.length ? h("span.muted", {}, ` · ${out} of ${own.length} posted`) : null),
         own.length ? own.map((p) => cmpPostRow(p, d, redraw)) : h("p.small.muted", {}, "Nothing planned."));
     })];
@@ -1433,6 +1497,60 @@ views.results = async () => {
       h("table", {}, h("tr", {}, h("th", {}, "utm_campaign"), h("th.n", {}, "App visits"), h("th.n", {}, "Contacts"), h("th.n", {}, "Sign-ups")), d.strays.map((s) => h("tr", {}, h("td.mono", {}, s.id), h("td.n", {}, num(s.visit)), h("td.n", {}, num(s.lead)), h("td.n", {}, num(s.signup)))))) : null,
     K.card({ title: "How a result reaches a post" },
       h("p.small", {}, "Each post's short link (app.aspiran.in/go/…) counts the click and opens the page with the post's tags. aspiran.in remembers the tags for 30 days in that browser, adds them to every button into the app and to any form the visitor fills, so the first app visit, a contact left, the sign-up and Plus all count for that post. Clicks and website landings count at once; app visits, contacts, sign-ups and Plus count in the nightly count (Count now adds today). Link previews from WhatsApp, X and others are not counted as clicks.")),
+  ];
+};
+
+// --- Social reach (social.ts): numbers pulled daily from the platforms' own APIs -----------------------------------
+const SOC_ITEM = { youtube: "YouTube", facebook: "Facebook", instagram: "Instagram", x: "X", telegram: "Telegram" };
+views.social = async () => {
+  const K = Kit, st = (views.social.st ??= { days: 30, t1: {}, plat: "" });
+  const d = await api("social?days=" + st.days);
+  const series = (p, m) => d.daily.filter((r) => r.platform === p && r.metric === m);
+  const latest = (p, m) => { const l = series(p, m); return l.length ? l[l.length - 1].value : null; };
+  const sum = (p, m) => series(p, m).reduce((a, r) => a + r.value, 0);
+  const items = (k) => d.items.filter((i) => i.platform === k);
+  const sumItems = (k, f) => items(k).reduce((a, i) => a + (i[f] || 0), 0);
+  const P = Object.fromEntries(d.platforms.map((p) => [p.id, p]));
+  const fol = (p, m, label) => P[p].connected || latest(p, m) != null ? K.kpi({ label, value: latest(p, m) == null ? "–" : num(latest(p, m)), sub: "followers", trend: series(p, m).map((r) => r.value) }) : null;
+  const status = (p) => {
+    const ok = p.connected && !p.last_error, gap = p.missing.length;
+    const tone = gap ? "warn" : p.last_error ? "warn" : ok && p.last_ok_at ? "ok" : "info";
+    const said = gap ? "Not set up yet" : p.oauth && !p.connected ? "Not connected" : p.last_error ? "Problem" : p.last_ok_at ? "Working" : "Connected, first pull to come";
+    return K.card({ title: p.name, sub: [p.handle, p.sub_handle ? "Instagram @" + p.sub_handle : null].filter(Boolean).join(" · ") || null,
+      actions: [
+        p.oauth && !gap ? h("button.sm" + (p.connected ? "" : ".primary"), { onclick: K.busy(async () => { const r = await api(`social/${p.id}/connect`, { body: {} }); location.href = r.url; }) }, p.connected ? "Connect again" : "Connect") : null,
+        !gap && p.connected ? h("button.sm", { onclick: K.busy(async () => { const r = await api(`social/${p.id}/pull`, { body: {} }); toast(r.ok ? `Pulled: ${r.items} posts, ${r.matched} matched to Campaigns` : (r.error || r.skipped), r.ok ? "ok" : "err"); await show("social"); }) }, "Pull now") : null] },
+      h("div", {}, h("span.chip." + tone, {}, said), " ", h("span.small.muted", {}, `Pulls daily at ${p.slot} IST`, p.last_ok_at ? ` · last ${K.ago(p.last_ok_at)}` : "")),
+      p.last_error ? h("div.small", { style: "margin-top:6px;color:var(--warn, #b45309)" }, p.last_error) : null,
+      gap ? h("div.small.muted", { style: "margin-top:6px" }, "Waiting for the owner to add: ", h("span.mono", {}, p.missing.join(", ")), p.redirect ? h("div", {}, "Sign-in return address to register: ", h("span.mono", {}, p.redirect)) : null) : null);
+  };
+  const shown = st.plat ? d.items.filter((i) => i.platform === st.plat) : d.items;
+  return [
+    K.pageHead("Social reach", "Followers, views and reach from YouTube, Facebook, Instagram, X and Telegram, pulled every afternoon from each platform's own reports. Posts whose link is saved in Campaigns get their views filled in there too.",
+      K.seg([[7, "7 days"], [30, "30 days"], [90, "90 days"]], st.days, (v) => { st.days = v; show("social"); })),
+    h("div.tiles", {},
+      fol("youtube", "followers", "YouTube"), fol("meta", "ig_followers", "Instagram"), fol("meta", "fb_followers", "Facebook"), fol("x", "followers", "X"), fol("telegram", "followers", "Telegram")),
+    h("div.tiles", {},
+      K.kpi({ label: "YouTube views", value: num(sum("youtube", "views")), sub: `${num(Math.round(sum("youtube", "watch_min") / 60))} hours watched`, trend: series("youtube", "views").map((r) => r.value) }),
+      K.kpi({ label: "Instagram reach", value: num(sum("meta", "ig_reach")), sub: "accounts reached, added up by day", trend: series("meta", "ig_reach").map((r) => r.value) }),
+      K.kpi({ label: "Facebook views", value: num(sum("meta", "fb_views")), sub: "Page content views", trend: series("meta", "fb_views").map((r) => r.value) }),
+      K.kpi({ label: "X impressions", value: num(sumItems("x", "views")), sub: `on ${num(items("x").length)} posts in these days` }),
+      K.kpi({ label: "Telegram views", value: num(sumItems("telegram", "views")), sub: `on ${num(items("telegram").length)} channel posts` })),
+    series("youtube", "views").length ? bars("YouTube views a day", series("youtube", "views").map((r) => ({ label: K.day(r.day), v: r.value })), num) : null,
+    series("meta", "ig_reach").length ? bars("Instagram accounts reached a day", series("meta", "ig_reach").map((r) => ({ label: K.day(r.day), v: r.value })), num) : null,
+    h("h3", {}, "Each post"),
+    K.seg([["", "All"], ...Object.entries(SOC_ITEM).map(([k, v]) => [k, v, items(k).length])], st.plat, (v) => { st.plat = v; show("social"); }),
+    K.table([
+      { key: "title", label: "Post", render: (i) => h("div", {}, h("b", {}, i.title || "(no text)"), h("div.small.muted", {}, SOC_ITEM[i.platform], i.kind ? " · " + i.kind : "", i.published_at ? " · " + K.day(i.published_at.slice(0, 10)) : ""),
+        i.url ? h("a.small", { href: i.url, target: "_blank", rel: "noopener" }, "open") : null, i.post_id ? h("div.small", {}, h("span.chip.brand", {}, "Campaigns"), " ", i.post_title || i.post_id) : null) },
+      { key: "views", label: "Views", num: true }, { key: "reach", label: "Reach", num: true }, { key: "likes", label: "Likes", num: true },
+      { key: "comments", label: "Comments", num: true }, { key: "shares", label: "Shares", num: true }, { key: "saves", label: "Saves", num: true },
+      { key: "watch_min", label: "Hours watched", num: true, value: (i) => i.watch_min, render: (i) => (i.watch_min == null ? "–" : num(Math.round(i.watch_min / 6) / 10)) },
+    ], { rows: shown, state: st.t1, search: (i) => (i.title || "") + " " + i.ext_id, searchLabel: "Search posts", noun: "posts", csv: `social-posts-${st.days}-days.csv`, sort: ["views", "desc"],
+      empty: { icon: "growth", title: "No posts pulled yet", text: "Connect a platform below, then press Pull now." } }),
+    h("h3", {}, "Platforms"),
+    h("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px" }, d.platforms.map(status)),
+    K.card({ title: "Not covered here" }, h("p.small", {}, "LinkedIn page analytics need LinkedIn's approval for a company app; Quora, Reddit, ShareChat, Moj and Josh offer no analytics API for our account. For those, type a post's numbers in Campaigns (Numbers on the post). Nothing here signs in with a password or reads a logged-in page: each platform is connected once with its own sign-in and read-only access.")),
   ];
 };
 
@@ -1595,9 +1713,11 @@ async function abmOpen(d, id, onChange) {
       script: h("select", {}, h("option", { value: "" }, "Script used (optional)"), x.scripts.map((s) => h("option", { value: s.id }, s.label))),
       reason: h("select", { hidden: true }, d.lostReasons.map((r) => h("option", { value: r }, r))),
       follow: h("input", { type: "date" }), note: h("textarea", { rows: 3, maxlength: 2000, placeholder: "How it went, in your words: what they said, objections, who to ask for next time..." }) };
-    t.outcome.onchange = () => { t.reason.hidden = t.outcome.value !== "not_interested"; };
+    t.outcome.onchange = () => { t.reason.hidden = t.outcome.value !== "not_interested"; t.outcome.style.outline = ""; };
+    // "Nobody (no answer)" can only have gone one way.
+    t.person.onchange = () => { if (t.person.value === "nobody" && !t.outcome.value) { t.outcome.value = "no_answer"; t.outcome.onchange(); } };
     const logBtn = abmCan() ? h("button.primary", { onclick: K.busy(async () => {
-      if (!t.outcome.value) throw new Error("Pick how it went.");
+      if (!t.outcome.value) { t.outcome.style.outline = "2px solid #C2412F"; t.outcome.focus(); throw new Error("Pick how it went (the \"How did it go?\" box), then press Log it."); }
       const r = await api(`abm/centres/${id}/touch`, { body: { channel: t.channel.value, person: t.person.value || null, outcome: t.outcome.value, script: t.script.value || null, follow_up: t.follow.value || null, note: t.note.value, reason: t.reason.value } });
       toast(`Logged. Stage: ${d.stages[r.stage]}${r.follow_up ? ", follow up " + K.day(r.follow_up) : ""}.`, "ok"); changed(); draw();
     }) }, "Log it") : null;

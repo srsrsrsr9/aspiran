@@ -1,6 +1,7 @@
 import { type Env, bad, istDay, json } from "./shared";
 import { type Staff, getSetting, label, setSetting, sha256Hex } from "./staff";
 import { ensureMarketingSchema } from "./marketing";
+import { shareableCards } from "./posts";
 import { PLAN_CAMPAIGNS, PLAN_POST_COUNT, planPostsFor } from "./campaign-plan";
 
 /**
@@ -253,7 +254,7 @@ export async function preparePlan(env: Env, s: Staff | null, from: number, to: n
   await ensurePlanCampaigns(env, s ? label(s) : "plan");
   const t = now();
   const posts = [];
-  for (let d = Math.max(1, from); d <= Math.min(100, to); d++) posts.push(...planPostsFor(d));
+  for (let d = Math.max(1, from); d <= Math.min(100, to); d++) posts.push(...planDay(d));
   let added = 0;
   for (let i = 0; i < posts.length; i += 50) {
     const res = await env.DB.batch(posts.slice(i, i + 50).map((p) => env.DB.prepare(
@@ -266,6 +267,62 @@ export async function preparePlan(env: Env, s: Staff | null, from: number, to: n
   // The plan grows (new channels, 5 Dec 2026): remember which version of it was loaded, so the page can offer the new posts.
   await setSetting(env, "campaign_plan_version", PLAN_POST_COUNT, s ? label(s) : "plan");
   return { added, planned: posts.length };
+}
+
+// --- What the plan's posts say, as loaded ----------------------------------------------------------------------------
+
+/**
+ * Telegram: one post a day (Pooja, 8 Dec 2026: the free channel gets one story a day). When the plan has more than one
+ * for a day, the one-off and weekly pieces win over the daily ones, so the week still has its variety.
+ */
+const TELEGRAM_FIRST = ["launch-1-jan", "republic-day", "setup", "dispatch", "pyq-monday", "sunday-quiz", "hafte-ki-chai", "yaad-hai", "aaj-ki-chai"];
+export function oneTelegramADay<T extends { campaign: string; channel: string; format: string }>(posts: T[]): T[] {
+  const tg = posts.filter((p) => p.channel === "telegram");
+  if (tg.length <= 1) return posts;
+  const rank = (p: T) => { const i = TELEGRAM_FIRST.indexOf(p.campaign); return (i < 0 ? 50 : i) * 2 + (p.format === "group" ? 1 : 0); };
+  const keep = [...tg].sort((a, b) => rank(a) - rank(b))[0];
+  return posts.filter((p) => p.channel !== "telegram" || p === keep);
+}
+
+/** The Dispatch trailer, stitched and ready (8 Dec 2026), in place of the "stitch these files" note. */
+export const DISPATCH_VIDEO_NOTE = "Video, ready to post (24 s, with the game's music): https://aspiran.in/dispatch/video/trailer.mp4 for X, YouTube and Facebook; https://aspiran.in/dispatch/video/trailer-vertical.mp4 for Reels, Shorts, Moj, Josh and stories. Open the link, then save or download the video.";
+const fixNotes = (n: string | null | undefined) => (n && /stitch oath\.mp4/.test(n) ? DISPATCH_VIDEO_NOTE : n ?? null);
+
+export const planDay = (d: number) => oneTelegramADay(planPostsFor(d)).map((p) => ({ ...p, notes: fixNotes(p.notes) }));
+
+/**
+ * Current affairs posts (आज की चाय): the plan is written ahead, so its text has gaps for the day's three stories
+ * ([ख़बर 1], [story 1]...). Once that day's Chai is published (07:00 IST), the gaps fill with its headlines, so the post
+ * is ready to copy as it is (Pooja, 8 Dec 2026: "scripts are provided, not posts"). Before that the post says when.
+ */
+export async function fillChai(env: Env, posts: any[]) {
+  const need = posts.filter((p) => p.body && /\[(ख़बर|story) 1\]|\[वीडियो( यहाँ)?\]|\[video( here)?\]/i.test(p.body) && p.due);
+  if (!need.length) return posts;
+  const days = [...new Set(need.map((p) => p.due))].slice(0, 20);
+  const briefs = new Map<string, any[]>();
+  for (const d of days) {
+    const row = await env.DB.prepare("SELECT json FROM briefs WHERE day = ?").bind(d).first<{ json: string }>().catch(() => null);
+    if (row) { try { briefs.set(d, shareableCards(JSON.parse(row.json)).slice(0, 3)); } catch { /* a bad brief leaves the gaps */ } }
+  }
+  const clean = (x: unknown) => String(x ?? "").replace(/\s+/g, " ").trim();
+  for (const p of need) {
+    const cards = briefs.get(p.due);
+    if (!cards?.length) { p.fill = "waiting"; continue; }
+    let body: string = p.body;
+    cards.forEach((c, i) => {
+      body = body.replace(`[ख़बर ${i + 1}]`, clean(c.hi?.headline) || clean(c.headline)).replace(new RegExp(`\\[story ${i + 1}\\]`, "i"), clean(c.headline));
+    });
+    // Lines that only held a slot for a video: the post works without it (attach the video if there is one).
+    body = body.split("\n").filter((l) => !/^\s*\[(वीडियो( यहाँ)?|video( here)?|कार्ड|card)\]\s*$/i.test(l)).join("\n");
+    // The WhatsApp version names no stories: add them under the first line.
+    if (!/\n\s*1\. /.test(body)) {
+      const lines = body.split("\n"), hi = p.lang !== "en";
+      lines.splice(1, 0, ...cards.map((c, i) => `${i + 1}. ${hi ? clean(c.hi?.headline) || clean(c.headline) : clean(c.headline)}`));
+      body = lines.join("\n");
+    }
+    p.body = body; p.fill = "filled";
+  }
+  return posts;
 }
 
 /** Totals per post (all time) for the given post ids, from mkt_touch through its content index. */
@@ -297,7 +354,7 @@ export async function listPosts(env: Env, url: URL, origin: string) {
   // Unposted drafts from before the range still need doing: show the last 14 days of them as overdue.
   const overdue = (await env.DB.prepare("SELECT * FROM mkt_posts WHERE due >= ? AND due < ? AND status IN ('draft', 'ready') AND campaign NOT LIKE 'abm-%' ORDER BY due LIMIT 100")
     .bind(addDays(from, -14), from < today ? from : today).all<any>()).results ?? [];
-  const all = [...overdue.map((p) => ({ ...p, overdue: true })), ...rows];
+  const all = await fillChai(env, [...overdue.map((p) => ({ ...p, overdue: true })), ...rows]);
   const totals = await totalsFor(env, all.map((p) => p.id));
   const campaigns = (await env.DB.prepare("SELECT id, name, target, status, plan FROM mkt_campaigns ORDER BY plan DESC, name").all<any>()).results ?? [];
   return {
