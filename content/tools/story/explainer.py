@@ -550,7 +550,8 @@ def paint_art(folder, segs, en_segs, title):
         while sizes:
             w, h = sizes[0]
             # AGX_RELAX_CDM_CTXSTORE_TIMEOUT: Apple's GPU watchdog kills long MLX jobs while the screen is on (ml-explore/mlx#3267)
-            ok = studio('AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
+            # A model read from the external drive times out the GPU (ml-explore/mlx#3803): use the copy on the Mac's own disk when there is one
+            ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
                         '--seed "$2" --width "$3" --height "$4" --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i, w, h, check=False)
             if ok is not None and dest.exists(): break
             sizes.pop(0)
