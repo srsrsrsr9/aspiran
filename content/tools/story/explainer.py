@@ -553,7 +553,7 @@ def paint_art(folder, segs, en_segs, title):
     if [i for i in need if f"{i:02d}" not in scenes] or (unreviewed and "--no-review" not in sys.argv):
         # the local model reviews the written scenes and writes any missing ones (director.py)
         print("  reviewing / writing scenes with the local model", flush=True)
-        ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 "$VENV_PY" "$0" "$1"',
+        ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; [ ! -f "$HF_HOME/token" ] && [ -f "$HOME/.cache/huggingface/token" ] && export HF_TOKEN_PATH="$HOME/.cache/huggingface/token"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 "$VENV_PY" "$0" "$1"',
                     HERE / "director.py", folder, check=False)
         if ok is None: print("    (no local scenes: install mlx-lm once with  uv pip install --python ~/AspiranStudio/.venv/bin/python mlx-lm )", flush=True)
         scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
@@ -569,7 +569,7 @@ def paint_art(folder, segs, en_segs, title):
             eng, w, h = sizes[0]
             # AGX_RELAX_CDM_CTXSTORE_TIMEOUT: Apple's GPU watchdog kills long MLX jobs while the screen is on (ml-explore/mlx#3267)
             # A model read from the external drive times out the GPU (ml-explore/mlx#3803): use the copy on the Mac's own disk when there is one
-            ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 ' + PAINTER[eng] +
+            ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; [ ! -f "$HF_HOME/token" ] && [ -f "$HOME/.cache/huggingface/token" ] && export HF_TOKEN_PATH="$HOME/.cache/huggingface/token"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 ' + PAINTER[eng] +
                         '--seed "$2" --width "$3" --height "$4" --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i, w, h, check=False)
             if ok is not None and dest.exists(): break
             sizes.pop(0)
