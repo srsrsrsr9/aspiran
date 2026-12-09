@@ -1,0 +1,143 @@
+{
+ "n": 210,
+ "id": "terraces-stop-soil-erosion",
+ "title": "सीढ़ीदार खेत मिट्टी को बहने से कैसे रोकते हैं",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-6"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Magalhães (सार्वजनिक डोमेन); Vyacheslav Argenberg (CC BY 4.0); Wilfredor (CC0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/210/Rice-Terraces-Banaue.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "पहाड़ी पर बाल्टी भर पानी उड़ेलिए, तो वह तेज़ी से नीचे दौड़ता है और मिट्टी साथ ले जाता है। अब पहाड़ी को सीढ़ियों में काट दीजिए।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "नंगी ढलान पर",
+    "items": [
+     "बारिश होती है",
+     "पानी तेज़ी से बह जाता है",
+     "ऊपरी मिट्टी साथ ले जाता है",
+     "खेत अपनी सबसे उपजाऊ परत खो देते हैं"
+    ]
+   },
+   "say": "खड़ी ढलान पर बारिश का पानी तेज़ी से बह जाता है। वह ऊपरी मिट्टी बहा ले जाता है, वह पतली, उपजाऊ परत जिसकी फ़सलों को सबसे ज़्यादा ज़रूरत है। कुछ सेंटीमीटर मिट्टी बनने में सदियाँ लग सकती हैं।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "सीढ़ीदार खेतों पर",
+    "items": [
+     "हर सीढ़ी समतल है",
+     "पानी धीमा होकर रिसता है",
+     "मिट्टी अपनी जगह रहती है",
+     "फ़सलों को ज़्यादा पानी मिलता है"
+    ]
+   },
+   "say": "सीढ़ीदार खेत ढलान को समतल खेतों की सीढ़ी में बदल देते हैं। हर सीढ़ी पर पानी धीमा होकर ज़मीन में रिसता है, और मिट्टी अपनी जगह टिकी रहती है।"
+  },
+  {
+   "src": "../raw/210/Rice-terraces-Rice-fields-Tirta-Gangga-Bali.jpg",
+   "kb": "in",
+   "say": "एशिया भर के पहाड़ी किसान सदियों से सीढ़ीदार खेत बनाते आए हैं। भारत में ये पश्चिमी और मध्य हिमालय में आम हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "मिट्टी थामने के दूसरे तरीके",
+    "items": [
+     "समोच्च जुताई: ढलान के आर-पार कूँड़",
+     "पट्टीदार खेती: फ़सल पट्टियों के बीच घास",
+     "रक्षक मेखला: हवा के विरुद्ध पेड़ों की कतारें"
+    ]
+   },
+   "say": "इसी विचार के कुछ और रूप भी हैं। ढलान के आर-पार, समोच्च रेखाओं के साथ जुताई। फ़सलों के बीच घास की पट्टियाँ। और पेड़ों की कतारें जो हवा को तोड़ती हैं।"
+  },
+  {
+   "src": "../raw/210/onal-cracks-in-drought-dried-soil-near-La-Guardia-Margarita-Island-Venezuela.jpg",
+   "kb": "in",
+   "say": "ऐसी देखभाल के बिना ज़मीन नालियों और बीहड़ों में खो जाती है, जैसे चंबल घाटी के बीहड़।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "उत्तर के लिए",
+    "left": {
+     "title": "कारण",
+     "items": [
+      "बहता पानी",
+      "हवा",
+      "खड़ी ढलानें, नंगी मिट्टी"
+     ]
+    },
+    "right": {
+     "title": "उपाय",
+     "items": [
+      "सीढ़ीदार खेत",
+      "समोच्च जुताई",
+      "पट्टीदार खेती, रक्षक मेखला"
+     ]
+    }
+   },
+   "say": "जीएस पेपर तीन के लिए: अपरदन के कारक का नाम लिखिए, फिर उसके उपाय से मिलाइए। ढलानों के लिए सीढ़ीदार खेत, हवा के लिए रक्षक मेखला।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NCERT Class 10, Contemporary India II, ch. 1 (Resources and Development): soil erosion by running water and wind; gullies and ravines (Chambal basin); contour ploughing, terrace cultivation in the western and central Himalayas, strip cropping, shelter belts",
+  "NCERT Class 8, Resources and Development, ch. 2: methods of soil conservation; terrace farming on steep slopes"
+ ],
+ "quiz": [
+  {
+   "q": "सीढ़ीदार खेत मृदा अपरदन को कैसे धीमा करते हैं?",
+   "options": [
+    "हर साल नई मिट्टी जोड़कर",
+    "समतल सीढ़ियाँ पानी को धीमा करती हैं ताकि वह रिस जाए",
+    "ढलान से बारिश को दूर रखकर",
+    "ढलान को और खड़ा करके"
+   ],
+   "answerIndex": 1,
+   "why": "हर समतल सीढ़ी पर पानी धीमा होकर रिसता है और मिट्टी अपनी जगह रहती है।"
+  },
+  {
+   "q": "समोच्च जुताई क्या है?",
+   "options": [
+    "ढलान के सीधे नीचे की ओर जुताई",
+    "केवल रात में जुताई",
+    "ढलान की समोच्च रेखाओं के साथ जुताई",
+    "केवल ट्रैक्टर से जुताई"
+   ],
+   "answerIndex": 2,
+   "why": "ढलान के आर-पार बने कूँड़ पानी को रोकते हैं।"
+  },
+  {
+   "q": "रक्षक मेखला मुख्य रूप से किससे बचाती है?",
+   "options": [
+    "हवा से अपरदन",
+    "बाढ़",
+    "भूकंप",
+    "पाला"
+   ],
+   "answerIndex": 0,
+   "why": "पेड़ों की कतारें हवा को तोड़ती हैं।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against NCERT Class 8 and Class 10 chapters on resources. Terrace photos are from the Philippines and Bali, said as 'across Asia'. Moving facts: none.",
+ "titleEn": "How Terraces Stop Soil Running Away",
+ "lang": "hi",
+ "status": "draft"
+}

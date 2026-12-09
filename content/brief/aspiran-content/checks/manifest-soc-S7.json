@@ -1,0 +1,47 @@
+{
+ "batch": "S7",
+ "made": "2026-12-08",
+ "model": "Claude Opus 5.5",
+ "files": [
+  {
+   "path": "optionals/sociology/nodes/soc-p2-39.json",
+   "id": "soc-p2-39",
+   "items": 1,
+   "noteWords": 413,
+   "whyWords": 52,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "SERIOUS",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/sociology/nodes/soc-p2-40.json",
+   "id": "soc-p2-40",
+   "items": 1,
+   "noteWords": 417,
+   "whyWords": 51,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "SERIOUS",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/sociology/nodes/soc-p2-41.json",
+   "id": "soc-p2-41",
+   "items": 1,
+   "noteWords": 403,
+   "whyWords": 57,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  }
+ ],
+ "counts": {
+  "nodeFiles": 3
+ },
+ "checker": "tools/check.py: no issues for these files",
+ "openQuestions": [
+  "Dates, figures and attributions in each node's factsToCheck need a check against the named source before review."
+ ]
+}

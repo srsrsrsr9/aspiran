@@ -1,0 +1,155 @@
+{
+ "n": 212,
+ "id": "heatwaves-when-heat-is-a-disaster",
+ "title": "लू: गर्मी कब आपदा बनती है?",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-7"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "SERIOUS",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: NASA Solar Dynamics Observatory; Andrew Cattoir, US National Park Service (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/212/Image-of-Sun-From-NASA-s-Solar-Dynamics-Observatory-PIA26681-.jpg",
+   "kb": "in",
+   "say": "मई में दिल्ली में चालीस डिग्री सामान्य बात है। तो गरम दिन लू कब बनता है? भारत में इसका एक नियम है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "आईएमडी: लू के लिए ज़रूरी",
+    "items": [
+     "मैदान: कम से कम 40°C",
+     "तटीय क्षेत्र: कम से कम 37°C",
+     "पहाड़: कम से कम 30°C",
+     "और उस जगह के सामान्य से काफ़ी ऊपर"
+    ]
+   },
+   "say": "पहले, तापमान एक न्यूनतम सीमा पार करे: मैदानों में चालीस डिग्री, तट पर सैंतीस, पहाड़ों में तीस। फिर वह उस जगह के सामान्य से काफ़ी ऊपर हो।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "सामान्य से कितना ऊपर",
+    "items": [
+     {
+      "label": "लू",
+      "value": 4.5,
+      "show": "4.5 से 6.4°C"
+     },
+     {
+      "label": "भीषण लू",
+      "value": 6.5,
+      "show": "6.4°C से अधिक",
+      "hi": true
+     }
+    ]
+   },
+   "say": "सामान्य से साढ़े चार से छह दशमलव चार डिग्री ऊपर हो, तो लू है। उससे ज़्यादा हो, तो भीषण लू।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "या सीधे बहुत गरम",
+    "items": [
+     "45°C या अधिक: लू",
+     "47°C या अधिक: भीषण लू"
+    ]
+   },
+   "say": "और कभी-कभी अकेला आँकड़ा ही काफ़ी है। मैदानों में कहीं भी पैंतालीस डिग्री लू है; सैंतालीस भीषण लू।"
+  },
+  {
+   "src": "../raw/212/Dry-Cracked-Mud-4957b8b2-f52c-43b0-acc2-ead42cf6f03b-.jpg",
+   "kb": "pan",
+   "say": "गर्मी तब आपदा बनती है जब शरीर ठंडा नहीं हो पाता: बाहर काम करने वाले, बुज़ुर्ग, छोटे बच्चे, बिना पानी या छाँव वाले लोग, और वे रातें जो कभी ठंडी नहीं होतीं।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "ताप कार्य योजना",
+    "items": [
+     "आईएमडी से पूर्व चेतावनी",
+     "ठंडी जगहें और पीने का पानी",
+     "काम के घंटे बदलना",
+     "लू से बीमारी के लिए तैयार अस्पताल"
+    ]
+   },
+   "say": "इसलिए शहर अब ताप कार्य योजनाएँ बनाते हैं। अहमदाबाद ने दो हज़ार तेरह में दक्षिण एशिया की पहली योजना बनाई। चेतावनी, पानी, छाँव, काम के बदले घंटे, और तैयार अस्पताल।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "उत्तर के लिए",
+    "left": {
+     "title": "संकट",
+     "items": [
+      "आईएमडी की सीमाएँ",
+      "गरम दिन और गरम रातें"
+     ]
+    },
+    "right": {
+     "title": "आपदा",
+     "items": [
+      "जब लोग सह न पाएँ",
+      "योजनाएँ नुक़सान घटाती हैं"
+     ]
+    }
+   },
+   "say": "जीएस पेपर तीन के लिए: गर्मी संकट है; आपदा इस पर निर्भर है कि कौन उसकी चपेट में है और हम कितने तैयार हैं।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "IMD, 'Heat Wave' criteria (FAQ, mausam.imd.gov.in): heat wave considered when maximum temperature reaches at least 40°C in plains, 37°C in coastal stations and 30°C in hilly regions; departure from normal 4.5–6.4°C is a heat wave, above 6.4°C severe; or actual maximum ≥45°C heat wave, ≥47°C severe heat wave",
+  "NDMA, Guidelines for Preparation of Action Plan – Prevention and Management of Heat Wave (2019): vulnerable groups, heat action plans, early warning, cooling measures",
+  "Ahmedabad Municipal Corporation / NRDC, Ahmedabad Heat Action Plan (2013): the first heat action plan in South Asia"
+ ],
+ "quiz": [
+  {
+   "q": "मैदानों में लू के लिए न्यूनतम तापमान क्या है?",
+   "options": [
+    "35°C",
+    "40°C",
+    "45°C",
+    "50°C"
+   ],
+   "answerIndex": 1,
+   "why": "मैदानों की न्यूनतम सीमा 40°C है, और दिन सामान्य से काफ़ी ऊपर भी होना चाहिए।"
+  },
+  {
+   "q": "सामान्य से कितना ऊपर होने पर भीषण लू होती है?",
+   "options": [
+    "1°C",
+    "2°C",
+    "3°C",
+    "6.4°C से अधिक"
+   ],
+   "answerIndex": 3,
+   "why": "सामान्य से 4.5 से 6.4°C ऊपर लू है; 6.4°C से अधिक भीषण लू।"
+  },
+  {
+   "q": "किस शहर ने दक्षिण एशिया की पहली ताप कार्य योजना बनाई?",
+   "options": [
+    "अहमदाबाद",
+    "चेन्नई",
+    "शिमला",
+    "कोलकाता"
+   ],
+   "answerIndex": 0,
+   "why": "अहमदाबाद की योजना 2013 में आई।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against IMD's heatwave criteria, NDMA's 2019 guidelines and the Ahmedabad plan. Tone is serious: no deaths counted, no music. Moving facts: IMD may revise its criteria.",
+ "titleEn": "Heatwaves: When Does Heat Become a Disaster?",
+ "lang": "hi",
+ "status": "draft"
+}

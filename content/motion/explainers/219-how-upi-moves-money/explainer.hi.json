@@ -1,0 +1,174 @@
+{
+ "n": 219,
+ "id": "how-upi-moves-money",
+ "title": "यूपीआई सेकंडों में पैसा कैसे भेजता है",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "आरेख: Aspiran"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "cards",
+    "title": "चाय, ₹10",
+    "items": [
+     "स्कैन",
+     "पिन डालें",
+     "कुछ सेकंड में हो गया"
+    ]
+   },
+   "say": "आप एक कप चाय ख़रीदते हैं, कोड स्कैन करते हैं, पिन डालते हैं, और चाय ठंडी होने से पहले पैसा पहुँच जाता है। अभी हुआ क्या?"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "स्कैन के पीछे",
+    "items": [
+     "आपका ऐप अनुरोध भेजता है",
+     "एनपीसीआई का स्विच उसे आगे भेजता है",
+     "आपका बैंक पिन जाँचकर पैसा काटता है",
+     "चाय वाले का बैंक उसे पैसा देता है"
+    ]
+   },
+   "say": "आपका ऐप अनुरोध एनपीसीआई को भेजता है, जो यूपीआई चलाने वाली संस्था है। एनपीसीआई उसे आपके बैंक तक पहुँचाता है, जो पिन जाँचकर पैसा काटता है। फिर वह विक्रेता के बैंक को भुगतान करने को कहता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "यूपीआई अलग क्यों है",
+    "items": [
+     "खाता संख्या के बजाय एक आईडी",
+     "कोई भी ऐप, कोई भी बैंक",
+     "24 × 7, तत्काल काम करता है"
+    ]
+   },
+   "say": "तीन बातें इसे संभव बनाती हैं। खाता संख्या के बजाय एक आसान आईडी। कोई भी ऐप किसी भी बैंक से बात कर सकता है। और यह चौबीसों घंटे, तत्काल चलता है।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "बढ़त",
+    "items": [
+     {
+      "year": "2016",
+      "text": "एनपीसीआई ने शुरू किया"
+     },
+     {
+      "year": "2024",
+      "text": "एक साल में 10,000 करोड़ से ज़्यादा भुगतान"
+     }
+    ]
+   },
+   "say": "यूपीआई दो हज़ार सोलह में शुरू हुआ। दो हज़ार चौबीस तक भारतीय साल भर में दस हज़ार करोड़ से भी ज़्यादा यूपीआई भुगतान करने लगे थे।",
+   "numbers": [
+    {
+     "text": "10,000 करोड़+",
+     "sub": "साल भर में भुगतान, 2024",
+     "word": "दस हज़ार करोड़"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "कौन क्या करता है",
+    "left": {
+     "title": "एनपीसीआई",
+     "items": [
+      "स्विच चलाता है",
+      "आरबीआई और बैंकों ने बनाया"
+     ]
+    },
+    "right": {
+     "title": "बैंक और ऐप",
+     "items": [
+      "आपका पैसा रखते हैं",
+      "आपको ऐप देते हैं"
+     ]
+    }
+   },
+   "say": "एनपीसीआई को रिज़र्व बैंक के मार्गदर्शन में बैंकों ने बनाया। यह आपका पैसा नहीं रखता; पैसा बैंक रखते हैं। यह वह सड़क है जिस पर पैसा चलता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भारत के बाहर",
+    "items": [
+     "यूपीआई दूसरे देशों की प्रणालियों से जुड़ता है",
+     "विदेश में भारतीय कई देशों में इससे भुगतान कर सकते हैं"
+    ]
+   },
+   "say": "यूपीआई अब कई दूसरे देशों की भुगतान प्रणालियों से जुड़ चुका है, इसलिए यह भारत की विदेश नीति का भी हिस्सा है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "उत्तर के लिए",
+    "items": [
+     "सार्वजनिक डिजिटल अवसंरचना",
+     "अंतर-संचालनीय: कोई भी ऐप, कोई भी बैंक",
+     "तत्काल, कम लागत",
+     "वित्तीय समावेशन"
+    ]
+   },
+   "say": "जीएस पेपर तीन के लिए: यूपीआई सार्वजनिक डिजिटल अवसंरचना है। अंतर-संचालनीय, तत्काल और सस्ता होने से इसने करोड़ों लोगों को डिजिटल भुगतान से जोड़ा।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NPCI, UPI product overview: launched in 2016; instant real-time payment system; interoperable across banks and apps; Virtual Payment Address",
+  "NPCI UPI product statistics: annual transactions exceeded 100 billion in calendar 2024 (about 172 billion)",
+  "NPCI and RBI: NPCI is an umbrella organisation for retail payments set up under the Payment and Settlement Systems Act, 2007, as an initiative of RBI and the Indian Banks' Association",
+  "NPCI International / PIB releases: UPI linkages with other countries (e.g. Singapore PayNow, 2023)"
+ ],
+ "quiz": [
+  {
+   "q": "यूपीआई का स्विच कौन चलाता है?",
+   "options": [
+    "एनपीसीआई",
+    "सेबी",
+    "वित्त आयोग",
+    "नीति आयोग"
+   ],
+   "answerIndex": 0,
+   "why": "भारतीय राष्ट्रीय भुगतान निगम (एनपीसीआई) यूपीआई चलाता है।"
+  },
+  {
+   "q": "यूपीआई के लिए अंतर-संचालनीय का क्या अर्थ है?",
+   "options": [
+    "यह केवल शहरों में चलता है",
+    "कोई भी ऐप किसी भी बैंक को भुगतान कर सकता है",
+    "केवल एक बैंक इसका उपयोग कर सकता है",
+    "यह केवल ऑफ़लाइन चलता है"
+   ],
+   "answerIndex": 1,
+   "why": "कोई भी ऐप, कोई भी बैंक: यही अंतर-संचालनीयता है।"
+  },
+  {
+   "q": "यूपीआई कब शुरू हुआ?",
+   "options": [
+    "2010",
+    "2020",
+    "2016",
+    "2024"
+   ],
+   "answerIndex": 2,
+   "why": "यूपीआई 2016 में शुरू हुआ।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against NPCI's UPI pages and statistics and PIB releases on international links. No app or bank logos shown. Moving facts: transaction counts grow every month; 'over a hundred billion a year' stays true.",
+ "titleEn": "How UPI Moves Money in Seconds",
+ "lang": "hi",
+ "status": "draft"
+}

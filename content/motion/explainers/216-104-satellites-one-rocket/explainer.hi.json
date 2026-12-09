@@ -1,0 +1,156 @@
+{
+ "n": 216,
+ "id": "104-satellites-one-rocket",
+ "title": "एक रॉकेट पर 104 उपग्रह",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 5,
+  "line": "चित्र: ISRO (CC BY 3.0)"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "ring",
+    "title": "एक रॉकेट",
+    "value": 1.0,
+    "big": "104",
+    "below": "उपग्रह, एक प्रक्षेपण"
+   },
+   "say": "एक रॉकेट। एक सौ चार उपग्रह। फ़रवरी दो हज़ार सत्रह में इसरो ने विश्व रिकॉर्ड बनाया।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "पीएसएलवी-सी37",
+    "items": [
+     {
+      "year": "15 फ़रवरी 2017",
+      "text": "श्रीहरिकोटा से उड़ान"
+     },
+     {
+      "year": "~30 मिनट",
+      "text": "सभी 104 कक्षा में छोड़े गए"
+     }
+    ]
+   },
+   "say": "पंद्रह फ़रवरी, दो हज़ार सत्रह को पीएसएलवी-सी-सैंतीस ने श्रीहरिकोटा से उड़ान भरी। लगभग आधे घंटे के भीतर सभी एक सौ चार उपग्रह कक्षा में थे।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "किसके उपग्रह?",
+    "items": [
+     {
+      "label": "भारतीय",
+      "value": 3,
+      "show": "3"
+     },
+     {
+      "label": "विदेशी, 6 देशों के",
+      "value": 101,
+      "show": "101",
+      "hi": true
+     }
+    ]
+   },
+   "say": "केवल तीन भारतीय थे। एक सौ एक छह दूसरे देशों के थे, जिनमें ज़्यादातर अमेरिका के छोटे नैनो-उपग्रह थे।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "टक्कर से कैसे बचाया",
+    "items": [
+     "उपग्रह एक के बाद एक छोड़े गए",
+     "समय और दिशा में अलग-अलग",
+     "हर एक सुरक्षित दूर चला जाता है"
+    ]
+   },
+   "say": "मुश्किल काम था उन्हें बिना टकराए छोड़ना। उन्हें एक-एक करके, सोचे-समझे क्रम में, थोड़े अलग-अलग कोणों पर छोड़ा गया।"
+  },
+  {
+   "src": "../raw/216/PSLV-XL-C57-Aditya-L1-ISRO-2.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "पीएसएलवी, जो यहाँ बाद की एक उड़ान में दिख रहा है, तब तक इसरो के भरोसेमंद रॉकेट के रूप में नाम कमा चुका था। इस प्रक्षेपण ने यह भी दिखाया कि भारत अंतरिक्ष की सवारी बेच सकता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "यह क्यों मायने रखता था",
+    "items": [
+     "उस समय का विश्व रिकॉर्ड",
+     "दूसरे देशों के लिए व्यावसायिक प्रक्षेपण",
+     "छोटे उपग्रह, सस्ते में"
+    ]
+   },
+   "say": "यह रिकॉर्ड लगभग चार साल तक टिका रहा। इससे भी अहम, इसने भारत को व्यावसायिक प्रक्षेपणों के नक़्शे पर ला दिया।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "उत्तर के लिए",
+    "items": [
+     "पीएसएलवी-सी37, 15 फ़रवरी 2017",
+     "104 उपग्रह, 101 विदेशी",
+     "मुख्य पेलोड: कार्टोसैट-2 शृंखला"
+    ]
+   },
+   "say": "जीएस पेपर तीन के लिए: पीएसएलवी-सी-सैंतीस, एक सौ चार उपग्रह, और मुख्य यात्री, कार्टोसैट-दो शृंखला का पृथ्वी अवलोकन उपग्रह।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "ISRO, PSLV-C37 mission page and press release, 15 February 2017: 104 satellites launched in a single flight; Cartosat-2 series satellite was the primary payload; two Indian nano-satellites; 101 international customer satellites from six countries (USA, Netherlands, Switzerland, Israel, Kazakhstan, UAE)",
+  "PIB, 15 February 2017: world record for the number of satellites launched in a single mission",
+  "SpaceX Transporter-1 (24 January 2021) launched 143 satellites, surpassing the record"
+ ],
+ "quiz": [
+  {
+   "q": "पीएसएलवी-सी37 ने कितने उपग्रह छोड़े?",
+   "options": [
+    "10",
+    "24",
+    "104",
+    "143"
+   ],
+   "answerIndex": 2,
+   "why": "15 फ़रवरी 2017 को 104 उपग्रह।"
+  },
+  {
+   "q": "इनमें से कितने विदेशी थे?",
+   "options": [
+    "101",
+    "3",
+    "50",
+    "कोई नहीं"
+   ],
+   "answerIndex": 0,
+   "why": "101 उपग्रह छह दूसरे देशों के थे।"
+  },
+  {
+   "q": "मुख्य पेलोड क्या था?",
+   "options": [
+    "चंद्रयान-2",
+    "कार्टोसैट-2 शृंखला का एक उपग्रह",
+    "आदित्य-एल1",
+    "नाविक"
+   ],
+   "answerIndex": 1,
+   "why": "मुख्य यात्री कार्टोसैट-2 शृंखला का पृथ्वी अवलोकन उपग्रह था।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against ISRO's PSLV-C37 page and the PIB release. The only photo is of a later PSLV flight and is described as such. Moving facts: the record was broken in 2021, said as 'stood for nearly four years'.",
+ "titleEn": "104 Satellites on One Rocket",
+ "lang": "hi",
+ "status": "draft"
+}

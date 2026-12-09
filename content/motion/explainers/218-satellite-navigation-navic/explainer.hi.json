@@ -1,0 +1,152 @@
+{
+ "n": 218,
+ "id": "satellite-navigation-navic",
+ "title": "उपग्रह नेविगेशन कैसे काम करता है, और नाविक",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 5,
+  "line": "चित्र: 4-RAZOR 01 (CC0)"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "cards",
+    "title": "आपका फ़ोन जानता है आप कहाँ हैं",
+    "items": [
+     "कोई नक़्शा संकेत नहीं",
+     "केवल अंतरिक्ष से समय के संकेत"
+    ]
+   },
+   "say": "आपका फ़ोन कुछ ही मीटर के भीतर आपकी जगह ढूँढ लेता है। यह काम वह अंतरिक्ष की घड़ियों को सुनकर करता है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "यह कैसे काम करता है",
+    "items": [
+     "हर उपग्रह अपना समय और स्थिति प्रसारित करता है",
+     "फ़ोन दर्ज करता है कि हर संकेत कब पहुँचा",
+     "देरी × प्रकाश की गति = दूरी",
+     "कई उपग्रहों की दूरियाँ आपकी जगह तय करती हैं"
+    ]
+   },
+   "say": "हर उपग्रह लगातार ठीक-ठीक समय और अपनी स्थिति प्रसारित करता है। फ़ोन देखता है कि हर संकेत कितनी देर से पहुँचा। उस देरी को प्रकाश की गति से गुणा करें, तो दूरी मिलती है।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "title": "चार उपग्रह क्यों?",
+    "value": 1.0,
+    "big": "4",
+    "below": "तीन स्थिति के लिए, एक फ़ोन की घड़ी सुधारने के लिए"
+   },
+   "say": "तीन दूरियाँ आपकी स्थिति तय कर देती हैं। चौथी आपके फ़ोन की अपनी घड़ी की ग़लती सुधारती है, जो ऊपर लगी परमाणु घड़ियों से कहीं कम सटीक है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "दो तरह की प्रणालियाँ",
+    "left": {
+     "title": "वैश्विक",
+     "items": [
+      "जीपीएस (अमेरिका)",
+      "ग्लोनास, गैलीलियो, बेइदोउ"
+     ]
+    },
+    "right": {
+     "title": "क्षेत्रीय",
+     "items": [
+      "नाविक (भारत)",
+      "भारत और आसपास का क्षेत्र"
+     ]
+    }
+   },
+   "say": "अमेरिका के पास जीपीएस है। रूस, यूरोप और चीन की अपनी वैश्विक प्रणालियाँ हैं। भारत ने एक क्षेत्रीय प्रणाली बनाई: नाविक।"
+  },
+  {
+   "src": "../raw/218/IRNSSMODEL-NSPD24-TVM.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "नाविक को भारत के ऊपर ऊँचाई पर सात उपग्रहों के इर्द-गिर्द बनाया गया था। यह पूरे देश और उसके आगे लगभग डेढ़ हज़ार किलोमीटर तक का क्षेत्र कवर करता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "अपनी प्रणाली क्यों?",
+    "items": [
+     "संकट में दूसरे देश पर निर्भरता नहीं",
+     "20 मीटर से बेहतर सटीकता",
+     "मछली पकड़ने वाली नावों, ट्रकों, फ़ोनों में उपयोग"
+    ]
+   },
+   "say": "जब जीपीएस मुफ़्त है, तो यह सब क्यों? क्योंकि जीपीएस पर दूसरे देश का नियंत्रण है, और संकट में वह उसे सीमित कर सकता है। नाविक के साथ स्विच भारत के हाथ में है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "उत्तर के लिए",
+    "items": [
+     "समय की देरी से स्थिति",
+     "चार उपग्रह: 3 जगह के लिए, 1 घड़ी के लिए",
+     "नाविक: भारत की क्षेत्रीय प्रणाली"
+    ]
+   },
+   "say": "जीएस पेपर तीन के लिए: नेविगेशन यानी समय; चार उपग्रह एक बिंदु तय करते हैं; नाविक भारत को अपना, रणनीतिक संकेत देता है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "ISRO, NavIC (IRNSS) page: regional navigation system covering India and about 1,500 km beyond its boundary; designed with seven satellites (three geostationary, four geosynchronous); position accuracy better than 20 m",
+  "US government, GPS.gov 'How GPS works': receivers use the time signals of at least four satellites to work out position and correct the receiver clock",
+  "ISRO, NVS-01 launch (May 2023): second-generation NavIC satellite with an indigenous atomic clock"
+ ],
+ "quiz": [
+  {
+   "q": "फ़ोन उपग्रह से अपनी दूरी कैसे निकालता है?",
+   "options": [
+    "संकेत के रंग से",
+    "समय-संकेत कितनी देर से पहुँचा, इससे",
+    "उपग्रह के आकार से",
+    "चाँद की स्थिति से"
+   ],
+   "answerIndex": 1,
+   "why": "देरी को प्रकाश की गति से गुणा करने पर दूरी मिलती है।"
+  },
+  {
+   "q": "चौथा उपग्रह क्यों चाहिए?",
+   "options": [
+    "रिसीवर की घड़ी की ग़लती सुधारने के लिए",
+    "संगीत भेजने के लिए",
+    "रात में रोशनी के लिए",
+    "इसकी ज़रूरत नहीं"
+   ],
+   "answerIndex": 0,
+   "why": "तीन स्थिति तय करते हैं; चौथा फ़ोन की घड़ी सुधारता है।"
+  },
+  {
+   "q": "नाविक क्या है?",
+   "options": [
+    "जीपीएस जैसी वैश्विक प्रणाली",
+    "भारत की क्षेत्रीय नेविगेशन प्रणाली",
+    "मौसम उपग्रह",
+    "एक रॉकेट"
+   ],
+   "answerIndex": 1,
+   "why": "नाविक भारत और उसके आसपास लगभग 1,500 किमी तक का क्षेत्र कवर करता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against ISRO's NavIC page and GPS.gov. Diagrams are schematic, no map. Moving facts: the number of working NavIC satellites changes as old ones fail and new ones launch; the script says 'designed around seven'.",
+ "titleEn": "How Satellite Navigation Works, and NavIC",
+ "lang": "hi",
+ "status": "draft"
+}
