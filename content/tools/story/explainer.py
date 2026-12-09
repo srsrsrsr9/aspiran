@@ -546,8 +546,13 @@ def paint_art(folder, segs, en_segs, title):
     need = [i for i, s in enumerate(segs, 1) if isinstance(s.get("anim"), dict) and "src" not in s and not (art / f"{i:02d}.png").exists()
             and not s.get("art") and not (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art")]
     scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
-    if [i for i in need if f"{i:02d}" not in scenes]:     # the local writing model writes the missing scenes (director.py)
-        print("  writing scenes with the local model", flush=True)
+    written = [i for i, s in enumerate(segs, 1) if isinstance(s.get("anim"), dict) and "src" not in s
+               and (s.get("art") or (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art"))]
+    rv = json.loads((art / "review.json").read_text()) if (art / "review.json").exists() else {}
+    unreviewed = [i for i in written if f"{i:02d}" not in rv]
+    if [i for i in need if f"{i:02d}" not in scenes] or (unreviewed and "--no-review" not in sys.argv):
+        # the local model reviews the written scenes and writes any missing ones (director.py)
+        print("  reviewing / writing scenes with the local model", flush=True)
         ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 "$VENV_PY" "$0" "$1"',
                     HERE / "director.py", folder, check=False)
         if ok is None: print("    (no local scenes: install mlx-lm once with  uv pip install --python ~/AspiranStudio/.venv/bin/python mlx-lm )", flush=True)
