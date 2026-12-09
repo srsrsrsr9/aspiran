@@ -87,7 +87,7 @@ Numbers go up by one from START AT. `id` is short kebab-case English.
 ### The painting (`art`)
 Paint the one concrete thing the line is about: the object, the place, the process or people doing it. Name the
 subject, what happens, the setting, the light and the camera angle. Abstract ideas become a real scene that stands for
-them (the Lok Sabha chamber from the gallery, a ration shop queue from behind, a dam spillway). Vary shots within a
+them (the Lok Sabha chamber from the gallery, a ration shop queue from behind, a dam spillway). Leave people out unless the line is about them (an empty landscape or object is often stronger). Vary shots within a
 video (wide, close, aerial, low; day, dusk, night). India where it fits.
 Never: text, letters, numbers, signs, logos; maps, flags, borders or globes; faces (people small, from behind or in
 silhouette) or any real, named person; gods or religious symbols (a monument from outside is fine); anything gory or
