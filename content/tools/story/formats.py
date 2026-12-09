@@ -492,6 +492,7 @@ def lesson(name, folders, lang):
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     for ci, folder in enumerate(folders, 1):
         spec = json.loads((folder / E.SPEC[lang]).read_text(encoding="utf-8-sig"))
+        if str(spec.get("tone", "")).upper() == "TRAGIC": print(f"  {folder.name}: TRAGIC, left out (not shareable)"); continue
         out = folder / "out" / ("hi" if lang == "hi" else ""); vid = out / f"{spec['id']}.social.mp4"; vid = vid if vid.exists() else out / f"{spec['id']}.mp4"; vtt = out / f"{spec['id']}.vtt"
         if not vid.exists(): print(f"  {folder.name}: not built yet, left out"); continue
         cues = []
