@@ -32,7 +32,7 @@ Writes audio/NN.mp3 + audio/check.json (each take checked by speech-to-text), au
 All sound effects are made here from tones and noise: nothing to license.
 Paintings (default, 8 Dec 2026): every drawn-diagram segment gets a full-frame painted scene behind it, made on this Mac
 by Aspiran Studio (FLUX.2 klein, free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
-"art" if given, else built from the English narration. --no-paint skips painting (diagrams then sit on the plain sky).
+"art" if given, else the scene the local writing model wrote in art/scenes.json (director.py), else the English narration. --no-paint skips painting (diagrams then sit on the plain sky).
 Punch (default, 8 Dec 2026): springy diagram items, a drifting glow behind diagrams, stronger photo zooms, number pops,
 a flash on hard cuts, and sound effects (pop per item, tick per timeline step, chime per number, whoosh per cut, riser
 and hit into the end card). Off for tone SERIOUS or TRAGIC, with "punch": false in the spec, or with --calm.
@@ -539,13 +539,22 @@ def paint_art(folder, segs, en_segs, title):
     If the Mac's GPU times out it retries smaller; if that fails too, the video is built without paintings for the rest."""
     art = folder / "art"; art.mkdir(exist_ok=True)
     sizes = list(ART_SIZES)
+    need = [i for i, s in enumerate(segs, 1) if isinstance(s.get("anim"), dict) and "src" not in s and not (art / f"{i:02d}.png").exists()
+            and not s.get("art") and not (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art")]
+    scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
+    if [i for i in need if f"{i:02d}" not in scenes]:     # the local writing model writes the missing scenes (director.py)
+        print("  writing scenes with the local model", flush=True)
+        ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 "$VENV_PY" "$0" "$1"',
+                    HERE / "director.py", folder, check=False)
+        if ok is None: print("    (no local scenes: install mlx-lm once with  ~/AspiranStudio/.venv/bin/pip install mlx-lm )", flush=True)
+        scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
     for i, s in enumerate(segs, 1):
         if not isinstance(s.get("anim"), dict) or "src" in s: continue
         dest = art / f"{i:02d}.png"
         if dest.exists(): continue
         if not sizes: continue
         en = en_segs[i - 1] if i - 1 < len(en_segs) else {}
-        scene = s.get("art") or en.get("art") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
+        scene = s.get("art") or en.get("art") or scenes.get(f"{i:02d}") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
         print(f"  painting {i:02d}: {scene[:70]}", flush=True)
         while sizes:
             w, h = sizes[0]
