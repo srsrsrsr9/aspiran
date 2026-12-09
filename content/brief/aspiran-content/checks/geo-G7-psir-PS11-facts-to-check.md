@@ -1,0 +1,30 @@
+# Job 2: last 7 Geography and 7 PSIR notes
+
+## What's here
+- batch-G7: geo-p2-12, 15, 24, 27, 29, 31, 35, with manifest-geo-G7.json and add-batch.py.
+- batch-PS11: psir-p1-06, 10, 17, psir-p2-09, 10, 19, 41, with manifest-PS11.json and add-batch.py.
+
+Same node format as the example nodes: English and Hindi side by side, notes of 409–543 English words, 3 practice questions, 12 recall items, links only to real syllabus ids, review status "draft". tools/check.py reports no issues on both batches.
+
+SERIOUS tone: geo-p2-31 and psir-p2-41.
+
+## Counts, checked id by id against optionals/syllabus/
+- Geography: 75 ids. 68 already merged + 7 here = 75 of 75.
+- PSIR: 110 ids. 103 already merged + 7 here = 110 of 110.
+No id in these batches was already merged, and no node points outside the syllabus.
+
+## Facts to check before approval
+- geo-p2-12 (NEUTRAL, 434 words): Wheat output 1966-67 about 11.4 Mt; 1971-72 about 26 Mt; Rain-fed share of net sown area about half; NCA 1976 recommended social forestry; JFM circular 1 June 1990; CGWB assessment of Punjab blocks; CGWB 2025 assessment: national stage of extraction 60.63%; check Punjab's current figure
+- geo-p2-15 (NEUTRAL, 436 words): First cotton mill Bombay 1854, Davar; TISCO 1907 Sakchi; Maruti production 1983 Gurgaon; HBJ pipeline commissioned 1987-88; Aluminium smelters: Angul (NALCO), Jharsuguda (Vedanta), Korba (BALCO), Renukoot (Hindalco)
+- geo-p2-24 (NEUTRAL, 543 words): Census 2011 migrants by last residence: 45.6 crore, about 37 per cent; Economic Survey 2016-17 estimate of about 9 million inter-state migrants a year; Ravenstein 1885, Lee 1966, Zelinsky 1971; Family planning programme 1952; method-specific targets dropped 1996; NPP 2000 goals (2010, 2045); NFHS-5 TFR 2.0 national, Bihar about 3.0, Sikkim about 1.1; India largest diaspora and largest remittance receiver (UN DESA, World Bank); Check whether NFHS-6 results have been released and replace NFHS-5 figures if so; Census 2027: houselisting April-September 2026, population enumeration reference date 1 March 2027
+- geo-p2-27 (NEUTRAL, 490 words): DVC Act 1948; Gadgil formula 1969; NITI Aayog 1 January 2015; 12th Plan last; DPAP 1973, CADP 1974, DDP 1977-78, TSP 1974; BRGF 2006-07; Aspirational Districts Jan 2018 (112); IRDP pilot 1978-79, nationwide 2 Oct 1980; SGSY 1999; NRLM 2011; Nagaur 2 Oct 1959; 73rd/74th Amendments 1992 in force 1993; Article 243ZD; Kerala People's Plan Campaign 1996, 35-40 per cent of plan outlay
+- geo-p2-29 (NEUTRAL, 409 words): Andhra State 1 October 1953; SRA 1956 effective 1 Nov 1956, 14 states 6 UTs; Nagaland 1963, Meghalaya 1972, Mizoram and Arunachal 1987; Telangana 2 June 2014; Cauvery SC judgment 16 Feb 2018; Assam-Mizoram clash July 2021; 16th Finance Commission (2026-31): states' share 41%, new GDP-contribution criterion; Lok Sabha seat freeze on 1971 population till first census after 2026 (84th Amendment, 2001)
+- geo-p2-31 (SERIOUS, 449 words): Bhuj 26 Jan 2001; Latur 30 Sept 1993; ITEWC 2007; Phailin evacuation figure; Kosi Kusaha breach 18 Aug 2008; Wayanad 30 July 2024; RBA 40 Mha; Disaster Management (Amendment) Act 2025: NCMC and HLC statutory; disaster databases; urban DM authorities; Phailin (12 Oct 2013): about 10 lakh evacuated in Odisha (check exact OSDMA figure)
+- geo-p2-35 (NEUTRAL, 413 words): NPP 1980; NWDA 1982; Ken-Betwa Cabinet approval 8 Dec 2021; Pattiseema lift 2015; K. L. Rao Ganga-Cauvery proposal 1972; Ken-Betwa foundation stone 25 Dec 2024; PKC-ERCP agreement between MP and Rajasthan, 2024; India-EFTA TEPA in force 1 Oct 2025; India-UK CETA signed 24 July 2025
+- psir-p1-06 (NEUTRAL, 412 words): Critique of the Gotha Programme 1875; Hayek Mirage of Social Justice 1976; Rawls 1971; Okin, Justice, Gender and the Family 1989; Indra Sawhney v Union of India, 16 Nov 1992: 50% ceiling; Janhit Abhiyan v Union of India, 7 Nov 2022: EWS quota upheld 3:2
+- psir-p1-10 (NEUTRAL, 418 words): Acton quote from review of Sir Erskine May's Democracy in Europe, 1878; Tawney Equality 1931; Sen Tanner Lecture 1979 at Stanford; State of Kerala v N. M. Thomas, 1976
+- psir-p1-17 (NEUTRAL, 531 words): Prison Notebooks dates 1929-35; Destutt de Tracy coined ideology, 1796; The German Ideology written 1845-46, published 1932; Mannheim, Ideology and Utopia, 1929; Althusser essay 1970; Bell, The End of Ideology, 1960; Fukuyama essay 1989, book 1992; Beetham 1991; Habermas Legitimation Crisis 1973 (English 1975); Kothari, 'The Congress System in India', Asian Survey 1964
+- psir-p2-09 (NEUTRAL, 497 words): Lenin 1917 (written 1916); Hobson 1902; Frank 'The Development of Underdevelopment' 1966; Wallerstein, The Modern World-System vol. I, 1974; Cox, Millennium 1981; Mitrany 1943; Haas 1958; ECSC 1951; empty chair crisis 1965; Kaplan 1957 six models; Waltz 1979; NIEO resolution 3201 (S-VI) 1974; ISA 2015; last SAARC summit 2014
+- psir-p2-10 (NEUTRAL, 471 words): Beard, The Idea of National Interest, 1934; Morgenthau 1948; Wolfers 1952; Herz 1950 security dilemma; Buzan, Waever and de Wilde, Security: A New Framework for Analysis, 1998; UNDP HDR 1994; Nye, Bound to Lead, 1990; UNGA 69/131, 11 Dec 2014; NSC 1998; Morgenthau: quality of diplomacy the most important, if the most unstable, element of power
+- psir-p2-19 (NEUTRAL, 419 words): Charter signed 26 June 1945, in force 24 October 1945; Uniting for Peace: Resolution 377(V), 3 November 1950; UNEF 1956; ES-11/1 adopted 2 March 2022 with 141 votes; Resolution 1514 (1960); Hammarskjöld heaven-hell remark, 1954; Pact for the Future adopted 22 Sept 2024; UN80 initiative launched March 2025; Next Secretary-General's term from 1 January 2027: add the name once appointed
+- psir-p2-41 (SERIOUS, 441 words): AEC August 1948; Pokhran 18 May 1974; Pokhran-II 11 and 13 May 1998; CCS review 4 Jan 2003; NSG waiver 6 Sept 2008; MTCR 27 June 2016; INS Arihant deterrence patrol Nov 2018; Mission Divyastra Agni-5 MIRV test 11 March 2024; INS Arighaat commissioned 29 Aug 2024; SHANTI Act: passed Dec 2025, assent about 20 Dec 2025; replaced Atomic Energy Act 1962 and CLND Act 2010 (check); Nuclear Energy Mission target 100 GW by 2047 (Budget 2025-26)

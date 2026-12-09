@@ -1,0 +1,150 @@
+{
+ "n": 220,
+ "id": "why-chips-matter",
+ "title": "चिप क्यों मायने रखती हैं: सेमीकंडक्टर",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-4"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Rob Bulmahn (CC BY 2.0); Purdue Engineering (CC BY 4.0)"
+ },
+ "segments": [
+  {
+   "src": "../raw/220/5C2A5953R---49913961083-Silicon-Wafer-20200519.jpg",
+   "kb": "in",
+   "say": "आपका फ़ोन, कार, उपग्रह, बिजली ग्रिड। ये सब नाख़ून से भी छोटी चिपों पर चलते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "चिप",
+    "items": [
+     "शुद्ध सिलिकॉन की पतली तश्तरी पर बनती है",
+     "अरबों छोटे स्विच: ट्रांज़िस्टर",
+     "हर स्विच: चालू या बंद, एक या शून्य"
+    ]
+   },
+   "say": "चिप बहुत शुद्ध सिलिकॉन की एक पतली तश्तरी पर बनती है। उस पर अरबों छोटे-छोटे स्विच होते हैं, जिन्हें ट्रांज़िस्टर कहते हैं। हर स्विच चालू या बंद होता है: एक या शून्य।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "तीन चरण",
+    "items": [
+     "चिप का डिज़ाइन",
+     "'फ़ैब' में निर्माण",
+     "असेंबली, परीक्षण और पैकेजिंग"
+    ]
+   },
+   "say": "चिप बनाने के तीन चरण हैं। डिज़ाइन। निर्माण, एक कारख़ाने में जिसे फ़ैब कहते हैं। फिर असेंबली, परीक्षण और पैकेजिंग।"
+  },
+  {
+   "src": "../raw/220/A-semiconductor-wafer-being-removed-from-processing-equipment.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "फ़ैब धरती के सबसे महँगे कारख़ानों में गिने जाते हैं। हवा ऑपरेशन थिएटर से भी साफ़ होनी चाहिए, और मशीनों की क़ीमत बहुत ज़्यादा होती है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "यह रणनीतिक क्यों है",
+    "items": [
+     "सबसे उन्नत चिपें कुछ ही जगह बनती हैं",
+     "कमी से कार कारख़ाने रुक सकते हैं",
+     "रक्षा और अंतरिक्ष इन पर निर्भर"
+    ]
+   },
+   "say": "सबसे उन्नत चिपें कुछ ही जगहों पर बनती हैं। महामारी के दौरान जब आपूर्ति टूटी, तो दुनिया भर में कार कारख़ाने रुक गए।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "भारत की पहल",
+    "items": [
+     {
+      "year": "दिसंबर 2021",
+      "text": "भारत सेमीकंडक्टर मिशन, ₹76,000 करोड़"
+     },
+     {
+      "year": "2023–24",
+      "text": "पहली असेंबली और फ़ैब परियोजनाएँ मंज़ूर"
+     }
+    ]
+   },
+   "say": "दिसंबर दो हज़ार इक्कीस में भारत ने चिप और डिस्प्ले के लिए छिहत्तर हज़ार करोड़ रुपये का कार्यक्रम मंज़ूर किया। इसके बाद असेंबली संयंत्र और भारत का पहला बड़ा फ़ैब आए।",
+   "numbers": [
+    {
+     "text": "₹76,000 करोड़",
+     "sub": "भारत सेमीकंडक्टर मिशन",
+     "word": "छिहत्तर हज़ार करोड़"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "उत्तर के लिए",
+    "items": [
+     "डिज़ाइन, फ़ैब, असेंबली",
+     "आपूर्ति शृंखला की सुरक्षा",
+     "भारत सेमीकंडक्टर मिशन, 2021"
+    ]
+   },
+   "say": "जीएस पेपर तीन के लिए: तीन चरण, आपूर्ति का जोखिम, और देश में चिप उद्योग खड़ा करने का भारत का मिशन जानिए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "PIB, 15 December 2021: Cabinet approves programme for development of semiconductors and display manufacturing ecosystem with an outlay of ₹76,000 crore; India Semiconductor Mission",
+  "PIB, June 2023 and 29 February 2024: Cabinet approvals for an assembly, testing and packaging unit (Sanand, Gujarat) and the first commercial fab (Dholera, Gujarat)",
+  "Ministry of Electronics and IT, Semicon India programme pages: design, fabrication, ATMP (assembly, testing, marking and packaging)"
+ ],
+ "quiz": [
+  {
+   "q": "ट्रांज़िस्टर क्या है?",
+   "options": [
+    "चिप पर एक छोटा स्विच",
+    "एक तरह की बैटरी",
+    "ठंडा करने वाला पंखा",
+    "एक स्क्रीन"
+   ],
+   "answerIndex": 0,
+   "why": "अरबों छोटे स्विच, हर एक चालू या बंद।"
+  },
+  {
+   "q": "'फ़ैब' क्या है?",
+   "options": [
+    "डिज़ाइन दफ़्तर",
+    "चिप निर्माण कारख़ाना",
+    "चिप बेचने की दुकान",
+    "फ़ोन परखने की प्रयोगशाला"
+   ],
+   "answerIndex": 1,
+   "why": "फ़ैब वह जगह है जहाँ सिलिकॉन वेफ़र पर चिपें बनती हैं।"
+  },
+  {
+   "q": "भारत ने अपना सेमीकंडक्टर मिशन कब मंज़ूर किया?",
+   "options": [
+    "2014",
+    "2019",
+    "2021",
+    "2025"
+   ],
+   "answerIndex": 2,
+   "why": "दिसंबर 2021 में, ₹76,000 करोड़ के साथ।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against PIB Cabinet releases (2021, 2023, 2024) and MeitY's Semicon India pages. Wafer photos are generic, not of an Indian plant. Moving facts: new projects are approved often; the script names none by company.",
+ "titleEn": "Why Chips Matter: Semiconductors",
+ "lang": "hi",
+ "status": "draft"
+}

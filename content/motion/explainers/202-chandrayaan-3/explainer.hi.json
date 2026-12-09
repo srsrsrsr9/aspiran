@@ -1,0 +1,143 @@
+{
+ "n": 202,
+ "id": "chandrayaan-3",
+ "title": "साठ सेकंड में चंद्रयान-3",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-5"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 5,
+  "line": "फ़ुटेज और चित्र: ISRO (GODL-India)"
+ },
+ "segments": [
+  {
+   "src": "../raw/m-lpdc.webm",
+   "t": 3.0,
+   "say": "चाँद के दक्षिणी ध्रुव के इतने पास कोई देश कभी नहीं उतरा था। तेईस अगस्त, दो हज़ार तेईस तक।",
+   "crop": [
+    0.62,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "src": "../raw/m-launch.jpg",
+   "kb": "in",
+   "say": "चंद्रयान-तीन ने चौदह जुलाई को एलवीएम-तीन रॉकेट पर श्रीहरिकोटा से उड़ान भरी।",
+   "fit": "blur"
+  },
+  {
+   "src": "../raw/m-li4.webm",
+   "t": 14.0,
+   "fit": "blur",
+   "say": "चालीस दिन बाद विक्रम लैंडर चाँद पर उतरा।",
+   "numbers": [
+    {
+     "text": "40",
+     "sub": "चाँद तक पहुँचने में दिन",
+     "count": true,
+     "word": "चालीस"
+    }
+   ]
+  },
+  {
+   "src": "../raw/m-ohrc.webp",
+   "kb": "in",
+   "focus": [
+    0.44,
+    0.45
+   ],
+   "say": "भारत चाँद पर सॉफ़्ट लैंडिंग करने वाला चौथा देश बना, और उसके दक्षिणी ध्रुव के पास उतरने वाला पहला।",
+   "numbers": [
+    {
+     "text": "चौथा",
+     "sub": "सॉफ़्ट लैंडिंग करने वाला देश",
+     "word": "चौथा"
+    }
+   ]
+  },
+  {
+   "src": "../raw/m-lpdc.webm",
+   "t": 8.0,
+   "say": "दक्षिणी ध्रुव ही क्यों? वहाँ के कुछ गड्ढों में कभी धूप नहीं पहुँचती। उनमें पानी की बर्फ़ हो सकती है।",
+   "crop": [
+    0.62,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "src": "../raw/m-ramp.webm",
+   "t": 9.0,
+   "fit": "blur",
+   "say": "फिर प्रज्ञान रोवर बाहर निकला। वह लगभग सौ मीटर चला, और उसने मिट्टी में गंधक की पुष्टि की।"
+  },
+  {
+   "src": "../raw/m-vikram.webp",
+   "kb": "in",
+   "say": "विक्रम ने एक छोटी छलाँग भी लगाई: वह लगभग चालीस सेंटीमीटर ऊपर उठा, और फिर से उतर गया।",
+   "fit": "blur"
+  },
+  {
+   "src": "../raw/m-pad.webp",
+   "kb": "out",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "say": "उतरने की जगह का नाम शिव शक्ति बिंदु रखा गया। और तेईस अगस्त अब राष्ट्रीय अंतरिक्ष दिवस है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "ISRO Chandrayaan-3 mission page and press releases, Jul–Sep 2023: launch 14 Jul 2023 (LVM3-M4), landing 23 Aug 2023, rover traverse ~100 m, LIBS confirmed sulphur, Vikram hop 3 Sep 2023 (~40 cm)",
+  "PIB, 26 Aug 2023: landing site named Shiv Shakti point; 23 August declared National Space Day"
+ ],
+ "quiz": [
+  {
+   "q": "विक्रम चाँद के दक्षिणी ध्रुव के पास किस तारीख़ को उतरा?",
+   "options": [
+    "23 अगस्त 2023",
+    "14 जुलाई 2023",
+    "15 अगस्त 2023",
+    "3 सितंबर 2023"
+   ],
+   "answerIndex": 0,
+   "why": "प्रक्षेपण 14 जुलाई को हुआ; लैंडिंग 23 अगस्त 2023 को, जो अब राष्ट्रीय अंतरिक्ष दिवस है।"
+  },
+  {
+   "q": "वैज्ञानिकों की चाँद के दक्षिणी ध्रुव में रुचि क्यों है?",
+   "options": [
+    "यह चाँद की सबसे गरम जगह है",
+    "कुछ गड्ढों में कभी धूप नहीं पहुँचती और उनमें पानी की बर्फ़ हो सकती है",
+    "यह हमेशा पृथ्वी की ओर रहता है",
+    "वहाँ चाँद का सबसे ऊँचा पर्वत है"
+   ],
+   "answerIndex": 1,
+   "why": "स्थायी छाया वाले गड्ढों में पानी की बर्फ़ हो सकती है।"
+  },
+  {
+   "q": "उतरने की जगह को क्या नाम दिया गया?",
+   "options": [
+    "तिरंगा बिंदु",
+    "जवाहर बिंदु",
+    "शिव शक्ति बिंदु",
+    "विक्रम बिंदु"
+   ],
+   "answerIndex": 2,
+   "why": "उतरने की जगह का नाम शिव शक्ति बिंदु रखा गया (पीआईबी, 26 अगस्त 2023)।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against ISRO's Chandrayaan-3 mission pages and PIB releases (Jul–Sep 2023). Footage is ISRO's, under GODL-India. Moving facts: none known.",
+ "titleEn": "Chandrayaan-3 in 60 Seconds",
+ "lang": "hi",
+ "status": "draft"
+}

@@ -1,0 +1,168 @@
+{
+ "n": 221,
+ "id": "fast-breeder-reactor",
+ "title": "फ़ास्ट ब्रीडर रिएक्टर",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-4"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "आरेख: Aspiran"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "cards",
+    "title": "एक अजीब रिएक्टर",
+    "items": [
+     "यह बिजली बनाता है",
+     "और जितना ईंधन जलाता है, उससे ज़्यादा बनाता है"
+    ]
+   },
+   "say": "सोचिए, एक चूल्हा जो खाना पकाए और आख़िर में आपके पास शुरुआत से ज़्यादा लकड़ी छोड़ जाए। यही ब्रीडर रिएक्टर का विचार है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "तरकीब",
+    "items": [
+     "प्लूटोनियम ईंधन से तेज़ न्यूट्रॉन निकलते हैं",
+     "कुछ कोर के चारों ओर रखे यूरेनियम-238 से टकराते हैं",
+     "यूरेनियम-238 प्लूटोनियम-239 बन जाता है",
+     "नया ईंधन 'प्रजनित' होता है"
+    ]
+   },
+   "say": "इसके कोर में प्लूटोनियम विखंडित होकर तेज़ न्यूट्रॉन फेंकता है। कुछ न्यूट्रॉन कोर के चारों ओर रखे साधारण यूरेनियम-दो सौ अड़तीस से टकराकर उसे नए प्लूटोनियम में बदल देते हैं। ईंधन प्रजनित होता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "'फ़ास्ट' क्यों?",
+    "left": {
+     "title": "साधारण रिएक्टर",
+     "items": [
+      "न्यूट्रॉन पानी से धीमे किए जाते हैं",
+      "पानी कोर को ठंडा करता है"
+     ]
+    },
+    "right": {
+     "title": "फ़ास्ट ब्रीडर",
+     "items": [
+      "न्यूट्रॉन तेज़ रखे जाते हैं",
+      "तरल सोडियम कोर को ठंडा करता है"
+     ]
+    }
+   },
+   "say": "साधारण रिएक्टर अपने न्यूट्रॉनों को पानी से धीमा करते हैं। ब्रीडर उन्हें तेज़ रखता है, इसलिए उसे पानी के बजाय तरल सोडियम धातु से ठंडा किया जाता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भारत का पीएफ़बीआर",
+    "items": [
+     "प्रोटोटाइप फ़ास्ट ब्रीडर रिएक्टर",
+     "500 मेगावाट, कलपक्कम, तमिलनाडु",
+     "भाविनी ने बनाया"
+    ]
+   },
+   "say": "भारत का प्रोटोटाइप फ़ास्ट ब्रीडर रिएक्टर, पाँच सौ मेगावाट, तमिलनाडु के कलपक्कम में है। मार्च दो हज़ार चौबीस में इसके कोर में ईंधन भरना शुरू हुआ, और अप्रैल दो हज़ार छब्बीस में यह पहली बार क्रांतिक हुआ।",
+   "numbers": [
+    {
+     "text": "500 मेगावाट",
+     "sub": "पीएफ़बीआर, कलपक्कम",
+     "word": "पाँच सौ मेगावाट"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "भारत को क्यों परवाह है",
+    "items": [
+     "यूरेनियम कम",
+     "थोरियम बहुत",
+     "ब्रीडर ईंधन का भंडार बढ़ाते हैं",
+     "इससे थोरियम का रास्ता खुलता है"
+    ]
+   },
+   "say": "भारत के पास यूरेनियम कम है पर थोरियम बहुत। ब्रीडर ईंधन का भंडार बढ़ाते हैं, और आगे चलकर थोरियम को काम के यूरेनियम-दो सौ तैंतीस में बदल सकते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "मुश्किल",
+    "items": [
+     "सोडियम हवा और पानी में जलता है",
+     "कठिन इंजीनियरिंग",
+     "लंबा निर्माण समय"
+    ]
+   },
+   "say": "यह आसान नहीं है। सोडियम हवा में आग पकड़ लेता है और पानी से क्रिया करता है, इसलिए इंजीनियरिंग कठिन है और निर्माण में कई साल लगे हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "उत्तर के लिए",
+    "items": [
+     "जितना विखंडनीय ईंधन ख़र्च करता है, उससे ज़्यादा बनाता है",
+     "तेज़ न्यूट्रॉन, सोडियम से शीतलन",
+     "भारत की परमाणु योजना का चरण 2"
+    ]
+   },
+   "say": "जीएस पेपर तीन के लिए: फ़ास्ट ब्रीडर जितना ईंधन जलाता है उससे ज़्यादा बनाता है, और यह भारत की तीन चरणों वाली परमाणु योजना का दूसरा चरण है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Department of Atomic Energy / PIB, 4 March 2024: commencement of core loading at the 500 MWe Prototype Fast Breeder Reactor, Kalpakkam, built by BHAVINI; the PFBR uses U-Pu mixed oxide fuel and a U-238 blanket; will produce more fuel than it consumes; second stage of the three-stage programme",
+  "Indira Gandhi Centre for Atomic Research (IGCAR) pages: sodium-cooled fast reactors; breeding of Pu-239 from U-238; later use of thorium to breed U-233",
+  "NCERT Class 12 Physics, ch. 13 (Nuclei): nuclear fission, chain reaction, moderators"
+ ],
+ "quiz": [
+  {
+   "q": "ब्रीडर रिएक्टर क्या 'प्रजनित' करता है?",
+   "options": [
+    "पानी",
+    "जितना उपयोग करता है उससे ज़्यादा विखंडनीय ईंधन",
+    "केवल बिजली",
+    "रेत से थोरियम"
+   ],
+   "answerIndex": 1,
+   "why": "यह यूरेनियम-238 को प्लूटोनियम-239 में बदलता है: नया ईंधन।"
+  },
+  {
+   "q": "फ़ास्ट ब्रीडर रिएक्टर को कौन ठंडा करता है?",
+   "options": [
+    "तरल सोडियम",
+    "समुद्री पानी",
+    "हवा",
+    "केवल भारी पानी"
+   ],
+   "answerIndex": 0,
+   "why": "पानी न्यूट्रॉनों को धीमा कर देता; सोडियम उन्हें तेज़ रखता है।"
+  },
+  {
+   "q": "भारत का पीएफ़बीआर कहाँ है?",
+   "options": [
+    "तारापुर",
+    "कुडनकुलम",
+    "कलपक्कम",
+    "रावतभाटा"
+   ],
+   "answerIndex": 2,
+   "why": "500 मेगावाट का पीएफ़बीआर तमिलनाडु के कलपक्कम में है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. FACT update: the PFBR attained first criticality on 6 April 2026 (DAE release); S4 narration now says so. The English S4 line still stops at core loading in March 2024. English review note: Facts were read against the DAE/PIB release of 4 March 2024 and IGCAR's pages. No photo of the plant; diagrams only. Moving facts: the reactor's later milestones (criticality, power) are not stated; check before re-using.",
+ "titleEn": "The Fast Breeder Reactor",
+ "lang": "hi",
+ "status": "draft"
+}

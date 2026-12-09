@@ -1,0 +1,140 @@
+{
+ "n": 211,
+ "id": "groundwater-aquifers",
+ "title": "भूजल: जलभृत कैसे भरता और खाली होता है",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs1-8"
+ ],
+ "gsPaper": [
+  "gs1"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र: Kasyap (CC0); अज्ञात फ़ोटोग्राफ़र (सार्वजनिक डोमेन)"
+ },
+ "segments": [
+  {
+   "src": "../raw/211/Stepwell-in-Bansilalpet.jpg",
+   "kb": "in",
+   "say": "ट्यूबवेल से बहुत पहले भारतीयों ने बावड़ियाँ बनाईं, ज़मीन के नीचे छिपे पानी तक उतरती सीढ़ियाँ। वह छिपा पानी भूजल है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "जलभृत कैसे भरता है",
+    "items": [
+     "बारिश होती है",
+     "पानी मिट्टी और चट्टान में रिसता है",
+     "रेत, बजरी और दरारदार चट्टान के छेद भरता है",
+     "वह गीली परत जलभृत है"
+    ]
+   },
+   "say": "जब बारिश का पानी ज़मीन में रिसता है, तो वह रेत, बजरी और दरारों वाली चट्टान के बारीक छेदों को भर देता है। जो परत इस तरह पानी को थामे रखे और देती भी रहे, उसे जलभृत कहते हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भौम जलस्तर",
+    "items": [
+     "गीली परत का ऊपरी तल",
+     "मानसून के बाद ऊपर उठता है",
+     "जब बारिश की भरपाई से ज़्यादा खींचें, तो गिरता है"
+    ]
+   },
+   "say": "उस गीली परत का ऊपरी तल भौम जलस्तर है। यह मानसून के बाद ऊपर उठता है, और तब गिरता है जब हम बारिश की भरपाई से ज़्यादा पानी निकालते हैं।"
+  },
+  {
+   "src": "../raw/211/Tube-well-in-India-in-1968.jpg",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "उन्नीस सौ साठ के दशक से सस्ते पंपों और ट्यूबवेलों ने सब बदल दिया। किसान जब चाहें, गहराई से पानी खींच सकते थे।"
+  },
+  {
+   "anim": {
+    "type": "ring",
+    "title": "हम कितना निकालते हैं",
+    "value": 0.6,
+    "big": "~60%",
+    "below": "सालाना भरपाई का हिस्सा पंप से निकाला जाता है, पूरे भारत में"
+   },
+   "say": "आज भारत दुनिया में भूजल का सबसे बड़ा उपयोगकर्ता है। पूरे देश में हम हर साल भरने वाले पानी का लगभग साठ प्रतिशत निकाल लेते हैं। इसका ज़्यादातर हिस्सा सिंचाई में जाता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "औसत में छिपी मुश्किल",
+    "left": {
+     "title": "सुरक्षित ब्लॉक",
+     "items": [
+      "भरपाई से काफ़ी कम दोहन"
+     ]
+    },
+    "right": {
+     "title": "अति-दोहित ब्लॉक",
+     "items": [
+      "भरपाई से ज़्यादा दोहन",
+      "भौम जलस्तर लगातार गिरता"
+     ]
+    }
+   },
+   "say": "पर यह औसत है। पंजाब, हरियाणा, राजस्थान और तमिलनाडु के कुछ हिस्सों में भरपाई से ज़्यादा पानी खींचा जाता है, और कुओं को हर साल और गहरा करना पड़ता है।"
+  },
+  {
+   "src": "../raw/211/Village-well-in-North-India-in-the-1900s.jpg",
+   "kb": "in",
+   "fit": "blur",
+   "say": "जीएस पेपर एक के लिए: पुनर्भरण जलभृत को भरता है, दोहन उसे खाली करता है, और भौम जलस्तर बताता है कि कौन जीत रहा है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NCERT Class 12, India: People and Economy, ch. 6 (Water Resources): groundwater use is high in Punjab, Haryana, Rajasthan and Tamil Nadu; tube wells and over-use; recharge",
+  "Central Ground Water Board, Dynamic Ground Water Resources of India 2023 and 2024: stage of groundwater extraction about 60% nationally; most extraction is for irrigation; blocks classed safe, semi-critical, critical and over-exploited",
+  "World Bank, 'Deep Wells and Prudence' (2010) and CGWB: India is the largest user of groundwater in the world",
+  "NCERT Class 7, Our Environment, ch. on water / Class 9 science: water table, infiltration and aquifers"
+ ],
+ "quiz": [
+  {
+   "q": "जलभृत क्या है?",
+   "options": [
+    "एक तरह का बाँध",
+    "चट्टान या रेत की परत जो पानी थामती और देती है",
+    "बारिश से भरा बादल",
+    "सिंचाई का पाइप"
+   ],
+   "answerIndex": 1,
+   "why": "बारिश का पानी रेत, बजरी या दरारदार चट्टान के छेद भरता है: वह परत जलभृत है।"
+  },
+  {
+   "q": "औसतन भारत सालाना भरपाई का लगभग कितना भाग निकालता है?",
+   "options": [
+    "लगभग 10%",
+    "लगभग 200%",
+    "लगभग 60%",
+    "कुछ नहीं"
+   ],
+   "answerIndex": 2,
+   "why": "केंद्रीय भूमि जल बोर्ड राष्ट्रीय दोहन स्तर लगभग साठ प्रतिशत बताता है।"
+  },
+  {
+   "q": "भारत का भूजल सबसे ज़्यादा किसमें लगता है?",
+   "options": [
+    "सिंचाई",
+    "कारख़ाने",
+    "शहर",
+    "जलविद्युत"
+   ],
+   "answerIndex": 0,
+   "why": "ज़्यादातर भूजल खेती के लिए निकाला जाता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. The 2025 CGWB assessment (released December 2025) puts the national stage of extraction at 60.63%, so 'about sixty per cent' still holds; the source line names the 2023 and 2024 reports. English review note: Facts were read against NCERT's water-resources chapter and CGWB's 2023 and 2024 national assessments. Photos are a modern stepwell and old public-domain photos. Moving facts: CGWB updates the extraction figure every year or two.",
+ "titleEn": "Groundwater: How an Aquifer Fills and Empties",
+ "lang": "hi",
+ "status": "draft"
+}

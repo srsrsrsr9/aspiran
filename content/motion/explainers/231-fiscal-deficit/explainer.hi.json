@@ -1,0 +1,193 @@
+{
+ "n": 231,
+ "id": "fiscal-deficit",
+ "title": "राजकोषीय घाटा, आसान भाषा में",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-2"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "आरेख: Aspiran"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "compare",
+    "title": "एक परिवार",
+    "left": {
+     "title": "कमाई",
+     "items": [
+      "वेतन",
+      "एक कमरे का किराया"
+     ]
+    },
+    "right": {
+     "title": "ख़र्च",
+     "items": [
+      "खाना, फ़ीस, किराया",
+      "नया स्कूटर"
+     ]
+    }
+   },
+   "say": "एक परिवार के बारे में सोचिए। अगर वह साल में कमाई से ज़्यादा ख़र्च करे, तो अंतर उधार लेना पड़ता है। सरकार के लिए यही अंतर राजकोषीय घाटा है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "परिभाषा",
+    "items": [
+     "कुल व्यय",
+     "घटा कुल प्राप्तियाँ (उधार छोड़कर)",
+     "= जितना उधार लेना है",
+     "= राजकोषीय घाटा"
+    ]
+   },
+   "say": "परीक्षा की भाषा में: राजकोषीय घाटा कुल व्यय घटा कुल प्राप्तियाँ है, उधार को छोड़कर। यानी उस साल सरकार को कितना उधार लेना होगा।"
+  },
+  {
+   "anim": {
+    "type": "bars",
+    "title": "एक उदाहरण (₹, काल्पनिक)",
+    "items": [
+     {
+      "label": "व्यय",
+      "value": 100,
+      "show": "100"
+     },
+     {
+      "label": "प्राप्तियाँ (कर, अन्य)",
+      "value": 80,
+      "show": "80"
+     },
+     {
+      "label": "राजकोषीय घाटा",
+      "value": 20,
+      "show": "20",
+      "hi": true
+     }
+    ]
+   },
+   "say": "मान लीजिए, यह काल्पनिक उदाहरण है, सरकार सौ ख़र्च करती है और करों और दूसरी प्राप्तियों से अस्सी कमाती है। उसे बीस उधार लेना होगा। वह बीस ही राजकोषीय घाटा है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "तीन घाटे",
+    "items": [
+     "राजस्व घाटा: रोज़मर्रा का व्यय राजस्व आय से ज़्यादा",
+     "राजकोषीय घाटा: कुल उधार की ज़रूरत",
+     "प्राथमिक घाटा: राजकोषीय घाटा घटा ब्याज भुगतान"
+    ]
+   },
+   "say": "इसके दो रिश्तेदार हैं: राजस्व घाटा, जब रोज़मर्रा का ख़र्च आय से ज़्यादा हो, और प्राथमिक घाटा, जो राजकोषीय घाटे में से पुराने ऋणों का ब्याज घटाकर बचता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "क्या घाटा बुरा है?",
+    "left": {
+     "title": "मदद कर सकता है",
+     "items": [
+      "सड़कें, स्कूल बनाता है",
+      "मंदी में माँग को सहारा"
+     ]
+    },
+    "right": {
+     "title": "नुक़सान कर सकता है",
+     "items": [
+      "ब्याज बढ़ता जाता है",
+      "निजी ऋणों के लिए कम पैसा"
+     ]
+    }
+   },
+   "say": "क्या घाटा बुरा है? सड़कें बनाने के लिए उधार फ़ायदा लौटा सकता है। पर बहुत ज़्यादा उधार का मतलब है ब्याज का भारी बोझ, और निजी कारोबार के लिए कम पैसा।"
+  },
+  {
+   "anim": {
+    "type": "timeline",
+    "title": "नियंत्रण में रखना",
+    "items": [
+     {
+      "year": "2003",
+      "text": "एफ़आरबीएम अधिनियम पारित"
+     },
+     {
+      "year": "2018",
+      "text": "अधिनियम संशोधित: ऋण को आधार बनाया"
+     },
+     {
+      "year": "बजट 2021",
+      "text": "2025-26 तक जीडीपी के 4.5% से नीचे का रास्ता"
+     }
+    ]
+   },
+   "say": "राजकोषीय उत्तरदायित्व और बजट प्रबंधन अधिनियम, दो हज़ार तीन, ने सीमाएँ तय कीं। दो हज़ार इक्कीस में सरकार ने दो हज़ार पच्चीस-छब्बीस तक घाटे को जीडीपी के साढ़े चार प्रतिशत से नीचे लाने का रास्ता तय किया।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "उत्तर के लिए",
+    "items": [
+     "राजकोषीय घाटा = उधार की ज़रूरत",
+     "प्राथमिक = राजकोषीय − ब्याज",
+     "एफ़आरबीएम अधिनियम, 2003"
+    ]
+   },
+   "say": "जीएस पेपर तीन के लिए: राजकोषीय घाटा साल भर की उधार की ज़रूरत है, प्राथमिक घाटा ब्याज को छोड़ देता है, और एफ़आरबीएम अधिनियम निगरानी रखता है।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Union Budget documents, 'Budget at a Glance' (indiabudget.gov.in): definitions of revenue deficit, fiscal deficit (total expenditure minus revenue receipts and non-debt capital receipts) and primary deficit (fiscal deficit minus interest payments)",
+  "Fiscal Responsibility and Budget Management Act, 2003, and its 2018 amendment (Finance Act 2018): debt and fiscal deficit targets",
+  "Budget Speech 2021-22, para on fiscal consolidation: fiscal deficit to be brought below 4.5% of GDP by 2025-26",
+  "NCERT Class 12 Macroeconomics, ch. 5 (Government Budget and the Economy)"
+ ],
+ "quiz": [
+  {
+   "q": "राजकोषीय घाटा बराबर है…",
+   "options": [
+    "कुल व्यय घटा उधार छोड़कर प्राप्तियाँ",
+    "आयात घटा निर्यात",
+    "राजस्व घटा पूँजीगत व्यय",
+    "केवल ब्याज भुगतान"
+   ],
+   "answerIndex": 0,
+   "why": "यह साल भर की उधार की ज़रूरत है।"
+  },
+  {
+   "q": "प्राथमिक घाटा राजकोषीय घाटे में से क्या घटाकर निकलता है?",
+   "options": [
+    "कर राजस्व",
+    "रक्षा व्यय",
+    "ब्याज भुगतान",
+    "सब्सिडी"
+   ],
+   "answerIndex": 2,
+   "why": "यह पुराने ऋणों के भुगतान को छोड़कर उधार दिखाता है।"
+  },
+  {
+   "q": "कौन-सा क़ानून भारत की राजकोषीय सीमाएँ तय करता है?",
+   "options": [
+    "आरबीआई अधिनियम, 1934",
+    "एफ़आरबीएम अधिनियम, 2003",
+    "वित्त आयोग अधिनियम, 1951",
+    "जीएसटी अधिनियम, 2017"
+   ],
+   "answerIndex": 1,
+   "why": "राजकोषीय उत्तरदायित्व और बजट प्रबंधन अधिनियम।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, written on 8 Dec 2026 for terms, spoken rhythm and facts; every fact or term change is listed in CHANGES-201-250.md. No person has reviewed this Hindi script yet; a Hindi-medium reader should still read it against the NCERT Hindi editions before approval. Render with Mukta (the builder's Avenir Next has no Devanagari). Narrate with the Hindi voice in Aspiran Studio (Maya 2); ElevenLabs only as the fallback; never Fish Audio. Narration text is in narration.hi.txt, one segment per line. English review note: Facts were read against the Budget at a Glance definitions, the FRBM Act and its 2018 amendment, and the Budget Speech 2021-22. The bar example uses made-up numbers and says so. Moving facts: actual deficit figures change every budget; none are stated beyond the 2021 target.",
+ "titleEn": "The Fiscal Deficit, Explained",
+ "lang": "hi",
+ "status": "draft"
+}

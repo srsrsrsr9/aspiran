@@ -1,0 +1,91 @@
+{
+ "batch": "PS11",
+ "made": "2026-12-08",
+ "model": "Claude Opus 5.5",
+ "files": [
+  {
+   "path": "optionals/psir/nodes/psir-p1-06.json",
+   "id": "psir-p1-06",
+   "items": 1,
+   "noteWords": 412,
+   "whyWords": 43,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-10.json",
+   "id": "psir-p1-10",
+   "items": 1,
+   "noteWords": 418,
+   "whyWords": 46,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p1-17.json",
+   "id": "psir-p1-17",
+   "items": 1,
+   "noteWords": 531,
+   "whyWords": 38,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p2-09.json",
+   "id": "psir-p2-09",
+   "items": 1,
+   "noteWords": 497,
+   "whyWords": 49,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p2-10.json",
+   "id": "psir-p2-10",
+   "items": 1,
+   "noteWords": 471,
+   "whyWords": 41,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p2-19.json",
+   "id": "psir-p2-19",
+   "items": 1,
+   "noteWords": 419,
+   "whyWords": 43,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "NEUTRAL",
+   "check": "pass"
+  },
+  {
+   "path": "optionals/psir/nodes/psir-p2-41.json",
+   "id": "psir-p2-41",
+   "items": 1,
+   "noteWords": 441,
+   "whyWords": 43,
+   "recall": 12,
+   "practiceQuestions": 3,
+   "tone": "SERIOUS",
+   "check": "pass"
+  }
+ ],
+ "counts": {
+  "nodeFiles": 7
+ },
+ "checker": "tools/check.py: no issues for these files",
+ "openQuestions": [
+  "Dates, figures and attributions in each node's factsToCheck need a check against the named source before review."
+ ]
+}
