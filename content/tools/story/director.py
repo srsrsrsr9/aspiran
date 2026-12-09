@@ -3,15 +3,16 @@
 
     "$VENV_PY" content/tools/story/director.py <explainer folder> [...]      (explainer.py runs it for you)
 
-Runs inside Aspiran Studio's Python with mlx-lm (install once: ~/AspiranStudio/.venv/bin/pip install mlx-lm).
-Model: DIRECTOR_MODEL, default mlx-community/Qwen3-8B-4bit (about 4.6 GB, free, downloaded once).
+Runs inside Aspiran Studio's Python with mlx-lm (install once: uv pip install --python ~/AspiranStudio/.venv/bin/python mlx-lm).
+Model: DIRECTOR_MODEL, default mlx-community/gemma-4-12B-it-4bit (Gemma 4 12B, Apache 2.0, about 7 GB, downloaded once):
+the strongest open model that fits a 16 GB Mac in Dec 2026 (Qwen 4's smallest, 35B-A3B, needs about 27 GB).
 Writes art/scenes.json: {"02": "scene", ...}. A segment's own "art" in explainer.json always wins over this file.
 Nothing leaves the Mac.
 """
 import json, os, re, sys
 from pathlib import Path
 
-MODEL = os.environ.get("DIRECTOR_MODEL", "mlx-community/Qwen3-8B-4bit")
+MODEL = os.environ.get("DIRECTOR_MODEL", "mlx-community/gemma-4-12B-it-4bit")
 RULES = ("You are the art director for short educational videos about India for students preparing for the UPSC exam. "
          "For each numbered narration line, describe ONE painting that shows literally and concretely what that line is about, "
          "so a viewer instantly sees the point being made. Name the main subject, what it is doing, the setting, the light and "

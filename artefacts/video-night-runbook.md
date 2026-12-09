@@ -1,7 +1,7 @@
 # Videos overnight on the Mac, with local models (9 Dec 2026)
 
 Who does what: Claude built the templates and the runner once. Every video is then made on the Mac:
-a local writing model (Qwen3 8B, mlx-lm) writes the painting scenes, FLUX.2 klein paints, Maya 2 voices (Hindi),
+a local writing model (Gemma 4 12B, mlx-lm) writes the painting scenes, FLUX 3 Image Klein paints (FLUX.2 klein as fallback), Maya 2 voices (Hindi),
 IndicConformer checks the voice, and the templates render. Nothing per video needs Claude.
 
 Formats made per explainer: the painted explainer, a Quick Quiz short per quiz question (3), and a Versus short per
@@ -9,9 +9,9 @@ compare diagram. Output: `out[/hi]/` and `out[/hi]/formats/` inside each explain
 
 ## One-time setup
 ```
-~/AspiranStudio/.venv/bin/pip install mlx-lm
+uv pip install --python ~/AspiranStudio/.venv/bin/python mlx-lm
 ```
-The writing model (about 4.6 GB) downloads to `~/AspiranStudio/hf-local` the first time it runs.
+The writing model (about 7 GB) and FLUX 3 Klein downloads to `~/AspiranStudio/hf-local` the first time it runs.
 
 ## Try one explainer first (204, El Niño, Hindi)
 ```

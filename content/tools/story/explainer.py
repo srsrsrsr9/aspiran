@@ -31,7 +31,7 @@ Writes audio/NN.mp3 + audio/check.json (each take checked by speech-to-text), au
 <id>.jpg (poster), contact.jpg (12 frames to check by eye), length.json.
 All sound effects are made here from tones and noise: nothing to license.
 Paintings (default, 8 Dec 2026): every drawn-diagram segment gets a full-frame painted scene behind it, made on this Mac
-by Aspiran Studio (FLUX.2 klein, free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
+by Aspiran Studio (FLUX 3 Image Klein, else FLUX.2 klein; free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
 "art" if given, else the scene the local writing model wrote in art/scenes.json (director.py), else the English narration. --no-paint skips painting (diagrams then sit on the plain sky).
 Punch (default, 8 Dec 2026): springy diagram items, a drifting glow behind diagrams, stronger photo zooms, number pops,
 a flash on hard cuts, and sound effects (pop per item, tick per timeline step, chime per number, whoosh per cut, riser
@@ -531,7 +531,11 @@ ART_STYLE = ("Painted illustration in soft gouache and watercolour, rich warm li
              "People small, from behind or in silhouette, with no visible faces. No gods or religious symbols. Scene: ")
 
 
-ART_SIZES = [(576, 1024), (432, 768)]   # 768x1360 timed out the Mac's GPU (8 Dec); the frame scales the picture up anyway
+# Painters tried in order (9 Dec 2026): FLUX 3 Image Klein (Oct 2026, newer and better; FLUX Kommunity licence, free under
+# US$5M revenue), then FLUX.2 klein 4B (Apache 2.0). 768x1360 timed out the Mac's GPU (8 Dec); the frame scales the picture up anyway.
+ART_SIZES = [("flux3", 576, 1024), ("flux2", 576, 1024), ("flux2", 432, 768)]
+PAINTER = {"flux3": 'mflux-generate-flux3 --model flux3-image-klein -q "${FLUX3_QUANT:-4}" --steps "${FLUX3_STEPS:-16}" --low-ram ',
+           "flux2": 'mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '}
 
 
 def paint_art(folder, segs, en_segs, title):
@@ -546,7 +550,7 @@ def paint_art(folder, segs, en_segs, title):
         print("  writing scenes with the local model", flush=True)
         ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 "$VENV_PY" "$0" "$1"',
                     HERE / "director.py", folder, check=False)
-        if ok is None: print("    (no local scenes: install mlx-lm once with  ~/AspiranStudio/.venv/bin/pip install mlx-lm )", flush=True)
+        if ok is None: print("    (no local scenes: install mlx-lm once with  uv pip install --python ~/AspiranStudio/.venv/bin/python mlx-lm )", flush=True)
         scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
     for i, s in enumerate(segs, 1):
         if not isinstance(s.get("anim"), dict) or "src" in s: continue
@@ -557,14 +561,14 @@ def paint_art(folder, segs, en_segs, title):
         scene = s.get("art") or en.get("art") or scenes.get(f"{i:02d}") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
         print(f"  painting {i:02d}: {scene[:70]}", flush=True)
         while sizes:
-            w, h = sizes[0]
+            eng, w, h = sizes[0]
             # AGX_RELAX_CDM_CTXSTORE_TIMEOUT: Apple's GPU watchdog kills long MLX jobs while the screen is on (ml-explore/mlx#3267)
             # A model read from the external drive times out the GPU (ml-explore/mlx#3803): use the copy on the Mac's own disk when there is one
-            ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '
+            ok = studio('[ -d "$STUDIO/hf-local" ] && export HF_HOME="$STUDIO/hf-local"; AGX_RELAX_CDM_CTXSTORE_TIMEOUT=1 ' + PAINTER[eng] +
                         '--seed "$2" --width "$3" --height "$4" --prompt "$0" --output "$1"', ART_STYLE + scene, dest, 1000 + i, w, h, check=False)
             if ok is not None and dest.exists(): break
             sizes.pop(0)
-            print(f"    painting at {w}x{h} failed" + (f", trying {sizes[0][0]}x{sizes[0][1]}" if sizes else "; building the rest without paintings"), flush=True)
+            print(f"    painting with {eng} at {w}x{h} failed" + (f", trying {sizes[0][0]} at {sizes[0][1]}x{sizes[0][2]}" if sizes else "; building the rest without paintings"), flush=True)
         if not dest.exists(): continue
         (art / "prompts.json").write_text(json.dumps({**(json.loads((art / "prompts.json").read_text()) if (art / "prompts.json").exists() else {}),
                                                      f"{i:02d}": ART_STYLE + scene}, ensure_ascii=False, indent=1))
