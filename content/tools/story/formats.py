@@ -3,12 +3,19 @@
 
     .venv-video/bin/python content/tools/story/formats.py quiz    <explainer folder> [--lang hi] [--only 1]
     .venv-video/bin/python content/tools/story/formats.py versus  <explainer folder> [--lang hi]
+    .venv-video/bin/python content/tools/story/formats.py timeline <explainer folder> [--lang hi]
+    .venv-video/bin/python content/tools/story/formats.py number  <explainer folder> [--lang hi]
     .venv-video/bin/python content/tools/story/formats.py all     <explainer folder> [--lang hi]
+    .venv-video/bin/python content/tools/story/formats.py lesson  <name> <explainer folder> <explainer folder> ... [--lang hi]
 
 quiz (20-30 s): one of the explainer's quiz questions. The question and its options pop in, a quiet "think" beat follows
   (no countdown: the owner's no-timers rule), then the right option lights up and one line says why.
 versus (30-40 s): every "compare" diagram in the explainer becomes a split screen, A above and B below, with a VS badge.
   It reuses that segment's narration take when the explainer was already built, so it usually costs no new voice.
+timeline (20-40 s): every "timeline" diagram becomes a tall painted scroll the camera travels down, date by date.
+number (10-20 s): every on-screen number ("numbers") becomes a short: the figure counts up or slams in over the painting.
+lesson (16:9, YouTube): joins built explainers into one long video with chapter cards; the vertical video sits on the
+  left, the chapter title and the narration line large on the right. Written to content/motion/explainers/lessons/<lang>/.
 
 Same voice, check, font, paintings (art/NN.png) and code-made sound effects as explainer.py. Writes
 out[/hi]/formats/<kind>-<n>.social.mp4 (1080x1920), <kind>-<n>.mp4 (720x1280), .vtt and .jpg.
@@ -129,6 +136,31 @@ def voice_lines(folder, lang, key, says, spec, eleven=False, reuse=None):
         check = E.record(mini, adir, lang, eleven)
     return adir, check
 
+
+
+def segment_take(folder, lang, spec, i, key, eleven=False):
+    """The explainer's own narration take for segment i, copied in (no new voice) or recorded if the explainer was never built."""
+    s = spec["segments"][i - 1]; base = folder / "audio" / ("hi" if lang == "hi" else "")
+    bc = json.loads((base / "check.json").read_text()) if (base / "check.json").exists() else {}
+    reuse = {1: (base / f"{i:02d}.mp3", bc[str(i)])} if (base / f"{i:02d}.mp3").exists() and bc.get(str(i), {}).get("text") == s["say"] else None
+    return voice_lines(folder, lang, key, [s["say"]], spec, eleven, reuse)
+
+
+def pop_captions(text, start, take, check_entry):
+    """Big three-word captions (the explainer's pop style): [(t0, t1, image, x, y)]."""
+    words = text.split(); wt = E.word_times(text, take, (check_entry or {}).get("align")); out = []
+    groups = E.chunks(words, 3)
+    for gi, g in enumerate(groups):
+        a = start + wt[g[0]][0]; b = start + wt[g[-1]][1] + 0.12
+        if gi + 1 < len(groups): b = min(b, start + wt[groups[gi + 1][0]][0])
+        img, x, y = E.caption_img(" ".join(words[k] for k in g), "pop"); out.append((a, b, img, x, y))
+    return out
+
+
+def paste_caps(im, caps, t, y_shift=0):
+    for a, b, img, x, y in caps:
+        if a <= t < b: im.paste(img, (x, y + y_shift), img)
+    return im
 
 # ---------------------------------------------------------------- encoding
 
@@ -274,10 +306,7 @@ def quiz(folder, lang, spec, k, eleven=False):
 def versus(folder, lang, spec, i, eleven=False):
     s = spec["segments"][i - 1]; g = s["anim"]; tx = T[lang]
     punch = str(spec.get("tone", "NEUTRAL")).upper() != "SERIOUS" and "--calm" not in sys.argv
-    base = folder / "audio" / ("hi" if lang == "hi" else "")
-    bc = json.loads((base / "check.json").read_text()) if (base / "check.json").exists() else {}
-    reuse = {1: (base / f"{i:02d}.mp3", bc[str(i)])} if (base / f"{i:02d}.mp3").exists() and bc.get(str(i), {}).get("text") == s["say"] else None
-    adir, check = voice_lines(folder, lang, f"versus{i:02d}", [s["say"]], spec, eleven, reuse)
+    adir, check = segment_take(folder, lang, spec, i, f"versus{i:02d}", eleven)
     d1 = E.seconds(adir / "01.mp3"); v1 = 1.5; Tlen = v1 + d1 + 1.6
     A, B = g["left"], g["right"]; m = max(len(A.get("items", [])), len(B.get("items", [])), 1)
     span = max(1.0, d1 * 0.85)
@@ -337,6 +366,181 @@ def versus(folder, lang, spec, i, eleven=False):
     return render(frame, Tlen, [(1, v1)], adir, events, not punch, out, f"versus-{i:02d}", cues)
 
 
+
+# ---------------------------------------------------------------- TIMELINE SCROLL
+
+def timeline(folder, lang, spec, i, eleven=False):
+    """A tall painted scroll the camera travels down, stopping at each date as the narration reaches it."""
+    s = spec["segments"][i - 1]; g = s["anim"]; items = g.get("items", [])
+    punch = str(spec.get("tone", "NEUTRAL")).upper() != "SERIOUS" and "--calm" not in sys.argv
+    adir, check = segment_take(folder, lang, spec, i, f"timeline{i:02d}", eleven)
+    d1 = E.seconds(adir / "01.mp3"); v1 = 1.2; Tlen = v1 + d1 + 1.6
+    n = max(1, len(items)); STEP = 620; top0 = 820
+    scrollH = top0 + STEP * n + 900
+    art = pick_art(folder, i)
+    base = (E.cover(Image.open(art).convert("RGB"), W, int(W * 16 / 9)) if art else None)
+    canvas = Image.new("RGB", (W, scrollH), INK)
+    if base:   # the painting, repeated down the scroll and darkened, so the camera always moves over paint
+        bl = Image.blend(base.filter(ImageFilter.GaussianBlur(18)), Image.new("RGB", base.size, INK), 0.5)
+        for y in range(0, scrollH, bl.height): canvas.paste(bl if (y // bl.height) % 2 == 0 else bl.transpose(Image.FLIP_TOP_BOTTOM), (0, y))
+    else:
+        E._sky(ImageDraw.Draw(canvas), (16, 20, 36), (30, 40, 66))
+    fY, fT, fH = E.font(112, "Heavy"), E.font(62, "Demi Bold"), E.font(70, "Heavy")
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    at = [v1 + 0.3 + k * (d1 * 0.9) / n for k in range(n)]
+    X = 170
+
+    def cam(t):   # where the camera's top edge is on the scroll: eases from item to item
+        y = 0.0
+        for k in range(n):
+            target = top0 + STEP * k - 760
+            y = y + (target - y) * E._ease(t, at[k] - 0.5, 0.8) if k else target * E._ease(t, max(0.0, at[0] - 0.9), 0.9)
+        return max(0, min(scrollH - H, y))
+
+    def frame(t):
+        cy = cam(t); im = canvas.crop((0, int(cy), W, int(cy) + H)); d = ImageDraw.Draw(im)
+        bottom = top0 + STEP * (n - 1)
+        reach = top0 + (bottom - top0) * min(1, max(0, (t - at[0]) / max(0.1, at[-1] - at[0]))) if n > 1 else top0
+        d.line([(X, top0 - cy - 300), (X, reach - cy)], fill=GOLD, width=8)
+        for k, it in enumerate(items):
+            y = top0 + STEP * k - cy; e = scaled(t, at[k], punch, 0.5)
+            if y < -300 or y > H + 300: continue
+            rr = 26 * max(0.2, e)
+            if 0 < t - at[k] < 0.7 and punch:
+                q = (t - at[k]) / 0.7; R = 26 + 70 * q
+                d.ellipse([X - R, y - R, X + R, y + R], outline=E._mix(GOLD, 1 - q), width=5)
+            d.ellipse([X - rr, y - rr, X + rr, y + rr], fill=GOLD if e > 0 else (90, 100, 130))
+            if e <= 0: continue
+            dx = (1 - e) * 160
+            d.text((X + 70 + dx, y), str(it.get("year", "")), font=fY, anchor="lm", fill=GOLD, stroke_width=5, stroke_fill=INK)
+            for j, l in enumerate(lines(probe, it.get("text", ""), fT, W - X - 140)[:3]):
+                d.text((X + 70 + dx, y + 96 + j * 76), l, font=fT, anchor="lt", fill=WHITE, stroke_width=4, stroke_fill=INK)
+        if g.get("title"):
+            d.rounded_rectangle([60, 80, W - 60, 210], radius=30, fill=(16, 14, 28))
+            d.text((W / 2, 145), lines(probe, g["title"], fH, W - 180)[0], font=fH, anchor="mm", fill=GOLD)
+        footer(d, lang)
+        return im
+
+    events = [(a, "tick") for a in at] + [(0.2, "swish")] if punch else []
+    cues = cue_lines(s["say"], v1, adir / "01.mp3", check.get("1"))
+    out = folder / "out" / ("hi" if lang == "hi" else "") / "formats"
+    return render(frame, Tlen, [(1, v1)], adir, events, not punch, out, f"timeline-{i:02d}", cues)
+
+
+# ---------------------------------------------------------------- ONE NUMBER
+
+def fit(text, size, room=W - 220):
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    while size > 60 and probe.textlength(text, font=E.font(size, "Heavy")) > room: size -= 8
+    return E.font(size, "Heavy")
+
+
+def number(folder, lang, spec, i, k, eleven=False):
+    """One striking figure from the script: it counts up (or slams in), with what it means, over the segment's painting."""
+    s = spec["segments"][i - 1]; nm = s["numbers"][k]
+    punch = str(spec.get("tone", "NEUTRAL")).upper() != "SERIOUS" and "--calm" not in sys.argv
+    adir, check = segment_take(folder, lang, spec, i, f"number{i:02d}{k + 1}", eleven)
+    d1 = E.seconds(adir / "01.mp3"); v1 = 0.8; Tlen = v1 + d1 + 1.6
+    words = s["say"].split(); wt = E.word_times(s["say"], adir / "01.mp3", check.get("1", {}).get("align"))
+    hit = v1 + d1 * 0.35
+    if nm.get("word"):
+        cue = nm["word"].lower().split()
+        js = [j for j in range(len(words) - len(cue) + 1) if all(words[j + m].strip(",.?!।").lower().startswith(c) for m, c in enumerate(cue))]
+        if js: hit = v1 + wt[js[0]][0]
+    art = pick_art(folder, i) if isinstance(s.get("anim"), dict) else None
+    src = folder / s["src"] if "src" in s and not str(s["src"]).endswith(E.VIDEO) else None
+    if src and src.exists(): art = str(src)
+    digits = re.fullmatch(r"\d+", nm["text"]); target = int(nm["text"]) if digits else 0
+    caps = pop_captions(s["say"], v1, adir / "01.mp3", check.get("1"))
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+
+    def frame(t):
+        im = background(art, t, Tlen); d = ImageDraw.Draw(im)
+        e = scaled(t, hit, punch, 0.5)
+        if e > 0:
+            txt = str(round(target * min(1, (t - hit) / 0.9) ** 0.5)) if digits and t - hit < 0.9 else nm["text"]
+            f = fit(nm["text"], 300 if len(nm["text"]) <= 4 else 220)
+            big = int(f.size * max(0.3, e))
+            fb = E.font(big, "Heavy") if big != f.size else f
+            g = E._glow(420, GOLD); im.paste(g, (W // 2 - 420, 700 - 420), g)
+            d.text((W / 2, 700), txt, font=fb, anchor="mm", fill=GOLD, stroke_width=8, stroke_fill=INK)
+            if nm.get("sub") and t > hit + 0.4:
+                a = E._ease(t, hit + 0.4, 0.4)
+                for j, l in enumerate(lines(probe, nm["sub"], E.font(76, "Demi Bold"), W - 160)[:2]):
+                    d.text((W / 2, 930 + j * 90), l, font=E.font(76, "Demi Bold"), anchor="mm", fill=E._mix(WHITE, a), stroke_width=5, stroke_fill=INK)
+        d.text((W / 2, 190), spec.get("title", ""), font=E.font(52, "Demi Bold"), anchor="mm", fill=(235, 235, 245), stroke_width=4, stroke_fill=INK)
+        paste_caps(im, caps, t, 260)
+        footer(ImageDraw.Draw(im), lang)
+        return im
+
+    events = ([(hit - 0.4, "riser"), (hit, "hit"), (hit + (0.9 if digits else 0), "chime")] if punch else [])
+    cues = cue_lines(s["say"], v1, adir / "01.mp3", check.get("1"))
+    out = folder / "out" / ("hi" if lang == "hi" else "") / "formats"
+    return render(frame, Tlen, [(1, v1)], adir, events, not punch, out, f"number-{i:02d}-{k + 1}", cues)
+
+
+# ---------------------------------------------------------------- LONG LESSON (16:9, for YouTube)
+
+LW, LH = 1920, 1080
+
+
+def lesson(name, folders, lang):
+    """Joins built explainers into one 16:9 video: the vertical video on the left over its own blurred frame, the chapter
+    title and the current line of narration large on the right, and a chapter card between explainers."""
+    tmp = Path(tempfile.mkdtemp()); parts = []
+    fC, fL, fS = E.font(84, "Heavy"), E.font(58, "Demi Bold"), E.font(40, "Demi Bold")
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    for ci, folder in enumerate(folders, 1):
+        spec = json.loads((folder / E.SPEC[lang]).read_text(encoding="utf-8-sig"))
+        out = folder / "out" / ("hi" if lang == "hi" else ""); vid = out / f"{spec['id']}.social.mp4"; vid = vid if vid.exists() else out / f"{spec['id']}.mp4"; vtt = out / f"{spec['id']}.vtt"
+        if not vid.exists(): print(f"  {folder.name}: not built yet, left out"); continue
+        cues = []
+        for blk in vtt.read_text().split("\n\n")[1:]:
+            ls = blk.strip().split("\n")
+            if len(ls) >= 3:
+                a, b = [sum(float(x) * m for x, m in zip(p.split(":"), (3600, 60, 1))) for p in ls[1].split(" --> ")]
+                cues.append((a, b, " ".join(ls[2:])))
+        title = spec.get("title", folder.name); kicker = (f"अध्याय {ci}" if lang == "hi" else f"Chapter {ci}")
+        # chapter card, 2.5 s
+        card = Image.new("RGB", (LW, LH), INK); d = ImageDraw.Draw(card)
+        d.text((LW / 2, LH / 2 - 90), kicker, font=fS, anchor="mm", fill=GOLD)
+        for j, l in enumerate(lines(probe, title, fC, LW - 300)[:2]): d.text((LW / 2, LH / 2 + j * 100), l, font=fC, anchor="mm", fill=WHITE)
+        cp = tmp / f"c{ci:02d}.png"; card.save(cp); cm = tmp / f"c{ci:02d}.mp4"
+        E.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", str(FPS), "-i", str(cp), "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+               "-t", "2.5", "-vf", "fade=in:d=0.4,fade=out:st=2.1:d=0.4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(cm)])
+        parts.append(cm)
+        # the explainer, framed
+        dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(vid), "-f", "rawvideo", "-pix_fmt", "rgb24", "-vf", "scale=608:1080", "-"], stdout=subprocess.PIPE)
+        em = tmp / f"e{ci:02d}.mp4"
+        enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{LW}x{LH}", "-r", str(FPS), "-i", "-",
+                                "-i", str(vid), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                                "-c:a", "aac", "-ar", "44100", "-ac", "2", "-shortest", str(em)], stdin=subprocess.PIPE)
+        k, bg = 0, None
+        while True:
+            b = dec.stdout.read(608 * 1080 * 3)
+            if len(b) < 608 * 1080 * 3: break
+            fr = Image.frombytes("RGB", (608, 1080), b); t = k / FPS
+            if k % 15 == 0: bg = Image.blend(fr.resize((LW, LH)).filter(ImageFilter.GaussianBlur(30)), Image.new("RGB", (LW, LH), INK), 0.55)
+            im = bg.copy(); im.paste(fr, (140, 0)); d = ImageDraw.Draw(im)
+            d.text((880, 150), kicker, font=fS, anchor="lm", fill=GOLD)
+            for j, l in enumerate(lines(probe, title, fL, LW - 960)[:2]): d.text((880, 230 + j * 70), l, font=fL, anchor="lm", fill=WHITE)
+            now = [c for c in cues if c[0] <= t < c[1]]
+            if now:
+                for j, l in enumerate(lines(probe, now[0][2], fC, LW - 980)[:4]):
+                    d.text((880, 520 + j * 104), l, font=fC, anchor="lm", fill=WHITE, stroke_width=4, stroke_fill=INK)
+            d.text((LW - 60, LH - 50), T[lang]["foot"], font=fS, anchor="rm", fill=(220, 220, 235))
+            enc.stdin.write(im.tobytes()); k += 1
+        enc.stdin.close(); enc.wait(); dec.wait(); parts.append(em)
+        print(f"  chapter {ci}: {folder.name}", flush=True)
+    if not parts: sys.exit("Nothing built yet to join.")
+    lst = tmp / "list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    dest = folders[0].parent / "lessons" / ("hi" if lang == "hi" else "en"); dest.mkdir(parents=True, exist_ok=True)
+    final = dest / f"{name}.mp4"
+    E.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)])
+    shutil.rmtree(tmp, ignore_errors=True); print(f"lesson: {final}")
+    return final
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -345,12 +549,14 @@ def main():
         if argv[k] in ("--lang", "--only"): k += 2; continue
         if not argv[k].startswith("--"): args.append(argv[k])
         k += 1
-    if len(args) < 2 or args[0] not in ("quiz", "versus", "all"): sys.exit(__doc__)
+    if len(args) < 2 or args[0] not in ("quiz", "versus", "timeline", "number", "lesson", "all"): sys.exit(__doc__)
     lang = "hi" if "--lang" in sys.argv and sys.argv[sys.argv.index("--lang") + 1] == "hi" else "en"
     eleven = "--eleven" in sys.argv
     only = [int(x) for x in sys.argv[sys.argv.index("--only") + 1].split(",")] if "--only" in sys.argv else None
     E.LANG = lang
     if lang == "hi": E.need_shaping()
+    if args[0] == "lesson":
+        return lesson(args[1], [Path(f).resolve() for f in args[2:]], lang)
     for f in args[1:]:
         folder = Path(f).resolve()
         spec = json.loads((folder / E.SPEC[lang]).read_text(encoding="utf-8-sig"))
@@ -363,6 +569,13 @@ def main():
         if args[0] in ("versus", "all"):
             for i, s in enumerate(spec["segments"], 1):
                 if isinstance(s.get("anim"), dict) and s["anim"].get("type") == "compare" and "say" in s: versus(folder, lang, spec, i, eleven)
+        if args[0] in ("timeline", "all"):
+            for i, s in enumerate(spec["segments"], 1):
+                if isinstance(s.get("anim"), dict) and s["anim"].get("type") == "timeline" and "say" in s: timeline(folder, lang, spec, i, eleven)
+        if args[0] in ("number", "all"):
+            for i, s in enumerate(spec["segments"], 1):
+                for k, _ in enumerate(s.get("numbers", []) or []):
+                    if "say" in s: number(folder, lang, spec, i, k, eleven)
 
 
 if __name__ == "__main__":
