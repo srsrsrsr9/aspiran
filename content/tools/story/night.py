@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """night: build everything for a range of explainers in one go, on this Mac, with local models. Leave it running overnight.
 
-    .venv-video/bin/python content/tools/story/night.py 201-300 [--lang hi] [--only explainer,quiz,versus,timeline,number]
+    .venv-video/bin/python content/tools/story/night.py 201-300 [--lang hi] [--only explainer,quiz,versus,timeline,number] [--redo]
 
-For each explainer: the local writing model writes painting scenes, FLUX.2 paints, the voice reads (Maya 2 for Hindi),
-the explainer video is built, then its Quick Quiz and Versus shorts. One failure never stops the night: it is logged
+For each explainer: the local model reviews (or writes) painting scenes, FLUX paints, the voice reads (Maya 2 for Hindi),
+the explainer video is built, then its Quick Quiz, Versus, Timeline and One Number shorts. A video already made since its
+script last changed is skipped, so a second run retries only what failed (--redo makes everything again). One failure never stops the night: it is logged
 and the next video starts. At the end, a summary and out/night-<date>.txt list what was made and what failed.
 """
 import datetime, subprocess, sys
@@ -24,6 +25,10 @@ def main():
     folders = [f for f in sorted(ROOT.iterdir()) if f.is_dir() and f.name[:3].isdigit() and a <= int(f.name[:3]) <= b and (f / spec_name).exists()]
     log, py = [], sys.executable
     for f in folders:
+        out = f / "out" / ("hi" if lang == "hi" else "")
+        made = out / "length.json"; fm = list((out / "formats").glob("*.social.mp4")) if (out / "formats").exists() else []
+        if "--redo" not in sys.argv and made.exists() and fm and made.stat().st_mtime > (f / spec_name).stat().st_mtime:
+            print(f"== {f.name}: already made, skipped (--redo to make it again)", flush=True); log.append(f"done {f.name}"); continue
         steps = []
         if "explainer" in only: steps.append(("explainer", [py, str(HERE / "explainer.py"), str(f), "--lang", lang]))
         if "quiz" in only: steps.append(("quiz", [py, str(HERE / "formats.py"), "quiz", str(f), "--lang", lang]))
@@ -37,7 +42,7 @@ def main():
     stamp = datetime.date.today().isoformat()
     report = ROOT / f"night-{stamp}-{lang}.txt"; report.write_text("\n".join(log) + "\n")
     bad = [l for l in log if l.startswith("FAIL")]
-    print(f"\nDone: {len(log) - len(bad)} made, {len(bad)} failed. List: {report}")
+    print(f"\nDone: {len(log) - len(bad)} made or already there, {len(bad)} failed. List: {report}")
     for l in bad: print("  " + l)
 
 
