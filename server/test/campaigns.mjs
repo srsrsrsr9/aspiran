@@ -46,6 +46,16 @@ const chai = r.data.posts.find((p) => p.campaign === "aaj-ki-chai" && p.channel 
 assert.ok(chai && ["waiting", "filled"].includes(chai.fill), JSON.stringify(chai));
 step("one Telegram post a day, the Dispatch trailer linked, Chai posts fill from the day's Chai");
 
+// Pooja, 9 Dec: YouTube gets videos only, each with its video to download; LinkedIn every day; day 1 is Mon 7 Dec.
+const yt = r.data.posts.filter((p) => p.channel === "youtube" && p.created_by === "plan" && p.format !== "bio");
+assert.ok(yt.length && yt.every((p) => p.campaign === "on-camera" || /https:\/\/\S+\.mp4/.test(p.notes || "")), JSON.stringify(yt.filter((p) => !/\.mp4/.test(p.notes || "")).map((p) => p.id)));
+assert.ok(!r.data.posts.some((p) => p.id === "d004-explainer-youtube" && /Five writs/.test(p.title)), "an explainer that isn't built is still planned");
+for (const day of ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"])
+  assert.ok(r.data.posts.some((p) => p.due === day && p.channel === "linkedin"), "no LinkedIn post on " + day);
+assert.ok(r.data.posts.some((p) => p.id === "d007-rec-hello-youtube" && /Script:/.test(p.notes)));
+assert.ok(r.data.posts.some((p) => p.due === "2026-12-09" && p.title.startsWith("Day 3 · ")));
+step("YouTube videos only, with links; LinkedIn daily; videos to record; day 1 is 7 Dec");
+
 // A new campaign and a post in it.
 const cid = "test-" + tag;
 r = await admin("campaigns", { id: cid, name: "Test " + tag, target: "https://aspiran.in/pyq/", isNew: true });

@@ -10,3 +10,13 @@ Found so far (nothing deployed, no server code changed yet):
 - Recording scripts: 12 Hindi scripts written in record_scripts.json (one per date, 11 Dec to 8 Jan; script, shots, on-screen text). Still to do: add them as plan posts (YouTube, Instagram, Facebook, X) with the script in notes, and a copy in project files.
 - Uniform: the game clips (Veo 3.1 Lite via OpenRouter, 5 Dec) show white shirts/navy caps (oath, finale). Plan: 4 new clips oath-ias, oath-ips, finale-ias, finale-ips (prompts in this thread's RC instructions), wire per role in public/dispatch/index.html, re-stitch trailer.mp4 / trailer-vertical.mp4. Blocked: no OpenRouter key on the Mac (OPENROUTER_API_KEY not set); P must set it or name the Keychain item.
 - campaign-plan.ts says "do not edit by hand", but the dispatch posts were appended by script before; edit POSTS by script, keep the one-line JSON format.
+
+## Done 10 Dec (branch claude/pooja-feedback-dec9)
+- apply_dec9.py rewrites server/src/campaign-plan.ts and writes migrations/0027_pooja_dec9.sql (safe twice; touches only never-posted drafts).
+- Day numbers from Mon 7 Dec ("Day 1"); 5-6 Dec are "Prep". Admin day header says "day N".
+- Explainer Tuesday swapped to online explainers (238→203, 228→229, 233→209, 214→202, 248→219, 289→230, 236→231, 245→251, 222→267, 272→204; 201, 260, 252 kept), video link in notes. List: explainers-online-2026-12-10.json (all 36 English checked live 10 Dec; no Hindi explainer live).
+- YouTube: dropped 139 video-less drafts (Chai/PYQ Shorts, community polls, Hindi Thursday, launch/Republic/Budget Shorts: add back when their videos exist). Free pick is the daily YouTube Short from 10 Dec to 9 Feb (Hindi video link). Dispatch YouTube post points at trailer-vertical.mp4.
+- LinkedIn daily from 10 Dec: "3 stories for UPSC" (English, filled from Chai). WhatsApp Channel and Instagram already daily from 10 Dec.
+- 12 recording scripts as "on-camera" posts (YouTube Short with the script in notes, plus Reel, Facebook Reel, X video).
+- Admin: every Reel/Short/Video post shows "Download video" buttons, or says there's no video yet (use Image or skip); on-camera posts say "record it".
+- Still open: Dispatch IAS/IPS clips (needs OPENROUTER_API_KEY on the Mac Keychain).
