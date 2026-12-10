@@ -31,14 +31,14 @@ Writes audio/NN.mp3 + audio/check.json (each take checked by speech-to-text), au
 <id>.jpg (poster), contact.jpg (12 frames to check by eye), length.json.
 All sound effects are made here from tones and noise: nothing to license.
 Paintings (default, 8 Dec 2026): every drawn-diagram segment gets a full-frame painted scene behind it, made on this Mac
-by Aspiran Studio (FLUX 3 Image Klein, else FLUX.2 klein; free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
+by Aspiran Studio (Iris-3B, else FLUX.2 klein; ART_ENGINE=zimage or flux3 for another; all free) and kept in art/NN.png (shared by English and Hindi). The prompt is the segment's
 "art" if given, else the scene the local writing model wrote in art/scenes.json (director.py), else the English narration. --no-paint skips painting (diagrams then sit on the plain sky).
 Punch (default, 8 Dec 2026): springy diagram items, a drifting glow behind diagrams, stronger photo zooms, number pops,
 a flash on hard cuts, and sound effects (pop per item, tick per timeline step, chime per number, whoosh per cut, riser
 and hit into the end card). Off for tone SERIOUS or TRAGIC, with "punch": false in the spec, or with --calm.
 Keys come from the macOS Keychain inside the process and are never printed.
 """
-import base64, hashlib, json, math, re, shutil, subprocess, sys, tempfile
+import base64, hashlib, json, math, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -528,18 +528,28 @@ def generic_frame(g, t, L):
 ART_STYLE = ("Painted illustration in soft gouache and watercolour, rich warm light, cinematic depth, gentle painted texture, "
              "an Indian setting where it fits. Vertical 9:16 composition with a calm, uncluttered middle. "
              "No text, letters, numbers, signs, logos, watermarks, borders, maps or flags. "
-             "People small, from behind or in silhouette, with no visible faces. No gods or religious symbols. Scene: ")
+             "No people unless the scene below asks for them; then few, small, from behind or in silhouette, with no visible faces. "
+             "No gods or religious symbols. Scene: ")
 
 
-# Painters tried in order (9 Dec 2026): FLUX 3 Image Klein (Oct 2026, newer and better; FLUX Kommunity licence, free under
-# US$5M revenue), then FLUX.2 klein 4B (Apache 2.0). 768x1360 timed out the Mac's GPU (8 Dec); the frame scales the picture up anyway.
-ART_SIZES = [("flux3", 576, 1024), ("flux2", 576, 1024), ("flux2", 432, 768)]
-PAINTER = {"flux3": 'mflux-generate-flux3 --model flux3-image-klein -q "${FLUX3_QUANT:-4}" --steps "${FLUX3_STEPS:-16}" --low-ram ',
-           "flux2": 'mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram '}
+# Painters tried in order. Chosen by a bake-off on the owner's Mac (9 Dec 2026, same scenes and seed, 576x1024):
+#   Iris-3B Turbo (Apache 2.0): 46 s a picture, 6.3 GB, bold storybook shapes that read best on a phone: the default.
+#   FLUX.2 klein 4B (Apache 2.0): 72 s, 6.1 GB, bright watercolour: the first fallback.
+#   Z-Image Turbo 8-bit (Apache 2.0): 242 s, 8.6 GB, the most faithful to the scene: ART_ENGINE=zimage for a special piece.
+#   FLUX 3 Image Klein (free under US$5M revenue): 265 s, 5.0 GB, soft and hazy on a phone: ART_ENGINE=flux3.
+#   Left out: ERNIE-Image (13 GB), MOSS-Image (32 min a picture), Qwen Image 2.1 / Ideogram 4 / Anima (licences), Krea 2 (24 GB Mac).
+# A painter that isn't downloaded is fetched on first use (Iris about 14 GB, Z-Image 8-bit 11 GB). 768x1360 timed out the GPU (8 Dec).
+PAINTER = {"iris": 'mflux-generate-iris --model iris-3b -q 8 --low-ram ',
+           "flux2": 'mflux-generate-flux2 --model "${IMG_MODEL:-flux2-klein-4b}" -q "${IMG_QUANT:-8}" --steps "${IMG_STEPS:-4}" --low-ram ',
+           "zimage": 'mflux-generate-z-image-turbo --model mflux-community/z-image-turbo-mflux-q8 --base-model z-image-turbo --steps 9 --low-ram ',
+           "flux3": 'mflux-generate-flux3 --model flux3-image-klein -q "${FLUX3_QUANT:-4}" --steps "${FLUX3_STEPS:-16}" --low-ram '}
+ART_SIZES = [("iris", 576, 1024), ("flux2", 576, 1024), ("flux2", 432, 768)]
+if os.environ.get("ART_ENGINE") in PAINTER:   # e.g. ART_ENGINE=zimage: that painter first, the usual ones after
+    ART_SIZES = [(os.environ["ART_ENGINE"], 576, 1024)] + [x for x in ART_SIZES if x[0] != os.environ["ART_ENGINE"]]
 
 
 def paint_art(folder, segs, en_segs, title):
-    """Paint art/NN.png for every drawn-diagram segment that has none, with FLUX.2 klein in Aspiran Studio (one call per picture).
+    """Paint art/NN.png for every drawn-diagram segment that has none, with the local painter (ART_SIZES) in Aspiran Studio, one call per picture.
     If the Mac's GPU times out it retries smaller; if that fails too, the video is built without paintings for the rest."""
     art = folder / "art"; art.mkdir(exist_ok=True)
     sizes = list(ART_SIZES)

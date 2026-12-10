@@ -61,6 +61,9 @@ doubts are listed in `art/review.json` but still painted.
 - A video that fails is marked `FAIL` and the next one starts. Run the same command again: it skips what's done and
   retries the rest. If the same one fails twice, send me the night file.
 - Painting troubles never stop a video: it builds on a plain background instead.
+- The painter is Iris-3B (fast, storybook look; picked in a test of six on 9 Dec). For a special video, put
+  `ART_ENGINE=zimage` (more faithful, about 4 min a picture) or `ART_ENGINE=flux3` (soft oil painting) before `caffeinate`.
+  Delete a video's `art/*.png` first to repaint it.
 
 ## Step 4. Watch them
 ```
