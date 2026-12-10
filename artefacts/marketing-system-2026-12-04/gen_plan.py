@@ -3,6 +3,7 @@
 Every post's words are ready to paste. {link} is swapped for the post's own short link when it is copied in the admin.
 Square brackets [like this] mark what can only be filled on the day (today's three stories, the video's address).
 Run: python3 -I gen_plan.py <days.json> <free-shorts.csv> <out.ts>
+Then run apply_dec9.py (Pooja's 9 Dec changes) on the result.
 """
 import csv, json, re, sys
 
