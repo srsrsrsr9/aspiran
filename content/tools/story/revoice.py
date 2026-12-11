@@ -1,79 +1,64 @@
 #!/usr/bin/env python3
-"""revoice: give a finished short a new ElevenLabs voice, using only its MP4 and captions.
+"""revoice: give finished videos a new Maya 2 narration (English Siddhant, Hindi Ahana), on this Mac, for free.
 
-    ELEVENLABS_API_KEY=... python3 content/tools/story/revoice.py content/motion/shorts/2001-01 [--only 001,002]
-        [--model eleven_flash_v2_5] [--voice <id>] [--keep-credits 4000] [--dry]
+Illustrated shorts (and any pack folder with a manifest, mp4 and vtt), from the finished video and its captions:
+    python3 content/tools/story/revoice.py content/motion/shorts/2001-06 [--only 006,007] [--out DIR]
+    python3 content/tools/story/revoice.py batch [--packs 2001-06,2002-06 | all] [--limit N] [--out DIR]
+Explainers (201-300), rebuilt by explainer.py with the new voice from their own script, footage and diagrams:
+    python3 content/tools/story/revoice.py explainers [--range 201-278] [--lang en] [--limit N] [--out DIR]
 
-Why it works from the finished video: the pictures and scripts these shorts were made from are gone; the MP4, its .vtt
-and the poster are all that's left. The captions hold every spoken word with its time, so:
-  1. The .vtt cues are joined into sentence groups (cues that run on without a pause).
-  2. Each group is voiced once with ElevenLabs (with-timestamps). Answers are cached in <pack>/.revoice-cache/, keyed
-     by model, voice and text, so nothing is ever paid for twice.
-  3. The video between one group's start and the next is slowed or sped up to fit the new voice, keeping the
-     pauses. Shots are slow pushes, so a change of 10 to 30% doesn't show.
-  4. New captions are timed from ElevenLabs' character times; the manifest's durationSec and voice are updated.
-The first run of a pack copies the old MP4 and VTT to content/motion/shorts-fish/<pack>/ before anything is replaced.
+Nothing in the repo is changed. Everything goes to DIR (default $REVOICE_OUT or /Volumes/Srinivas/AspiranStudio/
+revoice-maya, the external drive): DIR/<pack>/<nn-id>.mp4 + .vtt and an updated copy of the pack's manifest.json
+(durationSec and voice of the re-voiced episodes), DIR/explainers/<folder>/out/..., and DIR/done.jsonl, one line per
+finished video. A rerun skips everything in done.jsonl, so an interrupted night just carries on (--redo makes them again).
+Maya takes are cached in DIR/.cache, so a rerun after a crash doesn't speak a line twice. Putting the new cuts into the
+repo and on R2 is a separate, later step.
 
-Credits: before each video it asks ElevenLabs how many are left and stops when the video would leave fewer than
---keep-credits. The key comes from ELEVENLABS_API_KEY (or the macOS Keychain, service elevenlabs-api-key, account
-aspiran); it is never written anywhere.
+Shorts, how it works (the pictures and scripts are gone; the MP4 and its .vtt are all that's left):
+  1. The source is the Fish original in content/motion/shorts-fish/<pack>/ when there is one (the ElevenLabs cuts were
+     already re-timed once), else the pack's own file.
+  2. The .vtt cues are joined into sentence groups (cues that run on without a pause); each group is one Maya line.
+     Text is spoken as written (digits stay digits).
+  3. The video between one group's start and the next is slowed or sped up to fit the new voice, keeping the pauses.
+     The stretch per group is logged; below 0.85 or above 1.15 is flagged for a look.
+  4. Maya gives no word times, so new captions share each group's speech time by length.
+Explainers: the folder's explainer.json is copied to DIR/explainers/<folder>/ with its footage paths made absolute and
+built there by explainer.py (--no-paint, so the look stays the same and no painter runs), voice Maya.
+Maya needs the GPU: run this outside any sandbox, with the drive plugged in. night.py can drive it (night.py revoice ...).
 """
-import argparse, base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+MOTION = Path(os.environ.get("ASPIRAN_REPO", REPO)) / "content" / "motion"   # --repo: the checkout that holds the videos
+sys.path.insert(0, str(HERE))
+from maya import Maya, VOICE  # noqa: E402
 
 FPS = 30
 JOIN_GAP = 0.12                      # cues closer than this are one sentence group
-SUMEET = "5x75eykrmdby4c1wlkAP"      # the explainers' voice, Indian English and Hindi
-RATES = {}                           # model -> credits per character, read from /v1/models
-
-
-def key():
-    k = os.environ.get("ELEVENLABS_API_KEY")
-    if k: return k.strip()
-    r = subprocess.run(["security", "find-generic-password", "-a", "aspiran", "-s", "elevenlabs-api-key", "-w"],
-                       capture_output=True, text=True)
-    if r.returncode == 0 and r.stdout.strip(): return r.stdout.strip()
-    sys.exit("No ElevenLabs key: set ELEVENLABS_API_KEY.")
-
-
-def api(path, body=None, tries=5):
-    url = "https://api.elevenlabs.io" + path
-    for a in range(tries):
-        req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
-                                     method="GET" if body is None else "POST",
-                                     headers={"xi-api-key": key(), "Content-Type": "application/json"})
-        try:
-            return json.loads(urllib.request.urlopen(req, timeout=180).read())
-        except urllib.error.HTTPError as e:
-            msg = e.read()[:400].decode("utf8", "replace")
-            if e.code in (401, 402, 403) or "quota" in msg.lower(): sys.exit(f"ElevenLabs refused ({e.code}): {msg}")
-            if a == tries - 1: raise RuntimeError(f"ElevenLabs {e.code}: {msg}")
-        except Exception as e:  # network
-            if a == tries - 1: raise
-        time.sleep(3 * (a + 1))
-
-
-def credits_left():
-    s = api("/v1/user/subscription")
-    return s["character_limit"] - s["character_count"]
-
-
-def rate(model):
-    if not RATES:
-        for m in api("/v1/models"):
-            r = (m.get("model_rates") or {}).get("character_cost_multiplier")
-            RATES[m["model_id"]] = float(r) if r is not None else 1.0
-    return RATES.get(model, 1.0)
+FLAG = (0.85, 1.15)                  # stretch outside this gets flagged
+OUT = Path(os.environ.get("REVOICE_OUT", "/Volumes/Srinivas/AspiranStudio/revoice-maya"))
 
 
 def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode: sys.exit(f"Failed: {' '.join(map(str, cmd[:8]))} …\n{r.stderr[-1500:]}")
-    return r.stdout
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True)
+    if r.returncode: raise RuntimeError(f"Failed: {' '.join(map(str, cmd[:8]))} …\n{r.stderr[-1500:]}")
+    return r.stdout + r.stderr
 
 
 def duration(p):
-    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).strip())
+    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).strip())
+
+
+def speech_span(p):
+    """Where speech starts and ends in a take (ignores leading/trailing silence)."""
+    r = subprocess.run(["ffmpeg", "-i", str(p), "-af", "silencedetect=n=-45dB:d=0.15", "-f", "null", "-"], capture_output=True, text=True)
+    d = duration(p); st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    a = en[0] if st and st[0] < 0.05 and en else 0.0
+    b = st[-1] if st and (len(st) > len(en) or en[-1] >= d - 0.05) else d
+    return a, max(a + 0.3, b)
 
 
 def ts(t):
@@ -107,136 +92,222 @@ def groups_of(cues):
     return gs
 
 
-def tts(cache, text, lang, model, voice, dry):
-    h = hashlib.sha1(json.dumps([model, voice, lang, text], ensure_ascii=False).encode()).hexdigest()[:20]
-    f = cache / f"{h}.json"
-    if f.exists(): return json.loads(f.read_text()), 0
-    if dry: return None, len(text)
-    body = {"text": text, "model_id": model, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": 1.0}}
-    if "flash" in model or "turbo" in model: body["language_code"] = lang
-    j = api(f"/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128", body)
-    if not j.get("audio_base64"): sys.exit("ElevenLabs sent no audio")
-    f.write_text(json.dumps(j))
-    return j, len(text)
+def take(maya, cache, text, lang):
+    """The Maya take for one group (cached by voice, language and text)."""
+    voice = VOICE[lang]
+    h = hashlib.sha1(json.dumps(["maya2", voice, lang, text], ensure_ascii=False).encode()).hexdigest()[:20]
+    f = cache / f"{h}.wav"
+    if not f.exists():
+        part = f.with_suffix(".part.wav")
+        maya().say(text, lang, part, voice=voice); part.rename(f)
+    return f
 
 
-def char_times(j, text):
-    """(start, end) per character of text, from ElevenLabs' alignment; spread by length if it doesn't line up."""
-    al = j.get("alignment") or {}
-    chars = al.get("characters") or []
-    if "".join(chars) == text:
-        return list(zip(al["character_start_times_seconds"], al["character_end_times_seconds"]))
-    end = (al.get("character_end_times_seconds") or [0])[-1] or 1.0
-    n = max(1, len(text))
-    return [(end * i / n, end * (i + 1) / n) for i in range(n)]
+def cue_times(g, a, b):
+    """Each cue's (start, end) inside a take whose speech runs a..b: shared by length, a pause after a sentence end."""
+    w = [len(c["text"]) + (6 if c["text"].rstrip()[-1:] in ".?!।," else 1) for c in g["cues"]]
+    tot, t, out = sum(w), a, []
+    for c, k in zip(g["cues"], w):
+        d = (b - a) * k / tot; out.append((t, t + d)); t += d
+    return out
 
 
-def revoice(pack, ep, lang, model, voice, dry, work):
-    stem = Path(ep["mp4"]).stem
-    mp4, vtt = pack / ep["mp4"], pack / ep["vtt"]
-    cues = parse_vtt(vtt); gs = groups_of(cues)
-    cache = pack / ".revoice-cache"; cache.mkdir(exist_ok=True)
-    spent = 0; clips = []
-    for g in gs:
-        j, n = tts(cache, g["text"], lang, model, voice, dry); spent += n; clips.append(j)
-    if dry: return spent, None
+def revoice_one(mp4, vtt, lang, maya, cache, dest_mp4):
+    """Re-voice one video into dest_mp4 (+ .vtt). Returns info with per-group stretch."""
+    gs = groups_of(parse_vtt(vtt))
+    takes = [take(maya, cache, g["text"], lang) for g in gs]
     total_old = duration(mp4)
     bounds = [0.0] + [g["start"] for g in gs[1:]] + [total_old]
-    tmp = Path(tempfile.mkdtemp(dir=work))
-    vf, segs, new_cues = [], [], []
-    frame0 = 0; t_new = 0.0; ratios = []
-    for i, (g, j) in enumerate(zip(gs, clips)):
+    tmp = Path(tempfile.mkdtemp(prefix="revoice-"))
+    vf, segs, new_cues, stretch = [], [], [], []
+    frame0 = 0; t_new = 0.0
+    for i, (g, tk) in enumerate(zip(gs, takes)):
         a, b = bounds[i], bounds[i + 1]
         lead = g["start"] - a
         tail = max(0.25, b - g["end"])
-        times = char_times(j, g["text"])
-        speech = (times[-1][1] if times else 0.0) + 0.05
-        audio = tmp / f"g{i:02d}.mp3"; audio.write_bytes(base64.b64decode(j["audio_base64"]))
-        speech = min(speech, duration(audio))
+        s0, s1 = speech_span(tk)
+        speech = s1 - s0 + 0.05
         new_len = lead + speech + tail
         frame1 = round((t_new + new_len) * FPS); nframes = frame1 - frame0
         seg_len = nframes / FPS
-        r = seg_len / (b - a); ratios.append(round(r, 2))
+        r = seg_len / max(0.04, b - a)
+        stretch.append({"group": i + 1, "ratio": round(r, 3), "old": round(b - a, 2), "new": round(seg_len, 2),
+                        "flag": not (FLAG[0] <= r <= FLAG[1]), "text": g["text"][:60]})
         vf.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=(PTS-STARTPTS)*{r:.5f},fps={FPS},"
                   f"tpad=stop_mode=clone:stop_duration=2,trim=end_frame={nframes},setpts=PTS-STARTPTS[v{i}]")
         seg = tmp / f"s{i:02d}.wav"
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-af",
-             f"atrim=0:{speech:.3f},adelay={int(lead * 1000)}:all=1,apad,atrim=0:{seg_len:.5f}",
-             "-ar", "44100", "-ac", "1", str(seg)])
+        run(["ffmpeg", "-y", "-v", "error", "-i", tk, "-af",
+             f"atrim={s0:.3f}:{s1 + 0.05:.3f},asetpts=PTS-STARTPTS,adelay={int(lead * 1000)}:all=1,apad,atrim=0:{seg_len:.5f}",
+             "-ar", "44100", "-ac", "1", seg])
         segs.append(seg)
-        # captions: each cue's characters inside the group text
-        pos = 0
-        for c in g["cues"]:
-            k = g["text"].find(c["text"], pos); k = pos if k < 0 else k
-            span = times[k:k + len(c["text"])] or times[-1:]
-            pos = k + len(c["text"])
-            new_cues.append((t_new + lead + span[0][0], t_new + lead + span[-1][1], c["text"]))
+        for c, (ca, cb) in zip(g["cues"], cue_times(g, 0.0, speech - 0.05)):
+            new_cues.append((t_new + lead + ca, t_new + lead + cb, c["text"]))
         t_new += seg_len; frame0 = frame1
-    # video
     vfile = tmp / "v.mp4"
-    fc = ";".join(vf) + ";" + "".join(f"[v{i}]" for i in range(len(gs))) + f"concat=n={len(gs)}:v=1:a=0[v]"
-    (tmp / "fc.txt").write_text(fc)
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-filter_complex_script", str(tmp / "fc.txt"), "-map", "[v]",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), str(vfile)])
+    (tmp / "fc.txt").write_text(";".join(vf) + ";" + "".join(f"[v{i}]" for i in range(len(gs))) + f"concat=n={len(gs)}:v=1:a=0[v]")
+    run(["ffmpeg", "-y", "-v", "error", "-i", mp4, "-/filter_complex", tmp / "fc.txt", "-map", "[v]",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", FPS, vfile])
     lst = tmp / "a.txt"; lst.write_text("".join(f"file '{s}'\n" for s in segs))
     afile = tmp / "a.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-         "-ar", "44100", str(afile)])
-    out = tmp / "out.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(vfile), "-i", str(afile), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)])
-    # keep the Fish originals once
-    keep = pack.parent.parent / "shorts-fish" / pack.name; keep.mkdir(parents=True, exist_ok=True)
-    for f in (mp4, vtt):
-        if not (keep / f.name).exists(): shutil.copy2(f, keep / f.name)
-    shutil.move(str(out), mp4)
-    vtt.write_text("WEBVTT\n\n" + "\n".join(f"{n}\n{ts(a)} --> {ts(b)}\n{t}\n" for n, (a, b, t) in enumerate(new_cues, 1)),
-                   encoding="utf8")
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", afile])
+    dest_mp4.parent.mkdir(parents=True, exist_ok=True)
+    part = dest_mp4.with_suffix(".part.mp4")
+    run(["ffmpeg", "-y", "-v", "error", "-i", vfile, "-i", afile, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", part])
+    dest_mp4.with_suffix(".vtt").write_text(
+        "WEBVTT\n\n" + "\n".join(f"{n}\n{ts(a)} --> {ts(b)}\n{t}\n" for n, (a, b, t) in enumerate(new_cues, 1)), encoding="utf8")
+    part.rename(dest_mp4)
     shutil.rmtree(tmp, ignore_errors=True)
-    return spent, {"seconds": round(duration(mp4), 1), "old": round(total_old, 1), "stretch": [min(ratios), max(ratios)]}
+    rs = [s["ratio"] for s in stretch]
+    return {"seconds": round(duration(dest_mp4), 1), "old": round(total_old, 1), "stretch": [min(rs), max(rs)],
+            "flagged": [s for s in stretch if s["flag"]], "groups": stretch, "speechChars": sum(len(g["text"]) for g in gs)}
+
+
+# ---------------------------------------------------------------- bookkeeping
+
+def done_list(out):
+    f = out / "done.jsonl"; d = {}
+    if f.exists():
+        for l in f.read_text().splitlines():
+            if l.strip():
+                j = json.loads(l); d[j["key"]] = j
+    return d
+
+
+def mark_done(out, rec):
+    with (out / "done.jsonl").open("a") as fh: fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+class LazyMaya:
+    """Loads Maya only when a line actually has to be spoken (a rerun of finished work never loads it)."""
+    def __init__(self): self.m = None
+    def __call__(self):
+        if self.m is None: self.m = Maya()
+        return self.m
+    def close(self):
+        if self.m: self.m.close()
+
+
+def pack_dir(name):
+    p = Path(name)
+    if p.is_dir(): return p.resolve()
+    for base in ("shorts", "ca", "syllabus"):
+        if (MOTION / base / name).is_dir(): return MOTION / base / name
+    sys.exit(f"No pack folder {name}")
+
+
+def do_pack(pack, out, maya, only=(), redo=False, limit=None, log=print):
+    man = json.loads((pack / "manifest.json").read_text(encoding="utf8")); lang = man.get("lang", "en")
+    if lang not in VOICE: log(f"{pack.name}: language {lang} has no Maya voice, skipped"); return 0
+    dest = out / pack.name; dest.mkdir(parents=True, exist_ok=True)
+    cache = out / ".cache"; cache.mkdir(exist_ok=True)
+    done = done_list(out); n = 0
+    voice = {"provider": "aspiran-studio", "engine": "maya2", "voice": VOICE[lang]}
+    mout = dest / "manifest.json"
+    m2 = json.loads(mout.read_text(encoding="utf8")) if mout.exists() else json.loads(json.dumps(man))
+    for ep, ep2 in zip(man["episodes"], m2["episodes"]):
+        if str(ep.get("format", "")).startswith("explainer"): continue      # explainers are rebuilt, see `explainers`
+        nn = ep["mp4"][:3]
+        if only and nn not in only and ep["id"] not in only: continue
+        key = f"{pack.name}/{ep['id']}/{lang}/{VOICE[lang]}"
+        if key in done and not redo: continue
+        if limit is not None and n >= limit: break
+        fish = MOTION / "shorts-fish" / pack.name
+        src = fish if (fish / ep["mp4"]).exists() and (fish / ep["vtt"]).exists() else pack
+        t0 = time.time()
+        try:
+            info = revoice_one(src / ep["mp4"], src / ep["vtt"], lang, maya, cache, dest / ep["mp4"])
+        except Exception as e:
+            log(f"FAIL {key}: {str(e)[-300:]}"); continue
+        ep2["durationSec"] = info["seconds"]; ep2["voice"] = voice
+        if all(e.get("voice") == voice for e in m2["episodes"] if not str(e.get("format", "")).startswith("explainer")):
+            m2["voice"] = voice
+            for e in m2["episodes"]: e.pop("voice", None)
+        else:
+            m2["voice"] = {"provider": "mixed", "note": "Episodes with their own voice field were re-voiced with Maya 2; the rest keep their old voice."}
+        mout.write_text(json.dumps(m2, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        rec = {"key": key, "kind": "short", "pack": pack.name, "id": ep["id"], "file": str(dest / ep["mp4"]),
+               "source": str(src / ep["mp4"]), "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "wall": round(time.time() - t0, 1),
+               **{k: info[k] for k in ("seconds", "old", "stretch", "flagged", "groups", "speechChars")}}
+        mark_done(out, rec); n += 1
+        log(f"{key}: {info['old']} s -> {info['seconds']} s, stretch {info['stretch'][0]}-{info['stretch'][1]}, "
+            f"{len(info['flagged'])} group(s) flagged, {rec['wall']} s")
+    return n
+
+
+def do_explainer(folder, lang, out, redo=False, log=print):
+    """Copy the spec to the drive with absolute footage paths and build it there with explainer.py (Maya voice)."""
+    spec_name = "explainer.hi.json" if lang == "hi" else "explainer.json"
+    key = f"explainers/{folder.name}/{lang}/{VOICE[lang]}"
+    if key in done_list(out) and not redo: return 0
+    work = out / "explainers" / folder.name
+    if redo and (work / "audio").exists(): shutil.rmtree(work / "audio" / ("hi" if lang == "hi" else ""), ignore_errors=True)
+    work.mkdir(parents=True, exist_ok=True)
+    for name in ("explainer.json", spec_name):
+        s = json.loads((folder / name).read_text())
+        for seg in s.get("segments", []):
+            if seg.get("src") and not os.path.isabs(seg["src"]): seg["src"] = str((folder / seg["src"]).resolve())
+        s.pop("voice", None)
+        (work / name).write_text(json.dumps(s, ensure_ascii=False, indent=1))
+    if (folder / "art").exists() and not (work / "art").exists(): shutil.copytree(folder / "art", work / "art")
+    t0 = time.time()
+    r = subprocess.run([sys.executable, str(HERE / "explainer.py"), str(work), "--lang", lang, "--no-paint", "--no-review"])
+    if r.returncode: log(f"FAIL {key}: explainer.py stopped ({r.returncode})"); return 0
+    o = work / "out" / ("hi" if lang == "hi" else "")
+    sid = json.loads((work / spec_name).read_text())["id"]
+    old = folder / "out" / ("hi" if lang == "hi" else "") / f"{sid}.mp4"
+    rec = {"key": key, "kind": "explainer", "id": sid, "file": str(o / f"{sid}.mp4"), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "wall": round(time.time() - t0, 1), "seconds": round(duration(o / f"{sid}.mp4"), 1),
+           "old": round(duration(old), 1) if old.exists() else None,
+           "speechChars": sum(len(s.get("say", "")) for s in json.loads((work / spec_name).read_text())["segments"])}
+    mark_done(out, rec)
+    log(f"{key}: {rec['old']} s -> {rec['seconds']} s, {rec['wall']} s")
+    return 1
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("pack"); ap.add_argument("--only", default="")
-    ap.add_argument("--model", default="eleven_flash_v2_5"); ap.add_argument("--voice", default=SUMEET)
-    ap.add_argument("--keep-credits", type=int, default=4000); ap.add_argument("--dry", action="store_true")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("what", help="a pack folder, 'batch' or 'explainers'")
+    ap.add_argument("--only", default=""); ap.add_argument("--packs", default="all")
+    ap.add_argument("--range", default="201-300"); ap.add_argument("--lang", default="en")
+    ap.add_argument("--limit", type=int); ap.add_argument("--out", default=str(OUT)); ap.add_argument("--redo", action="store_true")
+    ap.add_argument("--repo", default="", help="checkout whose content/motion holds the videos (default: this one)")
     a = ap.parse_args()
-    pack = Path(a.pack); man = pack / "manifest.json"; m = json.loads(man.read_text(encoding="utf8"))
-    lang = m.get("lang", "en"); only = {x.strip() for x in a.only.split(",") if x.strip()}
-    per = rate(a.model)
-    work = Path(tempfile.mkdtemp(prefix="revoice-"))
-    log = pack / "revoice-log.json"
-    done = json.loads(log.read_text()) if log.exists() else {}
-    total = 0
-    for ep in m["episodes"]:
-        nn = ep["mp4"][:3]
-        if only and nn not in only and ep["id"] not in only: continue
-        if done.get(ep["id"], {}).get("voice") == a.voice and done[ep["id"]].get("model") == a.model:
-            print(f"{ep['mp4']}: already done"); continue
-        need = int(sum(len(g["text"]) for g in groups_of(parse_vtt(pack / ep["vtt"]))) * per) + 1
-        if not a.dry:
-            left = credits_left()
-            if left - need < a.keep_credits:
-                print(f"Stopping before {ep['mp4']}: {left} credits left, it needs about {need}, keeping {a.keep_credits}.")
-                break
-        spent, info = revoice(pack, ep, lang, a.model, a.voice, a.dry, work)
-        total += int(spent * per)
-        if a.dry: print(f"{ep['mp4']}: would use about {int(spent * per)} credits"); continue
-        ep["durationSec"] = info["seconds"]
-        ep["voice"] = {"provider": "elevenlabs", "model": a.model, "voiceId": a.voice}
-        done[ep["id"]] = {"voice": a.voice, "model": a.model, "credits": int(spent * per), **info,
-                          "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
-        if all(e.get("voice", {}).get("provider") == "elevenlabs" for e in m["episodes"]):
-            m["voice"] = {"provider": "elevenlabs", "model": a.model, "voiceId": a.voice}
-            for e in m["episodes"]: e.pop("voice", None)
+    global MOTION
+    if a.repo: MOTION = Path(a.repo).expanduser().resolve() / "content" / "motion"
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    logf = (out / f"night-{time.strftime('%Y-%m-%d')}.log").open("a")
+    def log(s):
+        print(s, flush=True); logf.write(time.strftime("%H:%M:%S ") + s + "\n"); logf.flush()
+    if a.what == "explainers":
+        lo, hi = (int(x) for x in a.range.split("-"))
+        spec_name = "explainer.hi.json" if a.lang == "hi" else "explainer.json"
+        n = 0
+        for f in sorted((MOTION / "explainers").iterdir()):
+            if not (f.is_dir() and f.name[:3].isdigit() and lo <= int(f.name[:3]) <= hi and (f / spec_name).exists()): continue
+            vf = f / "audio" / ("hi" if a.lang == "hi" else "") / "voice.json"
+            if not vf.exists() or json.loads(vf.read_text()).get("provider") == "studio": continue   # never built, or already Maya
+            if a.limit is not None and n >= a.limit: break
+            n += do_explainer(f, a.lang, out, a.redo, log)
+        log(f"explainers: {n} made"); return
+    maya = LazyMaya()
+    try:
+        if a.what == "batch":
+            packs = sorted(p.parent for p in (MOTION / "shorts").glob("*/manifest.json")
+                           if json.loads(p.read_text()).get("series") == "illustrated-shorts") if a.packs == "all" \
+                else [pack_dir(x.strip()) for x in a.packs.split(",") if x.strip()]
+            left = a.limit; total = 0
+            for p in packs:
+                k = do_pack(p, out, maya, redo=a.redo, limit=left, log=log); total += k
+                if left is not None:
+                    left -= k
+                    if left <= 0: break
+            log(f"batch: {total} made")
         else:
-            m["voice"] = {"provider": "mixed", "note": "Episodes with their own voice field were re-voiced with ElevenLabs; the rest still use Fish Audio."}
-        man.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-        log.write_text(json.dumps(done, indent=1) + "\n")
-        print(f"{ep['mp4']}: done, {int(spent * per)} credits, {info['old']} s -> {info['seconds']} s, stretch {info['stretch']}")
-    print(f"Total this run: about {total} credits" + ("" if a.dry else f"; left now: {credits_left()}"))
-    shutil.rmtree(work, ignore_errors=True)
+            only = {x.strip() for x in a.only.split(",") if x.strip()}
+            do_pack(pack_dir(a.what), out, maya, only, a.redo, a.limit, log)
+    finally:
+        maya.close()
 
 
 if __name__ == "__main__":

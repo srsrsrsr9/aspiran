@@ -12,6 +12,15 @@ def key(name):
         _K[name] = subprocess.run(["security","find-generic-password","-a","aspiran","-s",name+"-api-key","-w"],capture_output=True,text=True,check=True).stdout.strip()
     return _K[name]
 class Broke(Exception): pass   # out of credits / quota
+_MAYA, _MAYA_LOCK = [], __import__("threading").Lock()
+def maya_tts(text, lang, voice, out):
+    """Maya 2 on this Mac (content/tools/story/maya.py): one model kept loaded for the whole run, one line at a time."""
+    with _MAYA_LOCK:
+        if not _MAYA:
+            import sys as _s; _s.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "story"))
+            from maya import Maya
+            _MAYA.append(Maya())
+    _MAYA[0].say(text, lang, out, voice=voice)
 def post(url, headers, body, raw=False, timeout=300, tries=6):
     data = body if isinstance(body, (bytes, bytearray)) else json.dumps(body).encode()
     last = None

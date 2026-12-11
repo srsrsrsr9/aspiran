@@ -6,14 +6,14 @@
 The folder holds:
     story.json      what to make (see below)
     shots/01.png …  one picture per shot, portrait (any size; 9:16 is best)
-    audio/<lang>/01.mp3 …   optional: a voice take per shot. Missing takes are made with Fish Audio when the
-                            FISH_API_KEY environment variable is set; with --no-voice (or no key) the shot is silent
-                            and lasts as long as its words would take to read.
+    audio/<lang>/01.mp3 …   optional: a voice take per shot. Missing takes are made with Maya 2 on this Mac
+                            (Aspiran Studio: Siddhant in English, Ahana in Hindi; drive plugged in, run outside the
+                            sandbox); with --no-voice the shot is silent and lasts as long as its words take to read.
 
 story.json:
     { "id": "monkey-king-bridge", "n": 7,
       "title": { "en": "The King Who Made Himself a Bridge", "hi": "…" },
-      "voice": { "en": "<Fish voice id>", "hi": "<Fish voice id>" },      optional; the guide's narrators by default
+      "voice": { "en": "<Maya voice>", "hi": "<Maya voice>" },            optional; Siddhant / Ahana by default
       "poster": 1,                                                         optional; which shot is the poster
       "shots": [ { "img": "01.png", "en": ["Eighty thousand monkeys.", "One way out."], "hi": ["…", "…"] }, … ] }
     Each string is one caption line (keep to about 28 characters); a shot's lines are read as one sentence group.
@@ -26,10 +26,9 @@ It writes, into out/<lang>/ :
     <nn>-<id>.timing.json  shot and cue times, for checking
 
 Rules it keeps: a slow push-in or drift only (about 4% over a shot), short cross-fades, no music, loudness evened out,
-and it refuses a video longer than 120 seconds. The Fish Audio key is read from the environment and never written.
-On this Mac:  export FISH_API_KEY="$(security find-generic-password -a aspiran -s fish-audio-api-key -w)"
+and it refuses a video longer than 120 seconds. Fish Audio and ElevenLabs are retired (owner, 11 Dec 2026): Maya 2 only.
 """
-import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
+import argparse, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hook  # noqa: E402  the silent opening line (shots marked "hook")
 from pathlib import Path
@@ -39,7 +38,8 @@ FADE = 0.3            # cross-fade between shots, seconds
 PAD = 0.35            # quiet after each shot's voice
 LEAD = 0.25           # quiet before the first word
 MAX_SECONDS = 120
-NARRATORS = {"en": "e0ea460db14b4430afb6311708937b6d", "hi": "24e7cbf4121745e7bb3b54d1a0d2be80"}
+from maya import Maya, VOICE as NARRATORS  # noqa: E402  Maya 2 voices: en Siddhant, hi Ahana
+_MAYA = []
 FONTS = {"en": ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"],
          "hi": ["/System/Library/Fonts/Kohinoor.ttc", "/System/Library/Fonts/Supplemental/Devanagari Sangam MN.ttc"]}
 
@@ -56,23 +56,11 @@ def seconds(path):
     return float(out.strip())
 
 
-def fish_tts(text, lang, voice, dest):
-    key = os.environ.get("FISH_API_KEY")
-    if not key:
-        return False
-    body = json.dumps({"text": text, "reference_id": voice, "language": lang, "format": "mp3", "mp3_bitrate": 128,
-                       "prosody": {"speed": 0.95}, "normalize": True, "latency": "normal"}).encode()
-    req = urllib.request.Request("https://api.fish.audio/v1/tts", data=body, method="POST", headers={
-        "Authorization": "Bearer " + key, "Content-Type": "application/json", "model": "s2.1-pro"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as res:
-            data = res.read()
-    except Exception as e:  # the key never appears in the message
-        sys.exit(f"Fish Audio did not answer for a {lang} line: {type(e).__name__} {getattr(e, 'code', '')}")
-    if len(data) < 2000:
-        sys.exit(f"Fish Audio sent too little audio for a {lang} line; check the credits and the voice id.")
+def maya_tts(text, lang, voice, dest):
+    """One take with Maya 2 (the model stays loaded for the whole run)."""
+    if not _MAYA: _MAYA.append(Maya())
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(data)
+    _MAYA[0].say(text, lang, dest, voice=voice)
     return True
 
 
@@ -160,6 +148,7 @@ def build(folder, lang, no_voice):
     if not shots:
         sys.exit("story.json has no shots.")
     voice = (story.get("voice") or {}).get(lang) or NARRATORS.get(lang)
+    if re.fullmatch(r"[0-9a-f]{32}", voice or ""): voice = NARRATORS.get(lang)   # an old Fish voice id
     out = folder / "out" / lang
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="story-"))
@@ -179,7 +168,7 @@ def build(folder, lang, no_voice):
             continue
         take = folder / "audio" / lang / f"{i:02d}.mp3"
         if not take.is_file() and not no_voice:
-            fish_tts(" ".join(lines), lang, voice, take)
+            maya_tts(" ".join(lines), lang, voice, take)
         if take.is_file():
             dur = seconds(take)
         else:
@@ -188,7 +177,7 @@ def build(folder, lang, no_voice):
             take = None
         plan.append({"img": img, "lines": lines, "take": take, "voice": dur})
     if silent and not no_voice:
-        print(f"Note: {silent} shot(s) have no voice (no FISH_API_KEY and no take in audio/{lang}/). They are silent.")
+        print(f"Note: {silent} shot(s) have no voice (no take in audio/{lang}/). They are silent.")
 
     # 2. Times. Shot i shows from start_i for length_i; neighbours overlap by FADE.
     t = 0.0
@@ -324,7 +313,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Assemble an illustrated story video from pictures and a script.")
     ap.add_argument("folder")
     ap.add_argument("--lang", action="append", help="en or hi; give it twice for both. Default: every language in story.json")
-    ap.add_argument("--no-voice", action="store_true", help="don't call Fish Audio; shots without a take stay silent")
+    ap.add_argument("--no-voice", action="store_true", help="don't run Maya; shots without a take stay silent")
     a = ap.parse_args()
     folder = Path(a.folder).resolve()
     if not (folder / "story.json").is_file():

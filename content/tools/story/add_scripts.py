@@ -165,9 +165,9 @@ def main():
     if tmp: shutil.rmtree(tmp, ignore_errors=True)
     lo, hi_ = min(added), max(added)
     py = "~/Documents/app/.venv-video/bin/python"
-    print("\nBuild them (Hindi, free, on this Mac):")
+    print("\nBuild them (Maya 2, free, on this Mac). Hindi:")
     print(f"  cd ~/Documents/app && caffeinate -i {py} content/tools/story/night.py {lo}-{hi_} --lang hi")
-    print("English (ElevenLabs, uses credits):")
+    print("English:")
     print(f"  cd ~/Documents/app && caffeinate -i {py} content/tools/story/night.py {lo}-{hi_}")
 
 
