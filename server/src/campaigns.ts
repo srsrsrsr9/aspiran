@@ -54,7 +54,7 @@ export async function ensureCampaignSchema(env: Env) {
 
 export const CHANNELS: Record<string, string> = {
   x: "X", telegram: "Telegram", whatsapp: "WhatsApp", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn",
-  facebook: "Facebook", reddit: "Reddit", quora: "Quora", sharechat: "ShareChat", moj: "Moj", josh: "Josh", threads: "Threads",
+  facebook: "Facebook", reddit: "Reddit", quora: "Quora", threads: "Threads", // ShareChat, Moj and Josh dropped (Pooja, 10 Dec 2026)
   pinterest: "Pinterest", podcast: "Podcast", email: "Email", print: "Print / QR", sms: "SMS", other: "Other",
 };
 export const FORMATS: Record<string, string> = {
@@ -291,33 +291,82 @@ const fixNotes = (n: string | null | undefined) => (n && /stitch oath\.mp4/.test
 export const planDay = (d: number) => oneTelegramADay(planPostsFor(d)).map((p) => ({ ...p, notes: fixNotes(p.notes) }));
 
 /**
- * Current affairs posts (आज की चाय): the plan is written ahead, so its text has gaps for the day's three stories
- * ([ख़बर 1], [story 1]...). Once that day's Chai is published (06:00 IST), the gaps fill with its headlines, so the post
- * is ready to copy as it is (Pooja, 8 Dec 2026: "scripts are provided, not posts"). Before that the post says when.
+ * Current affairs posts (आज की चाय) and the weekly ones: the plan is written ahead, so its text has gaps for the day's
+ * stories. Once that day's Chai is published (06:00 IST), the gaps fill from it, so the post is ready to copy as it is
+ * (Pooja, 8 Dec 2026: "scripts are provided, not posts"). Before that the post says when.
+ * Gaps (Hindi / English):
+ *   [ख़बर N] / [story N]    the Nth story's headline
+ *   [सार N] / [gist N]      its first sentence: the fact itself (Pooja, 11 Dec: every post must teach something)
+ *   [सवाल] [विकल्प] [जवाब] / [question] [options] [answer]   a quiz question from the day's cards, with the answer
+ *   [हफ़्ते की ख़बरें] / [this week]   the last seven days' lead stories, one line each
+ * "याद है?" (yaad-hai) posts take their question from the Chai of a week before: a recall question, not a new one.
  */
+const GAPS = /\[(ख़बर|story|सार|gist) \d\]|\[(सवाल|विकल्प|जवाब|question|options|answer|हफ़्ते की ख़बरें|this week)\]|\[वीडियो( यहाँ)?\]|\[video( here)?\]/i;
+const isoMinus = (day: string, n: number) => new Date(Date.parse(day + "T00:00:00Z") - n * 864e5).toISOString().slice(0, 10);
+const oneLine = (x: unknown) => String(x ?? "").replace(/\s+/g, " ").trim();
+/** The first sentence of a summary, at most about 170 characters, cut at a word. */
+export function gistOf(summary: unknown): string {
+  const t = oneLine(summary);
+  const first = t.split(/(?<=[.!?।])\s+/)[0] || t;
+  if (first.length <= 170) return first;
+  const cut = first.slice(0, 168);
+  return cut.slice(0, cut.lastIndexOf(" ") > 100 ? cut.lastIndexOf(" ") : 168).replace(/[,;:–-]\s*$/, "") + "…";
+}
+const LETTERS = ["A", "B", "C", "D"];
+function quizOf(cards: any[], hi: boolean) {
+  for (const c of cards) {
+    const m = (hi ? c.hi?.mcq : null) ?? c.examCorner?.mcq;
+    if (m?.question && Array.isArray(m.options) && m.options.length === 4) return m;
+  }
+  return null;
+}
+export function fillPostBody(body: string, lang: string, cards: any[], week: any[] = []): string {
+  const hi = lang !== "en";
+  const head = (c: any, h: boolean) => (h ? oneLine(c?.hi?.headline) || oneLine(c?.headline) : oneLine(c?.headline));
+  const gist = (c: any, h: boolean) => gistOf(h ? c?.hi?.summary || c?.summary : c?.summary);
+  let out = body;
+  for (let i = 0; i < 3; i++) {
+    const c = cards[i];
+    out = out.split(`[ख़बर ${i + 1}]`).join(c ? head(c, true) : "").replace(new RegExp(`\\[story ${i + 1}\\]`, "gi"), c ? head(c, false) : "")
+      .split(`[सार ${i + 1}]`).join(c ? gist(c, true) : "").replace(new RegExp(`\\[gist ${i + 1}\\]`, "gi"), c ? gist(c, false) : "");
+  }
+  const qh = quizOf(cards, true), qe = quizOf(cards, false);
+  const opts = (m: any) => (m ? m.options.map((o: string, i: number) => `${LETTERS[i]}) ${oneLine(o)}`).join("\n") : "");
+  const ans = (m: any, h: boolean) => (m ? `${LETTERS[m.answerIndex]}) ${oneLine(m.options[m.answerIndex])}${m.explanation ? (h ? ". " : ". ") + gistOf(m.explanation) : ""}` : "");
+  out = out.split("[सवाल]").join(oneLine(qh?.question)).split("[विकल्प]").join(opts(qh)).split("[जवाब]").join(ans(qh, true))
+    .replace(/\[question\]/gi, oneLine(qe?.question)).replace(/\[options\]/gi, opts(qe)).replace(/\[answer\]/gi, ans(qe, false));
+  const weekLines = (h: boolean) => week.filter(Boolean).map((c) => `• ${head(c, h)}`).join("\n");
+  out = out.split("[हफ़्ते की ख़बरें]").join(weekLines(true)).replace(/\[this week\]/gi, weekLines(false));
+  // Lines that only held a slot for a video, or a gap with nothing to fill it (no quiz that day): dropped.
+  return out.split("\n").filter((l) => !/^\s*\[(वीडियो( यहाँ)?|video( here)?|कार्ड|card)\]\s*$/i.test(l))
+    // A story, fact or quiz line whose gap had nothing to fill it (fewer than three stories, no quiz that day).
+    .filter((l) => !/^\s*([1-9][./]|→|•)\s*$/.test(l) && !/^\s*([1-9]\/\s*)?(❓|✅|Quiz|Answer|जवाब|सवाल)[^\n]*:\s*$/i.test(l))
+    .join("\n").replace(/\n{3,}/g, "\n\n");
+}
 export async function fillChai(env: Env, posts: any[]) {
-  const need = posts.filter((p) => p.body && /\[(ख़बर|story) 1\]|\[वीडियो( यहाँ)?\]|\[video( here)?\]/i.test(p.body) && p.due);
+  const need = posts.filter((p) => p.body && p.due && GAPS.test(p.body));
   if (!need.length) return posts;
-  const days = [...new Set(need.map((p) => p.due))].slice(0, 20);
+  const dayOf = (p: any) => (p.campaign === "yaad-hai" ? isoMinus(p.due, 7) : p.due);
+  const isWeek = (p: any) => /\[(हफ़्ते की ख़बरें|this week)\]/i.test(p.body);
+  const days = new Set<string>();
+  for (const p of need.slice(0, 40)) {
+    days.add(dayOf(p));
+    if (isWeek(p)) for (let i = 1; i <= 7; i++) days.add(isoMinus(p.due, i));
+  }
   const briefs = new Map<string, any[]>();
-  for (const d of days) {
+  for (const d of [...days].slice(0, 60)) {
     const row = await env.DB.prepare("SELECT json FROM briefs WHERE day = ?").bind(d).first<{ json: string }>().catch(() => null);
     if (row) { try { briefs.set(d, shareableCards(JSON.parse(row.json)).slice(0, 3)); } catch { /* a bad brief leaves the gaps */ } }
   }
-  const clean = (x: unknown) => String(x ?? "").replace(/\s+/g, " ").trim();
   for (const p of need) {
-    const cards = briefs.get(p.due);
+    const cards = briefs.get(dayOf(p));
     if (!cards?.length) { p.fill = "waiting"; continue; }
-    let body: string = p.body;
-    cards.forEach((c, i) => {
-      body = body.replace(`[ख़बर ${i + 1}]`, clean(c.hi?.headline) || clean(c.headline)).replace(new RegExp(`\\[story ${i + 1}\\]`, "i"), clean(c.headline));
-    });
-    // Lines that only held a slot for a video: the post works without it (attach the video if there is one).
-    body = body.split("\n").filter((l) => !/^\s*\[(वीडियो( यहाँ)?|video( here)?|कार्ड|card)\]\s*$/i.test(l)).join("\n");
-    // The WhatsApp version names no stories: add them under the first line.
-    if (!/\n\s*1\. /.test(body)) {
+    const week = isWeek(p) ? Array.from({ length: 7 }, (_, i) => briefs.get(isoMinus(p.due, 7 - i))?.[0]).filter(Boolean) : [];
+    let body = fillPostBody(p.body, p.lang, cards, week);
+    // The old WhatsApp version names no stories: add them under the first line.
+    if (p.campaign === "aaj-ki-chai" && !/\n\s*1\. /.test(body)) {
       const lines = body.split("\n"), hi = p.lang !== "en";
-      lines.splice(1, 0, ...cards.map((c, i) => `${i + 1}. ${hi ? clean(c.hi?.headline) || clean(c.headline) : clean(c.headline)}`));
+      lines.splice(1, 0, ...cards.map((c, i) => `${i + 1}. ${hi ? oneLine(c.hi?.headline) || oneLine(c.headline) : oneLine(c.headline)}`));
       body = lines.join("\n");
     }
     p.body = body; p.fill = "filled";

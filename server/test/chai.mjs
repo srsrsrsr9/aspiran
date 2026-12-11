@@ -219,6 +219,29 @@ assert.equal(D.heldReason("AI draft unavailable (timeout)"), "AI draft unavailab
 assert.equal((await quiet(busy)).r.why, undefined, "nothing held, nothing to explain");
 step("the reasons drafts waited are counted, for the log and the owner's email");
 
+// Pooja, 11 Dec 2026: the most important stories first, and the Hindi read once more for spelling.
+{
+  const rows = [["minor", TODAY, "GS1"], ["big", TODAY, "GS3"], ["mid", TODAY, "GS2"], ["big2", TODAY, "GS2"]];
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE candidates (id TEXT PRIMARY KEY, day TEXT, source_name TEXT, source_url TEXT, title TEXT, source_text TEXT, score REAL, card_json TEXT, flags TEXT, status TEXT, en_editor TEXT, en_checked_on TEXT, hi_editor TEXT, hi_checked_on TEXT, position INTEGER, created_at TEXT)");
+  rows.forEach(([id, d, gs], i) => db.prepare("INSERT INTO candidates VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)").run(id, d, "S", "https://e.org/" + id, id, "text", 50 - i,
+    JSON.stringify({ id, gsPaper: gs, tone: "neutral", headline: id, summary: "s", sources: [{ name: "S", url: "https://e.org/" + id }], hi: { headline: "रिजव बैंक ने नियम जारी करदि", summary: "रिजव बैंक ने 5 नियम जारी करदि है।", glossary: [], whyForUpsc: [], keyFacts: [] } }), "[]", "draft", null, null, null, null, null, ""));
+  const stmt = (sql, a = []) => ({ bind: (...b) => stmt(sql, b), all: async () => ({ results: db.prepare(sql).all(...a) }), first: async () => db.prepare(sql).get(...a) ?? null,
+    run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...a).changes) } }) });
+  const env = { DB: { prepare: (s) => stmt(s) } };
+  const answer = (q) => q.includes("Rate each story") ? '{"ratings": {"minor": 1, "big": 5, "mid": 3, "big2": 4}}'
+    : q.includes("Correct its Hindi") ? JSON.stringify({ headline: "रिज़र्व बैंक ने नियम जारी कर दिए", summary: "रिज़र्व बैंक ने 5 नियम जारी कर दिए हैं।", glossary: [], whyForUpsc: [], keyFacts: [] }) : '{"verdict":"pass"}';
+  const ask = async (_e, _p, m) => ({ text: answer(m[0].content) });
+  const r = await D.autoPick(env, TODAY, EARLY, ask, ask);
+  assert.deepEqual([...r.picked].sort(), ["big", "big2", "mid"], "the minor story loses its place, GS1 or not");
+  assert.equal(r.picked[0], "big", "the most important goes first");
+  assert.equal(JSON.parse(db.prepare("SELECT card_json FROM candidates WHERE id = 'big'").get().card_json).hi.headline, "रिज़र्व बैंक ने नियम जारी कर दिए");
+  const card = { hi: { headline: "क", summary: "5 नियम", glossary: [], whyForUpsc: [], keyFacts: [] } };
+  assert.equal(await D.polishHindi(env, card, async () => ({ text: '{"headline":"क","summary":"6 नियम","glossary":[],"whyForUpsc":[],"keyFacts":[]}' })), null, "a changed number keeps the original");
+  assert.equal(await D.polishHindi(env, card, async () => { throw new Error("down"); }), null, "no answer keeps the original");
+}
+step("the most important stories go first; the Hindi is read once more for spelling, never changing a number");
+
 // --- Part 2: the Desk publishes three -----------------------------------------------------------------------------
 const BASE = process.env.BASE ?? "http://127.0.0.1:8787";
 const TOKEN = process.env.EDITOR_TOKEN;

@@ -140,19 +140,23 @@ export const AUTO_TONES = ["light", "neutral", "serious"];
 const TONE_NOTE = "Tone raised to serious by keyword check";
 const TONE_NOTE_FLAGS = JSON.stringify([TONE_NOTE]);
 
-export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: typeof callChat = callChat) {
+export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: typeof callChat = callChat, polish: typeof callChat | null = ask === callChat ? callChat : null) {
   const { results } = await env.DB.prepare("SELECT * FROM candidates WHERE day = ? AND status IN ('draft', 'approved', 'auto') ORDER BY score DESC").bind(day).all<CandidateRow>();
   const ready = results.filter((r) => (r.status === "approved" && r.en_editor) || r.status === "auto");
   let have = ready.length;
   const papers = new Set(ready.map(paperOf));
-  const queue = results.filter((r) => r.status === "draft" && r.card_json);
+  let queue = results.filter((r) => r.status === "draft" && r.card_json);
+  // The most important stories first (Pooja, 11 Dec 2026: "pick the most important and latest ones"): a model rates
+  // the day's drafts; the paper spread then works only among the best-rated, so a minor GS1 story no longer takes a
+  // place from a big one. Without an answer the order stays as it was (keyword score).
+  if (polish && have < AUTO_CARDS && queue.length > AUTO_CARDS - have) queue = await byImportance(env, queue, polish);
   const picked: string[] = [], held: string[] = [], reused: string[] = [];
   let unchecked = "";
   // Why each of today's drafts waited, counted, for the log and the owner's email ("3 serious tone, 2 Number not in source").
   const why: Record<string, number> = {};
   const hold = (k: string) => { why[k] = (why[k] ?? 0) + 1; };
   while (have < AUTO_CARDS && queue.length) {
-    const [r] = queue.splice(nextPick(queue, papers, paperOf), 1);
+    const [r] = queue.splice(pickImportant(queue, papers), 1);
     let card: any; let flagged: unknown[] = [];
     try { card = JSON.parse(r.card_json); flagged = JSON.parse(r.flags || "[]").filter((f: unknown) => f !== TONE_NOTE); } catch { continue; }
     // A draft the second check already turned down stays down (it isn't asked about again each hour).
@@ -180,7 +184,10 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
         .bind(JSON.stringify([`Second check: ${verdict.reason || "did not pass"}`.slice(0, 200)]), r.id).run();
       continue;
     }
-    await env.DB.prepare("UPDATE candidates SET status = 'auto' WHERE id = ? AND status = 'draft'").bind(r.id).run();
+    // Hindi spelling and grammar read once more by a stronger model (Pooja, 11 Dec 2026: "रिजव", "करदि" in posts).
+    const fixed = polish ? await polishHindi(env, card, polish) : null;
+    if (fixed) await env.DB.prepare("UPDATE candidates SET status = 'auto', card_json = ? WHERE id = ? AND status = 'draft'").bind(JSON.stringify(fixed), r.id).run();
+    else await env.DB.prepare("UPDATE candidates SET status = 'auto' WHERE id = ? AND status = 'draft'").bind(r.id).run();
     picked.push(card.headline); have++;
     papers.add(paperOf(r));
   }
@@ -225,6 +232,70 @@ export async function autoPick(env: Env, day = istDay(), now = new Date(), ask: 
     }
   }
   return { picked, held: held.length, ...(Object.keys(why).length ? { why } : {}), ...(reused.length ? { reused } : {}), ...(unchecked ? { unchecked } : {}) };
+}
+
+/** Ratings 1-5 from byImportance, by candidate id; stories with none count as 3. */
+const importance = new WeakMap<object, number>();
+/** The next draft to try: the paper spread (nextPick), but only among the best-rated stories still in the queue. */
+function pickImportant(queue: CandidateRow[], papers: Set<string>): number {
+  const rate = (r: CandidateRow) => importance.get(r) ?? 3;
+  const top = Math.max(...queue.map(rate));
+  const pool = queue.filter((r) => rate(r) >= Math.max(top - 1, Math.min(top, 3)));
+  return queue.indexOf(pool[nextPick(pool, papers, paperOf)]);
+}
+
+const RANK = (rows: { id: string; headline: string; summary: string }[]) => `You pick the day's current-affairs stories for students preparing for India's UPSC civil services exam.
+Rate each story from 1 to 5 for how much an aspirant needs to know it today.
+5: a major national decision, law, Supreme Court or constitutional matter, RBI or economy-wide move, India's foreign relations, a big international event, a flagship scheme or report that exams ask about.
+3: useful background on a syllabus topic.
+1: minor, routine or local news, one company's business, a picture or curiosity, or old news.
+Prefer new developments over follow-ups. Reply with JSON only: {"ratings": {"<id>": <1-5>, ...}}
+
+STORIES:
+${rows.map((r) => `${r.id}: ${r.headline}. ${String(r.summary).slice(0, 220)}`).join("\n")}`;
+
+export async function byImportance(env: Env, queue: CandidateRow[], ask: typeof callChat): Promise<CandidateRow[]> {
+  const rows = queue.slice(0, 15).map((r) => { try { const c = JSON.parse(r.card_json); return { id: r.id, headline: String(c.headline ?? r.title), summary: String(c.summary ?? "") }; } catch { return { id: r.id, headline: r.title, summary: "" }; } });
+  try {
+    const out = await ask(env, "guard", [{ role: "user", content: RANK(rows) }], AUTO_HOPS);
+    const m = out.text.match(/\{[\s\S]*\}/);
+    const got = m ? JSON.parse(m[0]).ratings : null;
+    if (!got || typeof got !== "object") return queue;
+    for (const r of queue) { const n = Number(got[r.id]); if (n >= 1 && n <= 5) importance.set(r, n); }
+    return [...queue].sort((a, b) => (importance.get(b) ?? 3) - (importance.get(a) ?? 3));
+  } catch { return queue; }
+}
+
+const HINDI_FIX = (hi: any) => `Below is a short current-affairs card in Hindi for UPSC students. Correct its Hindi: spelling (मात्रा, नुक़्ता, अनुस्वार, हलंत), joined or broken words, grammar and gender agreement, and any unnatural word-for-word translation, so it reads like a good Hindi newspaper in simple standard Hindi (Devanagari).
+Examples of fixes: "रिजव बैंक" -> "रिज़र्व बैंक", "जारी करदि है" -> "जारी कर दी है", "उपदेश" (for guidelines) -> "दिशा-निर्देश".
+Do not add, drop or change any fact, number, date or name. Keep English acronyms (RBI, GDP, ISRO) and Article numbers as they are. Keep every list the same length.
+Reply with JSON only, the same keys as the input.
+
+${JSON.stringify(hi)}`;
+
+/** The card with its Hindi corrected, or null (nothing to fix, no answer, or an answer that changed a number). */
+export async function polishHindi(env: Env, card: any, ask: typeof callChat): Promise<any | null> {
+  const h = card?.hi;
+  if (!h?.headline) return null;
+  const mcq = h.mcq ? { question: h.mcq.question, options: h.mcq.options, explanation: h.mcq.explanation } : null;
+  const input: any = { headline: h.headline, summary: h.summary, glossary: h.glossary ?? [], whyForUpsc: h.whyForUpsc ?? [], keyFacts: h.keyFacts ?? [], ...(mcq ? { mcq } : {}), ...(h.mainsPrompt ? { mainsPrompt: h.mainsPrompt } : {}) };
+  try {
+    const out = await ask(env, "guard", [{ role: "user", content: HINDI_FIX(input) }], AUTO_HOPS);
+    const m = out.text.match(/\{[\s\S]*\}/);
+    const got = m ? JSON.parse(m[0]) : null;
+    if (!got || typeof got.headline !== "string" || typeof got.summary !== "string") return null;
+    const digits = (v: unknown) => (JSON.stringify(v).match(/\d+/g) ?? []).sort().join(",");
+    if (digits(input) !== digits(got)) return null; // a number changed: keep the original
+    const sameLen = (k: string) => !Array.isArray(input[k]) || (Array.isArray(got[k]) && got[k].length === input[k].length && got[k].every((x: unknown) => typeof x === "string"));
+    if (!["glossary", "whyForUpsc", "keyFacts"].every(sameLen)) return null;
+    if (mcq && !(got.mcq && typeof got.mcq.question === "string" && Array.isArray(got.mcq.options) && got.mcq.options.length === 4)) return null;
+    const len = JSON.stringify(got).length / JSON.stringify(input).length;
+    if (len < 0.7 || len > 1.4) return null;
+    const hi = { ...h, headline: got.headline, summary: got.summary, glossary: got.glossary, whyForUpsc: got.whyForUpsc, keyFacts: got.keyFacts,
+      ...(mcq ? { mcq: { ...h.mcq, question: got.mcq.question, options: got.mcq.options.map(String), explanation: String(got.mcq.explanation ?? h.mcq.explanation ?? "") } } : {}),
+      ...(h.mainsPrompt && typeof got.mainsPrompt === "string" ? { mainsPrompt: got.mainsPrompt } : {}) };
+    return JSON.stringify(hi) === JSON.stringify(h) ? null : { ...card, hi };
+  } catch { return null; }
 }
 
 /** The card names its source with a link: the apps show it under every card. */
