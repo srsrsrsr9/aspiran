@@ -10,7 +10,8 @@ Explainers (201-300), rebuilt by explainer.py with the new voice from their own 
 Nothing in the repo is changed. Everything goes to DIR (default $REVOICE_OUT or /Volumes/Srinivas/AspiranStudio/
 revoice-maya, the external drive): DIR/<pack>/<nn-id>.mp4 + .vtt and an updated copy of the pack's manifest.json
 (durationSec and voice of the re-voiced episodes), DIR/explainers/<folder>/out/..., and DIR/done.jsonl, one line per
-finished video. A rerun skips everything in done.jsonl, so an interrupted night just carries on (--redo makes them again).
+finished video. A rerun skips everything in done.jsonl, so an interrupted night just carries on (--redo makes them again,
+reusing the Maya audio already spoken; --fresh, explainers only, speaks every take again).
 Maya takes are cached in DIR/.cache, so a rerun after a crash doesn't speak a line twice. Putting the new cuts into the
 repo and on R2 is a separate, later step.
 
@@ -20,10 +21,12 @@ Shorts, how it works (the pictures and scripts are gone; the MP4 and its .vtt ar
   2. The .vtt cues are joined into sentence groups (cues that run on without a pause); each group is one Maya line.
      Text is spoken as written (digits stay digits).
   3. The video between one group's start and the next is slowed or sped up to fit the new voice, keeping the pauses.
-     The stretch per group is logged; below 0.85 or above 1.15 is flagged for a look.
+     Never sped up past 0.85: Maya speaks faster than the old voices, so a quick line gets a longer pause instead.
+     The stretch per group is logged; above 1.15 is flagged for a look.
   4. Maya gives no word times, so new captions share each group's speech time by length.
 Explainers: the folder's explainer.json is copied to DIR/explainers/<folder>/ with its footage paths made absolute and
-built there by explainer.py (--no-paint, so the look stays the same and no painter runs), voice Maya.
+built there by explainer.py (--no-paint, so the look stays the same and no painter runs), voice Maya. The takes of ten
+explainers at a time are spoken in one Maya load first (about 2 min saved per video), then the ten are built.
 Maya needs the GPU: run this outside any sandbox, with the drive plugged in. night.py can drive it (night.py revoice ...).
 """
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
@@ -38,6 +41,8 @@ from maya import Maya, VOICE  # noqa: E402
 FPS = 30
 JOIN_GAP = 0.12                      # cues closer than this are one sentence group
 FLAG = (0.85, 1.15)                  # stretch outside this gets flagged
+PREVOICE = 10                        # explainers voiced per Maya load: one load, and finished videos every ~10
+FLOOR = 0.85                         # never speed a group's pictures up past this: the group gets a longer pause instead
 STATS = {"load": 0.0, "speak": 0.0, "audio": 0.0}   # Maya seconds this run: model load, speaking, audio made
 OUT = Path(os.environ.get("REVOICE_OUT", "/Volumes/Srinivas/AspiranStudio/revoice-maya"))
 
@@ -130,12 +135,13 @@ def revoice_one(mp4, vtt, lang, maya, cache, dest_mp4):
         tail = max(0.25, b - g["end"])
         s0, s1 = speech_span(tk)
         speech = s1 - s0 + 0.05
-        new_len = lead + speech + tail
+        new_len = max(lead + speech + tail, FLOOR * (b - a))   # Maya is quicker than the old voices: pad, don't rush
         frame1 = round((t_new + new_len) * FPS); nframes = frame1 - frame0
         seg_len = nframes / FPS
         r = seg_len / max(0.04, b - a)
         stretch.append({"group": i + 1, "ratio": round(r, 3), "old": round(b - a, 2), "new": round(seg_len, 2),
-                        "flag": not (FLAG[0] <= r <= FLAG[1]), "text": g["text"][:60]})
+                        "voice": round((lead + speech + tail) / max(0.04, b - a), 3),
+                        "flag": not (FLAG[0] - 0.005 <= r <= FLAG[1]), "text": g["text"][:60]})
         vf.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=(PTS-STARTPTS)*{r:.5f},fps={FPS},"
                   f"tpad=stop_mode=clone:stop_duration=2,trim=end_frame={nframes},setpts=PTS-STARTPTS[v{i}]")
         seg = tmp / f"s{i:02d}.wav"
@@ -238,13 +244,14 @@ def do_pack(pack, out, maya, only=(), redo=False, limit=None, log=print):
     return n
 
 
-def do_explainer(folder, lang, out, redo=False, log=print):
-    """Copy the spec to the drive with absolute footage paths and build it there with explainer.py (Maya voice)."""
+def prep_explainer(folder, lang, out, redo=False, fresh=False):
+    """Copy the spec to the drive with absolute footage paths. Returns the work folder, or None if it's already done.
+    redo: build again, keeping the Maya takes whose text hasn't changed; fresh: speak every take again too."""
     spec_name = "explainer.hi.json" if lang == "hi" else "explainer.json"
     key = f"explainers/{folder.name}/{lang}/{VOICE[lang]}"
-    if key in done_list(out) and not redo: return 0
+    if key in done_list(out) and not (redo or fresh): return None
     work = out / "explainers" / folder.name
-    if redo and (work / "audio").exists(): shutil.rmtree(work / "audio" / ("hi" if lang == "hi" else ""), ignore_errors=True)
+    if fresh and (work / "audio").exists(): shutil.rmtree(work / "audio" / ("hi" if lang == "hi" else ""), ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
     for name in ("explainer.json", spec_name):
         s = json.loads((folder / name).read_text())
@@ -253,6 +260,35 @@ def do_explainer(folder, lang, out, redo=False, log=print):
         s.pop("voice", None)
         (work / name).write_text(json.dumps(s, ensure_ascii=False, indent=1))
     if (folder / "art").exists() and not (work / "art").exists(): shutil.copytree(folder / "art", work / "art")
+    return work
+
+
+def prevoice(works, lang, log=print):
+    """Speak the takes of several explainers in one Maya load (explainer.py would load it once per video, ~2 min each).
+    Writes audio[/hi]/NN.t0.wav, which explainer.py then uses instead of speaking; a take it already has is skipped."""
+    import explainer as E
+    spec_name = "explainer.hi.json" if lang == "hi" else "explainer.json"
+    jobs = []
+    for w in works:
+        adir = w / "audio" / ("hi" if lang == "hi" else "")
+        spec = json.loads((w / spec_name).read_text())
+        v = E.pick_voice(spec, adir, lang)
+        if v["voice"] != VOICE[lang]: log(f"  {w.name}: keeps its own voice {v['voice']}, spoken by explainer.py"); continue
+        cp = adir / "check.json"; check = json.loads(cp.read_text()) if cp.exists() else {}
+        for i, s in enumerate(spec["segments"], 1):
+            if "say" not in s: continue
+            if (adir / f"{i:02d}.mp3").exists() and check.get(str(i), {}).get("text") == s["say"]: continue
+            if not (adir / f"{i:02d}.t0.wav").exists(): jobs.append((s["say"], adir / f"{i:02d}.t0.wav"))
+    if not jobs: return
+    t0 = time.time()
+    E.studio_say(jobs, {"voice": VOICE[lang]}, lang)
+    log(f"  voiced {len(jobs)} takes for {len(works)} explainer(s) in one load, {time.time() - t0:.0f} s")
+
+
+def do_explainer(folder, lang, out, work, log=print):
+    """Build one prepared explainer with explainer.py (Maya voice) and note it in done.jsonl."""
+    spec_name = "explainer.hi.json" if lang == "hi" else "explainer.json"
+    key = f"explainers/{folder.name}/{lang}/{VOICE[lang]}"
     t0 = time.time()
     r = subprocess.run([sys.executable, str(HERE / "explainer.py"), str(work), "--lang", lang, "--no-paint", "--no-review"])
     if r.returncode: log(f"FAIL {key}: explainer.py stopped ({r.returncode})"); return 0
@@ -274,6 +310,7 @@ def main():
     ap.add_argument("--only", default=""); ap.add_argument("--packs", default="all")
     ap.add_argument("--range", default="201-300"); ap.add_argument("--lang", default="en")
     ap.add_argument("--limit", type=int); ap.add_argument("--out", default=str(OUT)); ap.add_argument("--redo", action="store_true")
+    ap.add_argument("--fresh", action="store_true", help="explainers: speak every take again (--redo keeps unchanged takes)")
     ap.add_argument("--repo", default="", help="checkout whose content/motion holds the videos (default: this one)")
     a = ap.parse_args()
     global MOTION
@@ -285,13 +322,19 @@ def main():
     if a.what == "explainers":
         lo, hi = (int(x) for x in a.range.split("-"))
         spec_name = "explainer.hi.json" if a.lang == "hi" else "explainer.json"
-        n = 0
+        todo = []
         for f in sorted((MOTION / "explainers").iterdir()):
             if not (f.is_dir() and f.name[:3].isdigit() and lo <= int(f.name[:3]) <= hi and (f / spec_name).exists()): continue
             vf = f / "audio" / ("hi" if a.lang == "hi" else "") / "voice.json"
             if not vf.exists() or json.loads(vf.read_text()).get("provider") == "studio": continue   # never built, or already Maya
-            if a.limit is not None and n >= a.limit: break
-            n += do_explainer(f, a.lang, out, a.redo, log)
+            if a.limit is not None and len(todo) >= a.limit: break
+            w = prep_explainer(f, a.lang, out, a.redo, a.fresh)
+            if w: todo.append((f, w))
+        n = 0
+        for k in range(0, len(todo), PREVOICE):        # one Maya load per PREVOICE explainers, then build them
+            part = todo[k:k + PREVOICE]
+            prevoice([w for _, w in part], a.lang, log)
+            for f, w in part: n += do_explainer(f, a.lang, out, w, log)
         log(f"explainers: {n} made"); return
     maya = LazyMaya()
     try:
