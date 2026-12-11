@@ -33,6 +33,7 @@ import * as INST from "./institute.js";
 import * as FR from "./firstrun.js";
 import * as WIN from "./win.js";
 import * as BITES from "./bites.js";
+import * as MEM from "./memory.js";
 // The app lives on app.aspiran.in. Old invite links copied on the staff address (admin.aspiran.in/app/#inst/…) move
 // there, keeping the #part. Static files are served before the server's own redirect can run, so it's done here.
 if (location.hostname === "admin.aspiran.in") location.replace("https://app.aspiran.in" + location.pathname + location.search + location.hash);
@@ -326,7 +327,7 @@ const TAB_OF = {
   pod: "pod", rooms: "pod", chotu: "chotu", me: "me", inst: "me", room: "me", path: "me", profile: "me", rhythm: "me", stamps: "me", plus: "me", privacy: "me", gift: "me", paid: "me", receipts: "me",
   map: "map", vine: "map", syllabus: "map",
   practice: "practice", prelims: "practice", mains: "practice", essay: "practice", interview: "practice", casefile: "practice", progress: "practice", mock: "practice", read: "practice", focus: "practice", plan: "practice", routine: "practice", roadmap: "practice",
-  walk: "practice", print: "practice", optional: "practice", terms: "practice", learn: "practice", try: "practice", upgrade: "practice", skeletons: "practice", cases: "practice", csat: "practice", ptest: "practice", pcompile: "practice", insights: "practice", revise: "practice", bites: "practice",
+  walk: "practice", print: "practice", optional: "practice", terms: "practice", learn: "practice", try: "practice", upgrade: "practice", skeletons: "practice", cases: "practice", csat: "practice", ptest: "practice", pcompile: "practice", insights: "practice", revise: "practice", bites: "practice", memory: "practice",
 };
 const PRACTICE_OF = { mock: "mock", plan: "plan", routine: "plan", roadmap: "plan" };
 // The study tabs wear Prep's study colours; Today, Pod and Me keep the Adda's.
@@ -337,7 +338,7 @@ const FAB_TABS = new Set(["today", "map", "practice"]);
 let lastPlace = "#today";
 // Honest tools and the shelf work without an account (spec §2.1, "free, no card needed").
 // "Try one topic" (try.js) too: one whole syllabus topic, open to anyone.
-const PUBLIC = new Set(["shelf", "compass", "cost", "maps", "thinker", "routine", "roadmap", "calm", "talk", "try", "tryback", "tryit", "tour", "bites"]);
+const PUBLIC = new Set(["shelf", "compass", "cost", "maps", "thinker", "routine", "roadmap", "calm", "talk", "try", "tryback", "tryit", "tour", "bites", "memory"]);
 
 function route() {
   const [name, ...rest] = (location.hash.slice(1) || "today").split("/");
@@ -448,7 +449,7 @@ function render() {
     // The shelf's honest tools work before (and without) signing up or signing in.
     if (PUBLIC.has(r.name)) {
       put(root, h("div.shell.public", h("main", { id: "main" },
-        r.name !== "try" && r.name !== "tryback" && r.name !== "tour" && h("div.row.between", { style: { marginBottom: "12px" } }, h("a.brand", { href: r.name === "bites" ? "#bites" : "#shelf" }, r.name === "bites" ? "Aspiran · Bites" : "Aspiran · Free Shelf"), h("a.btn", { href: "#" }, "Join, free, no card needed")),
+        r.name !== "try" && r.name !== "tryback" && r.name !== "tour" && h("div.row.between", { style: { marginBottom: "12px" } }, h("a.brand", { href: r.name === "bites" ? "#bites" : r.name === "memory" ? "#memory" : "#shelf" }, r.name === "bites" ? "Aspiran · Bites" : r.name === "memory" ? "Aspiran · Memory tricks" : "Aspiran · Free Shelf"), h("a.btn", { href: "#" }, "Join, free, no card needed")),
         VIEWS[r.name](r.arg))));
       return;
     }
@@ -756,7 +757,9 @@ function viewToday() {
     WIN.card(),
     // One-minute revision bites (bites.js, 5 Dec 2026): right under the win, one tap to start.
     // Hidden while the win is still running: one next action at a time (UX review, 5 Dec).
-    WIN.running() ? null : BITES.todayCard(),
+    // Memory tricks (memory.js, 11 Dec 2026) share the slot: a trick when one is due back or on alternate days, else
+    // the bite. One card either way, so Today doesn't grow.
+    WIN.running() ? null : (MEM.todayCard() ?? BITES.todayCard()),
     syllabus,
     nextCard,
     h("details", h("summary", "Today's full list"), tasks),
@@ -977,6 +980,7 @@ function contentsCard() {
     (en.length || hi.length) && ["#listen", "Listen", hoursText(audioSeconds(en) + audioSeconds(hi))],
     ["#watch", "Videos", null],
     ["#bites", "Bites: one-minute revision", null],
+    ["#memory", "Memory tricks", null],
     n("interactive") && ["#tryit", "Try it yourself", n("interactive")],
     n("mains-skeleton") && ["#skeletons", "Answer skeletons", n("mains-skeleton")],
     n("gs4-case") && ["#cases", "Ethics cases", n("gs4-case")],
@@ -998,6 +1002,7 @@ function viewPractice() {
   const hist = store.get("mockHistory", []);
   return h("div.col", X.plusBanner(), h("h1", "Practice"),
     BITES.todayCard(),
+    MEM.doorCard(),
     h("div.card", { style: { padding: "14px" } }, gardenSection({ height: 360, hero: true, note: false }), h("a.btn", { href: "#map" }, "Open the whole garden →")),
     pitchCard(),
     contentsCard(),
@@ -1250,7 +1255,7 @@ function viewNode(id) {
   const day = today(), nd = SY.nodeById(id), n = nodes()[id], st = MP.stateOf(n, day);
   const back = h("a.btn", { href: "#map" }, "← Your syllabus map");
   // The past questions come right under the name: what UPSC asks is the best reason to study a topic (firstrun.js).
-  const head = [h("div.small.muted", `${nd.paper.name}`), h("h1", nd.name), h("p", h("strong", `${STATE_DOT[st]} ${MP.LABEL[st]}`)), FR.pyqCard(id), BITES.nodeCard(id)];
+  const head = [h("div.small.muted", `${nd.paper.name}`), h("h1", nd.name), h("p", h("strong", `${STATE_DOT[st]} ${MP.LABEL[st]}`)), FR.pyqCard(id), BITES.nodeCard(id), MEM.nodeCard(id)];
   if (st === MP.NONE) {
     const memory = h("textarea", { rows: 8, placeholder: "Without looking: the main points, in your own words." });
     return h("div.col", ...head,
@@ -1415,6 +1420,8 @@ function viewMains() {
         w.ai.skeleton.intro && h("p", h("strong", "Intro: "), w.ai.skeleton.intro), h("ul", w.ai.skeleton.body.map((b) => h("li", b))), w.ai.skeleton.conclusion && h("p", h("strong", "Conclusion: "), w.ai.skeleton.conclusion)),
       h("p.small.muted", "A second opinion, next to your own marks. It can be wrong; your pod and your own judgement come first."),
       weakestPart(w) && h("p", h("strong", "Weakest part: "), weakestPart(w)),
+      // Missed dimensions are a coverage problem: the answer-frame trick (memory.js) drills what to cover.
+      h("a.small", { href: "#memory/t/frame" }, "Missing dimensions? Practise answer frames (PESTLE) in a minute →"),
       h("div.row", h("button.primary", { onclick: () => go("rewrite") }, "Rewrite the weakest part →")),
     ];
   }
@@ -4051,6 +4058,7 @@ function viewShelf() {
     ["#thinker", "Thinker of the week", "One idea, where it comes from, and how to use it in an answer."],
     ["#routine", "Routine builder", "A week that fits you, in blocks."],
     ["#calm", "Calm", "Breathing and grounding, with sound off until you press it."]];
+  tools.push(["#memory", "Memory tricks", "Hooks like MBBS PAIN, a memory palace, number hooks, why chains and answer frames, in English and Hindi. Make your own hook."]);
   tools.push(["#bites", "Bites", "One-minute revision for every paper, and a first bite for every one of the 48 optionals: swipe, match, sort, spot the error."]);
   if (libraryOf("interactive").length) tools.push(["#tryit", "Try it yourself", "Short hands-on pieces from the Syllabus in a minute videos: decide, order, sort, match. Nothing is scored."]);
   return h("div.col", h("h1", "Free Shelf"), h("p.muted", "Free, no card needed. These work without an account, and nothing you type here leaves this browser."),
@@ -4471,12 +4479,13 @@ INST.init({ h, put, store, lang, profile, toast, render: () => render(), config:
 GA.init({ h, store, config: () => config });
 FR.init({ h, put, store, P, lang, profile, today, nodes, resultMode, paused, careRecently, syncProfile, render: () => render(), joinWant: () => joinWant(), library: () => data.library, chotuLabel: (...a) => chotuLabel(...a) });
 WIN.init({ h, put, store, lang, today, addDays, nodes, putNode, addMiss, gotRight, library: () => data.library, render: () => render(), weakPaper: () => FR.weakPaper(), biteFor: (node) => BITES.forNode(node), nextBite: () => BITES.nextBite() });
-BITES.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), weakPaper: () => FR.weakPaper(), optional: () => P.value("optional_subject"), member: () => !!profile() });
+BITES.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), weakPaper: () => FR.weakPaper(), optional: () => P.value("optional_subject"), member: () => !!profile(), trickFor: (n) => MEM.forNode(n) });
+MEM.init({ h, put, store, lang, today, addDays, nodes, putNode, render: () => render(), member: () => !!profile() });
 
 const VIEWS = {
   adda: viewToday, setup: FR.viewSetup, reveal: FR.viewReveal, syllabus: viewMap, commons: viewCommons, pod: viewPod, rooms: viewRooms, chotu: viewChotu, jeetu: () => J.viewJeetu(),
   prep: viewToday, today: viewToday, review: viewReview, map: viewMap, vine: viewVine, close: viewClose, chai: viewChai, practice: viewPractice, prelims: viewPrelims, mains: viewMains, essay: viewEssay, interview: viewInterview, walk: viewWalk, print: viewPrint, optional: viewOptional, terms: viewTerms, room: viewRoom, casefile: viewCaseFile, progress: viewProgress,
-  skeletons: BR.viewSkeletons, cases: BR.viewCases, csat: BR.viewCsat, sheets: BR.viewSheets, talks: BR.viewTalks, watch: BR.viewWatch, tryit: IT.viewTryIt, bites: BITES.viewBites, listen: viewListen,
+  skeletons: BR.viewSkeletons, cases: BR.viewCases, csat: BR.viewCsat, sheets: BR.viewSheets, talks: BR.viewTalks, watch: BR.viewWatch, tryit: IT.viewTryIt, bites: BITES.viewBites, memory: MEM.viewMemory, listen: viewListen,
   learn: X.viewLearn, try: TRY.viewTry, tour: TRY.viewTour, tryback: TRY.viewTryBack, upgrade: X.viewUpgrade, ptest: X.viewWeeklyTest, pcompile: X.viewCompilation, insights: X.viewInsights, revise: X.viewRevise,
   mock: viewMock, read: viewRead, focus: viewFocus, plan: viewPlan, routine: viewRoutine, roadmap: viewRoadmap,
   me: viewMe, inst: (arg) => INST.viewInst(arg), path: viewMe, profile: viewProfile, rhythm: viewRhythm, stamps: viewStamps, privacy: viewPrivacy, plus: viewPlus, gift: viewGift, paid: viewPaid, receipts: viewReceipts,

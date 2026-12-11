@@ -26,6 +26,7 @@ export const TOPICS = ["path-pol-federalism"];
 // Each scene: lines (side comments, spoken in order) and help (the plain "how it helps", spoken last). `say` is what the
 // voice reads when it differs from the text on screen (numbers spelt out). Facts here match the topic file and the
 // Plus page (free: 3 answer reviews a week, one mock a month, 15 Chotu turns a day; Plus: no limits, 100 turns).
+// 11 Dec 2026: a Memory tricks scene (tricks, after cards), so "eleven ways" became twelve; intro-2 and variety-1 changed.
 // Refreshed 8 Dec 2026 to match the app: marks out of 10 on five parts and the Marks Back win-back (desk), the 108 labs
 // and one-minute Bites (variety, finale). Changed lines were re-recorded (desk-2, desk-h, variety-1, finale-1).
 
@@ -35,7 +36,7 @@ export const LINES = {
       hi: "Aspiran में आपका स्वागत है। बस कुछ मिनट दीजिए, और मैं दिखाता हूँ कि UPSC का एक topic कैसे हमेशा के लिए याद रह जाता है।",
       say: { en: "Welcome to Aspi-raan. Give me a few minutes, and I'll show you how one U P S C topic stays with you for good.",
         hi: "आस्पिरान में आपका स्वागत है। बस कुछ मिनट दीजिए, और मैं दिखाता हूँ कि UPSC का एक topic कैसे हमेशा के लिए याद रह जाता है।" } },
-    { en: "One topic, eleven ways to make it stick. Let's begin.", hi: "एक topic, उसे पक्का करने के ग्यारह तरीक़े। चलिए, शुरू करते हैं।" }] },
+    { en: "One topic, twelve ways to make it stick. Let's begin.", hi: "एक topic, उसे पक्का करने के बारह तरीक़े। चलिए, शुरू करते हैं।" }] },
   guess: { lines: [
     { en: "Notice something? You get a question before a single page of teaching. Go on, take a guess.", hi: "ग़ौर कीजिए, पढ़ाई का एक पन्ना भी नहीं और पहले सवाल। चलिए, अंदाज़ा लगाइए।" },
     { en: "Right or wrong, it doesn't matter. A guess before the lesson makes the answer stick, and that's memory science, not magic.",
@@ -122,6 +123,17 @@ export const LINES = {
         hi: "भूले, तो कल फिर आएगा। याद रहा, तो ठीक भूलने से पहले लौटेगा, यानी आपका रिवीज़न ख़ुद अपनी योजना बनाता है।" } }],
     help: { en: "That's how a two-year syllabus is still fresh on exam day.", hi: "ऐसे ही दो साल का syllabus परीक्षा के दिन भी ताज़ा रहता है।",
       say: { en: "That's how a two-year syllabus is still fresh on exam day.", hi: "ऐसे ही दो साल का सिलेबस परीक्षा के दिन भी ताज़ा रहता है।" } } },
+  // Memory tricks (memory.js, 11 Dec 2026). Lines recorded with scripts/showreel-voice.mjs tricks-1 / tricks-2 / tricks-h.
+  tricks: { lines: [
+    { en: "Articles 352, 356 and 360 all sound alike, so each one gets a picture. 352 comes first: the whole nation. 356, one state. And 360 is a full circle: the money comes back to the Centre.",
+      hi: "अनुच्छेद 352, 356 और 360 एक जैसे लगते हैं, तो हर एक को एक तस्वीर मिलती है। 352 सबसे पहले: पूरा देश। 356: एक राज्य। और 360 पूरा घेरा: पैसा घूमकर केंद्र के पास।",
+      say: { en: "Articles three fifty-two, three fifty-six and three sixty all sound alike, so each one gets a picture. Three fifty-two comes first: the whole nation. Three fifty-six, one state. And three sixty is a full circle: the money comes back to the Centre.",
+        hi: "अनुच्छेद तीन सौ बावन, तीन सौ छप्पन और तीन सौ साठ एक जैसे लगते हैं, तो हर एक को एक तस्वीर मिलती है। तीन सौ बावन सबसे पहले: पूरा देश। तीन सौ छप्पन: एक राज्य। और तीन सौ साठ पूरा घेरा: पैसा घूमकर केंद्र के पास।" } },
+    { en: "That's one of nine memory tricks: hooks like MBBS PAIN, a memory palace in your own home, why chains and answer frames. In Hindi too, and you can make your own.",
+      hi: "यह याद की नौ तरकीबों में से एक है: ‘भाभी ने पाँच अमरूद बाँटे’ जैसे हुक, आपके अपने घर में स्मृति महल, क्यों की कड़ी और उत्तर के ढाँचे। हिंदी में भी, और आप अपना हुक ख़ुद बना सकते हैं।",
+      say: { en: "That's one of nine memory tricks: hooks like M B B S PAIN, a memory palace in your own home, why chains and answer frames. In Hindi too, and you can make your own.",
+        hi: "ये नौ मेमोरी ट्रिक्स में से एक है: भाभी ने पाँच अमरूद बाँटे जैसे हुक, आपके अपने घर में स्मृति महल, क्यों की कड़ी और उत्तर के ढाँचे। हिंदी में भी, और आप अपना हुक ख़ुद बना सकते हैं।" } }],
+    help: { en: "Hundreds of Articles, dates and lists, and none of them blur together on exam day.", hi: "सैकड़ों अनुच्छेद, तारीख़ें और सूचियाँ, और परीक्षा के दिन कोई आपस में नहीं उलझती।" } },
   pods: { lines: [
     { en: "Now, the heart of Aspiran: your pod. Six to eight aspirants at your stage, not a group of fifty thousand strangers.",
       hi: "अब, Aspiran का दिल: आपका pod. आपके स्तर के छह से आठ उम्मीदवार, पचास हज़ार अजनबियों का group नहीं।",
@@ -140,10 +152,10 @@ export const LINES = {
       hi: "वो इशारा देता है, जवाब नहीं, और साढ़े ग्यारह के बाद चुप हो जाता है ताकि आप सो सकें। ऐसा होता है सच्चा साथी।" }],
     help: { en: "Help the moment you're stuck, and the thinking stays yours.", hi: "अटकते ही मदद, और सोचने का काम आपका ही रहता है।" } },
   variety: { lines: [
-    { en: "And all of that was just one topic. There's so much more: 108 labs, one-minute Bites, daily Chai news cards, mocks, maps, videos and past papers.",
-      hi: "और ये सब सिर्फ़ एक topic था। और भी बहुत कुछ है: 108 labs, एक मिनट की Bites, रोज़ के Chai news cards, mock, नक़्शे, video और पिछले papers।",
-      say: { en: "And all of that was just one topic. There's so much more: a hundred and eight labs, one-minute Bites, daily Chai news cards, mocks, maps, videos and past papers.",
-        hi: "और ये सब सिर्फ़ एक टॉपिक था। और भी बहुत कुछ है: एक सौ आठ लैब, एक मिनट की बाइट्स, रोज़ के चाय न्यूज़ कार्ड, मॉक टेस्ट, नक़्शे, वीडियो और पिछले साल के पेपर।" } }] },
+    { en: "And all of that was just one topic. There's so much more: 108 labs, one-minute Bites, memory tricks, daily Chai news cards, mocks, maps, videos and past papers.",
+      hi: "और ये सब सिर्फ़ एक topic था। और भी बहुत कुछ है: 108 labs, एक मिनट की Bites, memory tricks, रोज़ के Chai news cards, mock, नक़्शे, video और पिछले papers।",
+      say: { en: "And all of that was just one topic. There's so much more: a hundred and eight labs, one-minute Bites, memory tricks, daily Chai news cards, mocks, maps, videos and past papers.",
+        hi: "और ये सब सिर्फ़ एक टॉपिक था। और भी बहुत कुछ है: एक सौ आठ लैब, एक मिनट की बाइट्स, मेमोरी ट्रिक्स, रोज़ के चाय न्यूज़ कार्ड, मॉक टेस्ट, नक़्शे, वीडियो और पिछले साल के पेपर।" } }] },
   finale: { lines: [
     { en: "So here's the deal: join free, today. Your pod, Chai, the labs, practice and Chotu, all free.",
       hi: "तो सौदा ये है: आज ही मुफ़्त जुड़िए। आपका pod, Chai, labs, अभ्यास और Chotu, सब मुफ़्त।",
@@ -171,7 +183,7 @@ export function clips() {
 
 const W = {
   en: {
-    kick: "Free tour · no account", title: "One topic.<br><em>Eleven ways</em> to make it stick.", play: "Play the tour", playSub: "with sound", silent: "Watch without sound",
+    kick: "Free tour · no account", title: "One topic.<br><em>Twelve ways</em> to make it stick.", play: "Play the tour", playSub: "with sound", silent: "Watch without sound",
     back: "Back", next: "Next", pause: "Pause", resume: "Play", soundOn: "Sound on", soundOff: "Sound off", join: "Join free", helps: "How it helps in UPSC",
     tapOr: "Tap one, or just watch", yourPick: "Your pick", right: "Right", watch: "Watch the video", secs: (s) => `${s} sec`, endsOn: "The question the video ends on",
     bill: "Bill", fromMemory: "From memory", folded: "Text folded away. Now, from memory:", allowed: "Allowed", stampIn: "Passed by the Assembly",
@@ -184,7 +196,7 @@ const W = {
     podActs: ["Shared a Mains plan", "Finished today's Chai", "Asked a doubt", "Marked a page"],
     chotuQ: "Article 356 is confusing me. What happens to the state's laws?", chotuA: "Here's a nudge: under President's Rule, who takes over the state's law-making? Look at Article 356(1)(b) and tell me what you find.",
     quiet: "Quiet from 11:30 pm to 7 am", buddy: "Chotu · study buddy",
-    trophies: ["Guess first", "Smart reads", "Short videos", "108 labs", "Real PYQs", "Mains plans", "Marks out of 10", "Essays", "Memory cards", "Pods", "Chotu", "Chai news cards", "Mocks", "Maps", "1-minute Bites"],
+    trophies: ["Guess first", "Smart reads", "Short videos", "108 labs", "Real PYQs", "Mains plans", "Marks out of 10", "Essays", "Memory cards", "Memory tricks", "Pods", "Chotu", "Chai news cards", "Mocks", "Maps", "1-minute Bites"],
     score: "Marks", won: (n) => `+${n} won back`, winBack: "Weakest part → a 2-minute lab → rewrite",
     oneTopic: "All of that was <em>one</em> topic.",
     finTitle: "Start free <em>today.</em>", free: "Free", plus: "Plus", perYear: "/year", perDay: "about ₹11 a day",
@@ -192,11 +204,13 @@ const W = {
     plusList: ["Everything in Free", "Every answer marked", "Every mock", "Chotu, 100 turns a day"], plusNote: "Upgrade inside the app, whenever you're ready.",
     noCard: "Free to join. No card needed.", again: "Watch again", yourself: "Try the topic yourself",
     names: { intro: "Welcome", guess: "Guess first", read: "Read smart", video: "Watch", gov: "The Governor's desk", sort: "Sort the lists", gst: "The GST vote",
-      pyq: "Real PYQs", mains: "Mains answers", desk: "The marking desk", essay: "The essay", cards: "Memory cards", pods: "Your pod", chotu: "Chotu", variety: "And more", finale: "Join free" },
+      pyq: "Real PYQs", mains: "Mains answers", desk: "The marking desk", essay: "The essay", cards: "Memory cards", tricks: "Memory tricks", pods: "Your pod", chotu: "Chotu", variety: "And more", finale: "Join free" },
+    pegs: [["352", "National Emergency", "Comes first, so the biggest: the whole nation"], ["356", "President's Rule in a State", "Four steps on: down to one state"], ["360", "Financial Emergency", "360°, a full circle: money back to the Centre"]],
+    nine: ["Hook", "Number hook", "Memory palace", "Story chain", "Tell them apart", "Why chain", "Blank page", "Explain it simply", "Answer frame"], ownHook: "MBBS PAIN = SAARC's 8",
     loading: "Loading the tour…", offline: "The tour needs a connection the first time. Try again in a moment.", sceneOf: (i, n) => `${i} of ${n}`,
   },
   hi: {
-    kick: "मुफ़्त टूर · बिना account", title: "एक topic.<br>पक्का करने के <em>ग्यारह तरीक़े</em>।", play: "टूर चलाइए", playSub: "आवाज़ के साथ", silent: "बिना आवाज़ देखिए",
+    kick: "मुफ़्त टूर · बिना account", title: "एक topic.<br>पक्का करने के <em>बारह तरीक़े</em>।", play: "टूर चलाइए", playSub: "आवाज़ के साथ", silent: "बिना आवाज़ देखिए",
     back: "पीछे", next: "आगे", pause: "रोकिए", resume: "चलाइए", soundOn: "आवाज़ चालू", soundOff: "आवाज़ बंद", join: "मुफ़्त जुड़िए", helps: "UPSC में कैसे काम आता है",
     tapOr: "एक चुनिए, या बस देखिए", yourPick: "आपका चुनाव", right: "सही", watch: "Video देखिए", secs: (s) => `${s} सेकंड`, endsOn: "जिस सवाल पर video ख़त्म होता है",
     bill: "विधेयक", fromMemory: "याद से", folded: "पाठ छिप गया। अब याद से:", allowed: "अनुमति है", stampIn: "विधानसभा से पारित",
@@ -209,7 +223,7 @@ const W = {
     podActs: ["Mains का ढाँचा साझा किया", "आज की Chai पूरी की", "एक doubt पूछा", "एक पन्ना जँचवाया"],
     chotuQ: "अनुच्छेद 356 समझ नहीं आ रहा। राज्य के क़ानूनों का क्या होता है?", chotuA: "एक इशारा: राष्ट्रपति शासन में राज्य का क़ानून बनाने का काम कौन सँभालता है? अनुच्छेद 356(1)(ख) देखिए और बताइए क्या मिला।",
     quiet: "रात 11:30 से सुबह 7 बजे तक चुप", buddy: "Chotu · study साथी",
-    trophies: ["पहले अंदाज़ा", "समझकर पढ़ाई", "छोटे video", "108 labs", "असली PYQ", "Mains ढाँचे", "10 में से marks", "निबंध", "Memory cards", "Pods", "Chotu", "Chai news cards", "Mocks", "नक़्शे", "1 मिनट की Bites"],
+    trophies: ["पहले अंदाज़ा", "समझकर पढ़ाई", "छोटे video", "108 labs", "असली PYQ", "Mains ढाँचे", "10 में से marks", "निबंध", "Memory cards", "याद की तरकीबें", "Pods", "Chotu", "Chai news cards", "Mocks", "नक़्शे", "1 मिनट की Bites"],
     score: "Marks", won: (n) => `+${n} वापस जीते`, winBack: "सबसे कमज़ोर हिस्सा → 2 मिनट का lab → दोबारा लिखिए",
     oneTopic: "ये सब <em>एक</em> topic था।",
     finTitle: "आज ही <em>मुफ़्त</em> शुरू कीजिए।", free: "Free", plus: "Plus", perYear: "/साल", perDay: "लगभग ₹11 रोज़",
@@ -217,7 +231,9 @@ const W = {
     plusList: ["Free में जो है, सब", "हर उत्तर की जाँच", "सारे mock", "Chotu, रोज़ 100 बातें"], plusNote: "जब चाहें, app के अंदर से upgrade कीजिए।",
     noCard: "जुड़ना मुफ़्त। कोई card नहीं चाहिए।", again: "फिर से देखिए", yourself: "Topic ख़ुद करके देखिए",
     names: { intro: "स्वागत", guess: "पहले अंदाज़ा", read: "समझकर पढ़िए", video: "देखिए", gov: "राज्यपाल की मेज़", sort: "सूचियाँ छाँटिए", gst: "GST का वोट",
-      pyq: "असली PYQ", mains: "Mains उत्तर", desk: "जाँच की मेज़", essay: "निबंध", cards: "Memory cards", pods: "आपका pod", chotu: "Chotu", variety: "और भी", finale: "मुफ़्त जुड़िए" },
+      pyq: "असली PYQ", mains: "Mains उत्तर", desk: "जाँच की मेज़", essay: "निबंध", cards: "Memory cards", tricks: "याद की तरकीबें", pods: "आपका pod", chotu: "Chotu", variety: "और भी", finale: "मुफ़्त जुड़िए" },
+    pegs: [["352", "राष्ट्रीय आपातकाल", "सबसे पहला, तो सबसे बड़ा: पूरा देश"], ["356", "राज्य में राष्ट्रपति शासन", "चार क़दम आगे: एक राज्य"], ["360", "वित्तीय आपातकाल", "360°, पूरा घेरा: पैसा वापस केंद्र के पास"]],
+    nine: ["हुक", "नंबर हुक", "स्मृति महल", "कहानी की कड़ी", "फ़र्क़ पहचानिए", "क्यों की कड़ी", "कोरा पन्ना", "आसान शब्दों में", "उत्तर का ढाँचा"], ownHook: "भाभी ने पाँच अमरूद बाँटे = सार्क के 8",
     loading: "टूर खुल रहा है…", offline: "पहली बार टूर के लिए internet चाहिए। थोड़ी देर में फिर कोशिश कीजिए।", sceneOf: (i, n) => `${i} / ${n}`,
   },
 };
@@ -274,6 +290,7 @@ const ICON = {
   desk: "M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
   essay: "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5",
   cards: "M8 3h12v14H8zM4 7v14h12",
+  tricks: "M9.5 3a4.5 4.5 0 0 0-4.4 5.5A4 4 0 0 0 6 16h1v5h4v-4h2v4h4v-5h1a4 4 0 0 0 .9-7.5A4.5 4.5 0 0 0 14.5 3 3.5 3.5 0 0 0 12 4a3.5 3.5 0 0 0-2.5-1z",
   pods: "M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM5 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM19 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 20c0-3 2.2-6 5-6s5 3 5 6M1.5 19c0-2.2 1.5-4 3.5-4M22.5 19c0-2.2-1.5-4-3.5-4",
   chotu: "M5 9h14l-2 11H7zM8 5c-1 1.5 1 2 0 3.5M12 4c-1 1.5 1 2 0 4M16 5c-1 1.5 1 2 0 3.5",
   variety: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5",
@@ -433,7 +450,7 @@ const SCENES = [
   { id: "intro", play: sIntro }, { id: "guess", play: sGuess, need: "warmup" }, { id: "read", play: sRead, need: "read-3" },
   { id: "video", play: sVideo, need: "video-governor" }, { id: "gov", play: sGov, need: "sim-governor" }, { id: "sort", play: sSort, need: "sort" },
   { id: "gst", play: sGst, need: "sim-gst" }, { id: "pyq", play: sPyq, need: "pyq" }, { id: "mains", play: sMains, need: "mains" },
-  { id: "desk", play: sDesk, need: "essay" }, { id: "essay", play: sEssay, need: "essay" }, { id: "cards", play: sCards, need: "keep" },
+  { id: "desk", play: sDesk, need: "essay" }, { id: "essay", play: sEssay, need: "essay" }, { id: "cards", play: sCards, need: "keep" }, { id: "tricks", play: sTricks },
   { id: "pods", play: sPods }, { id: "chotu", play: sChotu }, { id: "variety", play: sVariety }, { id: "finale", play: sFinale },
 ];
 let scenes = SCENES;
@@ -886,6 +903,21 @@ async function sCards(body, tok) {
   await sp2;
 }
 
+// Memory tricks (memory.js): three number hooks for the emergency Articles light up one by one, then the nine tricks.
+async function sTricks(body, tok) {
+  const pegs = t("pegs").map(([n, what, pic]) => h("div.sr-peg", h("b.sr-pegn", n), h("div", h("p.sr-pegw", what), h("p.sr-small", pic))));
+  const nine = h("div.sr-nine", t("nine").map((n) => h("span.sr-chip9", n)));
+  const hook = h("p.sr-hookx", t("ownHook"));
+  put(body, h("div.sr-tricks", h("div.sr-pegs", pegs), h("div.sr-trickside", hook, nine)));
+  const sp = say("tricks", 0, tok);
+  for (const p of pegs) { await wait(RM() ? 0 : 2300, tok); p.classList.add("in"); SFX.drop(); }
+  await sp;
+  const sp2 = say("tricks", 1, tok);
+  await wait(300, tok); hook.classList.add("in"); SFX.tap();
+  for (const c of nine.children) { await wait(RM() ? 0 : 280, tok); c.classList.add("in"); SFX.tick(); }
+  await sp2;
+}
+
 async function sPods(body, tok) {
   const cols = ["#F0A04B", "#5DD39E", "#9FB4FF", "#FF8FB1", "#FFC66B", "#7FD6E0", "#C9A0FF"];
   const ring = h("div.sr-ring", h("div.sr-ring-c", h("b", t("pod")), h("small", t("podSize"))),
@@ -917,7 +949,8 @@ async function sChotu(body, tok) {
 }
 
 async function sVariety(body, tok) {
-  const names = t("trophies"), ics = ["guess", "read", "video", "gov", "pyq", "mains", "desk", "essay", "cards", "pods", "chotu", "read", "pyq", "sort", "cards"];
+  const names = t("trophies");
+  const ics = ["guess", "read", "video", "gov", "pyq", "mains", "desk", "essay", "cards", "tricks", "pods", "chotu", "read", "pyq", "sort", "cards"];
   const tiles = names.map((n, i) => h("div.sr-tile", h("span.sr-medal.sm", icon(ics[i], 18)), h("span", n)));
   put(body, h("div.sr-variety", h("h2.sr-big", { html: t("oneTopic") }), h("div.sr-tiles", tiles)));
   const sp = say("variety", 0, tok);
@@ -1275,6 +1308,19 @@ html[lang=hi] .sr-trophy h2 { line-height: 1.3; }
 .sr-variety { display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; flex: 1; }
 .sr-big { margin: 0; font-family: var(--head-font, Georgia); font-weight: 800; font-size: clamp(28px, 4vw, 48px); text-align: center; color: var(--ink); }
 .sr-big em { font-style: normal; color: var(--gold); }
+.sr-tricks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.sr-pegs { display: flex; flex-direction: column; gap: 10px; }
+.sr-peg { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); opacity: 0; transform: translateX(-30px); transition: .5s; }
+.sr-peg.in { opacity: 1; transform: none; border-color: #FFC66B77; }
+.sr-pegn { font-size: 30px; font-weight: 900; text-align: center; color: #FFC66B; }
+.sr-pegw { margin: 0; font-weight: 800; }
+.sr-hookx { font-size: 20px; font-weight: 800; opacity: 0; transition: .5s; margin: 0 0 12px; }
+.sr-hookx.in { opacity: 1; }
+.sr-nine { display: flex; flex-wrap: wrap; gap: 8px; }
+.sr-chip9 { padding: 6px 10px; border-radius: 99px; background: #ffffff12; font-weight: 700; font-size: 14px; opacity: 0; transform: scale(.8); transition: .35s; }
+.sr-chip9.in { opacity: 1; transform: none; background: #FFC66B22; }
+@media (max-width: 720px) { .sr-tricks { grid-template-columns: 1fr; gap: 12px; } .sr-peg { grid-template-columns: 64px 1fr; padding: 8px 10px; } .sr-pegn { font-size: 22px; } .sr-hookx { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .sr-peg, .sr-hookx, .sr-chip9 { transition: none; } }
 .sr-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; width: 100%; max-width: 900px; }
 .sr-tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-weight: 700; font-size: 15px;
   opacity: .25; transform: scale(.92); transition: .35s cubic-bezier(.2,1.5,.4,1); }
