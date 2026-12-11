@@ -187,7 +187,9 @@ def record(spec, adir, lang="en", eleven=False):
     for n in range(3):
         if not todo: break
         if v["provider"] == "studio":
-            studio_say([(s["say"], out / f"{i:02d}.t{n}.wav") for i, s in todo], v, lang)
+            # a take already on disk (revoice.py voices many videos in one model load beforehand) isn't spoken again
+            need = [(s["say"], out / f"{i:02d}.t{n}.wav") for i, s in todo if not (out / f"{i:02d}.t{n}.wav").exists()]
+            if need: studio_say(need, v, lang)
             for i, s in todo:
                 run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / f"{i:02d}.t{n}.wav"), "-ar", "44100", "-q:a", "2", str(out / f"{i:02d}.t{n}.mp3")])
                 (out / f"{i:02d}.t{n}.wav").unlink()
@@ -268,7 +270,9 @@ def caption_img(text, style):
         lh = 108; im = Image.new("RGBA", (W, lh * len(lines) + 60), (0, 0, 0, 0)); dd = ImageDraw.Draw(im)
         for k, l in enumerate(lines):
             dd.text((W / 2, 30 + k * lh + lh / 2), l, font=f, anchor="mm", fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(10, 10, 14, 255))
-        return _shadowed(im, 10), 0, 1230 - im.height // 2
+        # centred on y=1230; three lines or more grow downwards from just below the two-line top, so they stay clear of the
+        # diagram above (which ends at y=1130). One and two lines are where they always were.
+        return _shadowed(im, 10), 0, (1230 - im.height // 2) if len(lines) < 3 else 1230 - (lh * 2 + 60) // 2 + 30
     if style == "box":
         f = font(50, "Medium"); d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         lines = wrap(d, text, f, W * 0.78); lh = 66
