@@ -1,6 +1,7 @@
-"""Records the Track A "study walk" episodes (content/study-walks/<batch>/<id>.<lang>.txt) with Fish Audio, two voices.
+"""Records the Track A "study walk" episodes (content/study-walks/<batch>/<id>.<lang>.txt) with Maya 2 on this Mac, two voices.
 N: lines in the narrator's voice, F: lines in the friend's, [pause Ns] as silence. Every request is checked by speech-to-text
-(Deepgram nova-3, then Fish's own as a second opinion), up to 3 takes. Joined at -16 LUFS, mono MP3.
+(Deepgram nova-3), up to 3 takes. Joined at -16 LUFS, mono MP3. Fish Audio is retired (owner, 11 Dec 2026).
+Maya needs the GPU and the external drive: run outside the sandbox.
 python3 walks.py [--ids a,b] [--langs en,hi] [--workers 8]
 Output: content/audio/cartesia/walks/<id>.<lang>.mp3 and .json (git-ignored). Keys from the Keychain inside prov.py."""
 import json, os, re, sys, glob, argparse, subprocess, threading
@@ -12,9 +13,9 @@ from cart import dur
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "..", "study-walks")
 OUT = os.path.join(build.DATA, "walks")
-# Both Fish-licensed. Friend: SHILPA in both languages (Fish has no licensed female Hindi voice; she reads Hindi cleanly).
-VOICE = {("N", "en"): (build.FISH_EN, "Shubh"), ("N", "hi"): (build.FISH_HI, "Shant"),
-         ("F", "en"): ("d96e903b57be4742b105dfb0d3e26d51", "Shilpa"), ("F", "hi"): ("d96e903b57be4742b105dfb0d3e26d51", "Shilpa")}
+# Maya 2 voices the owner picked (7 Dec 2026): narrator Siddhant, friend Nivedita in English and Ahana in Hindi.
+VOICE = {("N", "en"): ("Siddhant", "Siddhant"), ("N", "hi"): ("Siddhant", "Siddhant"),
+         ("F", "en"): ("Nivedita", "Nivedita"), ("F", "hi"): ("Ahana", "Ahana")}
 GAP_TURN, GAP_SAME = 0.55, 0.35   # seconds between speakers / between parts of one speaker's turn
 lock = threading.Lock()
 
@@ -42,21 +43,15 @@ def take(id_, lang, i, who, text):
     best, takes = None, []
     for t in range(3):
         f = os.path.join(d, f"{i:03d}.t{t}.mp3")
-        prov.fish_tts(text, lang, voice, f)
+        prov.maya_tts(text, lang, voice, f)
         try: heard = prov.deepgram_stt(f, lang)
-        except Exception: heard = prov.fish_asr(f, lang)   # Deepgram sometimes drops the connection
+        except Exception: heard = prov.deepgram_stt(f, lang)   # Deepgram sometimes drops the connection: once more
         sc = round(build.score(text, heard, lang), 3)
         takes.append(sc)
         c = {"file": f, "score": sc, "heard": heard, "seconds": round(dur(f), 2)}
         if not best or sc > best["score"]: best = c
         if sc >= need: break
     m = {"i": i, "who": who, "voice": name, "text": text, **best, "takes": takes, "ok": best["score"] >= need}
-    if not m["ok"]:
-        try:
-            h2 = prov.fish_asr(m["file"], lang); s2 = round(build.score(text, h2, lang), 3)
-            if s2 >= need: m["check2"] = {"by": "Fish Audio asr", "score": s2, "heard": h2}; m["ok"] = True
-            else: m["check2_failed"] = {"score": s2, "heard": h2}
-        except Exception as e: m["check2_error"] = str(e)[:200]
     json.dump(m, open(meta_p, "w"), ensure_ascii=False, indent=1)
     return m
 
@@ -82,7 +77,7 @@ def join(id_, lang, segs, metas):
     raw = out.replace(".mp3", ".raw.wav")
     filt += "".join(f"[a{j}]" for j in range(n)) + f"concat=n={n}:v=0:a=1[out]"
     fs = out.replace(".mp3", ".filter.txt"); open(fs, "w").write(filt)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex_script", fs, "-map", "[out]", "-ac", "1", "-ar", "44100", raw], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-/filter_complex", fs, "-map", "[out]", "-ac", "1", "-ar", "44100", raw], check=True)
     os.remove(fs)
     # Two-pass loudness to -16 LUFS integrated, true peak under -1.5 dBTP.
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
@@ -116,10 +111,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     ids = a.ids.split(",") if a.ids else sorted({os.path.basename(p).split(".")[0] for p in glob.glob(os.path.join(SRC, "*", "*.en.txt"))})
-    c0 = prov.fish_credit(); print(f"Fish credit at start: ${c0:.2f}", flush=True)
     with ThreadPoolExecutor(a.workers) as ex, ThreadPoolExecutor(4) as outer:
         def safe(x):
             try: return run(x[0], x[1], ex)
             except Exception as e: print(f"{x[0]}.{x[1]}: stopped ({str(e)[:120]}); run again to resume", flush=True)
         list(outer.map(safe, [(i, l) for i in ids for l in a.langs.split(",")]))
-    c1 = prov.fish_credit(); print(f"Fish credit at end: ${c1:.2f} (used ${c0 - c1:.2f})", flush=True)

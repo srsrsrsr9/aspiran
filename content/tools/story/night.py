@@ -2,8 +2,12 @@
 """night: build everything for a range of explainers in one go, on this Mac, with local models. Leave it running overnight.
 
     .venv-video/bin/python content/tools/story/night.py 201-300 [--lang hi] [--only explainer,quiz,versus,timeline,number] [--redo]
+    .venv-video/bin/python content/tools/story/night.py revoice [batch|explainers|<pack>] [revoice.py options]
 
-For each explainer: the local model reviews (or writes) painting scenes, Iris-3B paints, the voice reads (Maya 2 for Hindi),
+"revoice" hands over to revoice.py: Maya 2 re-voices of finished videos, written to the external drive, resumable
+(a rerun skips what its done.jsonl lists). Example night: revoice explainers --range 201-278, then revoice batch.
+
+For each explainer: the local model reviews (or writes) painting scenes, Iris-3B paints, the voice reads (Maya 2: Siddhant in English, Ahana in Hindi),
 the explainer video is built, then its Quick Quiz, Versus, Timeline and One Number shorts. A video already made since its
 script last changed is skipped, so a second run retries only what failed (--redo makes everything again). One failure never stops the night: it is logged
 and the next video starts. At the end, a summary and out/night-<date>.txt list what was made and what failed.
@@ -16,6 +20,8 @@ ROOT = HERE.parents[2] / "content" / "motion" / "explainers"
 
 
 def main():
+    if sys.argv[1:2] == ["revoice"]:
+        raise SystemExit(subprocess.run([sys.executable, str(HERE / "revoice.py"), *(sys.argv[2:] or ["batch"])]).returncode)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args or "-" not in args[0]: sys.exit(__doc__)
     a, b = (int(x) for x in args[0].split("-"))

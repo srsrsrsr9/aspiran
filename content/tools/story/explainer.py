@@ -2,19 +2,23 @@
 """explainer: a 9:16 explainer short from licensed footage, stills, drawn diagrams and a narrator.
 
     python3 content/tools/story/explainer.py <folder with explainer.json> [--no-voice]     build one (or several) videos
-    python3 content/tools/story/explainer.py <folders...> --lang hi [--eleven]            the Hindi cut, from explainer.hi.json
+    python3 content/tools/story/explainer.py <folders...> --lang hi                       the Hindi cut, from explainer.hi.json
+    python3 content/tools/story/explainer.py <folder> --revoice                           re-voice an old (ElevenLabs/Fish) video with Maya
     python3 content/tools/story/explainer.py pack <pack folder> <explainer folders...> [--lang hi]   copy into a shorts pack + manifest
 
-Hindi (--lang hi): reads explainer.hi.json next to explainer.json, voices it on this Mac with Aspiran Studio
-(Maya 2, voice Ahana; ~/AspiranStudio, external drive plugged in), checks each take with IndicConformer, draws text in
-Mukta (content/tools/story/fonts, SIL OFL) and writes audio/hi/ and out/hi/. --eleven uses ElevenLabs Sumeet instead
-(costs credits). Fish Audio is no longer used for any voice.
+Voice: Maya 2 on this Mac with Aspiran Studio (~/AspiranStudio, external drive plugged in, run outside the sandbox),
+Siddhant in English and Ahana in Hindi (owner, 11 Dec 2026: ElevenLabs and Fish Audio are retired, no fallback).
+Hindi takes are checked with IndicConformer (up to 3 takes); English takes have no local checker yet, so each line
+gets one take and a person listens. A video whose audio/voice.json still names ElevenLabs or Fish stops with a note;
+--revoice moves its old takes to audio[/hi]/_old-<provider>/ (nothing is deleted) and records them again with Maya.
+Hindi (--lang hi): reads explainer.hi.json next to explainer.json, draws text in Mukta (content/tools/story/fonts,
+SIL OFL) and writes audio/hi/ and out/hi/.
 
 explainer.json:
   "n", "id" (kebab), "title", "format" (calm | fast | photo: sets captions, transitions and sound), "syllabusNodes",
   "gsPaper", "tone" (NEUTRAL etc.), "sources" (list of strings), "quiz" (3 x {"q", "options" (4), "answerIndex", "why"}),
   "reviewNote", "endcard" ({"from": segment no. for the background, "line": picture credits}).
-  "voice": "auto" (default: ElevenLabs Sumeet; stops if the month's characters are short), "hi" (Aspiran Studio Maya 2) or {"provider", "id"}.
+  "voice": "auto" (default: Maya 2 Siddhant in English, Ahana in Hindi), "hi" (Maya 2 Ahana) or {"provider": "studio", "voice": <Maya voice>}.
   Optional overrides: "captions" (lower | box | pop), "transition" (fade | cut), "bed" (none | pulse | drone), "whoosh".
   "segments": each has "say" (narration, one or two sentences) and one picture:
     "src": a video (with "t" start, optional "crop" [cx, cy, height share], "fit": cover | blur) or a still
@@ -108,35 +112,41 @@ def speech_span(p):
 
 # ---------------------------------------------------------------- voice
 
-SUMEET = {"provider": "eleven", "id": "5x75eykrmdby4c1wlkAP", "name": "Sumeet (ElevenLabs)"}
+SIDDHANT = {"provider": "studio", "engine": "maya", "voice": "Siddhant", "name": "Siddhant (Maya 2, Aspiran Studio)"}
 AHANA = {"provider": "studio", "engine": "maya", "voice": "Ahana", "name": "Ahana (Maya 2, Aspiran Studio)"}
+RETIRED = {"eleven": "ElevenLabs", "fish": "Fish Audio"}
 NEED = {"en": 0.9, "hi": 0.8}
 STUDIO_ENV = '. "$HOME/AspiranStudio/lib/common.sh" || exit 1; '
 
 
-def eleven_left():
-    import urllib.request
-    r = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription",
-                   headers={"xi-api-key": prov.key("elevenlabs")}), timeout=30).read())
-    return r["character_limit"] - r["character_count"]
-
-
-def pick_voice(spec, adir, eleven=False):
-    """English "auto": ElevenLabs Sumeet; if the month's characters are short it stops (no Fish fallback, owner 4 Dec 2026).
-    Hindi "hi": Aspiran Studio's Maya 2 voice Ahana, free and on this Mac; --eleven switches to Sumeet.
-    The choice is kept in audio[/hi]/voice.json so one video never mixes two voices."""
+def pick_voice(spec, adir, lang="en"):
+    """Maya 2 on this Mac: Siddhant for English, Ahana for Hindi (or the spec's own Maya voice).
+    The choice is kept in audio[/hi]/voice.json so one video never mixes two voices; an old ElevenLabs or Fish
+    voice.json stops the build unless --revoice moved it aside (see revoice_aside)."""
     vf = adir / "voice.json"
-    if vf.exists(): return json.loads(vf.read_text())
+    if vf.exists():
+        v = json.loads(vf.read_text())
+        if v.get("provider") in RETIRED:
+            sys.exit(f"{adir}: this video was voiced with {RETIRED[v['provider']]}, now retired. Run again with --revoice to re-voice it with Maya 2.")
+        return v
     v = spec.get("voice", "auto")
-    if v == "hi": v = SUMEET if eleven else AHANA
-    if v == "auto" or (v is SUMEET):
-        need = sum(len(s.get("say", "")) for s in spec["segments"])
-        try: left = eleven_left()
-        except Exception as e: sys.exit(f"Could not read ElevenLabs credits ({e}).")
-        if left < need * 1.6 + 500: sys.exit(f"ElevenLabs has {left} characters left; this video needs about {int(need * 1.6)}. Top up or wait for the reset.")
-        v = SUMEET
-    if v.get("provider") == "fish": sys.exit("Fish Audio voices are retired. Use \"auto\" or \"hi\".")
+    if v == "hi" or (v == "auto" and lang == "hi"): v = AHANA
+    elif v == "auto": v = SIDDHANT
+    elif not (isinstance(v, dict) and v.get("provider") == "studio"):
+        sys.exit(f"voice {v!r}: only Maya 2 voices are used now (\"auto\", \"hi\" or {{\"provider\": \"studio\", \"voice\": ...}}).")
     vf.parent.mkdir(parents=True, exist_ok=True); vf.write_text(json.dumps(v)); return v
+
+
+def revoice_aside(adir):
+    """--revoice: move an ElevenLabs/Fish video's takes, check.json and voice.json into audio[/hi]/_old-<provider>/."""
+    vf = adir / "voice.json"
+    if not vf.exists(): return
+    prov_name = json.loads(vf.read_text()).get("provider")
+    if prov_name not in RETIRED: return
+    keep = adir / f"_old-{prov_name}"; keep.mkdir(exist_ok=True)
+    for f in list(adir.glob("*.mp3")) + [adir / "check.json", vf]:
+        if f.exists(): shutil.move(str(f), str(keep / f.name))
+    print(f"  old {RETIRED[prov_name]} takes moved to {keep}", flush=True)
 
 
 def studio(script, *args, check=True):
@@ -150,10 +160,10 @@ def studio(script, *args, check=True):
     return r.stdout
 
 
-def studio_say(jobs, voice):
+def studio_say(jobs, voice, lang="hi"):
     """jobs: [(text, wav path)]. One model load for the whole list."""
     jf = Path(tempfile.mkdtemp()) / "jobs.json"
-    jf.write_text(json.dumps({"voice": voice["voice"], "lang": "hi", "jobs": [[t, str(p)] for t, p in jobs]}, ensure_ascii=False))
+    jf.write_text(json.dumps({"voice": voice["voice"], "lang": lang, "jobs": [[t, str(p)] for t, p in jobs]}, ensure_ascii=False))
     studio('exec "$VENV_PY" "$0" "$1"', HERE / "studio_say.py", jf)
 
 
@@ -167,29 +177,26 @@ def studio_heard(mp3):
 
 
 def record(spec, adir, lang="en", eleven=False):
-    v = pick_voice(spec, adir, eleven); out = adir; out.mkdir(parents=True, exist_ok=True)
+    if eleven: sys.exit("--eleven is gone: ElevenLabs is retired (owner, 11 Dec 2026). Maya 2 voices every video.")
+    if "--revoice" in sys.argv: revoice_aside(adir)
+    v = pick_voice(spec, adir, lang); out = adir; out.mkdir(parents=True, exist_ok=True)
     cp = out / "check.json"; check = json.loads(cp.read_text()) if cp.exists() else {}
     todo = [(i, s) for i, s in enumerate(spec["segments"], 1)
             if "say" in s and not ((out / f"{i:02d}.mp3").exists() and check.get(str(i), {}).get("text") == s["say"])]
-    if todo and v.get("provider") == "fish":
-        sys.exit(f"{adir}: this video was voiced with Fish Audio, now retired. Delete audio/voice.json to re-voice it with ElevenLabs.")
     best = {}
     for n in range(3):
         if not todo: break
         if v["provider"] == "studio":
-            studio_say([(s["say"], out / f"{i:02d}.t{n}.wav") for i, s in todo], v)
+            studio_say([(s["say"], out / f"{i:02d}.t{n}.wav") for i, s in todo], v, lang)
             for i, s in todo:
                 run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out / f"{i:02d}.t{n}.wav"), "-ar", "44100", "-q:a", "2", str(out / f"{i:02d}.t{n}.mp3")])
                 (out / f"{i:02d}.t{n}.wav").unlink()
         for i, s in todo:
             tmp = out / f"{i:02d}.t{n}.mp3"; align = None
-            if v["provider"] == "eleven":
-                j = prov.post(f"https://api.elevenlabs.io/v1/text-to-speech/{v['id']}/with-timestamps?output_format=mp3_44100_128",
-                              {"xi-api-key": prov.key("elevenlabs"), "Content-Type": "application/json"},
-                              {"text": s["say"], "model_id": "eleven_multilingual_v2",
-                               "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.2}})
-                tmp.write_bytes(base64.b64decode(j["audio_base64"])); align = j.get("alignment")
-            try: heard = studio_heard(tmp) if lang == "hi" else prov.fish_asr(str(tmp), "en")
+            if lang != "hi":     # no local English checker yet: one take, a person listens
+                best[i] = {"tmp": tmp, "score": 1.0, "heard": "(not checked: no English checker yet)", "align": None}
+                continue
+            try: heard = studio_heard(tmp)
             except SystemExit as e: heard = f"(checker failed: {str(e)[-200:]})"
             except Exception as e: heard = f"(checker failed: {e})"
             sc = round(build.score(s["say"], heard, lang), 3)
@@ -1055,4 +1062,5 @@ if __name__ == "__main__":
         paths = [a for a in argv[1:] if not a.startswith("--")]
         pack(Path(paths[0]).resolve(), [Path(a).resolve() for a in paths[1:]], lang=lang); sys.exit()
     for a in [a for a in argv if not a.startswith("--")]:
-        build_one(Path(a).resolve(), "--no-voice" in argv, lang, "--eleven" in argv)
+        if "--eleven" in argv: sys.exit("--eleven is gone: ElevenLabs is retired (owner, 11 Dec 2026). Maya 2 voices every video.")
+        build_one(Path(a).resolve(), "--no-voice" in argv, lang)

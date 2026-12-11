@@ -1,5 +1,8 @@
 """Voices Aspiran's syllabus notes and walk scripts, checks every chunk by speech-to-text, then joins them.
-Providers are tried in order per series; when one runs out of credits the next takes over (whole readings, never mid-reading).
+Maya 2 on this Mac (Aspiran Studio) voices every reading: Siddhant in English, Ahana in Hindi (owner, 11 Dec 2026: Fish
+Audio and ElevenLabs are retired). The paid services stay listed after it but are skipped unless --skip is changed;
+when one is used and runs out of credits the next takes over (whole readings, never mid-reading).
+Maya needs the GPU and the external drive: run outside the sandbox; it speaks one chunk at a time whatever --workers says.
 python3 build.py [--plan first|rest] [--ids a,b] [--limit N] [--workers 4] [--langs en,hi]"""
 import json, os, re, sys, argparse, difflib, subprocess, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -15,16 +18,16 @@ LIB = os.path.join(DATA, "lib.json")    # approved reads and walks, see README.m
 WORK = os.path.join(DATA, "work")
 OUT = os.path.join(DATA, "out")
 
-# One voice per series where credits allow: (provider, voice id, name shown in the app). Order = order tried.
-FISH_EN, FISH_HI = "e0ea460db14b4430afb6311708937b6d", "24e7cbf4121745e7bb3b54d1a0d2be80"   # Shubh; शांत और भावुक स्वर (both Fish-licensed)
+# One voice per series: (provider, voice id, name shown in the app). Order = order tried. Maya first; the paid
+# services after it run only when taken out of --skip.
 CHAIN = {
-    ("read", "en"): [("fish", FISH_EN, "Shubh"), ("cartesia", "c63361f8-d142-4c62-8da7-8f8149d973d6", "Krishna"), ("inworld", "Saanvi", "Saanvi"), ("smallest", "aditi", "Aditi"), ("chariot", "09ecd7b6-3e92-4435-b673-50e8659fc015", "Neha")],
-    ("read", "hi"): [("fish", FISH_HI, "Shant"), ("cartesia", "5283efe8-07d1-4e3a-b615-2ae4a81c1b73", "Kriti"), ("inworld", "Manoj", "Manoj"), ("smallest", "kunal", "Kunal"), ("chariot", "9fbf5ed7-5e81-40e0-b0f9-9ab0345661a3", "Darshan")],
-    ("walk-script", "en"): [("fish", FISH_EN, "Shubh"), ("cartesia", "4459a9a5-69d6-4680-b970-e13dc51845b6", "Siya"), ("smallest", "siddharth", "Siddharth"), ("inworld", "Nikhil", "Nikhil")],
-    ("walk-script", "hi"): [("fish", FISH_HI, "Shant"), ("cartesia", "205fc552-2cce-4307-baa1-598b9dc3dd01", "Rehan"), ("smallest", "meera", "Meera"), ("inworld", "Seema", "Seema")],
+    ("read", "en"): [("maya", "Siddhant", "Siddhant"), ("cartesia", "c63361f8-d142-4c62-8da7-8f8149d973d6", "Krishna"), ("inworld", "Saanvi", "Saanvi"), ("smallest", "aditi", "Aditi"), ("chariot", "09ecd7b6-3e92-4435-b673-50e8659fc015", "Neha")],
+    ("read", "hi"): [("maya", "Ahana", "Ahana"), ("cartesia", "5283efe8-07d1-4e3a-b615-2ae4a81c1b73", "Kriti"), ("inworld", "Manoj", "Manoj"), ("smallest", "kunal", "Kunal"), ("chariot", "9fbf5ed7-5e81-40e0-b0f9-9ab0345661a3", "Darshan")],
+    ("walk-script", "en"): [("maya", "Siddhant", "Siddhant"), ("cartesia", "4459a9a5-69d6-4680-b970-e13dc51845b6", "Siya"), ("smallest", "siddharth", "Siddharth"), ("inworld", "Nikhil", "Nikhil")],
+    ("walk-script", "hi"): [("maya", "Ahana", "Ahana"), ("cartesia", "205fc552-2cce-4307-baa1-598b9dc3dd01", "Rehan"), ("smallest", "meera", "Meera"), ("inworld", "Seema", "Seema")],
 }
-MODEL = {"fish": "Fish Audio s2.1-pro", "cartesia": "Cartesia sonic-3", "inworld": "Inworld inworld-tts-1.5-max", "smallest": "Smallest lightning-v3.1", "chariot": "Chariot chariot-multilingual-v1"}
-EXT = {"fish": "mp3", "cartesia": "mp3", "inworld": "mp3", "smallest": "wav", "chariot": "wav"}
+MODEL = {"maya": "Maya 2 (Aspiran Studio)", "cartesia": "Cartesia sonic-3", "inworld": "Inworld inworld-tts-1.5-max", "smallest": "Smallest lightning-v3.1", "chariot": "Chariot chariot-multilingual-v1"}
+EXT = {"maya": "mp3", "cartesia": "mp3", "inworld": "mp3", "smallest": "wav", "chariot": "wav"}
 TAKES = {"chariot": 1}   # small balance: one take, then a second checker decides
 dead = set()          # providers that reported no credits in this run
 SPEED = 0.95
@@ -33,7 +36,7 @@ lock = threading.Lock()
 usage = {}
 
 def say(provider, voice, lang, text, out, emotion):
-    if provider == "fish": prov.fish_tts(text, lang, voice, out, speed=0.95 if lang == "en" else 0.93)
+    if provider == "maya": prov.maya_tts(text, lang, voice, out)
     elif provider == "cartesia":
         try: cart.tts(voice, lang, text, out, speed=SPEED, emotion=emotion)
         except RuntimeError as e:
@@ -160,12 +163,6 @@ def do_chunk(u, i, text, emotion, provider, voice):
         if not best or sc > best["score"]: best = cand
         if sc >= need: break
     m = {"i": i, "provider": provider, "spoken": spoken, **best, "ok": best["score"] >= need}
-    if not m["ok"] and provider == "fish":
-        try:
-            h2 = prov.fish_asr(m["file"], u["lang"]); s2 = round(score(spoken, h2, u["lang"]), 3)
-            if s2 >= need: m["check2"] = {"by": "Fish Audio asr", "score": s2, "heard": h2}; m["ok"] = True
-            else: m["check2_failed"] = {"score": s2, "heard": h2}
-        except Exception as e: m["check2_error"] = str(e)[:200]
     json.dump(m, open(meta_p, "w"), ensure_ascii=False, indent=1)
     return m
 
@@ -181,7 +178,7 @@ def join(u, metas):
     parts = "".join(f"[{k}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,apad=pad_dur={u['chunks'][k][3]}[a{k}];" for k in range(n))
     parts += "".join(f"[a{k}]" for k in range(n)) + f"concat=n={n}:v=0:a=1,loudnorm=I=-18:TP=-1.5:LRA=11[out]"
     script = out.replace(".mp3", ".filter.txt"); open(script, "w").write(parts)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex_script", script, "-map", "[out]", "-ac", "1", "-ar", "44100", "-b:a", "64k", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-/filter_complex", script, "-map", "[out]", "-ac", "1", "-ar", "44100", "-b:a", "64k", out], check=True)
     os.remove(script)
     return out, round(dur(out), 1), chapters
 
@@ -220,7 +217,7 @@ if __name__ == "__main__":
     if "--rescore" in sys.argv: rescore(); sys.exit()
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", default="first"); ap.add_argument("--ids"); ap.add_argument("--limit", type=int); ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--langs", default="en,hi"); ap.add_argument("--skip", default="cartesia"); ap.add_argument("--missing", action="store_true"); ap.add_argument("--parallel", type=int, default=1)
+    ap.add_argument("--langs", default="en,hi"); ap.add_argument("--skip", default="cartesia,inworld,smallest,chariot"); ap.add_argument("--missing", action="store_true"); ap.add_argument("--parallel", type=int, default=1)
     a = ap.parse_args()
     dead.update(x for x in a.skip.split(",") if x)
     rows = {json.loads(r["json"])["id"]: r for r in json.load(open(LIB))[0]["results"] if r["kind"] in ("read", "walk-script")}
@@ -245,5 +242,5 @@ if __name__ == "__main__":
         print(f'[{n}/{len(us)}] {r["id"]}.{r["lang"]} {r["provider"]}/{r["voice"]} {r["seconds"]/60:.1f} min, lowest check {r["minScore"]}, failed {r["failed"]} | new {total[0]/3600:.2f} h | {int(time.time()-t0)}s', flush=True)
     outer = ThreadPoolExecutor(a.parallel)
     list(outer.map(lambda nu: one(*nu), enumerate(us, 1)))
-    log = os.path.join(DATA, "usage.jsonl"); open(log, "a").write(json.dumps({"at": time.strftime("%Y-%m-%d %H:%M"), **usage, "fish_bytes": sum(prov.FISH_LEDGER), "fish_requests": len(prov.FISH_LEDGER)}) + "\n")
+    log = os.path.join(DATA, "usage.jsonl"); open(log, "a").write(json.dumps({"at": time.strftime("%Y-%m-%d %H:%M"), **usage}) + "\n")
     print("usage", usage, "dead", sorted(dead), flush=True)

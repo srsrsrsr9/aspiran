@@ -81,11 +81,11 @@ if __name__ == "__main__":
                 publish.sh(["npx", "wrangler", "r2", "object", "put", f"upsc-pods-media/{key}", "--remote", "--env", "production",
                             "--file", reps[lang]["file"], "--content-type", "audio/mpeg", "--cache-control", "public, max-age=86400"])
             item["recording"][lang] = [f"/media/{key}"]
-            item["audio"][lang] = {"url": f"/media/{key}", "seconds": reps[lang]["seconds"], "provider": "fish", "by": "Fish Audio s2.1-pro",
+            item["audio"][lang] = {"url": f"/media/{key}", "seconds": reps[lang]["seconds"], "provider": "maya", "by": "Maya 2 (Aspiran Studio)",
                                    "voice": " + ".join(reps[lang]["voices"]), "chapters": ach, "made": today}
         lid = f"audio-lecture:{d['id']}"
         title = f"Audio lecture: {item['en']['title']} ({item['minutes']} min)"
-        flags = [f"From pack {PACK}: Track A batch {d['batch']}, made by the content account; recorded with Fish Audio (two voices), every part checked by speech-to-text",
+        flags = [f"From pack {PACK}: Track A batch {d['batch']}, made by the content account; recorded with Maya 2 (two voices), every part checked by speech-to-text",
                  f"{len(item['factsToCheck'])} facts the writer could not open a source for were left out or worded safely; see factsToCheck"]
         body = json.dumps(item, ensure_ascii=False, separators=(",", ":"))
         q = publish.q
@@ -95,7 +95,7 @@ if __name__ == "__main__":
                f"ON CONFLICT(id) DO UPDATE SET json = excluded.json, title = excluded.title, flags = excluded.flags, pack = excluded.pack, status = 'approved', "
                f"en_editor = excluded.en_editor, en_checked_on = excluded.en_checked_on, hi_editor = excluded.hi_editor, hi_checked_on = excluded.hi_checked_on, updated_at = excluded.updated_at;\n"
                f"INSERT INTO content_versions (item_type, item_id, json, action, actor, at) VALUES ('library', {q(lid)}, {q(body)}, 'Study walk imported, recorded and approved', {q(A)}, {q(now)});\n"
-               f"INSERT INTO audit (at, actor_id, actor, action, target, detail) VALUES ({q(now)}, NULL, {q(A)}, 'library.approve', {q(lid)}, {q('Study walk with recording (en, hi), Fish Audio')});\n")
+               f"INSERT INTO audit (at, actor_id, actor, action, target, detail) VALUES ({q(now)}, NULL, {q(A)}, 'library.approve', {q(lid)}, {q('Study walk with recording (en, hi), Maya 2')});\n")
         f = os.path.join(publish.HERE, "sql", f"walk.{d['id']}.sql"); os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w").write(sql)
         out_json = os.path.join(walks.OUT, f"{d['id']}.item.json"); json.dump(item, open(out_json, "w"), ensure_ascii=False, indent=1)
         if not a.dry: publish.d1(sql_file=f)
