@@ -1311,6 +1311,13 @@ function cmpVideoLine(p) {
     urls.map((u) => h("button.sm", { title: "Opens the video with the Aspiran logo: save or download it from there", onclick: () => window.open(cmpLogoVideo(u), "_blank", "noopener") }, Kit.icon("download"), urls.length > 1 ? name(u) : "Download video")));
 }
 
+// Office Hindi in a post (style guide content/style/hindi-everyday.md; the list is content/style/hindi-swaps.json, 11 Dec 2026).
+const CMP_FORMAL_HI = {"हेतु": "के लिए", "एवं": "और", "तथा": "और", "प्रारंभ": "शुरू", "प्रारम्भ": "शुरू", "सहायता": "मदद", "प्रत्येक": "हर", "अत्यंत": "बहुत", "अत्यधिक": "बहुत ज़्यादा", "आवश्यक": "ज़रूरी", "आवश्यकता": "ज़रूरत", "निःशुल्क": "मुफ़्त", "नि:शुल्क": "मुफ़्त", "किंतु": "लेकिन", "परंतु": "लेकिन", "प्रश्न": "सवाल", "प्रश्नों": "सवालों", "उत्तर-कुंजी": "answer key", "उत्तर-कुंजियों": "answer keys", "उत्तर-लेखन": "answer writing", "पाठ्यक्रम": "syllabus", "अध्याय": "chapter", "अध्यायों": "chapters", "अभ्यर्थी": "aspirant", "अभ्यर्थियों": "aspirants", "समसामयिकी": "current affairs", "असीमित": "unlimited", "उप-शीर्षक": "sub-heading", "शीर्षक": "heading", "उपलब्ध": "मिलेगा / है", "प्रदान": "देना", "प्राप्त": "पाना / मिलना", "सुनिश्चित": "पक्का करें", "कृपया": "(drop it: just the verb)", "संपूर्ण": "पूरा / पूरी", "दैनिक": "रोज़ का", "साप्ताहिक": "हर हफ़्ते का", "द्वारा": "से, or rewrite (\"Aspiran ने बनाया\")", "अतः": "तो", "संबद्ध": "जुड़ा", "वैकल्पिक": "optional", "विश्लेषण": "analysis / कहाँ ग़लती हुई", "मूल्यांकन": "checking / marks", "अध्ययन सामग्री": "notes, material", "प्रयास": "attempt (UPSC attempt)", "माध्यम": "medium (Hindi medium)", "चरण": "stage / Prelims, Mains", "उपयोगकर्ता": "आप", "पंजीकरण": "sign up", "निष्कर्ष": "conclusion (answer writing)", "कीजिए": "करें / करो"};
+function cmpFormalHi(t) {
+  const L = "\u0900-\u0963\u0966-\u097F";
+  return Object.keys(CMP_FORMAL_HI).filter((w) => new RegExp(`(^|[^${L}#])${w}(?![${L}])`).test(t || "")).map((w) => `${w} → ${CMP_FORMAL_HI[w]}`);
+}
+
 function cmpPostRow(p, d, redraw) {
   const K = Kit, [stLabel, stTone] = CMP_STATUS[p.status] || [p.status, ""];
   const res = cmpResults(p.results);
@@ -1328,6 +1335,7 @@ function cmpPostRow(p, d, redraw) {
         h("div", {}, h("span.chip.brand", {}, CMP_CH[p.channel] || p.channel), " ", h("span.chip", {}, d.formats[p.format] || p.format), " ",
           h("span.chip" + (stTone ? "." + stTone : ""), {}, stLabel), p.overdue ? h("span.chip.warn", {}, " overdue") : null,
           p.fill !== "waiting" && /\[[^\]{}]{2,40}\]/.test(p.body || "") && p.status !== "posted" ? h("span.chip.warn", { title: "Some words in [brackets] still need filling in. Fill them, or skip this post: a post must teach something (Pooja, 11 Dec)." }, "has gaps") : null,
+          (() => { const f = p.status !== "posted" ? cmpFormalHi(p.body) : []; return f.length ? h("span.chip.warn", { title: "Office Hindi. Say it the way people talk:\n" + f.join("\n") }, "formal Hindi") : null; })(),
           p.fill === "filled" ? h("span.chip.ok", { title: "The day's three stories are filled in from the published Chai" }, "ready: today's stories in") : p.fill === "waiting" ? h("span.chip", { title: "The day's three stories fill in once that day's Chai is published (6 am)" }, "stories fill in at 6 am") : null,
           " ", h("b", {}, cmpTitle(p.title) || p.title)),
         cmpVideoLine(p),

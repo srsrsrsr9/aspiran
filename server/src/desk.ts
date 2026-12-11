@@ -266,7 +266,7 @@ export async function byImportance(env: Env, queue: CandidateRow[], ask: typeof 
   } catch { return queue; }
 }
 
-const HINDI_FIX = (hi: any) => `Below is a short current-affairs card in Hindi for UPSC students. Correct its Hindi: spelling (मात्रा, नुक़्ता, अनुस्वार, हलंत), joined or broken words, grammar and gender agreement, and any unnatural word-for-word translation, so it reads like a good Hindi newspaper in simple standard Hindi (Devanagari).
+const HINDI_FIX = (hi: any) => `Below is a short current-affairs card in Hindi for UPSC students. Correct its Hindi: spelling (मात्रा, नुक़्ता, अनुस्वार, हलंत), joined or broken words, grammar and gender agreement, and any unnatural word-for-word translation, so it reads like a good Hindi news app in simple everyday Hindi (Devanagari): the words people say, not office Hindi (शुरू not प्रारंभ, मदद not सहायता, के लिए not हेतु, और not एवं/तथा, हर not प्रत्येक, ज़रूरी not आवश्यक, सवाल not प्रश्न), short sentences. Keep exact exam terms (अनुच्छेद, संघवाद, मौलिक अधिकार).
 Examples of fixes: "रिजव बैंक" -> "रिज़र्व बैंक", "जारी करदि है" -> "जारी कर दी है", "उपदेश" (for guidelines) -> "दिशा-निर्देश".
 Do not add, drop or change any fact, number, date or name. Keep English acronyms (RBI, GDP, ISRO) and Article numbers as they are. Keep every list the same length.
 Reply with JSON only, the same keys as the input.
