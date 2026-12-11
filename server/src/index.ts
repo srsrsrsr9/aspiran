@@ -2,7 +2,7 @@ import { goLink } from "./campaigns";
 import { dueSocial, pull as pullSocial, socialCallback } from "./social";
 import { checkProviders } from "./ai";
 import { runFactWatch } from "./factwatch";
-import { publicLibrary, serveMedia } from "./content";
+import { publicLibrary, serveMedia, serveMediaCached } from "./content";
 import { autoPick, chaiDigest, deskApi, modApi, postRitual, publish } from "./desk";
 import DESK_PAGE from "./desk.html";
 import { runPipeline, waitingDrafts } from "./pipeline";
@@ -79,7 +79,7 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     }
     if (path === "/.well-known/assetlinks.json") return assetLinks(env, req);
     // Short campaign links (admin → Marketing → Campaigns): count the click, go to the tagged link (campaigns.ts).
-    { const go = path.match(/^\/go\/([a-z0-9-]{2,48})\/?$/); if (go && (req.method === "GET" || req.method === "HEAD")) return goLink(req, env, go[1]); }
+    { const go = path.match(/^\/go\/([a-z0-9-]{2,48})(?:\/(en|hi))?\/?$/); if (go && (req.method === "GET" || req.method === "HEAD")) return goLink(req, env, go[1], go[2]); }
     // Public topic pages for search (learn.ts): a taste of each syllabus topic, never the library.
     { const r = await learnRoute(req, env, path, ctx); if (r) return r; }
     if (path === "/" || path === "/health") return json({ ok: true, service: "upsc-pods", day: istDay() });
@@ -216,8 +216,13 @@ async function route(req: Request, env: Env, ctx: ExecutionContext): Promise<Res
     }
     if (path.startsWith("/media/")) {
       const key = safeDecode(path.slice("/media/".length));
+      // Logo copies of the campaign videos (artefacts/brand/kit/logo_videos.py): until a copy is made, the original.
+      if (key.startsWith("social/") && env.MEDIA && !(await env.MEDIA.head(key))) {
+        const rest = key.slice("social/".length);
+        return Response.redirect(rest.startsWith("web/") ? "https://aspiran.in/" + rest.slice(4) : new URL("/media/" + rest, url).toString(), 302);
+      }
       const locked = await caMediaGate(env, key, url);
-      return locked ?? serveMedia(env, key, req, url.searchParams.has("sig"));
+      return locked ?? (url.searchParams.has("sig") ? serveMedia(env, key, req, true) : serveMediaCached(env, key, req, ctx));
     }
     // --- Cinematic current affairs: the week's scenes (ca.ts), approved only
     { const r = await publicCa(req, env, path); if (r) return r; }

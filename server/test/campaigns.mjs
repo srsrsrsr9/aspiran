@@ -33,6 +33,18 @@ r = await admin("campaigns/posts?from=2026-12-05&to=2026-12-07");
 assert.ok(r.data.posts.some((p) => p.id === "d003-pyq-x" && p.body.includes("{link}") && p.short.endsWith("/go/d003-pyq-x")));
 assert.ok(r.data.campaigns.some((c) => c.id === "pyq-monday"));
 step("the plan's posts load once, with words, short links and campaigns");
+{
+  const ps = r.data.posts, byId = (id) => ps.find((p) => p.id === id);
+  // WhatsApp Channel, X and Reddit link to the English website; Telegram stays on the Hindi one (Pooja, 7 Dec 2026).
+  assert.equal(byId("d001-bio-x").target, "https://aspiran.in/", byId("d001-bio-x").target);
+  assert.equal(byId("d001-bio-whatsapp").target, "https://aspiran.in/");
+  assert.equal(byId("d001-bio-reddit").target, "https://aspiran.in/");
+  assert.equal(byId("d001-bio-telegram").target, "https://aspiran.in/hi/");
+  assert.equal(byId("d003-pyq-x").target, "https://aspiran.in/pyq/");
+  assert.equal(byId("d003-pyq-x").site, "en");
+  assert.equal(byId("d003-pyq-telegram").site, "hi");
+}
+step("WhatsApp, X and Reddit posts open the English website");
 
 // Telegram gets one post a day; the Dispatch posts point at the ready trailer; Chai posts wait for the day's Chai.
 r = await admin("campaigns/plan", { from: 1, to: 14 });
@@ -76,7 +88,12 @@ assert.ok(r.location.startsWith("https://aspiran.in/pyq/?utm_source=x&utm_medium
 await call("/go/" + pid, { headers: { "user-agent": "WhatsApp/2.23.20.0" } });
 r = await call("/go/no-such-post");
 assert.equal(r.location, "https://aspiran.in/");
+r = await call("/go/" + pid + "/hi", { headers: { "user-agent": "Mozilla/5.0 (Linux; Android 14) Chrome/120" } });
+assert.ok(r.location.startsWith("https://aspiran.in/hi/pyq/?utm_source=x&utm_medium=thread&utm_campaign=" + cid + "&utm_content=" + pid), r.location);
+r = await call("/go/d003-pyq-telegram/en", { headers: { "user-agent": "curl/8" } });
+assert.ok(r.location.startsWith("https://aspiran.in/pyq/?"), r.location);
 step("the short link forwards with the tags and counts a click (not a preview)");
+step("/go/<post>/hi and /en open the same page in the other language");
 
 // Website landing, then a visit, a lead and a sign-up carrying the post's tags.
 assert.equal((await post("/web/land", { campaign: cid, content: pid, source: "x" })).data.counted, true);
@@ -94,7 +111,7 @@ assert.equal((await admin("marketing/refresh", {})).status, 200);
 r = await admin("campaigns/posts?from=2026-12-01&to=2026-12-10&campaign=" + cid);
 const mine = r.data.posts.find((p) => p.id === pid);
 assert.deepEqual({ click: mine.results.click, land: mine.results.land, visit: mine.results.visit, lead: mine.results.lead, signup: mine.results.signup },
-  { click: 1, land: 1, visit: 1, lead: 1, signup: 1 }, JSON.stringify(mine.results));
+  { click: 2, land: 1, visit: 1, lead: 1, signup: 1 }, JSON.stringify(mine.results)); // two clicks: /go/<post> and /go/<post>/hi
 step("click, landing, app visit, contact and sign-up all count for the post");
 
 // Posted, numbers, a copy elsewhere, and the results page.

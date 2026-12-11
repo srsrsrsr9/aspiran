@@ -331,6 +331,41 @@ export async function serveMedia(env: Env, key: string, req?: Request, signed = 
   });
 }
 
+/**
+ * Public media through Cloudflare's edge cache (Pooja, 10 Dec 2026: "videos on the website play very slowly"). Straight
+ * from R2 each piece of a video crossed to the bucket and back, about 1.5 Mbit/s on a phone in India, slower than the
+ * videos themselves. Now the first viewer near a data centre gets the file from R2 as before while the whole file is
+ * copied into that data centre's cache; everyone after (and every seek) is served from the cache, which answers
+ * ranges itself. Signed (Plus) files and files over 200 MB skip the cache. Same cache time as before (a day), so a
+ * re-voiced video shows within a day.
+ */
+const filling = new Set<string>();
+export async function serveMediaCached(env: Env, key: string, req: Request, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
+  const cache = (globalThis as any).caches?.default as Cache | undefined;
+  if (!cache || req.method !== "GET") return serveMedia(env, key, req);
+  const base = new URL(req.url);
+  const cacheKey = `${base.origin}/media/${encodeURI(key)}`;
+  const range = req.headers.get("range");
+  const hit = await cache.match(new Request(cacheKey, { headers: range ? { range } : {} })).catch(() => undefined);
+  if (hit) return hit;
+  const res = await serveMedia(env, key, req);
+  if ((res.status === 200 || res.status === 206) && !filling.has(cacheKey)) {
+    filling.add(cacheKey);
+    ctx.waitUntil((async () => {
+      try {
+        const head = await env.MEDIA!.head(key);
+        if (!head || head.size > 200 * 1024 * 1024) return;
+        const full = await serveMedia(env, key);
+        if (full.status !== 200 || !full.body) return;
+        const headers = new Headers(full.headers);
+        headers.set("content-length", String(head.size));
+        await cache.put(cacheKey, new Response(full.body, { status: 200, headers }));
+      } catch { /* the next viewer tries again */ } finally { filling.delete(cacheKey); }
+    })());
+  }
+  return res;
+}
+
 // --- Desk API (the editor token is already checked) --------------------------------------
 
 export async function contentApi(req: Request, env: Env, path: string, s: Staff): Promise<Response | null> {

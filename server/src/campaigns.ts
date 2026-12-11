@@ -54,7 +54,7 @@ export async function ensureCampaignSchema(env: Env) {
 
 export const CHANNELS: Record<string, string> = {
   x: "X", telegram: "Telegram", whatsapp: "WhatsApp", youtube: "YouTube", instagram: "Instagram", linkedin: "LinkedIn",
-  facebook: "Facebook", reddit: "Reddit", quora: "Quora", sharechat: "ShareChat", moj: "Moj", josh: "Josh", threads: "Threads",
+  facebook: "Facebook", reddit: "Reddit", quora: "Quora", threads: "Threads", // ShareChat, Moj and Josh dropped (Pooja, 10 Dec 2026)
   pinterest: "Pinterest", podcast: "Podcast", email: "Email", print: "Print / QR", sms: "SMS", other: "Other",
 };
 export const FORMATS: Record<string, string> = {
@@ -89,6 +89,34 @@ export function longLink(p: { target: string; channel: string; format: string; c
   return u.toString();
 }
 export const shortLink = (origin: string, id: string) => `${origin.replace(/\/$/, "")}/go/${id}`;
+
+/**
+ * The same page on the English or the Hindi website (aspiran.in/hi/... and aspiran.in/...), or the app in that language.
+ * Pages the Hindi site doesn't have (the game, tools, labs, guides) stay as they are.
+ */
+const EN_ONLY = /^\/(dispatch|tools|labs|marks-back|guides|privacy|terms)(\/|$)/;
+export function siteLangLink(target: string, lang: "en" | "hi") {
+  let u: URL;
+  try { u = new URL(target); } catch { return target; }
+  if (u.hostname === "aspiran.in" || u.hostname === "www.aspiran.in") {
+    const isHi = u.pathname === "/hi" || u.pathname.startsWith("/hi/");
+    if (lang === "en" && isHi) u.pathname = u.pathname.slice(3) || "/";
+    else if (lang === "hi" && !isHi && !EN_ONLY.test(u.pathname)) u.pathname = "/hi" + u.pathname;
+  } else if (/(^|\.)aspiran\.in$/.test(u.hostname) && u.searchParams.has("lang")) u.searchParams.set("lang", lang);
+  return u.toString();
+}
+/** Which website a link opens: "hi", "en", or null when it isn't a page with two languages. */
+export function linkLang(target: string): "hi" | "en" | null {
+  const en = siteLangLink(target, "en"), hi = siteLangLink(target, "hi");
+  return en === hi ? null : target === hi ? "hi" : target === en ? "en" : null;
+}
+/**
+ * Accounts that link to the English website, whatever the post's words (Pooja, marketing, 7 Dec 2026: the WhatsApp
+ * Channel, X and Reddit accounts). English posts on any channel link to the English website too.
+ */
+export const ENGLISH_LINK_CHANNELS = new Set(["x", "whatsapp", "reddit"]);
+export const defaultTarget = (target: string, channel: string, lang: string) =>
+  ENGLISH_LINK_CHANNELS.has(channel) || lang === "en" ? siteLangLink(target, "en") : target;
 /** The short links live on the app's own address, whatever host the admin was opened on. */
 const linkOrigin = (_env: Env, url: URL) => /(^|\.)aspiran\.in$/.test(url.hostname) ? "https://app.aspiran.in" : url.origin;
 
@@ -109,16 +137,19 @@ async function underCap(req: Request, env: Env, what: string, cap = 300) {
   return (turn?.n ?? 1) <= cap;
 }
 
-/** GET /go/<post id>: count the click, then go to the tagged link. An unknown code goes to aspiran.in. */
-export async function goLink(req: Request, env: Env, id: string): Promise<Response> {
+/** GET /go/<post id>[/en|/hi]: count the click, then go to the tagged link. An unknown code goes to aspiran.in. */
+export async function goLink(req: Request, env: Env, id: string, lang?: string): Promise<Response> {
   if (!codeOk(id, 48)) return Response.redirect("https://aspiran.in/", 302);
   await ensureCampaignSchema(env);
+  await englishLinksOnce(env).catch(() => {});
   const p = await env.DB.prepare("SELECT id, campaign, channel, format, target FROM mkt_posts WHERE id = ?").bind(id).first<any>();
   if (!p) return Response.redirect("https://aspiran.in/", 302);
   const ua = req.headers.get("user-agent") ?? "";
   if (req.method === "GET" && ua && !BOT.test(ua)) {
     try { if (await underCap(req, env, "go")) await bump(env, istDay(), p.campaign, p.id, "click"); } catch { /* a count never blocks the visitor */ }
   }
+  // /go/<id>/en and /go/<id>/hi: the same post (counted the same), opening the English or the Hindi website.
+  if (lang === "en" || lang === "hi") p.target = siteLangLink(p.target, lang);
   return new Response(null, { status: 302, headers: { location: longLink(p), "cache-control": "no-store", "referrer-policy": "no-referrer-when-downgrade" } });
 }
 
@@ -229,7 +260,7 @@ export async function preparePlan(env: Env, s: Staff | null, from: number, to: n
     const res = await env.DB.batch(posts.slice(i, i + 50).map((p) => env.DB.prepare(
       `INSERT INTO mkt_posts (id, campaign, plan_day, title, channel, format, lang, body, target, due, status, notes, created_by, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, 'plan', ?, ?) ON CONFLICT(id) DO NOTHING`,
-    ).bind(p.id, p.campaign, p.day, p.title, p.channel, p.format, p.lang, p.body, p.target, p.due, p.notes ?? null, t, t)));
+    ).bind(p.id, p.campaign, p.day, p.title, p.channel, p.format, p.lang, p.body, defaultTarget(p.target, p.channel, p.lang), p.due, p.notes ?? null, t, t)));
     added += res.reduce((a, r) => a + (r.meta?.changes ?? 0), 0);
   }
   await setSetting(env, "campaign_plan_prepared", Math.max(to, await getSetting<number>(env, "campaign_plan_prepared", 0)), s ? label(s) : "plan");
@@ -260,33 +291,82 @@ const fixNotes = (n: string | null | undefined) => (n && /stitch oath\.mp4/.test
 export const planDay = (d: number) => oneTelegramADay(planPostsFor(d)).map((p) => ({ ...p, notes: fixNotes(p.notes) }));
 
 /**
- * Current affairs posts (आज की चाय): the plan is written ahead, so its text has gaps for the day's three stories
- * ([ख़बर 1], [story 1]...). Once that day's Chai is published (06:00 IST), the gaps fill with its headlines, so the post
- * is ready to copy as it is (Pooja, 8 Dec 2026: "scripts are provided, not posts"). Before that the post says when.
+ * Current affairs posts (आज की चाय) and the weekly ones: the plan is written ahead, so its text has gaps for the day's
+ * stories. Once that day's Chai is published (06:00 IST), the gaps fill from it, so the post is ready to copy as it is
+ * (Pooja, 8 Dec 2026: "scripts are provided, not posts"). Before that the post says when.
+ * Gaps (Hindi / English):
+ *   [ख़बर N] / [story N]    the Nth story's headline
+ *   [सार N] / [gist N]      its first sentence: the fact itself (Pooja, 11 Dec: every post must teach something)
+ *   [सवाल] [विकल्प] [जवाब] / [question] [options] [answer]   a quiz question from the day's cards, with the answer
+ *   [हफ़्ते की ख़बरें] / [this week]   the last seven days' lead stories, one line each
+ * "याद है?" (yaad-hai) posts take their question from the Chai of a week before: a recall question, not a new one.
  */
+const GAPS = /\[(ख़बर|story|सार|gist) \d\]|\[(सवाल|विकल्प|जवाब|question|options|answer|हफ़्ते की ख़बरें|this week)\]|\[वीडियो( यहाँ)?\]|\[video( here)?\]/i;
+const isoMinus = (day: string, n: number) => new Date(Date.parse(day + "T00:00:00Z") - n * 864e5).toISOString().slice(0, 10);
+const oneLine = (x: unknown) => String(x ?? "").replace(/\s+/g, " ").trim();
+/** The first sentence of a summary, at most about 170 characters, cut at a word. */
+export function gistOf(summary: unknown): string {
+  const t = oneLine(summary);
+  const first = t.split(/(?<=[.!?।])\s+/)[0] || t;
+  if (first.length <= 170) return first;
+  const cut = first.slice(0, 168);
+  return cut.slice(0, cut.lastIndexOf(" ") > 100 ? cut.lastIndexOf(" ") : 168).replace(/[,;:–-]\s*$/, "") + "…";
+}
+const LETTERS = ["A", "B", "C", "D"];
+function quizOf(cards: any[], hi: boolean) {
+  for (const c of cards) {
+    const m = (hi ? c.hi?.mcq : null) ?? c.examCorner?.mcq;
+    if (m?.question && Array.isArray(m.options) && m.options.length === 4) return m;
+  }
+  return null;
+}
+export function fillPostBody(body: string, lang: string, cards: any[], week: any[] = []): string {
+  const hi = lang !== "en";
+  const head = (c: any, h: boolean) => (h ? oneLine(c?.hi?.headline) || oneLine(c?.headline) : oneLine(c?.headline));
+  const gist = (c: any, h: boolean) => gistOf(h ? c?.hi?.summary || c?.summary : c?.summary);
+  let out = body;
+  for (let i = 0; i < 3; i++) {
+    const c = cards[i];
+    out = out.split(`[ख़बर ${i + 1}]`).join(c ? head(c, true) : "").replace(new RegExp(`\\[story ${i + 1}\\]`, "gi"), c ? head(c, false) : "")
+      .split(`[सार ${i + 1}]`).join(c ? gist(c, true) : "").replace(new RegExp(`\\[gist ${i + 1}\\]`, "gi"), c ? gist(c, false) : "");
+  }
+  const qh = quizOf(cards, true), qe = quizOf(cards, false);
+  const opts = (m: any) => (m ? m.options.map((o: string, i: number) => `${LETTERS[i]}) ${oneLine(o)}`).join("\n") : "");
+  const ans = (m: any, h: boolean) => (m ? `${LETTERS[m.answerIndex]}) ${oneLine(m.options[m.answerIndex])}${m.explanation ? (h ? ". " : ". ") + gistOf(m.explanation) : ""}` : "");
+  out = out.split("[सवाल]").join(oneLine(qh?.question)).split("[विकल्प]").join(opts(qh)).split("[जवाब]").join(ans(qh, true))
+    .replace(/\[question\]/gi, oneLine(qe?.question)).replace(/\[options\]/gi, opts(qe)).replace(/\[answer\]/gi, ans(qe, false));
+  const weekLines = (h: boolean) => week.filter(Boolean).map((c) => `• ${head(c, h)}`).join("\n");
+  out = out.split("[हफ़्ते की ख़बरें]").join(weekLines(true)).replace(/\[this week\]/gi, weekLines(false));
+  // Lines that only held a slot for a video, or a gap with nothing to fill it (no quiz that day): dropped.
+  return out.split("\n").filter((l) => !/^\s*\[(वीडियो( यहाँ)?|video( here)?|कार्ड|card)\]\s*$/i.test(l))
+    // A story, fact or quiz line whose gap had nothing to fill it (fewer than three stories, no quiz that day).
+    .filter((l) => !/^\s*([1-9][./]|→|•)\s*$/.test(l) && !/^\s*([1-9]\/\s*)?(❓|✅|Quiz|Answer|जवाब|सवाल)[^\n]*:\s*$/i.test(l))
+    .join("\n").replace(/\n{3,}/g, "\n\n");
+}
 export async function fillChai(env: Env, posts: any[]) {
-  const need = posts.filter((p) => p.body && /\[(ख़बर|story) 1\]|\[वीडियो( यहाँ)?\]|\[video( here)?\]/i.test(p.body) && p.due);
+  const need = posts.filter((p) => p.body && p.due && GAPS.test(p.body));
   if (!need.length) return posts;
-  const days = [...new Set(need.map((p) => p.due))].slice(0, 20);
+  const dayOf = (p: any) => (p.campaign === "yaad-hai" ? isoMinus(p.due, 7) : p.due);
+  const isWeek = (p: any) => /\[(हफ़्ते की ख़बरें|this week)\]/i.test(p.body);
+  const days = new Set<string>();
+  for (const p of need.slice(0, 40)) {
+    days.add(dayOf(p));
+    if (isWeek(p)) for (let i = 1; i <= 7; i++) days.add(isoMinus(p.due, i));
+  }
   const briefs = new Map<string, any[]>();
-  for (const d of days) {
+  for (const d of [...days].slice(0, 60)) {
     const row = await env.DB.prepare("SELECT json FROM briefs WHERE day = ?").bind(d).first<{ json: string }>().catch(() => null);
     if (row) { try { briefs.set(d, shareableCards(JSON.parse(row.json)).slice(0, 3)); } catch { /* a bad brief leaves the gaps */ } }
   }
-  const clean = (x: unknown) => String(x ?? "").replace(/\s+/g, " ").trim();
   for (const p of need) {
-    const cards = briefs.get(p.due);
+    const cards = briefs.get(dayOf(p));
     if (!cards?.length) { p.fill = "waiting"; continue; }
-    let body: string = p.body;
-    cards.forEach((c, i) => {
-      body = body.replace(`[ख़बर ${i + 1}]`, clean(c.hi?.headline) || clean(c.headline)).replace(new RegExp(`\\[story ${i + 1}\\]`, "i"), clean(c.headline));
-    });
-    // Lines that only held a slot for a video: the post works without it (attach the video if there is one).
-    body = body.split("\n").filter((l) => !/^\s*\[(वीडियो( यहाँ)?|video( here)?|कार्ड|card)\]\s*$/i.test(l)).join("\n");
-    // The WhatsApp version names no stories: add them under the first line.
-    if (!/\n\s*1\. /.test(body)) {
+    const week = isWeek(p) ? Array.from({ length: 7 }, (_, i) => briefs.get(isoMinus(p.due, 7 - i))?.[0]).filter(Boolean) : [];
+    let body = fillPostBody(p.body, p.lang, cards, week);
+    // The old WhatsApp version names no stories: add them under the first line.
+    if (p.campaign === "aaj-ki-chai" && !/\n\s*1\. /.test(body)) {
       const lines = body.split("\n"), hi = p.lang !== "en";
-      lines.splice(1, 0, ...cards.map((c, i) => `${i + 1}. ${hi ? clean(c.hi?.headline) || clean(c.headline) : clean(c.headline)}`));
+      lines.splice(1, 0, ...cards.map((c, i) => `${i + 1}. ${hi ? oneLine(c.hi?.headline) || oneLine(c.headline) : oneLine(c.headline)}`));
       body = lines.join("\n");
     }
     p.body = body; p.fill = "filled";
@@ -310,6 +390,7 @@ const zero = () => Object.fromEntries(TOUCH_STEPS.map((s) => [s, 0])) as Record<
 /** Posts in a date range (by due date, or posted date when not planned), with their links and results. */
 export async function listPosts(env: Env, url: URL, origin: string) {
   await ensureCampaignSchema(env);
+  await englishLinksOnce(env);
   const today = istDay();
   const from = isDay(url.searchParams.get("from")) ? url.searchParams.get("from")! : addDays(today, -7);
   const to = isDay(url.searchParams.get("to")) ? url.searchParams.get("to")! : addDays(today, 7);
@@ -327,12 +408,29 @@ export async function listPosts(env: Env, url: URL, origin: string) {
   const campaigns = (await env.DB.prepare("SELECT id, name, target, status, plan FROM mkt_campaigns ORDER BY plan DESC, name").all<any>()).results ?? [];
   return {
     from, to, today,
-    posts: all.map((p) => ({ ...p, short: shortLink(origin, p.id), long: longLink(p), results: { ...zero(), ...(totals.get(p.id) ?? {}) } })),
+    posts: all.map((p) => ({ ...p, short: shortLink(origin, p.id), long: longLink(p), site: linkLang(p.target), results: { ...zero(), ...(totals.get(p.id) ?? {}) } })),
     campaigns, channels: CHANNELS, formats: FORMATS,
     planPrepared: await getSetting<number>(env, "campaign_plan_prepared", 0),
     planNew: (await getSetting<number>(env, "campaign_plan_prepared", 0)) > 0 && (await getSetting<number>(env, "campaign_plan_version", 0)) < PLAN_POST_COUNT,
     planDay: planDayOf(today),
   };
+}
+
+/**
+ * Once: posts already on the list for the WhatsApp Channel, X and Reddit (and English posts) move to the English
+ * website. Their tags don't change, so what they brought in stays with them, and links already shared follow.
+ */
+let englishDone = false;
+async function englishLinksOnce(env: Env) {
+  if (englishDone) return;
+  if ((await getSetting<number>(env, "campaign_links_en", 0)) >= 1) { englishDone = true; return; }
+  const rows = (await env.DB.prepare(`SELECT id, channel, lang, target FROM mkt_posts WHERE channel IN (${[...ENGLISH_LINK_CHANNELS].map(() => "?").join(",")}) OR lang = 'en'`)
+    .bind(...ENGLISH_LINK_CHANNELS).all<{ id: string; channel: string; lang: string; target: string }>()).results ?? [];
+  const changes = rows.map((r) => [r.id, defaultTarget(r.target, r.channel, r.lang), r.target]).filter(([, to, from]) => to !== from);
+  for (let i = 0; i < changes.length; i += 50)
+    await env.DB.batch(changes.slice(i, i + 50).map(([id, to]) => env.DB.prepare("UPDATE mkt_posts SET target = ?, updated_at = ? WHERE id = ?").bind(to, now(), id)));
+  await setSetting(env, "campaign_links_en", 1, "campaigns");
+  englishDone = true;
 }
 
 /** Day of the 100-day plan (day 1 = 5 Dec 2026), or null outside it. */
@@ -347,7 +445,7 @@ export async function savePost(env: Env, s: Staff, body: any, origin: string) {
   if (body?.id && !existing) return bad("No such post.", 404);
   const camp = await env.DB.prepare("SELECT id, target FROM mkt_campaigns WHERE id = ?").bind(String(body?.campaign ?? "")).first<any>();
   if (!camp) return bad("Pick a campaign (or make one first).");
-  const p = cleanPost(body, camp.target);
+  const p = cleanPost(body, camp.target ? defaultTarget(camp.target, String(body?.channel ?? ""), String(body?.lang ?? "")) : camp.target);
   if (typeof p === "string") return bad(p);
   const t = now();
   if (existing) {
@@ -374,7 +472,7 @@ export async function copyPost(env: Env, s: Staff, id: string, body: any, origin
   const nid = await newPostId(env, `${p.id.replace(new RegExp(`-(${Object.keys(CHANNELS).join("|")})(-en)?(-\\d+)?$`), "")}-${channel}`);
   const t = now();
   await env.DB.prepare(`INSERT INTO mkt_posts (id, campaign, plan_day, title, channel, format, lang, body, target, due, status, notes, created_by, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?)`).bind(nid, p.campaign, p.plan_day, p.title, channel, format, p.lang, p.body, p.target, p.due ?? istDay(), p.notes, label(s), t, t).run();
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?)`).bind(nid, p.campaign, p.plan_day, p.title, channel, format, p.lang, p.body, defaultTarget(p.target, channel, p.lang), p.due ?? istDay(), p.notes, label(s), t, t).run();
   return json({ ok: true, id: nid, short: shortLink(origin, nid) });
 }
 
