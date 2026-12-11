@@ -38,6 +38,7 @@ from maya import Maya, VOICE  # noqa: E402
 FPS = 30
 JOIN_GAP = 0.12                      # cues closer than this are one sentence group
 FLAG = (0.85, 1.15)                  # stretch outside this gets flagged
+STATS = {"load": 0.0, "speak": 0.0, "audio": 0.0}   # Maya seconds this run: model load, speaking, audio made
 OUT = Path(os.environ.get("REVOICE_OUT", "/Volumes/Srinivas/AspiranStudio/revoice-maya"))
 
 
@@ -99,7 +100,9 @@ def take(maya, cache, text, lang):
     f = cache / f"{h}.wav"
     if not f.exists():
         part = f.with_suffix(".part.wav")
-        maya().say(text, lang, part, voice=voice); part.rename(f)
+        t0 = time.time(); m = maya(); t1 = time.time()
+        m.say(text, lang, part, voice=voice); part.rename(f)
+        STATS["load"] += t1 - t0; STATS["speak"] += time.time() - t1; STATS["audio"] += duration(f)
     return f
 
 
@@ -226,7 +229,7 @@ def do_pack(pack, out, maya, only=(), redo=False, limit=None, log=print):
         else:
             m2["voice"] = {"provider": "mixed", "note": "Episodes with their own voice field were re-voiced with Maya 2; the rest keep their old voice."}
         mout.write_text(json.dumps(m2, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-        rec = {"key": key, "kind": "short", "pack": pack.name, "id": ep["id"], "file": str(dest / ep["mp4"]),
+        rec = {"maya": {k: round(v, 1) for k, v in STATS.items()}, "key": key, "kind": "short", "pack": pack.name, "id": ep["id"], "file": str(dest / ep["mp4"]),
                "source": str(src / ep["mp4"]), "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "wall": round(time.time() - t0, 1),
                **{k: info[k] for k in ("seconds", "old", "stretch", "flagged", "groups", "speechChars")}}
         mark_done(out, rec); n += 1

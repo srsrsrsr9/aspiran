@@ -12,7 +12,7 @@ drive plugged in), so the model loads once (about a minute) and each line then t
 Long text is cut at sentence ends into pieces of at most PIECE characters (Maya works best on short requests) and the
 pieces are joined with a short pause, as the kit's `narrate` command does. Text is spoken as written: digits stay digits.
 """
-import json, os, re, subprocess, tempfile, threading
+import json, os, re, shutil, subprocess, tempfile, threading
 from pathlib import Path
 
 STUDIO = Path(os.environ.get("ASPIRAN_STUDIO", Path.home() / "AspiranStudio"))
@@ -52,10 +52,14 @@ class Maya:
         self.lock = threading.Lock()
 
     def _one(self, text, lang, voice, out):
-        self.p.stdin.write(json.dumps({"text": text, "voice": voice, "lang": lang, "out": str(out)}, ensure_ascii=False) + "\n")
+        # the kit's server moves its temp file into place with os.replace, which fails across disks (the external
+        # drive): it writes into a local temp folder and the file is moved from there
+        out = Path(out); local = Path(tempfile.mkdtemp(prefix="maya-one-")) / ("x" + out.suffix)
+        self.p.stdin.write(json.dumps({"text": text, "voice": voice, "lang": lang, "out": str(local)}, ensure_ascii=False) + "\n")
         self.p.stdin.flush()
         r = json.loads(self.p.stdout.readline() or '{"ok": false, "error": "Maya stopped"}')
         if not r.get("ok"): raise RuntimeError(f"Maya: {r.get('error')}")
+        shutil.move(str(local), str(out)); local.parent.rmdir()
 
     def say(self, text, lang, out, voice=None):
         """Speak text into out (.wav or .mp3). Returns out."""

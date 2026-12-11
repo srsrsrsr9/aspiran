@@ -144,7 +144,7 @@ def revoice_aside(adir):
     prov_name = json.loads(vf.read_text()).get("provider")
     if prov_name not in RETIRED: return
     keep = adir / f"_old-{prov_name}"; keep.mkdir(exist_ok=True)
-    for f in list(adir.glob("*.mp3")) + [adir / "check.json", vf]:
+    for f in [f for f in adir.glob("*.mp3") if not f.name.startswith("._")] + [adir / "check.json", vf]:
         if f.exists(): shutil.move(str(f), str(keep / f.name))
     print(f"  old {RETIRED[prov_name]} takes moved to {keep}", flush=True)
 
@@ -206,7 +206,7 @@ def record(spec, adir, lang="en", eleven=False):
     for i, b in best.items():
         shutil.copy(b["tmp"], out / f"{i:02d}.mp3")
         check[str(i)] = {"text": spec["segments"][i - 1]["say"], "score": b["score"], "heard": b["heard"], "align": b["align"], "ok": b["score"] >= NEED[lang]}
-    for f in out.glob("*.t*.mp3"): f.unlink()
+    for f in out.glob("*.t*.mp3"): f.unlink(missing_ok=True)  # missing_ok: exFAT drives list ._ sidecars that vanish with their file
     cp.write_text(json.dumps(check, ensure_ascii=False, indent=1))
     low = [k for k, c in check.items() if c.get("score", 1) < NEED[lang]]
     if low: print(f"  below the bar ({NEED[lang]}), listen to these: {', '.join(low)}", flush=True)
