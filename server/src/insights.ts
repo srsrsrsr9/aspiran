@@ -27,7 +27,7 @@ const REPLAY = (env: Env) => `https://us.posthog.com/project/${PROJECT(env)}/rep
 /** The studying events (part 1). Counted in "What gets used". */
 export const STUDY_EVENTS = ["note_open", "note_done", "audio_play", "audio_done", "video_play", "video_done", "practice_answer", "practice_piece",
   "mock_start", "mock_done", "pyq_open", "answer_submit", "answer_rewrite", "answer_evaluated", "review_done", "flashcard_session", "chai_read",
-  "pod_session", "pod_message", "prep_minutes", "roadmap_built", "search", "share", "bite_start", "bite_done"] as const;
+  "pod_session", "pod_message", "prep_minutes", "roadmap_built", "search", "share", "bite_start", "bite_done", "trick_start", "trick_done", "trick_make"] as const;
 
 // --- PostHog, read-only, cached an hour -------------------------------------------------------------------------
 
@@ -242,6 +242,38 @@ export async function insightsReport(env: Env, now = Date.now()) {
     trend: { what: "Bites finished a day", values: series(biteDaily) },
   };
 
+  // 5b2. Memory tricks (memory.js, 11 Dec 2026): use, completion, accuracy by kind, return visits, own hooks made, and the
+  // same next-day question as Bites.
+  const tRows = await all<{ name: string; n: number; people: number }>(
+    "SELECT name, COUNT(*) AS n, COUNT(DISTINCT COALESCE(member_id, install_id)) AS people FROM events WHERE day >= ? AND name IN ('trick_start', 'trick_done', 'trick_make') GROUP BY name", since30);
+  const tn = (k: string) => tRows.find((r) => r.name === k) ?? { n: 0, people: 0 };
+  const trickKinds = await all<{ k: string; started: number; done: number; people: number; right: number; of: number; again: number }>(
+    `SELECT json_extract(props, '$.k') AS k, SUM(name = 'trick_start') AS started, SUM(name = 'trick_done') AS done,
+       COUNT(DISTINCT COALESCE(member_id, install_id)) AS people,
+       SUM(CASE WHEN name = 'trick_done' THEN CAST(json_extract(props, '$.right') AS INTEGER) ELSE 0 END) AS right,
+       SUM(CASE WHEN name = 'trick_done' THEN CAST(json_extract(props, '$.of') AS INTEGER) ELSE 0 END) AS of,
+       SUM(CASE WHEN name = 'trick_done' THEN CAST(json_extract(props, '$.again') AS INTEGER) ELSE 0 END) AS again
+     FROM events WHERE day >= ? AND name IN ('trick_start', 'trick_done') GROUP BY 1 ORDER BY started DESC LIMIT 20`, since30);
+  const trickDaily = await all<{ day: string; n: number }>(
+    "SELECT day, COUNT(*) AS n FROM events WHERE name = 'trick_done' AND day >= ? GROUP BY day", since30);
+  const tRet = await one<{ tDays: number; tBack: number; otherDays: number; otherBack: number }>(
+    `WITH d AS (SELECT COALESCE(member_id, install_id) AS who, day, MAX(name = 'trick_done') AS did FROM events
+                WHERE day >= ? AND day < ? AND COALESCE(member_id, install_id) IS NOT NULL GROUP BY 1, 2),
+          nx AS (SELECT DISTINCT COALESCE(member_id, install_id) AS who, day FROM events WHERE day > ? AND COALESCE(member_id, install_id) IS NOT NULL)
+     SELECT SUM(d.did = 1) AS tDays, SUM(d.did = 1 AND nx.who IS NOT NULL) AS tBack, SUM(d.did = 0) AS otherDays, SUM(d.did = 0 AND nx.who IS NOT NULL) AS otherBack
+     FROM d LEFT JOIN nx ON nx.who = d.who AND nx.day = date(d.day, '+1 day')`, since30, today, since30);
+  const tRight = trickKinds.reduce((a, r) => a + (r.right ?? 0), 0), tOf = trickKinds.reduce((a, r) => a + (r.of ?? 0), 0), tAgain = trickKinds.reduce((a, r) => a + (r.again ?? 0), 0);
+  const tricksCard = {
+    title: "Memory tricks",
+    says: "Last 30 days of Memory tricks (hooks, number hooks, memory palace, stories, tell-apart, why chains, blank page, explain it simply, answer frames): how many people start and finish them, how much they get right first time by kind, how many come back for the spaced check, how many make their own hook, and whether a trick day brings people back the next day.",
+    started: tn("trick_start").n, done: tn("trick_done").n, people: tn("trick_start").people, finishers: tn("trick_done").people,
+    finishedPct: pct(tn("trick_done").n, tn("trick_start").n), rightPct: pct(tRight, tOf), returns: tAgain,
+    made: tn("trick_make").n, makers: tn("trick_make").people,
+    nextDay: { withTrick: pct(tRet?.tBack ?? 0, tRet?.tDays ?? 0), withTrickDays: tRet?.tDays ?? 0, without: pct(tRet?.otherBack ?? 0, tRet?.otherDays ?? 0), withoutDays: tRet?.otherDays ?? 0 },
+    kinds: trickKinds.map((r) => ({ k: r.k, started: r.started, done: r.done, people: r.people, finishedPct: pct(Math.min(r.done, r.started), r.started), rightPct: pct(r.right, r.of), again: r.again })),
+    trend: { what: "Memory tricks finished a day", values: series(trickDaily) },
+  };
+
   // 5c. District Dispatch (the marketing game, aspiran.in/dispatch/): plays, finishes, roles, grades, shares, clicks
   // through to Aspiran, coming-soon votes, and the sign-ups whose first link came from the game (utm_source=game).
   const gRows = await all<{ name: string; n: number; people: number }>(
@@ -332,7 +364,7 @@ export async function insightsReport(env: Env, now = Date.now()) {
 
   return {
     today, posthogConnected: !!env.POSTHOG_PERSONAL_KEY,
-    cards: { today: todayCard, funnel, sources: sourcesCard, return: returnCard, used: usedCard, bites: bitesCard, game: gameCard, health: healthCard, breaks: breaksCard, organisations: orgCard },
+    cards: { today: todayCard, funnel, sources: sourcesCard, return: returnCard, used: usedCard, bites: bitesCard, tricks: tricksCard, game: gameCard, health: healthCard, breaks: breaksCard, organisations: orgCard },
     note: "Our own database for members, pods, centres and payments; PostHog for the website, screens and errors, fetched at most once an hour. No text anyone wrote is in either.",
   };
 }

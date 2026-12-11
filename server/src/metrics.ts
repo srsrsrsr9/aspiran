@@ -74,6 +74,14 @@ const CLIENT_EVENTS: Record<string, (p: any) => Record<string, unknown> | null> 
   bite_start: (p) => (code(p.id, 64) ? { id: code(p.id, 64), s: code(p.s, 40), why: code(p.why, 12) } : null),
   bite_done: (p) => { const of = count(p.of, 12); return code(p.id, 64) && of ? { id: code(p.id, 64), s: code(p.s, 40), right: Math.min(count(p.right, 12) ?? 0, of), of,
     secs: count(p.secs, 3600), miss: code(p.miss, 60), again: choice(p.again, 0, 1) ?? 0 } : null; },
+  // Memory tricks (memory.js, 11 Dec 2026): which trick (or "own" for a learner's own hook) and its kind, whether it's
+  // a return visit, and at the end how many checks were right first time and how long it took. Then hooks made, and the
+  // "Pick a trick" answers. Codes and counts only; never the text of a learner's own hook.
+  trick_start: (p) => (code(p.id, 64) ? { id: code(p.id, 64), k: code(p.k, 12), again: choice(p.again, 0, 1) ?? 0 } : null),
+  trick_done: (p) => { const of = count(p.of, 12); return code(p.id, 64) && of ? { id: code(p.id, 64), k: code(p.k, 12), right: Math.min(count(p.right, 12) ?? 0, of), of,
+    secs: count(p.secs, 3600), again: choice(p.again, 0, 1) ?? 0 } : null; },
+  trick_make: (p) => ({ n: count(p.n, 12) }),
+  trick_pick: (p) => (code(p.k, 12) ? { k: code(p.k, 12) } : null),
   // District Dispatch, the marketing game on aspiran.in/dispatch/ (5 Dec 2026): where the player came from, the service
   // they picked, how the week ended (won 0/1, grade, day reached, gems, masterstrokes, Govt points), shares, clicks
   // through to Aspiran and votes for coming-soon services. Codes and counts only; no name, no answers.

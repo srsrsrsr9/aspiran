@@ -334,6 +334,9 @@ function drawEnd() {
       h("p.bite-score", L(`${right} of ${of} first time`, `${of} में से ${right} पहली बार में`)),
       h("div.bite-dots.big", P.results.map((ok) => h("i" + (ok ? ".ok" : ".no")))),
       leaf && h("p.bite-leaf", "🌿 " + leaf),
+      // A list or order round slipped and a memory trick covers the topic (memory.js): offer it.
+      misses.some((k) => k === "order" || k === "match" || k === "sort") && b.n && C.trickFor?.(b.n) && h("a.card.link.bite-today", { href: "#memory/" + C.trickFor(b.n).id, style: { textAlign: "left" } },
+        h("span.win-k", "Make it stick with a memory trick"), h("div.small.muted", "A hook, a story or a number picture for this topic, in a minute.")),
       h("p.small.muted", ratio < 1 ? L("The ones that slipped come back tomorrow, when they'll stick better.", "जो छूटे, वे कल लौटेंगे, तब बेहतर याद रहेंगे।")
         : L(`Back in ${gap} days for a quick check, just before you'd forget.`, `${gap} दिन बाद एक छोटी जाँच, भूलने से ठीक पहले।`)),
       keep.length > 0 && h("div.bite-keep", h("strong", L("Keep these", "ये याद रखिए")), h("ul", keep.map((k) => h("li", k)))),

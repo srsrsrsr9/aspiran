@@ -1,0 +1,142 @@
+// Memory tricks that build understanding: tell them apart, why chain, blank page, explain it simply, answer frame.
+// Format: content/memory/build.py.
+
+# crr-vs-slr | gs3-1 | apart
+title: CRR or SLR?
+title.hi: CRR या SLR?
+a: CRR (Cash Reserve Ratio)
+a.hi: CRR (नक़द आरक्षित अनुपात)
+b: SLR (Statutory Liquidity Ratio)
+b.hi: SLR (सांविधिक तरलता अनुपात)
+key: CRR is cash parked with the RBI. SLR stays in the bank's own safe: cash, gold, government bonds.
+key.hi: CRR: नक़द, RBI के पास। SLR: बैंक की अपनी तिजोरी में, नक़द, सोना, सरकारी बॉन्ड।
+items: Kept with the RBI>1 ; Kept by the bank itself>2 ; Only cash counts>1 ; Gold and government securities count>2 ; The bank earns no interest on it>1 ; The bank can earn interest on the bonds it holds>2
+items.hi: RBI के पास रखा जाता है>1 ; बैंक अपने पास रखता है>2 ; सिर्फ़ नक़द गिना जाता है>1 ; सोना और सरकारी प्रतिभूतियाँ भी गिनी जाती हैं>2 ; इस पर बैंक को कोई ब्याज नहीं मिलता>1 ; रखे गए बॉन्ड पर बैंक ब्याज कमा सकता है>2
+
+# art32-vs-226 | gs2-4 | apart
+title: Article 32 or Article 226?
+title.hi: अनुच्छेद 32 या 226?
+a: Article 32 (Supreme Court)
+a.hi: अनुच्छेद 32 (सुप्रीम कोर्ट)
+b: Article 226 (High Courts)
+b.hi: अनुच्छेद 226 (हाई कोर्ट)
+key: 32 is narrow and deep: only Fundamental Rights, and it is itself a Fundamental Right. 226 is wide: Fundamental Rights and "any other purpose".
+key.hi: 32 संकरा पर गहरा: सिर्फ़ मौलिक अधिकार, और ख़ुद एक मौलिक अधिकार। 226 चौड़ा: मौलिक अधिकार और "किसी अन्य प्रयोजन" के लिए भी।
+items: Is itself a Fundamental Right>1 ; Can be used for legal rights other than Fundamental Rights>2 ; Writs run across the whole of India>1 ; Writs run within the court's own territory>2 ; Ambedkar called it the heart and soul of the Constitution>1 ; The court has wider discretion to refuse>2
+items.hi: ख़ुद एक मौलिक अधिकार है>1 ; मौलिक अधिकारों के अलावा क़ानूनी अधिकारों के लिए भी>2 ; रिट पूरे भारत में लागू>1 ; रिट अदालत के अपने क्षेत्र में लागू>2 ; आंबेडकर ने इसे संविधान का हृदय और आत्मा कहा>1 ; अदालत को मना करने की ज़्यादा छूट>2
+
+# np-vs-sanctuary | pre-6 | apart
+title: National Park or Wildlife Sanctuary?
+title.hi: राष्ट्रीय उद्यान या वन्यजीव अभयारण्य?
+a: National Park
+a.hi: राष्ट्रीय उद्यान
+b: Wildlife Sanctuary
+b.hi: वन्यजीव अभयारण्य
+key: A National Park is stricter: no grazing, no private rights. A Sanctuary allows some activity under control.
+key.hi: राष्ट्रीय उद्यान ज़्यादा सख़्त: न चराई, न निजी अधिकार। अभयारण्य में कुछ गतिविधियाँ नियंत्रण में चल सकती हैं।
+items: No grazing of livestock at all>1 ; Grazing may be regulated and allowed>2 ; Some rights of local people may continue>2 ; Boundaries change only by a resolution of the State legislature>1 ; Higher level of protection>1 ; Usually declared first, upgraded later>2
+items.hi: पशु चराई बिलकुल नहीं>1 ; चराई नियंत्रण में हो सकती है>2 ; स्थानीय लोगों के कुछ अधिकार बने रह सकते हैं>2 ; सीमा सिर्फ़ राज्य विधानमंडल के प्रस्ताव से बदलती है>1 ; सुरक्षा का स्तर ज़्यादा>1 ; अक्सर पहले यही घोषित होता है, बाद में दर्जा बढ़ता है>2
+
+# narmada-no-delta | gs1-7 | why
+title: Why Narmada and Tapi make no delta
+title.hi: नर्मदा और तापी डेल्टा क्यों नहीं बनातीं
+fact: The Narmada and the Tapi end in estuaries, not deltas.
+fact.hi: नर्मदा और तापी का मुहाना ज्वारनदमुख (एस्चुअरी) है, डेल्टा नहीं।
+step: Why no delta at their mouths? || *Little silt settles there: they flow fast and the tides carry it away | They flow into the Bay of Bengal | They dry up before the sea
+step.hi: उनके मुहाने पर डेल्टा क्यों नहीं? || *वहाँ गाद कम जमती है: बहाव तेज़ है और ज्वार उसे बहा ले जाता है | वे बंगाल की खाड़ी में गिरती हैं | वे समुद्र से पहले सूख जाती हैं
+step: Why do they flow fast and carry little silt? || *They run through narrow rift valleys over hard rock | They are fed by glaciers | They cross a flat plain
+step.hi: वे तेज़ क्यों बहती हैं और गाद कम क्यों लातीं? || *वे कठोर चट्टानों वाली संकरी भ्रंश घाटियों से बहती हैं | उन्हें हिमनद पानी देते हैं | वे समतल मैदान पार करती हैं
+step: Why are there rift valleys there? || *The land sank along faults between the Vindhyas and the Satpuras | Rivers carved them over millions of years | Glaciers dug them out
+step.hi: वहाँ भ्रंश घाटियाँ क्यों हैं? || *विंध्य और सतपुड़ा के बीच भ्रंशों के साथ ज़मीन धँस गई | नदियों ने लाखों साल में काटीं | हिमनदों ने खोदीं
+chain: Faults made rift valleys, rift valleys mean fast flow over hard rock, fast flow means little silt, and tides clear the rest: estuaries, not deltas.
+chain.hi: भ्रंश से भ्रंश घाटी, घाटी में कठोर चट्टान पर तेज़ बहाव, तेज़ बहाव से कम गाद, और बाक़ी ज्वार ले जाता है: डेल्टा नहीं, एस्चुअरी।
+
+# repo-inflation | gs3-1 | why
+title: Why a higher repo rate cools prices
+title.hi: रेपो दर बढ़ने से महँगाई क्यों घटती है
+fact: The RBI raises the repo rate when inflation is high.
+fact.hi: महँगाई ज़्यादा हो तो RBI रेपो दर बढ़ाता है।
+step: What happens to banks first? || *Borrowing from the RBI costs them more | They must keep more cash with the RBI | They get more money to lend
+step.hi: पहले बैंकों पर क्या असर होता है? || *RBI से उधार लेना महँगा हो जाता है | उन्हें RBI के पास ज़्यादा नक़द रखना पड़ता है | उनके पास उधार देने को ज़्यादा पैसा आता है
+step: So what do banks do? || *Raise their own lending rates, so loans cost more | Cut interest on loans | Stop taking deposits
+step.hi: तो बैंक क्या करते हैं? || *अपनी उधार दरें बढ़ाते हैं, लोन महँगे होते हैं | लोन पर ब्याज घटाते हैं | जमा लेना बंद करते हैं
+step: Why does that cool prices? || *People and firms borrow and spend less, so demand falls | The government prints less money | Imports become cheaper
+step.hi: इससे दाम क्यों ठंडे पड़ते हैं? || *लोग और कंपनियाँ कम उधार लेकर कम ख़र्च करते हैं, माँग घटती है | सरकार कम नोट छापती है | आयात सस्ता हो जाता है
+chain: Repo up, banks' cost up, loan rates up, borrowing and spending down, demand down, prices cool.
+chain.hi: रेपो ऊपर, बैंकों की लागत ऊपर, लोन की दर ऊपर, उधार और ख़र्च नीचे, माँग नीचे, दाम ठंडे।
+
+# thar-dry | gs1-7 | why
+title: Why the Thar stays dry
+title.hi: थार सूखा क्यों रहता है
+fact: The Thar gets very little rain, even though monsoon winds blow across it.
+fact.hi: मानसूनी हवाएँ थार के ऊपर से गुज़रती हैं, फिर भी वहाँ बहुत कम बारिश होती है।
+step: Why don't the winds drop rain there? || *Nothing makes the moist air rise and cool | The winds there are dry from the start | Rain falls only at night there
+step.hi: हवाएँ वहाँ बारिश क्यों नहीं गिरातीं? || *नम हवा को ऊपर उठाकर ठंडा करने वाला कुछ नहीं | वहाँ की हवाएँ शुरू से सूखी होती हैं | वहाँ बारिश सिर्फ़ रात में होती है
+step: Why doesn't the Aravalli range lift the air? || *It runs parallel to the Arabian Sea monsoon winds, not across them | It is too high | It is covered in forest
+step.hi: अरावली हवा को ऊपर क्यों नहीं उठाती? || *वह अरब सागर की मानसूनी हवाओं के समानांतर है, उनके आड़े नहीं | वह बहुत ऊँची है | वह जंगल से ढकी है
+chain: The Aravallis run along the wind, not across it, so the air isn't forced up, doesn't cool, and keeps its moisture: a desert.
+chain.hi: अरावली हवा के साथ-साथ चलती है, आड़े नहीं, तो हवा ऊपर नहीं उठती, ठंडी नहीं होती, नमी नहीं छोड़ती: रेगिस्तान।
+
+# basic-structure-recall | gs2-1 | blank
+title: Basic structure doctrine
+title.hi: मूल ढाँचे का सिद्धांत
+ask: Write or say everything you remember about the basic structure doctrine. Then tick what you got.
+ask.hi: मूल ढाँचे के सिद्धांत के बारे में जो याद है, लिखिए या बोलिए। फिर जो याद था, उस पर निशान लगाइए।
+points: Kesavananda Bharati case, 1973 ; A 13-judge bench, decided 7 to 6 ; Parliament can amend any part but cannot destroy the basic structure ; Golaknath (1967) had said Fundamental Rights can't be amended at all ; Minerva Mills (1980): limited amending power is itself part of the basic structure ; Examples: supremacy of the Constitution, judicial review, federalism, secularism, free and fair elections
+points.hi: केशवानंद भारती मामला, 1973 ; 13 न्यायाधीशों की पीठ, 7-6 से फ़ैसला ; संसद कोई भी हिस्सा बदल सकती है पर मूल ढाँचा नष्ट नहीं कर सकती ; गोलकनाथ (1967) ने कहा था कि मौलिक अधिकार बदले ही नहीं जा सकते ; मिनर्वा मिल्स (1980): सीमित संशोधन शक्ति ख़ुद मूल ढाँचे का हिस्सा ; उदाहरण: संविधान की सर्वोच्चता, न्यायिक समीक्षा, संघवाद, पंथनिरपेक्षता, स्वतंत्र और निष्पक्ष चुनाव
+
+# el-nino-recall | pre-3 | blank
+title: El Niño and the Indian monsoon
+title.hi: अल नीनो और भारतीय मानसून
+ask: Write or say all you know about El Niño and the monsoon. Then tick what you got.
+ask.hi: अल नीनो और मानसून के बारे में जो जानते हैं, लिखिए या बोलिए। फिर जो याद था, उस पर निशान लगाइए।
+points: El Niño is unusual warming of the central and eastern Pacific ; It weakens the Walker circulation ; It is often linked with a weaker Indian monsoon, but not always ; A positive Indian Ocean Dipole can offset it, as in 1997 ; La Niña is the cool opposite, often linked with a good monsoon ; ENSO swings every 2 to 7 years
+points.hi: अल नीनो मध्य और पूर्वी प्रशांत का असामान्य रूप से गर्म होना है ; यह वॉकर परिसंचरण को कमज़ोर करता है ; अक्सर कमज़ोर भारतीय मानसून से जुड़ा, पर हमेशा नहीं ; धनात्मक हिंद महासागर द्विध्रुव इसकी भरपाई कर सकता है, जैसे 1997 में ; ला नीना उल्टा, ठंडा दौर है, अक्सर अच्छे मानसून से जुड़ा ; ENSO 2 से 7 साल में बदलता है
+
+# explain-repo | gs3-1 | explain
+title: Explain the repo rate simply
+title.hi: रेपो दर सरल शब्दों में
+ask: Explain the repo rate to a Class 8 cousin in three lines.
+ask.hi: कक्षा 8 के अपने भाई या बहन को तीन पंक्तियों में रेपो दर समझाइए।
+points: The RBI lends money to banks for a short time ; The repo rate is the interest the banks pay on it ; When it goes up, banks charge more on loans ; So people borrow and spend less, and prices cool
+points.hi: RBI बैंकों को थोड़े समय के लिए पैसा उधार देता है ; रेपो दर वह ब्याज है जो बैंक इस पर देते हैं ; यह बढ़े तो बैंक लोन पर ज़्यादा ब्याज लेते हैं ; तो लोग कम उधार लेकर कम ख़र्च करते हैं, और दाम ठंडे पड़ते हैं
+jargon: liquidity ; collateral ; transmission ; LAF ; monetary policy ; securities
+jargon.hi: तरलता ; संपार्श्विक ; संचरण ; LAF ; मौद्रिक नीति ; प्रतिभूतियाँ
+model: Banks sometimes borrow from the RBI, the banks' bank. The rent they pay on that money is the repo rate. If the RBI raises the rent, banks raise what they charge you for a loan, people buy less on credit, and prices stop climbing so fast.
+model.hi: बैंक कभी-कभी RBI से, जो बैंकों का बैंक है, पैसा उधार लेते हैं। उस पैसे का किराया रेपो दर है। RBI किराया बढ़ाए तो बैंक आपके लोन पर ज़्यादा लेते हैं, लोग उधार पर कम ख़रीदते हैं, और दाम तेज़ी से चढ़ना रुकते हैं।
+
+# explain-fiscal-deficit | gs3-2 | explain
+title: Explain the fiscal deficit simply
+title.hi: राजकोषीय घाटा सरल शब्दों में
+ask: Explain the fiscal deficit to a Class 8 cousin in three lines.
+ask.hi: कक्षा 8 के अपने भाई या बहन को तीन पंक्तियों में राजकोषीय घाटा समझाइए।
+points: The government spends more than it earns in a year ; Borrowed money is not counted as earnings ; The gap is what it has to borrow ; Borrowing today means interest to pay tomorrow
+points.hi: सरकार साल में जितना कमाती है, उससे ज़्यादा ख़र्च करती है ; उधार लिया पैसा कमाई में नहीं गिना जाता ; यही अंतर उसे उधार लेना पड़ता है ; आज का उधार, कल का ब्याज
+jargon: receipts ; expenditure ; FRBM ; non-debt ; capital account ; GDP ratio
+jargon.hi: प्राप्तियाँ ; व्यय ; FRBM ; ग़ैर-ऋण ; पूँजी खाता ; GDP अनुपात
+model: Think of a family that earns 100 rupees but spends 110. The 10 it is short, it borrows. For the government, that borrowing is the fiscal deficit, and next year it has to pay interest on it too.
+model.hi: एक परिवार सोचिए जो 100 रुपये कमाता है पर 110 ख़र्च करता है। कमी के 10 रुपये वह उधार लेता है। सरकार के लिए यही उधार राजकोषीय घाटा है, और अगले साल उस पर ब्याज भी देना होगा।
+
+# frame-stubble | gs3-6 | frame
+title: Answer frame: crop residue burning
+title.hi: उत्तर का ढाँचा: पराली जलाना
+question: Crop residue burning in north India keeps returning every winter. Discuss the causes and suggest solutions.
+question.hi: उत्तर भारत में हर सर्दी पराली जलाने की समस्या लौट आती है। कारणों पर चर्चा कीजिए और समाधान सुझाइए।
+hook: PESTLE
+hook.hi: आसरा का पता
+cues: P = Political ; E = Economic ; S = Social ; T = Technological ; L = Legal ; E = Environmental
+cues.hi: आ = आर्थिक ; स = सामाजिक ; रा = राजनीतिक ; का = क़ानूनी ; प = पर्यावरण ; ता = तकनीकी
+dims: *Economic = Burning is the cheapest way to clear a field in the short gap between paddy and wheat ; *Environmental = Winter smog over Delhi, and lost soil nutrients ; *Technological = Happy Seeder, bio-decomposer sprays, selling straw to power plants ; *Political = Punjab, Haryana and Delhi must act together; the Commission for Air Quality Management ; *Legal = NGT orders and fines, and why they are hard to enforce ; *Social = Farmer awareness, and the health of villages that breathe the smoke first ; Defence preparedness ; Space technology exports
+dims.hi: *आर्थिक = धान और गेहूँ के बीच कम समय में खेत साफ़ करने का सबसे सस्ता तरीक़ा ; *पर्यावरण = दिल्ली की सर्दियों का स्मॉग, मिट्टी के पोषक तत्वों का नुक़सान ; *तकनीकी = हैप्पी सीडर, बायो-डीकंपोज़र, बिजलीघरों को पराली बेचना ; *राजनीतिक = पंजाब, हरियाणा और दिल्ली का साथ काम करना; वायु गुणवत्ता प्रबंधन आयोग ; *क़ानूनी = NGT के आदेश और जुर्माने, और उन्हें लागू करना क्यों कठिन है ; *सामाजिक = किसानों में जागरूकता, और धुआँ सबसे पहले झेलने वाले गाँवों की सेहत ; रक्षा तैयारी ; अंतरिक्ष तकनीक का निर्यात
+
+# frame-women-work | gs1-6 | frame
+title: Answer frame: women in the workforce
+title.hi: उत्तर का ढाँचा: कामकाज में महिलाएँ
+question: Why is women's participation in India's workforce low, and what can raise it?
+question.hi: भारत के कार्यबल में महिलाओं की भागीदारी कम क्यों है, और इसे कैसे बढ़ाया जा सकता है?
+hook: PESTLE
+hook.hi: आसरा का पता
+cues: P = Political ; E = Economic ; S = Social ; T = Technological ; L = Legal ; E = Environmental
+cues.hi: आ = आर्थिक ; स = सामाजिक ; रा = राजनीतिक ; का = क़ानूनी ; प = पर्यावरण ; ता = तकनीकी
+dims: *Social = Care work at home, safety, and norms about women working ; *Economic = Few jobs near home, and gains to GDP if more women work ; *Legal = Maternity Benefit Act (26 weeks), equal pay, safety at the workplace ; *Political = Schemes and women's representation in decision-making ; *Technological = Digital access and remote work ; Monsoon forecasting ; Nuclear doctrine
+dims.hi: *सामाजिक = घर में देखभाल का काम, सुरक्षा, और महिलाओं के काम पर सामाजिक सोच ; *आर्थिक = घर के पास कम नौकरियाँ, और ज़्यादा महिलाओं के काम से GDP में बढ़त ; *क़ानूनी = मातृत्व लाभ अधिनियम (26 सप्ताह), समान वेतन, कार्यस्थल पर सुरक्षा ; *राजनीतिक = योजनाएँ और निर्णय लेने में महिलाओं की भागीदारी ; *तकनीकी = डिजिटल पहुँच और घर से काम ; मानसून का पूर्वानुमान ; परमाणु सिद्धांत
