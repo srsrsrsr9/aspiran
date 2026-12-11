@@ -33,7 +33,7 @@ Shorts, how it works (the pictures and scripts are gone; the MP4 and its .vtt ar
   6. QA gate (DIR/<pack>/<nn-id>.qa.json, summary DIR/qa-<date>.md): a line whose voice sounds the other gender from
      its cast, or captions out of order, fails it (not counted done; listed in DIR/failed.jsonl). Flags for a listen:
      Hindi words the recogniser didn't hear back (IndicConformer), loudness off -16 LUFS, true peak above -1 dBTP,
-     silences over 1.6 s, stretch outside 0.85-1.15. English has no local recogniser yet.
+     silences over 1.6 s, stretch outside 0.85-1.15. English words: faster-whisper small.en.
 Explainers: the folder's explainer.json is copied to DIR/explainers/<folder>/ with its footage paths made absolute and
 built there by explainer.py (--no-paint, so the look stays the same and no painter runs), voice Maya. The takes of ten
 explainers at a time are spoken in one Maya load first (about 2 min saved per video), then the ten are built.
@@ -45,7 +45,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 MOTION = Path(os.environ.get("ASPIRAN_REPO", REPO)) / "content" / "motion"   # --repo: the checkout that holds the videos
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "cartesia")); sys.path.insert(0, str(HERE))
 from maya import Maya, VOICE  # noqa: E402
 import cast as C, voiceqa as Q  # noqa: E402
 
@@ -256,7 +256,14 @@ def qa(gs, takes, stretch, cast, lang, voice_wav, mp4, new_cues, n_old_cues):
         except (Exception, SystemExit) as e:
             asr = {"engine": "indicconformer-hi", "error": str(e)[-300:]}; flags.append("words: the Hindi check could not run")
     else:
-        asr = {"engine": None, "note": "no English recogniser on this Mac yet"}
+        try:
+            import build as B              # the word score shared with the audio-notes checker (content/tools/cartesia)
+            heard = Q.en_heard(voice_wav)
+            sc = round(B.score(" ".join(g["text"] for g in gs), heard, "en"), 3)
+            asr = {"engine": "faster-whisper-small.en", "score": sc, "heard": heard[:4000]}
+            if sc < ASR_NEED: flags.append(f"words: the recogniser matched only {sc:.0%} of the script, listen for missing or wrong words")
+        except (Exception, SystemExit) as e:
+            asr = {"engine": "faster-whisper-small.en", "error": str(e)[-300:]}; flags.append("words: the English check could not run")
     # 3. level, peaks and silences of the finished track
     lufs, tp = Q.loudness(mp4)
     if lufs is None or abs(lufs - (-16)) > 1.5: flags.append(f"loudness {lufs} LUFS (target -16)")

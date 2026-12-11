@@ -4,7 +4,7 @@ f0(path, a, b): median pitch (Hz) of the voiced parts between a and b seconds, o
   Below about 165 Hz reads as a male voice, above it as female (adult speech; children and very high or low voices
   are the exception). Used to cast characters from the old audio and to check every new line against its cast.
 """
-import re, subprocess
+import os, re, subprocess
 import numpy as np
 
 SR = 16000
@@ -162,3 +162,20 @@ def liveliness(path):
     t = yin_track(pcm(path))
     if len(t) < 15: return 0.0
     return float(np.std(12 * np.log2(t / np.median(t))))
+
+
+# ---------------------------------------------------------------- English words heard back
+
+ASR_MODELS = os.environ.get("REVOICE_ASR_MODELS", "/Volumes/Srinivas/AspiranStudio/hf-models")   # weights only, on the drive
+_whisper = None
+
+
+def en_heard(path):
+    """What an English listener hears: faster-whisper small.en (installed in .venv-video; weights in ASR_MODELS)."""
+    global _whisper
+    if _whisper is None:
+        from faster_whisper import WhisperModel
+        _whisper = WhisperModel("small.en", device="cpu", compute_type="int8", download_root=ASR_MODELS)
+    # audio decoded here (16 kHz mono via ffmpeg): its own loader needs a newer PyAV than .venv-video has
+    segs, _ = _whisper.transcribe(pcm(path), language="en", beam_size=5, vad_filter=False)
+    return " ".join(s.text.strip() for s in segs)
