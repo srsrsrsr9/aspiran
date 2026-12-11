@@ -2,7 +2,10 @@
 // writes durations.json there (seconds per clip, used when the tour plays without sound) and transcribes every new clip
 // back to check it says the line.
 //
-// Voices (--voice): sumeet (ElevenLabs "Sumeet", confident Indian narrator; default), bhargav (ElevenLabs, the first
+// Voices (--voice): maya (default since 11 Dec 2026, owner: "stop using 11 labs"): Aspiran Studio's Maya 2 on this Mac, voice
+// Siddhant in English and Hindi (--maya-voice=Ahana to change), free; needs ~/AspiranStudio and its drive, run in your own Terminal
+// (the Mac's graphics chip). Run from server/:  node scripts/showreel-voice.mjs --force
+// Older: sumeet (ElevenLabs "Sumeet", confident Indian narrator), bhargav (ElevenLabs, the first
 // recording), jeetu or chotu (the Fish Audio voices designed for Aspiran). Samples: artefacts/showreel/voice-samples-2026-11-22/.
 //
 // Why it sounds natural (owner feedback, 22 Nov 2026: "robotic in places, awkward pauses"):
@@ -23,13 +26,14 @@ import { fileURLToPath } from "node:url";
 const { clips } = await import(new URL("../public/app/showreel.js", import.meta.url));
 const EL_KEY = process.env.ELEVENLABS_API_KEY, FISH_KEY = process.env.FISH_AUDIO_API_KEY;
 const VOICES = {
+  maya: { maya: true },
   sumeet: { el: "5x75eykrmdby4c1wlkAP" },
   bhargav: { el: "1Ldxg5RgFoi1bX6vz2rB" },
   jeetu: { fish: "edcdf002d20a4fc085bfc65842efdf9f", speed: 0.95 },
   chotu: { fish: "cae60a8fbea3456c9c941161ce4e9d80", speed: 0.9 },
 };
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
-const voiceName = arg("voice") ?? "sumeet", voice = VOICES[voiceName];
+const voiceName = arg("voice") ?? "maya", voice = VOICES[voiceName];
 const SETTINGS = { stability: 0.5, similarity_boost: 0.8, style: 0.15, use_speaker_boost: true, speed: 1.0 };
 const force = process.argv.includes("--force"), check = !process.argv.includes("--no-check");
 const only = process.argv.slice(2).find((a) => !a.startsWith("--"));
@@ -77,6 +81,28 @@ function tidy(file) {
   renameSync(tmp, file);
 }
 
+const mayaJobs = { en: [], hi: [] };
+/** Maya 2 (Aspiran Studio): one model load per language for all the clips; WAVs are turned into trimmed 64k MP3s. */
+function mayaRun() {
+  const tmp = fileURLToPath(new URL("../.maya-tmp/", import.meta.url)); mkdirSync(tmp, { recursive: true });
+  const sayPy = fileURLToPath(new URL("../../content/tools/story/studio_say.py", import.meta.url));
+  for (const lang of ["en", "hi"]) {
+    const list = mayaJobs[lang]; if (!list.length) continue;
+    const jf = `${tmp}jobs-${lang}.json`;
+    writeFileSync(jf, JSON.stringify({ voice: arg("maya-voice") ?? "Siddhant", lang, jobs: list.map(([key, text]) => [text, `${tmp}${key}-${lang}.wav`]) }));
+    console.log(`Maya 2: ${list.length} ${lang} clips (the first one loads the model)...`);
+    try {
+      execFileSync("bash", ["-c", '. "$HOME/AspiranStudio/lib/common.sh" || exit 1; exec "$VENV_PY" "$0" "$1"', sayPy, jf], { stdio: "inherit" });
+    } catch (e) { console.error("Maya 2 failed for", lang, "- is the external drive plugged in?", e.message); process.exitCode = 1; continue; }
+    for (const [key, text, path] of list) {
+      const wav = `${tmp}${key}-${lang}.wav`;
+      if (!existsSync(wav)) { console.error("failed", key, lang); process.exitCode = 1; continue; }
+      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", wav, "-ar", "44100", "-b:a", "64k", path]); unlinkSync(wav);
+      tidy(path); made.push([key, lang, text, readFileSync(path)]); console.log("made", key, lang);
+    }
+  }
+}
+
 // Lines in the order they are heard, so each clip knows what comes before and after it.
 const all = clips();
 const made = [];
@@ -89,6 +115,7 @@ for (let n = 0; n < all.length; n++) {
     const path = fileURLToPath(new URL(`${key}-${lang}.mp3`, dir));
     if (existsSync(path) && (!force || statSync(path).mtimeMs > resumeAfter && resumeAfter)) { console.log("kept", key, lang); continue; }
     try {
+      if (voice.maya) { mayaJobs[lang].push([key, text[lang], path]); continue; }
       const buf = await speak(text[lang], lang, near(n - 1)?.[lang], near(n + 1)?.[lang]);
       writeFileSync(path, buf);
       tidy(path);
@@ -100,6 +127,8 @@ for (let n = 0; n < all.length; n++) {
     }
   }
 }
+
+if (voice.maya) mayaRun();
 
 // Durations of every clip in the folder.
 const dpath = fileURLToPath(new URL("durations.json", dir));
