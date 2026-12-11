@@ -164,7 +164,7 @@ const GROUPS = [
   ["Look after people", [["safety", "Safety queue", "shield", "safety"], ["moderation", "Moderation", "flag", "moderate"], ["members", "Members", "users", "members"], ["privacy", "Data requests", "lock", "privacy"]]],
   ["Content", [["content", "Content", "book", "content"], ["coverage", "Coverage and review", "check", "content"], ["announcements", "Announcements", "megaphone", "announce"], ["languages", "Languages", "globe", "staff"]]],
   ["Growth", [["insights", "Insights", "spark", "analytics"], ["analytics", "Daily counts", "chart", "analytics"], ["growth", "Growth", "growth", "analytics"], ["leads", "Website leads", "inbox", "analytics"], ["trytopic", "Try one topic", "target", "analytics"], ["posts", "Daily posts", "calendar", "flags"], ["institutes", "Coaching centres", "building", "staff"]]],
-  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["social", "Social reach", "growth", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
+  ["Marketing", [["campaigns", "Campaigns", "megaphone", "analytics"], ["results", "Results", "spark", "analytics"], ["social", "Social reach", "growth", "analytics"], ["abm", "Centre marketing", "building", "analytics"], ["brand", "Brand assets", "palette", "analytics"], ["magnets", "Lead magnets", "target", "analytics"], ["signups", "Sign-ups", "growth", "analytics"], ["people", "People", "users", "flags"]]],
   ["Money", [["payments", "Payments", "coin", "flags"]]],
   ["Running Aspiran", [["flags", "Feature flags", "layers", "flags"], ["llm", "Helpers and usage", "activity", "llm:view"], ["incidents", "Status and incidents", "alert", "incidents"], ["backups", "Backups", "database", "backups"]]],
   ["Team", [["staff", "Staff and roles", "key", "staff"], ["audit", "Audit log", "list", "audit"]]],
@@ -1124,6 +1124,17 @@ const cmpResults = (r) => {
   return bits.length ? bits.join(" · ") : null;
 };
 const cmpCan = () => can("campaigns");
+// The same page on the English or the Hindi website (as siteLangLink in campaigns.ts). The game, tools, labs and guides are English only.
+const cmpLangLink = (target, lang) => {
+  let u; try { u = new URL(target); } catch { return target; }
+  if (u.hostname === "aspiran.in" || u.hostname === "www.aspiran.in") {
+    const isHi = u.pathname === "/hi" || u.pathname.startsWith("/hi/");
+    if (lang === "en" && isHi) u.pathname = u.pathname.slice(3) || "/";
+    else if (lang === "hi" && !isHi && !/^\/(dispatch|tools|labs|marks-back|guides|privacy|terms)(\/|$)/.test(u.pathname)) u.pathname = "/hi" + u.pathname;
+  } else if (/(^|\.)aspiran\.in$/.test(u.hostname) && u.searchParams.has("lang")) u.searchParams.set("lang", lang);
+  return u.toString();
+};
+const CMP_SITE = { hi: "Hindi website", en: "English website" };
 
 function cmpPostForm(p, d, onSaved) {
   const K = Kit, f = { ...p };
@@ -1131,6 +1142,7 @@ function cmpPostForm(p, d, onSaved) {
   const sel = (key, opts) => h("select", { onchange: (e) => { f[key] = e.target.value; preview(); } }, Object.entries(opts).map(([v, l]) => h("option", { value: v, selected: v === f[key] }, l)));
   const inp = (key, attrs = {}) => h("input", { value: f[key] || "", oninput: (e) => { f[key] = e.target.value; preview(); }, ...attrs });
   const posted = p.status === "posted";
+  const targetIn = inp("target", { maxlength: 400, placeholder: "the campaign's page", style: "width:100%" });
   const preview = () => {
     if (!f.campaign || !f.channel || !f.format) return put(out, "");
     const u = new URL(f.target || (d.campaigns.find((c) => c.id === f.campaign) || {}).target || "https://aspiran.in/");
@@ -1146,7 +1158,10 @@ function cmpPostForm(p, d, onSaved) {
       h("label.field", {}, h("span", {}, "Language"), sel("lang", { hi: "Hindi", en: "English", both: "Both" }))),
     h("label.field", {}, h("span", {}, "Title (only staff see it)"), inp("title", { maxlength: 140, style: "width:100%" })),
     h("div.row", {},
-      h("label.field", { style: "flex:1" }, h("span", {}, "Where the link goes"), inp("target", { maxlength: 400, placeholder: "the campaign's page", style: "width:100%" })),
+      h("label.field", { style: "flex:1" }, h("span", {}, "Where the link goes"), targetIn),
+      posted ? null : h("div.field", {}, h("span.small.muted", {}, "Website"), h("div.row", { style: "gap:4px" },
+        ["en", "hi"].map((l) => h("button.sm.ghost", { type: "button", title: `Open the same page on the ${CMP_SITE[l]}`, onclick: () => {
+          f.target = cmpLangLink(f.target || (d.campaigns.find((c) => c.id === f.campaign) || {}).target || "https://aspiran.in/", l); targetIn.value = f.target; preview(); } }, l === "en" ? "English" : "Hindi")))),
       h("label.field", {}, h("span", {}, "Day"), inp("due", { type: "date" }))),
     h("label.field", {}, h("span", {}, "The words to post. {link} becomes this post's short link."), h("textarea", { rows: 12, style: "width:100%", oninput: (e) => (f.body = e.target.value) }, f.body || "")),
     h("label.field", {}, h("span", {}, "Notes (files, tips)"), h("textarea", { rows: 2, style: "width:100%", oninput: (e) => (f.notes = e.target.value) }, f.notes || "")),
@@ -1269,7 +1284,8 @@ function cmpPostRow(p, d, redraw) {
   const views = p.views != null ? `${num(p.views)} views` : null;
   const more = h("details", {}, h("summary.small.muted", {}, "Words and links"),
     h("pre", { style: "white-space:pre-wrap;font-family:inherit;margin:6px 0;padding:8px;background:var(--soft, rgba(0,0,0,.03));border-radius:8px" }, cmpText(p)),
-    h("div.small", {}, "Short link: ", h("span.mono", {}, p.short)),
+    h("div.small", {}, "Short link: ", h("span.mono", {}, p.short), p.site ? h("span.muted", {}, " (opens the " + CMP_SITE[p.site] + ")") : null),
+    p.site ? h("div.small", {}, `Same post, ${CMP_SITE[p.site === "hi" ? "en" : "hi"]}: `, h("span.mono", {}, p.short + "/" + (p.site === "hi" ? "en" : "hi")), h("span.muted", {}, " (counts for this post too)")) : null,
     h("div.small", { style: "word-break:break-all" }, "Long link: ", h("span.mono", {}, p.long)),
     p.notes ? h("p.small.muted", { style: "word-break:break-word" }, cmpLinkify(p.notes)) : null,
     p.post_url ? h("div.small", {}, "Posted at: ", h("a", { href: p.post_url, target: "_blank", rel: "noopener" }, p.post_url)) : null);
@@ -1284,7 +1300,8 @@ function cmpPostRow(p, d, redraw) {
         h("div.small.muted", {}, (d.campaigns.find((c) => c.id === p.campaign) || {}).name || p.campaign, res || views ? " · " : "", res ? h("b", {}, res) : null, res && views ? " · " : "", views)),
       h("div.row", { style: "gap:4px;flex-wrap:wrap" },
         h("button.sm", { onclick: () => K.copy(cmpText(p), "Words and link copied") }, K.icon("copy"), "Copy post"),
-        h("button.sm.ghost", { onclick: () => K.copy(p.short, "Link copied") }, K.icon("link"), "Link"),
+        h("button.sm.ghost", { title: p.site ? "Opens the " + CMP_SITE[p.site] : "", onclick: () => K.copy(p.short, "Link copied") }, K.icon("link"), p.site ? (p.site === "en" ? "English link" : "Hindi link") : "Link"),
+        p.site ? h("button.sm.ghost", { title: `The same post's link, opening the ${CMP_SITE[p.site === "hi" ? "en" : "hi"]}`, onclick: () => K.copy(p.short + "/" + (p.site === "hi" ? "en" : "hi"), "Link copied") }, K.icon("link"), p.site === "hi" ? "English link" : "Hindi link") : null,
         h("button.sm.ghost", { title: "A ready picture for this post", onclick: () => cmpImage(p, d) }, K.icon("download"), "Image"),
         cmpCan() && p.status !== "posted" ? h("button.sm.primary", { onclick: () => cmpMark(p, redraw) }, K.icon("check"), "Posted") : null,
         cmpCan() && p.status === "posted" ? h("button.sm.ghost", { onclick: () => cmpNumbers(p, redraw) }, K.icon("chart"), "Numbers") : null,
@@ -1376,6 +1393,77 @@ views.campaigns = async () => {
           own.length ? h("span.muted", {}, ` · ${out} of ${own.length} posted`) : null),
         own.length ? own.map((p) => cmpPostRow(p, d, redraw)) : h("p.small.muted", {}, "Nothing planned."));
     })];
+};
+
+// --- Brand assets: logos, Chotu, colours, fonts, banners and post frames, for whoever makes posts (Pooja's ask, 7 Dec 2026) --
+// The files are made by artefacts/brand/kit/build.mjs into public/brand/ (served at /brand/...). Change the script, not the pictures.
+const BRAND = "/brand/";
+const BRAND_COLOURS = [
+  ["Chai", "#B4502A", "Buttons, links and highlights on light pages"], ["Terracotta", "#C8693A", "The kulhad (logo and Chotu)"],
+  ["Saffron", "#F0A04B", "Highlights on dark backgrounds, the second line of a headline"], ["Haldi", "#F2B42C", "Small marks and badges"],
+  ["Leaf", "#2E6A4C", "Right answers, \"remembered\""], ["Paper", "#FBF6EC", "Light background"], ["Ink", "#1E1A16", "Text on light backgrounds"],
+  ["Night", "#15171F", "Dark background (banners, videos)"], ["Cream", "#F3ECE0", "Text on dark backgrounds"],
+];
+const BRAND_BANNERS = [
+  ["YouTube channel banner", "2560 × 1440. Only the middle strip shows on phones; the words are inside it.", "banners/youtube-banner-{l}-2560x1440.png"],
+  ["Quora Space cover", "2070 × 414. Nothing under the Space's round picture at the bottom left.", "banners/quora-space-cover-{l}-2070x414.png"],
+  ["X header", "1500 × 500. The profile picture covers the bottom left, so the words sit to the right.", "banners/x-header-{l}-1500x500.png"],
+  ["Facebook page cover", "1640 × 624. Phones cut the sides; the words stay in the middle.", "banners/facebook-cover-{l}-1640x624.png"],
+  ["LinkedIn page cover", "1128 × 191, English (the page is for teachers and centres).", "banners/linkedin-cover-en-1128x191.png", ["en"]],
+];
+const BRAND_FRAMES = [
+  ["Post frame, dark", "1080 × 1350 (Instagram, WhatsApp, Telegram). Put the picture or words in the dotted box.", "templates/post-frame-night-{l}-1080x1350.png"],
+  ["Post frame, light", "1080 × 1350.", "templates/post-frame-cream-{l}-1080x1350.png"],
+  ["Story frame", "1080 × 1920. The top and bottom are left clear for the app's own buttons.", "templates/story-frame-night-{l}-1080x1920.png"],
+];
+function brandFile(title, note, path, { bg = "", langs = ["hi", "en"], h: ht = 120 } = {}) {
+  const K = Kit;
+  const files = path.includes("{l}") ? langs.map((l) => [l, path.replace("{l}", l)]) : [["", path]];
+  return h("div.card", { style: "margin:0;padding:12px;display:flex;flex-direction:column;gap:8px" },
+    h("a", { href: BRAND + files[0][1], target: "_blank", rel: "noopener", style: `display:block;height:${ht}px;border-radius:10px;overflow:hidden;background:${bg || "repeating-conic-gradient(#e9e4dc 0% 25%, #fff 0% 50%) 50% / 16px 16px"}` },
+      h("img", { src: BRAND + files[0][1], alt: title, loading: "lazy", style: "display:block;width:100%;height:100%;object-fit:contain;padding:6px" })),
+    h("b", {}, title), note ? h("div.small.muted", {}, note) : null,
+    h("div.row", { style: "gap:4px;flex-wrap:wrap" }, files.map(([l, f]) => h("a.k-btn.sm", { href: BRAND + f, download: f.split("/").pop() }, K.icon("download"),
+      l ? (l === "hi" ? "Hindi" : "English") : f.split(".").pop().toUpperCase()))));
+}
+views.brand = async () => {
+  const K = Kit;
+  const swatch = ([name, hex, use]) => h("button", { type: "button", title: "Copy " + hex, onclick: () => K.copy(hex, hex + " copied"),
+    style: "display:flex;gap:10px;align-items:center;justify-content:flex-start;width:100%;white-space:normal;height:auto;text-align:left;padding:8px;border:1px solid var(--line, #ddd);border-radius:10px;background:none;cursor:pointer;color:inherit" },
+    h("span", { style: `width:44px;height:44px;border-radius:8px;flex:none;background:${hex};border:1px solid rgba(0,0,0,.12)` }),
+    h("span", {}, h("b", {}, name), " ", h("span.mono.small", {}, hex), h("div.small.muted", {}, use)));
+  const logoPair = (title, note, svg, png, bg) => {
+    const c = brandFile(title, note, svg, { bg, h: 90 });
+    c.lastChild.append(h("a.k-btn.sm", { href: BRAND + png, download: png.split("/").pop() }, K.icon("download"), "PNG"));
+    return c;
+  };
+  return [
+    K.pageHead("Brand assets", "Logos, Chotu, colours, fonts, and banners ready to upload. Click a picture to see it full size, or a colour to copy its code.",
+      h("a.k-btn.primary", { href: BRAND + "aspiran-brand-kit.zip", download: "aspiran-brand-kit.zip" }, K.icon("download"), "Download the whole kit")),
+    K.card({ title: "Banners, ready to upload", sub: "Each comes in Hindi and English. The Hindi ones say \"Exam\" in English." },
+      h("div.grid3", {}, BRAND_BANNERS.map(([t, n, p, langs]) => brandFile(t, n, p, { langs })))),
+    K.card({ title: "Logo", sub: "SVG for anything printed or resized, PNG for apps that want a picture. Keep a clear space around it the size of the cup, and don't stretch, recolour or outline it." },
+      h("div.grid3", {},
+        logoPair("Logo, for light backgrounds", "Cup and name.", "logo/aspiran-logo-on-light.svg", "logo/aspiran-logo-on-light-2000.png", "#FBF6EC"),
+        logoPair("Logo, for dark backgrounds", "Cup and name.", "logo/aspiran-logo-on-dark.svg", "logo/aspiran-logo-on-dark-2000.png", "#15171F"),
+        logoPair("The cup alone", "For small spaces and app icons.", "logo/aspiran-mark.svg", "logo/aspiran-mark-1024.png", "#FBF6EC"),
+        brandFile("Profile picture, light", "1024 × 1024, safe for round crops (WhatsApp, X, YouTube, Quora, Reddit).", "logo/profile-picture-cream-1024.png", { h: 110 }),
+        brandFile("Profile picture, dark", "1024 × 1024.", "logo/profile-picture-night-1024.png", { h: 110 }),
+        brandFile("The name alone", "\"Aspiran\" in Martel ExtraBold, as outlines.", "logo/aspiran-wordmark-on-light.svg", { bg: "#FBF6EC", h: 90 }))),
+    K.card({ title: "Chotu, the study buddy", sub: "A small terracotta kulhad with two dot eyes. No mouth, no arms; the steam shows the mood. Always name it \"Chotu\" next to it, and never call it AI." },
+      h("div.grid3", {}, [["warm", "Day: friendly, encouraging"], ["calm", "Evening: settled"], ["thinking", "Working something out"], ["night", "Late night: quiet"], ["quiet", "Serious moments (results, hard news): no steam"]]
+        .map(([t, n]) => { const c = brandFile("Chotu · " + t, n, `chotu/chotu-${t}.svg`, { bg: "#FBF6EC", h: 90 }); c.lastChild.append(h("a.k-btn.sm", { href: `${BRAND}chotu/chotu-${t}-1024.png`, download: `chotu-${t}-1024.png` }, K.icon("download"), "PNG")); return c; }))),
+    K.card({ title: "Colours", sub: "The website's colours. Night and saffron for banners and videos; paper and chai for light posts." },
+      h("div.grid3", {}, BRAND_COLOURS.map(swatch))),
+    K.card({ title: "Fonts", sub: "Both are free (Open Font License) and cover Hindi and English." },
+      h("div.grid2", {},
+        h("div", {}, h("b", {}, "Martel"), h("div.small.muted", {}, "Headlines and the logo. ExtraBold (800) for big headlines, Bold (700) for smaller ones."),
+          h("a.k-btn.sm", { href: "https://fonts.google.com/specimen/Martel", target: "_blank", rel: "noopener", style: "margin-top:6px" }, K.icon("download"), "Get Martel")),
+        h("div", {}, h("b", {}, "Mukta"), h("div.small.muted", {}, "Everything else: body text, captions, buttons. Regular (400) for reading, Medium (500) and Bold (700) for emphasis."),
+          h("a.k-btn.sm", { href: "https://fonts.google.com/specimen/Mukta", target: "_blank", rel: "noopener", style: "margin-top:6px" }, K.icon("download"), "Get Mukta")))),
+    K.card({ title: "Post and story frames", sub: "Blank frames with the logo and address. Open one in Canva (or any editor) and put your picture or words in the dotted box." },
+      h("div.grid3", {}, BRAND_FRAMES.map(([t, n, p]) => brandFile(t, n, p, { h: 200 })))),
+  ];
 };
 
 views.results = async () => {
