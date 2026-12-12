@@ -475,9 +475,14 @@ export function view(arg = "") {
 let opened = null;
 async function load(id) {
   try {
-    const [r, dj] = await Promise.all([fetch(`/try/${encodeURIComponent(id)}`), fetch("/app/demo-voice/showreel/durations.json").then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
+    // index.html started both downloads with the page (once: a later open of the tour fetches afresh).
+    const url = `/try/${encodeURIComponent(id)}`, pre = window.__tryPrefetch?.url === url ? window.__tryPrefetch.p : null, preD = window.__tourPrefetch;
+    window.__tryPrefetch = null; window.__tourPrefetch = null;
+    const [r, dj] = await Promise.all([
+      (pre ?? Promise.resolve(null)).then((x) => x ?? fetch(url).then(async (res) => ({ status: res.status, d: res.ok ? await res.json() : null }))),
+      preD ?? fetch("/app/demo-voice/showreel/durations.json").then((x) => (x.ok ? x.json() : {})).catch(() => ({}))]);
     durations = dj ?? {};
-    if (r.ok) { const d = await r.json(); X.store.set("try:data:" + id, d); return d; }
+    if (r.status === 200 && r.d) { X.store.set("try:data:" + id, r.d); return r.d; }
   } catch {}
   return X.store.get("try:data:" + id, null);
 }
