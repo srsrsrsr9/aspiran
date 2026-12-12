@@ -313,16 +313,37 @@ try { var t = JSON.parse(localStorage.getItem("upsc:theme") || '"dark"'); if (t 
 <script>/* The open demo (#try/<id>) and its day-3 page (#tryback/<code>): their data starts downloading with the page, not
    after all the app's code has arrived (try.js picks it up). With the preloads below and the app drawing visitors first, a
    cold first open went from 7.7 s to 4.9 s on a slow phone connection and 3.8 s to 2.4 s on 4G (measured locally,
-   artefacts/demo-day3-2026-11-20/README.md). */
+   artefacts/demo-day3-2026-11-20/README.md). The tour (#tour/<id>) uses the same download. */
 (function () {
-  var m = location.hash.match(/^#(try|tryback)\/([\w-]{3,64})$/);
+  var m = location.hash.match(/^#(try|tryback|tour)\/([\w-]{3,64})$/);
   if (!m) return;
-  var url = (m[1] === "try" ? "/try/" : "/try/recall/") + m[2];
+  var url = (m[1] === "tryback" ? "/try/recall/" : "/try/") + m[2];
   window.__tryPrefetch = { url: url, p: fetch(url).then(function (r) { return r.json().then(function (d) { return { status: r.status, d: d }; }); }).catch(function () { return null; }) };
+  // The tour (#tour/<id>, the website's hero player): its voice timings and the cover's title font start now too, and
+  // tour-boot.js draws the cover without waiting for the rest of the app (12 Dec 2026: 3.6 s to the cover on 4G before).
+  if (m[1] !== "tour") return;
+  window.__tourPrefetch = fetch("/app/demo-voice/showreel/durations.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  var f = document.createElement("link"); f.rel = "preload"; f.as = "font"; f.type = "font/woff2"; f.crossOrigin = "anonymous";
+  f.href = "fonts/martel-latin-800-normal.woff2"; document.head.append(f);
 })();</script>
-<link rel="modulepreload" href="try.js"><link rel="modulepreload" href="try-parts.js"><link rel="modulepreload" href="showcase.js"><link rel="modulepreload" href="fsrs.js"><link rel="modulepreload" href="map.js">
-<link rel="modulepreload" href="explore.js"><link rel="modulepreload" href="plus-page.js"><link rel="modulepreload" href="brief.js"><link rel="modulepreload" href="interactives.js">
-<link rel="modulepreload" href="jeetu.js"><link rel="modulepreload" href="coach.js"><link rel="modulepreload" href="jeetu-lines.js"><link rel="modulepreload" href="vine.js"><link rel="modulepreload" href="syllabus-lines.js">
-<script src="app.js" type="module"></script>
+<script>/* Start the app. Every file app.js imports is preloaded here, so they arrive in one round instead of two or three
+   (app.js names most of them only once it has arrived). A visitor opening the tour (#tour/<id>, the website's hero player)
+   gets tour-boot.js first: it draws the cover from showreel.js alone and then loads the app, so the rest of the app doesn't
+   share the phone's bandwidth with the cover (12 Dec 2026, 4G phone: 3.6 s to the cover before). */
+(function () {
+  var MODS = ["app.js", "strings.js", "calm-audio.js", "calm-scripts.js", "profile-db.js", "kulhad.js", "honest.js", "welcome.js", "videos.js",
+    "auth.js", "metrics.js", "fsrs.js", "syllabus.js", "map.js", "explore.js", "brief.js", "vine.js", "try.js", "try-parts.js", "showcase.js",
+    "showreel.js", "buddy.js", "interactives.js", "jeetu.js", "jeetu-lines.js", "coach.js", "voice.js", "get-android.js", "institute.js",
+    "firstrun.js", "win.js", "bites.js", "memory.js", "depth.js", "plus-page.js", "syllabus-lines.js"];
+  function add(src) { var s = document.createElement("script"); s.type = "module"; s.src = src; document.body.append(s); return s; }
+  window.__startApp = function () {
+    if (window.__appStarted) return; window.__appStarted = true;
+    MODS.forEach(function (f) { var l = document.createElement("link"); l.rel = "modulepreload"; l.href = f; document.head.append(l); });
+    add("app.js");
+  };
+  var member = false; try { member = localStorage.getItem("upsc:profile") != null; } catch (e) {}
+  if (window.__tourPrefetch && !member) add("tour-boot.js").onerror = window.__startApp;
+  else window.__startApp();
+})();</script>
 </body>
 </html>

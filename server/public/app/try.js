@@ -275,6 +275,8 @@ async function load(id, preview) {
 }
 
 /** #tour/<topic>: the fast sales showreel (showreel.js). */
+/** The tour tour-boot.js drew early now uses the app's storage and events (app.js adoptTour). */
+export function adoptTour() { SR.init({ store: C.store, track: C.track, profile: C.profile }); }
 export function viewTour(arg = "") {
   SR.init({ store: C.store, track: C.track, profile: C.profile });
   return SR.view(arg);

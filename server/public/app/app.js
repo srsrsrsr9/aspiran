@@ -424,8 +424,23 @@ let cleanup = [];
 // arrive, sign-in check, access check), and each redraw replaced the tour, so its opening title faded in again and again
 // (the "flicker" on open, 8 Dec 2026), and a redraw during the tour restarted the scene. Same tour: keep what is on screen.
 let tourShown = null;
+/** tour-boot.js drew the tour before this file arrived: keep it, give it the app's storage and events, send what it
+ *  queued, and start analytics as the first draw would have. True when it did (once per page). */
+function adoptTour(root) {
+  const fast = window.__tourFast;
+  if (!fast) return false;
+  window.__tourFast = null;
+  if (location.hash !== fast.hash || !root.querySelector(".sr")) return false;
+  tourShown = location.hash;
+  document.documentElement.dataset.space = spaceOf("tour");
+  TRY.adoptTour();
+  M.startAnalytics(config?.posthog); M.screen("tour", true);
+  for (const [name, props] of fast.queue) M.track(name, props);
+  return true;
+}
 function render() {
   const root = $("#root");
+  if (adoptTour(root)) return;
   if (route().name === "tour") {
     if (tourShown === location.hash && root.querySelector(".sr")) return;
     tourShown = location.hash;
