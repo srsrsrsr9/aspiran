@@ -157,6 +157,15 @@ def with_cast(cues, cast):
 
 
 def revoice_one(mp4, vtt, lang, maya, cache, dest_mp4, cast, tone="NEUTRAL", bed=True):
+    """Re-voice one video (see _revoice_one); its temp folder is removed whether it works or fails."""
+    tmp = Path(tempfile.mkdtemp(prefix="revoice-"))
+    try:
+        return _revoice_one(mp4, vtt, lang, maya, cache, dest_mp4, cast, tone, bed, tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _revoice_one(mp4, vtt, lang, maya, cache, dest_mp4, cast, tone, bed, tmp):
     """Re-voice one video into dest_mp4 (+ .vtt), each line in its cast voice. Returns info with stretch and QA."""
     old_gs = groups_of(parse_vtt(vtt))                       # the old timing, for the drone
     gs = groups_of(with_cast(parse_vtt(vtt), cast))
@@ -166,7 +175,6 @@ def revoice_one(mp4, vtt, lang, maya, cache, dest_mp4, cast, tone="NEUTRAL", bed
              take(maya, cache, C.tagged(g["text"], g["speaker"], tone), lang, sp[g["speaker"]]["voice"]) for g in gs]
     total_old = duration(mp4)
     bounds = [0.0] + [g["start"] for g in gs[1:]] + [total_old]
-    tmp = Path(tempfile.mkdtemp(prefix="revoice-"))
     vf, segs, new_cues, stretch = [], [], [], []
     frame0 = 0; t_new = 0.0
     for i, (g, tk) in enumerate(zip(gs, takes)):
@@ -224,7 +232,6 @@ def revoice_one(mp4, vtt, lang, maya, cache, dest_mp4, cast, tone="NEUTRAL", bed
             "flagged": [s for s in stretch if s["flag"]], "groups": stretch, "speechChars": sum(len(g["text"]) for g in gs),
             "voices": {k: v["voice"] for k, v in sp.items()}, "bed": bd and {"seconds": bd["seconds"], "rms_db": bd["rms_db"]}}
     info["qa"] = qa(gs, takes, stretch, cast, lang, voice_wav, dest_mp4, new_cues, len(parse_vtt(vtt)))
-    shutil.rmtree(tmp, ignore_errors=True)
     return info
 
 
