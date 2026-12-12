@@ -12,6 +12,8 @@ SPLIT = 165.0           # Hz: male below, female above
 
 
 def pcm(path, a=None, b=None):
+    if a is not None and b is not None and b - a < 0.02:      # an empty or backwards caption cue (one old .vtt has one)
+        return np.zeros(0, dtype=np.float32)
     cmd = ["ffmpeg", "-v", "error"] + (["-ss", f"{a:.3f}"] if a is not None else []) + ["-i", str(path)] + \
           (["-t", f"{b - a:.3f}"] if b is not None else []) + ["-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype=np.float32)

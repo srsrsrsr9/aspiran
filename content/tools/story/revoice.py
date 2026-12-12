@@ -341,7 +341,9 @@ def do_cast(pack, only=(), redo=False, log=print):
     man, lang, eps = episodes(pack, only); n = 0
     for ep, src in eps:
         if C.load(pack.name, ep["mp4"]) and not redo: continue
-        c = C.build(pack.name, src / ep["mp4"], src / ep["vtt"], lang, ep.get("format"), groups_of, parse_vtt)
+        try: c = C.build(pack.name, src / ep["mp4"], src / ep["vtt"], lang, ep.get("format"), groups_of, parse_vtt)
+        except Exception as e:      # that short is refused later (no cast); the others go on
+            log(f"FAIL cast {pack.name}/{ep['mp4'][:3]}: {str(e)[-300:]}"); continue
         c["source"] = str((src / ep["mp4"]).relative_to(MOTION))
         C.save(c); n += 1
         log(f"cast {pack.name}/{ep['mp4'][:3]} {ep.get('format')}: " +
@@ -456,6 +458,12 @@ def prevoice(works, lang, log=print):
     log(f"  voiced {len(jobs)} takes for {len(works)} explainer(s) in one load, {time.time() - t0:.0f} s")
 
 
+def old_len(p):
+    """The old video's length, None when it is missing or unreadable (215 and 278 in the repo are cut off)."""
+    try: return round(duration(p), 1) if p.exists() else None
+    except Exception: return None
+
+
 def do_explainer(folder, lang, out, work, log=print):
     """Build one prepared explainer with explainer.py (Maya voice) and note it in done.jsonl."""
     spec_name = "explainer.hi.json" if lang == "hi" else "explainer.json"
@@ -468,7 +476,7 @@ def do_explainer(folder, lang, out, work, log=print):
     old = folder / "out" / ("hi" if lang == "hi" else "") / f"{sid}.mp4"
     rec = {"key": key, "kind": "explainer", "id": sid, "file": str(o / f"{sid}.mp4"), "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "wall": round(time.time() - t0, 1), "seconds": round(duration(o / f"{sid}.mp4"), 1),
-           "old": round(duration(old), 1) if old.exists() else None,
+           "old": old_len(old),
            "speechChars": sum(len(s.get("say", "")) for s in json.loads((work / spec_name).read_text())["segments"])}
     mark_done(out, rec)
     log(f"{key}: {rec['old']} s -> {rec['seconds']} s, {rec['wall']} s")
@@ -507,7 +515,9 @@ def main():
         for k in range(0, len(todo), PREVOICE):        # one Maya load per PREVOICE explainers, then build them
             part = todo[k:k + PREVOICE]
             prevoice([w for _, w in part], a.lang, log)
-            for f, w in part: n += do_explainer(f, a.lang, out, w, log)
+            for f, w in part:
+                try: n += do_explainer(f, a.lang, out, w, log)
+                except Exception as e: log(f"FAIL explainers/{f.name}/{a.lang}: {str(e)[-300:]}")   # one bad video never stops the rest
         log(f"explainers: {n} made"); return
     def shorts_packs(sel):
         if sel == "all":
