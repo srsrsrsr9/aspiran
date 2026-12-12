@@ -7,9 +7,10 @@ badge (video-badge.png, the logo on a dark pill) in the top-left corner, stored 
   https://aspiran.in/media/not-alone/01-five-desks.hi.mp4         -> media/social/web/media/not-alone/01-five-desks.hi.mp4
 Admin's "Download video" buttons open the social/ copy; until a copy exists the server sends the original.
 
-Run on the Mac (needs ffmpeg and a wrangler login), from ~/Documents/app/server:
-  python3 ../artefacts/brand/kit/logo_videos.py            # all of them, skipping ones already done
-  python3 ../artefacts/brand/kit/logo_videos.py --dry-run  # list only
+Run on the Mac (needs ffmpeg and a wrangler login), from any folder:
+  python3 <repo>/artefacts/brand/kit/logo_videos.py            # all of them, skipping ones already done
+  python3 <repo>/artefacts/brand/kit/logo_videos.py --dry-run  # list only
+Uploads go through <repo>/server with --env production (the "chotu" account).
 Safe to stop and run again: done files are listed in ~/Documents/logo-videos/done.txt.
 """
 import json, os, re, subprocess, sys, urllib.request
@@ -17,6 +18,7 @@ import json, os, re, subprocess, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 BADGE = os.path.join(HERE, "video-badge.png")
+SERVER = os.path.join(APP, "server")
 WORK = os.path.expanduser("~/Documents/logo-videos")
 BUCKET = "upsc-pods-media"
 EXTRA = ["https://aspiran.in/dispatch/video/trailer.mp4", "https://aspiran.in/dispatch/video/trailer-vertical.mp4"]
@@ -70,13 +72,17 @@ def main():
       with urllib.request.urlopen(req, timeout=120) as r, open(raw, "wb") as f:
         f.write(r.read())
       stamp(raw, out)
-      subprocess.run(["npx", "wrangler", "r2", "object", "put", f"{BUCKET}/{key}", "--file", out, "--content-type", "video/mp4", "--remote"],
-                     check=True, capture_output=True, text=True)
+      # --env production picks the "chotu" account from wrangler.jsonc (without it wrangler can't tell which account).
+      put = subprocess.run(["npx", "wrangler", "r2", "object", "put", f"{BUCKET}/{key}", "--remote", "--env", "production", "--file", out,
+                            "--content-type", "video/mp4", "--cache-control", "public, max-age=86400"],
+                           cwd=SERVER, capture_output=True, text=True)
+      if put.returncode:
+        raise RuntimeError("upload failed: " + " ".join((put.stderr or put.stdout).split())[-300:])
       with open(done_file, "a") as f:
         f.write(key + "\n")
       print(f"[{i}/{len(todo)}] ok   {key}")
     except Exception as e:  # one bad file doesn't stop the rest; run again later for it
-      print(f"[{i}/{len(todo)}] FAIL {u}: {str(e)[:200]}")
+      print(f"[{i}/{len(todo)}] FAIL {u}: {str(e)[-300:]}")
   print("Done. Admin's Download video buttons now give the logo versions.")
 
 
