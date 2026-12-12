@@ -55,18 +55,20 @@ class Maya:
     def _one(self, text, lang, voice, out, temperature=None):
         # written into a local temp folder first and moved (a rename can't cross to the external drive)
         out = Path(out); local = Path(tempfile.mkdtemp(prefix="maya-one-")) / "x.wav"
-        req = {"text": text, "voice": voice, "lang": lang, "out": str(local)}
-        if temperature is not None: req["temperature"] = temperature
-        self.p.stdin.write(json.dumps(req, ensure_ascii=False) + "\n")
-        self.p.stdin.flush()
-        r = json.loads(self.p.stdout.readline() or '{"ok": false, "error": "Maya stopped"}')
-        if not r.get("ok"): raise RuntimeError(f"Maya: {r.get('error')}")
-        self.peak = max(getattr(self, "peak", 0.0), r.get("peak", 0.0))
-        if out.suffix == ".wav": shutil.move(str(local), str(out))
-        else:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(local), "-codec:a", "libmp3lame", "-q:a", "2", str(out)], check=True)
-            local.unlink()
-        local.parent.rmdir()
+        try:
+            req = {"text": text, "voice": voice, "lang": lang, "out": str(local)}
+            if temperature is not None: req["temperature"] = temperature
+            self.p.stdin.write(json.dumps(req, ensure_ascii=False) + "\n")
+            self.p.stdin.flush()
+            r = json.loads(self.p.stdout.readline() or '{"ok": false, "error": "Maya stopped"}')
+            if not r.get("ok"): raise RuntimeError(f"Maya: {r.get('error')}")
+            self.peak = max(getattr(self, "peak", 0.0), r.get("peak", 0.0))
+            if out.suffix == ".wav": shutil.move(str(local), str(out))
+            else:
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(local), "-codec:a", "libmp3lame", "-q:a", "2", str(out)], check=True)
+                local.unlink()
+        finally:
+            shutil.rmtree(local.parent, ignore_errors=True)
 
     def say(self, text, lang, out, voice=None, temperature=None):
         """Speak text into out (.wav or .mp3). Returns out."""
