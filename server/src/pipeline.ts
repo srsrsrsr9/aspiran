@@ -227,7 +227,7 @@ Rules:
 - Political items: no adjectives about parties or people; state government and opposition positions plainly.
 - whyForUpsc: 2 or 3 bullets linking to law, history, economics or the syllabus. Use the CONTEXT NOTES for these lenses; do not invent Articles, Acts or committees.
 - examCorner: an MCQ (4 options, answerIndex 0-3, one-line explanation) for Prelims-type stories, or a mainsPrompt ending "(150 words)" for Mains-type stories; 2 or 3 keyFacts; pyq null.
-- "hi": the same card written natively in simple Hindi (Devanagari), not a word-for-word translation. Keep Article numbers and acronyms. "hi.chotu" may be Hinglish, only if tone is light.
+- "hi": the same card written natively in simple everyday Hindi (Devanagari), as a good Hindi news app writes it, not a word-for-word translation and not office Hindi: शुरू not प्रारंभ, मदद not सहायता, के लिए not हेतु, और not एवं/तथा, सवाल not प्रश्न; short sentences; keep exact exam terms (अनुच्छेद, संघवाद). Keep Article numbers and acronyms. "hi.chotu" may be Hinglish, only if tone is light.
 Reply with JSON only.`,
     },
     {
