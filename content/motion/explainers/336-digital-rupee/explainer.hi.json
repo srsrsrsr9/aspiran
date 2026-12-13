@@ -1,0 +1,144 @@
+{
+ "n": 336,
+ "id": "digital-rupee",
+ "title": "डिजिटल रुपया: मोबाइल में नक़दी",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र और रेखाचित्र: Aspiran"
+ },
+ "segments": [
+  {
+   "needsPicture": "Phone showing a generic digital wallet screen with a few coins beside it",
+   "kb": "in",
+   "fit": "blur",
+   "say": "आपकी जेब का सौ रुपये का नोट रिज़र्व बैंक का वादा है। अब वही वादा मोबाइल में भी रखा जा सकता है। इसका नाम है डिजिटल रुपया, यानी ई-रुपया।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "CBDC क्या है",
+    "items": [
+     "केंद्रीय बैंक डिजिटल मुद्रा (CBDC)",
+     "सीधे RBI का दायित्व",
+     "वैध मुद्रा, नोट के बराबर"
+    ]
+   },
+   "say": "डिजिटल रुपया केंद्रीय बैंक डिजिटल मुद्रा है। यह किसी बैंक का नहीं, सीधे रिज़र्व बैंक का दायित्व है, और काग़ज़ के नोट की तरह वैध मुद्रा है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "शुरुआत",
+    "items": [
+     "बजट 2022-23 में घोषणा",
+     "वित्त अधिनियम 2022: RBI अधिनियम में संशोधन",
+     "1 नवंबर 2022: थोक पायलट",
+     "1 दिसंबर 2022: खुदरा पायलट"
+    ]
+   },
+   "say": "दो हज़ार बाईस के बजट में इसकी घोषणा हुई और रिज़र्व बैंक अधिनियम में बदलाव किया गया। एक नवंबर दो हज़ार बाईस को थोक और एक दिसंबर को खुदरा डिजिटल रुपये के पायलट शुरू हुए।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "UPI बनाम डिजिटल रुपया",
+    "left": {
+     "title": "UPI",
+     "items": [
+      "बैंक जमा को एक खाते से दूसरे में ले जाता है",
+      "पैसा बैंक का दायित्व"
+     ]
+    },
+    "right": {
+     "title": "डिजिटल रुपया",
+     "items": [
+      "ख़ुद मुद्रा है, वॉलेट में",
+      "पैसा RBI का दायित्व"
+     ]
+    }
+   },
+   "say": "यूपीआई से फ़र्क़ समझिए। यूपीआई भुगतान का रास्ता है जो बैंक जमा को एक खाते से दूसरे में ले जाता है। डिजिटल रुपया ख़ुद पैसा है, जो बैंक के दिए वॉलेट में नक़दी की तरह रहता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "क्रिप्टो नहीं",
+    "items": [
+     "जारीकर्ता: केवल RBI",
+     "मूल्य स्थिर: एक ई-रुपया = एक रुपया",
+     "इस पर ब्याज नहीं"
+    ]
+   },
+   "say": "यह बिटकॉइन जैसी क्रिप्टो संपत्ति नहीं है। इसे रिज़र्व बैंक जारी करता है, एक डिजिटल रुपये का मूल्य हमेशा एक रुपया रहता है, और नक़दी की तरह इस पर ब्याज नहीं मिलता।"
+  },
+  {
+   "needsPicture": "Shopkeeper holding a basic mobile phone at a rural shop counter, hands only",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "पायलट में ऑफ़लाइन भुगतान और प्रोग्राम करने योग्य पैसे जैसी सुविधाएँ जोड़ी गई हैं, यानी पैसा किसी तय काम के लिए ही ख़र्च हो सके। चुनौती यह है कि लोग इसे यूपीआई के रहते क्यों अपनाएँ।"
+  },
+  {
+   "needsPicture": "Glowing abstract rupee symbol on a dark digital background",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए: सीबीडीसी की परिभाषा, थोक और खुदरा रूप, यूपीआई और क्रिप्टो से फ़र्क़, और निजता व बैंकों की जमा पर असर की चिंताएँ।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "RBI, Concept Note on Central Bank Digital Currency, October 2022: e-rupee as a digital form of currency, a liability of RBI, legal tender, no interest; wholesale (e₹-W) and retail (e₹-R) variants",
+  "Finance Act, 2022: amendment to Section 2 of the RBI Act, 1934 to include currency in digital form in the definition of bank note; Union Budget 2022-23 announcement",
+  "RBI press releases: e₹-W pilot from 1 November 2022; e₹-R pilot from 1 December 2022",
+  "RBI, Statement on Developmental and Regulatory Policies (2024): offline functionality and programmability in the retail CBDC pilot"
+ ],
+ "quiz": [
+  {
+   "q": "डिजिटल रुपया किसका दायित्व है?",
+   "options": [
+    "वाणिज्यिक बैंक का",
+    "RBI का",
+    "NPCI का",
+    "SEBI का"
+   ],
+   "answerIndex": 1,
+   "why": "नोट की तरह यह सीधे रिज़र्व बैंक का दायित्व है।"
+  },
+  {
+   "q": "खुदरा डिजिटल रुपये का पायलट कब शुरू हुआ?",
+   "options": [
+    "1 नवंबर 2022",
+    "1 जुलाई 2017",
+    "1 दिसंबर 2022",
+    "1 अप्रैल 2023"
+   ],
+   "answerIndex": 2,
+   "why": "थोक पायलट 1 नवंबर और खुदरा पायलट 1 दिसंबर 2022 को शुरू हुआ।"
+  },
+  {
+   "q": "डिजिटल रुपये के बारे में कौन-सा कथन सही है?",
+   "options": [
+    "यह वैध मुद्रा है और इस पर ब्याज नहीं मिलता",
+    "इसका मूल्य बाज़ार तय करता है",
+    "इसे निजी कंपनियाँ जारी करती हैं",
+    "यह UPI का दूसरा नाम है"
+   ],
+   "answerIndex": 0,
+   "why": "RBI की अवधारणा टिप्पणी: वैध मुद्रा, ब्याज रहित।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, not reviewed. Written directly in Hindi; a Hindi-medium reviewer should read it against the NCERT Hindi editions before approval. Built on the Mac with Aspiran Studio (Maya 2 voice, paintings for needsPicture segments). English review note: Facts follow the RBI concept note (October 2022) and pilot releases. Note the name: say 'ई-रुपया'/'डिजिटल रुपया', not 'e-RUPI', which is a separate NPCI voucher product. Moving facts: whether the retail CBDC is still a pilot or has been rolled out (still a pilot per RBI FAQ updated 1 Oct 2026, 19 banks offering wallets; checked 12 Dec 2026); number of users and banks; offline and programmability features; cross-border pilots.",
+ "titleEn": "The Digital Rupee: Cash on Your Phone",
+ "lang": "hi",
+ "status": "draft"
+}

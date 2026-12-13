@@ -1,0 +1,158 @@
+{
+ "n": 328,
+ "id": "fiscal-deficit",
+ "title": "राजकोषीय घाटा: सरकार कितना उधार लेती है",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र और रेखाचित्र: Aspiran"
+ },
+ "segments": [
+  {
+   "needsPicture": "Red budget folder or briefcase on a table, no faces",
+   "kb": "in",
+   "fit": "blur",
+   "say": "हर बजट में एक संख्या पर सबसे ज़्यादा नज़र रहती है: राजकोषीय घाटा। यह बताता है कि सरकार को साल भर में कितना उधार लेना होगा।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "हिसाब",
+    "items": [
+     "कुल ख़र्च",
+     "घटाइए: राजस्व प्राप्तियाँ",
+     "घटाइए: ग़ैर-ऋण पूंजी प्राप्तियाँ",
+     "बचा = राजकोषीय घाटा = उधार"
+    ]
+   },
+   "say": "हिसाब सीधा है। सरकार के कुल ख़र्च में से राजस्व प्राप्तियाँ और ऐसी पूंजी प्राप्तियाँ घटाइए जो क़र्ज़ नहीं हैं, जैसे विनिवेश। जो कमी बचे, वही राजकोषीय घाटा है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "दो और घाटे",
+    "left": {
+     "title": "राजस्व घाटा",
+     "items": [
+      "राजस्व ख़र्च − राजस्व प्राप्तियाँ",
+      "रोज़मर्रा ख़र्च के लिए उधार"
+     ]
+    },
+    "right": {
+     "title": "प्राथमिक घाटा",
+     "items": [
+      "राजकोषीय घाटा − ब्याज भुगतान",
+      "पुराने क़र्ज़ के बिना की तस्वीर"
+     ]
+    }
+   },
+   "say": "राजस्व घाटा बताता है कि रोज़ के ख़र्च के लिए भी उधार लिया जा रहा है या नहीं। प्राथमिक घाटा ब्याज भुगतान हटाकर देखता है कि इस साल की नीतियाँ ख़ुद कितनी कमी पैदा कर रही हैं।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "FRBM अधिनियम, 2003",
+    "items": [
+     "राजकोषीय अनुशासन का क़ानून",
+     "लक्ष्य: GDP का 3%",
+     "2017, एन.के. सिंह समिति: क़र्ज़ को मुख्य आधार बनाओ"
+    ]
+   },
+   "say": "राजकोषीय उत्तरदायित्व और बजट प्रबंधन अधिनियम घाटे को जीडीपी के तीन प्रतिशत तक लाने की बात करता है। एन के सिंह समिति ने कुल क़र्ज़ को मुख्य पैमाना बनाने का सुझाव दिया।",
+   "numbers": [
+    {
+     "text": "3%",
+     "sub": "GDP का, FRBM का लक्ष्य",
+     "word": "तीन"
+    }
+   ]
+  },
+  {
+   "needsPicture": "Highway flyover under construction with cranes, daytime",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "महामारी के बाद बढ़ा घाटा धीरे-धीरे घटाया गया। दो हज़ार पच्चीस-छब्बीस के संशोधित अनुमान में यह जीडीपी का चार दशमलव चार प्रतिशत रहा, और बजट दो हज़ार छब्बीस-सत्ताईस ने इसे चार दशमलव तीन प्रतिशत आँका। अब मुख्य पैमाना क़र्ज़ है: दो हज़ार तीस-इकतीस तक केंद्र का क़र्ज़ जीडीपी के लगभग पचास प्रतिशत पर लाना।",
+   "numbers": [
+    {
+     "text": "4.3%",
+     "sub": "GDP का, 2026-27 का बजट अनुमान",
+     "word": "सत्ताईस"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "घाटा बुरा या ज़रूरी?",
+    "items": [
+     "पूंजीगत ख़र्च के लिए उधार: भविष्य की आय",
+     "राजस्व ख़र्च के लिए उधार: चिंता",
+     "ऊँचा घाटा: ब्याज का बोझ, निजी निवेश पर दबाव"
+    ]
+   },
+   "say": "हर घाटा बुरा नहीं। सड़क और बिजली जैसे पूंजीगत ख़र्च के लिए उधार भविष्य में कमाई देता है, पर रोज़ के ख़र्च के लिए उधार ब्याज का बोझ बढ़ाता है और निजी निवेश के लिए पैसा कम छोड़ता है।"
+  },
+  {
+   "needsPicture": "Ledger book, pen and graph paper on a desk, top view",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए: घाटे की परिभाषाएँ, एफ़आरबीएम का ढाँचा, और घाटे की गुणवत्ता। ताज़ा आँकड़े बजट दस्तावेज़ से लीजिए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Ministry of Finance, Union Budget documents (Budget at a Glance): definitions of fiscal, revenue and primary deficit",
+  "Fiscal Responsibility and Budget Management Act, 2003 (as amended in 2018): 3 per cent of GDP fiscal deficit target and debt ceiling",
+  "FRBM Review Committee Report (N.K. Singh Committee), 2017: debt as the primary anchor",
+  "Union Budget 2026-27 (PIB summary, 1 February 2026): fiscal deficit 4.4 per cent of GDP in RE 2025-26 and 4.3 per cent in BE 2026-27; debt-to-GDP 55.6 per cent in BE 2026-27 (56.1 per cent in RE 2025-26), with a target of 50 (+/-1) per cent by 2030-31"
+ ],
+ "quiz": [
+  {
+   "q": "प्राथमिक घाटा कैसे निकालते हैं?",
+   "options": [
+    "राजस्व घाटा + ब्याज",
+    "राजकोषीय घाटा − ब्याज भुगतान",
+    "कुल ख़र्च − कर राजस्व",
+    "राजकोषीय घाटा − विनिवेश"
+   ],
+   "answerIndex": 1,
+   "why": "प्राथमिक घाटे में से पुराने क़र्ज़ का ब्याज हटा दिया जाता है।"
+  },
+  {
+   "q": "FRBM अधिनियम किस वर्ष का है?",
+   "options": [
+    "1991",
+    "2017",
+    "2003",
+    "2008"
+   ],
+   "answerIndex": 2,
+   "why": "राजकोषीय उत्तरदायित्व और बजट प्रबंधन अधिनियम 2003 में बना।"
+  },
+  {
+   "q": "राजकोषीय घाटा मूल रूप से क्या दर्शाता है?",
+   "options": [
+    "सरकार की कुल उधारी की ज़रूरत",
+    "व्यापार घाटा",
+    "केवल ब्याज भुगतान",
+    "विदेशी मुद्रा भंडार"
+   ],
+   "answerIndex": 0,
+   "why": "कुल ख़र्च और ग़ैर-ऋण प्राप्तियों का अंतर उधार से ही भरा जाता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, not reviewed. Written directly in Hindi; a Hindi-medium reviewer should read it against the NCERT Hindi editions before approval. Built on the Mac with Aspiran Studio (Maya 2 voice, paintings for needsPicture segments). English review note: Definitions follow Budget at a Glance. Segment 5 updated 11 Dec 2026 from the PIB Budget 2026-27 summary: 4.4 per cent (RE 2025-26), 4.3 per cent (BE 2026-27), debt-to-GDP target 50 (+/-1) per cent by 2030-31. Moving facts: 2025-26 actuals; the 2027-28 Budget (February 2027).",
+ "titleEn": "Fiscal Deficit: How Much the Government Borrows",
+ "lang": "hi",
+ "status": "draft"
+}

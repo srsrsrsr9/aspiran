@@ -1,0 +1,161 @@
+{
+ "n": 331,
+ "id": "bad-loans-and-ibc",
+ "title": "बुरे क़र्ज़ और दिवाला संहिता",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र और रेखाचित्र: Aspiran"
+ },
+ "segments": [
+  {
+   "needsPicture": "Closed rusty factory gate with an empty industrial yard behind",
+   "kb": "in",
+   "fit": "blur",
+   "say": "कोई बड़ी कंपनी बैंक का क़र्ज़ नहीं लौटा रही। बैंक क्या करे? दो हज़ार सोलह से पहले जवाब था: सालों तक मुक़दमा। फिर दिवाला और शोधन अक्षमता संहिता आई।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "बुरा क़र्ज़ कब",
+    "items": [
+     "ब्याज या मूलधन 90 दिन से ज़्यादा बकाया",
+     "तब खाता NPA",
+     "बैंक को प्रावधान अलग रखना पड़ता है"
+    ]
+   },
+   "say": "रिज़र्व बैंक के नियम से अगर किसी क़र्ज़ का ब्याज या मूलधन नब्बे दिन से ज़्यादा बकाया रहे, तो वह ग़ैर-निष्पादित परिसंपत्ति, यानी एनपीए, बन जाता है।",
+   "numbers": [
+    {
+     "text": "90 दिन",
+     "sub": "बकाया के बाद क़र्ज़ NPA",
+     "word": "नब्बे"
+    }
+   ]
+  },
+  {
+   "needsPicture": "Empty bank interior with teller counters, muted light",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "दो हज़ार पंद्रह की परिसंपत्ति गुणवत्ता समीक्षा के बाद छिपे बुरे क़र्ज़ सामने आए। बैंक और कंपनियाँ दोनों दबाव में थे, जिसे दोहरी बैलेंस शीट की समस्या कहा गया।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "IBC की प्रक्रिया",
+    "items": [
+     "ऋणदाता NCLT में आवेदन करता है",
+     "दिवाला पेशेवर कंपनी संभालता है",
+     "ऋणदाताओं की समिति योजना चुनती है (66%)",
+     "योजना नहीं तो परिसमापन"
+    ]
+   },
+   "say": "संहिता के तहत ऋणदाता राष्ट्रीय कंपनी विधि अधिकरण में जाता है। एक दिवाला पेशेवर कंपनी का कामकाज संभालता है, और ऋणदाताओं की समिति कम से कम छियासठ प्रतिशत मत से समाधान योजना चुनती है। योजना न मिले तो परिसमापन होता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "समय सीमा",
+    "items": [
+     "180 दिन + 90 दिन विस्तार",
+     "मुक़दमे समेत अधिकतम 330 दिन",
+     "धारा 29A: अयोग्य प्रमोटर बोली से बाहर"
+    ]
+   },
+   "say": "प्रक्रिया की सीमा एक सौ अस्सी दिन है, जिसे नब्बे दिन बढ़ाया जा सकता है, और मुक़दमों समेत बाहरी सीमा तीन सौ तीस दिन है। धारा उनतीस-ए जानबूझकर चूक करने वाले जैसे अयोग्य प्रमोटरों को बोली से रोकती है।",
+   "numbers": [
+    {
+     "text": "330 दिन",
+     "sub": "मुक़दमे समेत बाहरी सीमा",
+     "word": "तीस"
+    }
+   ]
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "पहले और बाद",
+    "left": {
+     "title": "IBC से पहले",
+     "items": [
+      "क़र्ज़ वसूली अधिकरण, SARFAESI",
+      "नियंत्रण देनदार के पास",
+      "लंबी देरी"
+     ]
+    },
+    "right": {
+     "title": "IBC के बाद",
+     "items": [
+      "नियंत्रण ऋणदाताओं के पास",
+      "तय समय सीमा",
+      "IBBI नियामक"
+     ]
+    }
+   },
+   "say": "सबसे बड़ा बदलाव नियंत्रण का है: पहले कंपनी देनदार के हाथ में रहती थी, अब ऋणदाताओं के। पर समय सीमा अक्सर टूटती है और कई मामलों में वसूली कम होती है, यह आलोचना भी है।"
+  },
+  {
+   "needsPicture": "Empty tribunal hearing room with rows of chairs",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए: एनपीए की परिभाषा, आईबीसी की प्रक्रिया, और उसकी ताक़त व कमज़ोरियाँ।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "RBI, Master Circular on Prudential Norms on Income Recognition, Asset Classification and Provisioning: a loan becomes non-performing when interest or principal is overdue for more than 90 days",
+  "Insolvency and Bankruptcy Code, 2016: Section 12 (180 days, one extension of 90 days, outer limit 330 days including litigation, as amended in 2019); Section 30(4) (66 per cent vote of the committee of creditors); Section 29A (ineligible resolution applicants)",
+  "Insolvency and Bankruptcy Board of India (IBBI): regulator; quarterly newsletters on resolution outcomes",
+  "Economic Survey 2016-17, chapter on the twin balance sheet problem; RBI Asset Quality Review (2015)",
+  "Swiss Ribbons Pvt Ltd v Union of India (2019): Supreme Court upheld the constitutional validity of the IBC"
+ ],
+ "quiz": [
+  {
+   "q": "किसी क़र्ज़ को NPA कब माना जाता है?",
+   "options": [
+    "30 दिन बकाया पर",
+    "60 दिन बकाया पर",
+    "180 दिन बकाया पर",
+    "90 दिन से ज़्यादा बकाया पर"
+   ],
+   "answerIndex": 3,
+   "why": "RBI के नियम: ब्याज या मूलधन 90 दिन से ज़्यादा बकाया हो तो खाता NPA।"
+  },
+  {
+   "q": "IBC में समाधान योजना कौन मंज़ूर करता है?",
+   "options": [
+    "RBI",
+    "ऋणदाताओं की समिति, 66% मत से",
+    "कंपनी के प्रमोटर",
+    "सुप्रीम कोर्ट"
+   ],
+   "answerIndex": 1,
+   "why": "ऋणदाताओं की समिति कम से कम 66% मत से योजना मंज़ूर करती है, फिर NCLT उसे स्वीकार करता है।"
+  },
+  {
+   "q": "कंपनियों के दिवाला मामले किस अधिकरण में जाते हैं?",
+   "options": [
+    "NCLT",
+    "NGT",
+    "SAT",
+    "CAT"
+   ],
+   "answerIndex": 0,
+   "why": "राष्ट्रीय कंपनी विधि अधिकरण (NCLT) कंपनियों के लिए निर्णायक प्राधिकरण है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, not reviewed. Written directly in Hindi; a Hindi-medium reviewer should read it against the NCERT Hindi editions before approval. Built on the Mac with Aspiran Studio (Maya 2 voice, paintings for needsPicture segments). English review note: Check the timelines and the 66 per cent threshold against the IBC as amended. Segment 5 simplifies Section 29A (it covers wilful defaulters, NPA-account holders and others). No current NPA ratio is given on purpose. Moving facts: gross NPA ratio; recovery rates under IBC; any IBC amendment bill after mid-2026.",
+ "titleEn": "Bad Loans and the Insolvency Code",
+ "lang": "hi",
+ "status": "draft"
+}
