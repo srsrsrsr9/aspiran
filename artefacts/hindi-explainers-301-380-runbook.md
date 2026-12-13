@@ -2,7 +2,7 @@
 
 80 new Hindi-only scripts (`explainer.hi.json`, no English yet), all "draft", from the 11 Dec pack.
 Topics: Polity 301-325, Economy 326-345, Environment 346-363, Schemes 364-375, IR and others 376-380.
-Review notes: `content/motion/explainers/hindi-review/TO-CHECK-301-380.md` (22 facts, 23 lines open) and
+Review notes: `content/motion/explainers/hindi-review/TO-CHECK-301-380.md` (22 facts, 22 open) and
 `PACK-README-2026-12-11.md` (what the writer decided and changed).
 
 What is different from 201-300: the writer chose no pictures. Picture segments carry `needsPicture`
