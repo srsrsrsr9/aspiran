@@ -1,0 +1,3058 @@
+{
+ "schema": "aspiran/trapbank@1",
+ "subject": "polity",
+ "asOf": "December 2026",
+ "status": "draft",
+ "questions": [
+  {
+   "id": "trap-polity-001",
+   "topic": "Preamble",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The words 'socialist' and 'secular' were inserted into the Preamble by the 42nd Constitutional Amendment Act, 1976.",
+     "2. The Preamble has been amended only once so far.",
+     "3. The Supreme Court's settled position is that the Preamble is not a part of the Constitution."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. 'समाजवादी' और 'पंथनिरपेक्ष' शब्द 42वें संविधान संशोधन अधिनियम, 1976 द्वारा उद्देशिका में जोड़े गए।",
+     "2. उद्देशिका में अब तक केवल एक बार संशोधन हुआ है।",
+     "3. सर्वोच्च न्यायालय का स्थापित मत यह है कि उद्देशिका संविधान का भाग नहीं है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 42nd Amendment added 'socialist', 'secular' and the words 'and integrity'.",
+     "hi": "सही: 42वें संशोधन ने 'समाजवादी', 'पंथनिरपेक्ष' और 'और अखंडता' शब्द जोड़े।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the 1976 amendment is the only change made to the Preamble.",
+     "hi": "सही: 1976 का संशोधन ही उद्देशिका में किया गया एकमात्र परिवर्तन है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the Berubari reference (1960) said so, but Kesavananda Bharati (1973) held that the Preamble is a part of the Constitution.",
+     "hi": "ग़लत: बेरुबारी मामले (1960) में ऐसा कहा गया था, पर केशवानंद भारती (1973) में न्यायालय ने उद्देशिका को संविधान का भाग माना।"
+    }
+   ],
+   "trap": {
+    "en": "Tests whether you remember the older Berubari view instead of the later Kesavananda Bharati ruling that replaced it.",
+    "hi": "यह जाँचता है कि कहीं आप पुराने बेरुबारी मत को ही तो याद नहीं रखे हुए, जिसे बाद में केशवानंद भारती निर्णय ने बदल दिया।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-002",
+   "topic": "Preamble",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Preamble cannot, on its own, be enforced in a court of law.",
+     "Statement-II: The Constituent Assembly adopted the Preamble after it had adopted the rest of the Constitution."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: उद्देशिका को अपने आप में न्यायालय द्वारा लागू नहीं कराया जा सकता।",
+     "कथन-II: संविधान सभा ने शेष संविधान पारित करने के बाद उद्देशिका को अंगीकार किया।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the Preamble is non-justiciable; courts use it to interpret provisions, not as a source of enforceable rights.",
+     "hi": "सही: उद्देशिका न्यायालय में प्रवर्तनीय नहीं है; न्यायालय इसका उपयोग प्रावधानों की व्याख्या में करते हैं, प्रवर्तनीय अधिकारों के स्रोत के रूप में नहीं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the Assembly took up the Preamble last so that it matched the text already adopted. But the order of adoption has nothing to do with why the Preamble is non-justiciable, so Statement-II does not explain Statement-I.",
+     "hi": "सही: सभा ने उद्देशिका को अंत में लिया ताकि वह पारित पाठ से मेल खाए। पर पारित करने का क्रम इसकी अप्रवर्तनीयता का कारण नहीं है, इसलिए कथन-II, कथन-I की व्याख्या नहीं करता।"
+    }
+   ],
+   "trap": {
+    "en": "Two true facts placed side by side tempt you to assume a causal link; check whether II actually gives the reason for I.",
+    "hi": "दो सही तथ्य साथ रखकर आपको कारण-संबंध मान लेने के लिए उकसाया गया है; देखिए कि क्या कथन-II सचमुच कथन-I का कारण बताता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-003",
+   "topic": "Fundamental Rights",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Article 15 bars the State from discriminating against citizens only on grounds of religion, race, caste, sex or place of birth.",
+     "2. Article 16 also lists 'descent' and 'residence' among the grounds on which discrimination in public employment is barred.",
+     "3. The protection of Article 15 is available to foreigners in India as well as to citizens."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अनुच्छेद 15 राज्य को केवल धर्म, मूलवंश, जाति, लिंग या जन्मस्थान के आधार पर नागरिकों से विभेद करने से रोकता है।",
+     "2. अनुच्छेद 16 में लोक नियोजन में विभेद के वर्जित आधारों में 'उद्भव' और 'निवास' भी शामिल हैं।",
+     "3. अनुच्छेद 15 का संरक्षण भारत में रहने वाले विदेशियों को भी नागरिकों के समान उपलब्ध है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: these five grounds are the ones named in Article 15(1).",
+     "hi": "सही: अनुच्छेद 15(1) में यही पाँच आधार दिए गए हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 16(2) adds descent and residence; Parliament may still prescribe residence requirements for some posts under Article 16(3).",
+     "hi": "सही: अनुच्छेद 16(2) में उद्भव और निवास भी हैं; फिर भी अनुच्छेद 16(3) के अंतर्गत संसद कुछ पदों के लिए निवास की शर्त रख सकती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Article 15 is worded for citizens only; rights such as Articles 14 and 21 are the ones open to every person.",
+     "hi": "ग़लत: अनुच्छेद 15 केवल नागरिकों के लिए है; अनुच्छेद 14 और 21 जैसे अधिकार हर व्यक्ति को मिलते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Mixes up which rights are for citizens only and which are for every person, and which grounds sit in Article 15 versus 16.",
+    "hi": "यह भ्रम पैदा करता है कि कौन-से अधिकार केवल नागरिकों के हैं और कौन-से हर व्यक्ति के, और कौन-से आधार अनुच्छेद 15 में हैं तथा कौन-से 16 में।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-004",
+   "topic": "Fundamental Rights",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The bar on double jeopardy in Article 20(2) applies to prosecution before a court or judicial tribunal, not to departmental proceedings.",
+     "2. The rights in Articles 20 and 21 cannot be suspended even during a National Emergency.",
+     "3. The safeguard of being produced before a magistrate within 24 hours of arrest applies equally to persons held under a preventive detention law."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 and 3 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अनुच्छेद 20(2) में दोहरे दंड का निषेध न्यायालय या न्यायिक अधिकरण के समक्ष अभियोजन पर लागू होता है, विभागीय कार्यवाही पर नहीं।",
+     "2. राष्ट्रीय आपातकाल के दौरान भी अनुच्छेद 20 और 21 के अधिकारों को निलंबित नहीं किया जा सकता।",
+     "3. गिरफ़्तारी के 24 घंटे के भीतर मजिस्ट्रेट के समक्ष पेश किए जाने का संरक्षण निवारक निरोध क़ानून के तहत रखे गए व्यक्तियों पर भी समान रूप से लागू होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2 और 3",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the protection covers judicial proceedings; a departmental inquiry and a criminal trial for the same act can both go ahead.",
+     "hi": "सही: यह संरक्षण न्यायिक कार्यवाही पर लागू है; एक ही कृत्य के लिए विभागीय जाँच और आपराधिक मुक़दमा दोनों चल सकते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: since the 44th Amendment (1978), Article 359 cannot be used to suspend Articles 20 and 21.",
+     "hi": "सही: 44वें संशोधन (1978) के बाद अनुच्छेद 359 के ज़रिए अनुच्छेद 20 और 21 निलंबित नहीं किए जा सकते।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Article 22(3) excludes enemy aliens and preventive detainees from the 24-hour safeguard; Articles 22(4)-(7) give detainees a separate, narrower set of protections.",
+     "hi": "ग़लत: अनुच्छेद 22(3) शत्रु विदेशियों और निवारक निरोध में रखे गए लोगों को 24 घंटे वाले संरक्षण से बाहर रखता है; उन्हें अनुच्छेद 22(4)-(7) में अलग और सीमित संरक्षण मिलते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Hides an exception: Article 22's arrest safeguards do not cover preventive detention, though many assume they apply to every arrest.",
+    "hi": "यहाँ एक अपवाद छिपा है: अनुच्छेद 22 के गिरफ़्तारी संबंधी संरक्षण निवारक निरोध पर लागू नहीं होते, जबकि कई लोग इन्हें हर गिरफ़्तारी पर लागू मान लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-005",
+   "topic": "Fundamental Rights",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Quo warranto can be issued only in respect of a substantive public office created by a statute or the Constitution.",
+     "2. A writ of mandamus can be issued against the President of India to compel performance of a duty.",
+     "3. A High Court can issue writs not only to enforce Fundamental Rights but also for any other purpose."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 3 only",
+     "(c) 3 only",
+     "(d) 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अधिकार-पृच्छा (क्वो वारंटो) केवल किसी क़ानून या संविधान द्वारा सृजित मौलिक लोक पद के संबंध में जारी की जा सकती है।",
+     "2. किसी कर्तव्य का पालन कराने के लिए भारत के राष्ट्रपति के विरुद्ध परमादेश जारी किया जा सकता है।",
+     "3. उच्च न्यायालय केवल मौलिक अधिकारों के प्रवर्तन के लिए ही नहीं, बल्कि 'किसी अन्य प्रयोजन' के लिए भी रिट जारी कर सकता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 3",
+     "(c) केवल 3",
+     "(d) केवल 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: quo warranto tests a person's claim to a public office; it does not lie for a private office or a ministerial post held at pleasure in the same way.",
+     "hi": "सही: अधिकार-पृच्छा किसी लोक पद पर व्यक्ति के दावे की जाँच करती है; निजी पद के लिए यह जारी नहीं होती।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong (so this is the answer): Article 361 shields the President and Governors, so mandamus does not lie against them personally.",
+     "hi": "ग़लत (इसलिए यही उत्तर है): अनुच्छेद 361 राष्ट्रपति और राज्यपाल को संरक्षण देता है, अतः उनके विरुद्ध व्यक्तिगत रूप से परमादेश जारी नहीं होता।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 226 uses the words 'for any other purpose', which is wider than Article 32.",
+     "hi": "सही: अनुच्छेद 226 में 'किसी अन्य प्रयोजन' शब्द हैं, जो अनुच्छेद 32 से व्यापक है।"
+    }
+   ],
+   "trap": {
+    "en": "A 'NOT correct' question: readers who mark the true statements by habit pick the wrong option. Also tests the Article 361 immunity.",
+    "hi": "यह 'सही नहीं' वाला प्रश्न है: आदतन सही कथन चुनने वाले ग़लत विकल्प पर पहुँचते हैं। साथ ही अनुच्छेद 361 की उन्मुक्ति की जाँच करता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-006",
+   "topic": "Fundamental Rights",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The writ jurisdiction of a High Court is wider than that of the Supreme Court.",
+     "Statement-II: Under Article 226, a High Court can issue writs to enforce legal rights other than Fundamental Rights as well."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: उच्च न्यायालय का रिट क्षेत्राधिकार सर्वोच्च न्यायालय से अधिक व्यापक है।",
+     "कथन-II: अनुच्छेद 226 के अंतर्गत उच्च न्यायालय मौलिक अधिकारों के अतिरिक्त अन्य विधिक अधिकारों के प्रवर्तन के लिए भी रिट जारी कर सकता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: in terms of purpose, Article 226 is wider than Article 32, which is confined to Fundamental Rights.",
+     "hi": "सही: प्रयोजन की दृष्टि से अनुच्छेद 226, अनुच्छेद 32 से व्यापक है, जो केवल मौलिक अधिकारों तक सीमित है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, and this is exactly why the High Court's writ power is wider, so Statement-II explains Statement-I.",
+     "hi": "सही, और यही कारण है कि उच्च न्यायालय की रिट शक्ति अधिक व्यापक है; इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Many assume the Supreme Court, being the higher court, must have the wider writ power; the hierarchy instinct reverses the truth.",
+    "hi": "कई लोग मान लेते हैं कि ऊँचा न्यायालय होने के कारण सर्वोच्च न्यायालय की रिट शक्ति अधिक होगी; पदानुक्रम का यह अनुमान सच्चाई को उलट देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-007",
+   "topic": "Fundamental Rights",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Freedom of the press is expressly named in Article 19.",
+     "2. The right to form co-operative societies is part of Article 19(1)(c).",
+     "3. The right to acquire and dispose of property continues to be a Fundamental Right under Article 19(1)(f)."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रेस की स्वतंत्रता का अनुच्छेद 19 में स्पष्ट उल्लेख है।",
+     "2. सहकारी समितियाँ बनाने का अधिकार अनुच्छेद 19(1)(ग) का भाग है।",
+     "3. संपत्ति अर्जित करने और उसका व्ययन करने का अधिकार आज भी अनुच्छेद 19(1)(च) के अंतर्गत मौलिक अधिकार है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: press freedom is not named; courts read it into freedom of speech and expression in Article 19(1)(a).",
+     "hi": "ग़लत: प्रेस की स्वतंत्रता का नाम नहीं है; न्यायालयों ने इसे अनुच्छेद 19(1)(क) की वाक् और अभिव्यक्ति की स्वतंत्रता में शामिल माना है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the 97th Amendment (2011) added co-operative societies to Article 19(1)(c).",
+     "hi": "सही: 97वें संशोधन (2011) ने अनुच्छेद 19(1)(ग) में सहकारी समितियाँ जोड़ीं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the 44th Amendment (1978) deleted Article 19(1)(f); property is now a constitutional right under Article 300A.",
+     "hi": "ग़लत: 44वें संशोधन (1978) ने अनुच्छेद 19(1)(च) हटा दिया; संपत्ति का अधिकार अब अनुच्छेद 300क के अंतर्गत संवैधानिक अधिकार है।"
+    }
+   ],
+   "trap": {
+    "en": "Checks whether you track amendments: one right was added later, one was removed, and one was never written in at all.",
+    "hi": "यह देखता है कि आप संशोधनों पर नज़र रखते हैं या नहीं: एक अधिकार बाद में जोड़ा गया, एक हटाया गया और एक कभी लिखा ही नहीं गया।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-008",
+   "topic": "Fundamental Rights",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Article 21A makes free and compulsory education for children aged six to fourteen years a Fundamental Right.",
+     "2. The same constitutional amendment that inserted Article 21A also added a Fundamental Duty on parents or guardians to provide educational opportunities to children of that age."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अनुच्छेद 21क छह से चौदह वर्ष के बच्चों की निःशुल्क और अनिवार्य शिक्षा को मौलिक अधिकार बनाता है।",
+     "2. जिस संविधान संशोधन ने अनुच्छेद 21क जोड़ा, उसी ने माता-पिता या संरक्षक पर इस आयु के बच्चों को शिक्षा के अवसर देने का मौलिक कर्तव्य भी जोड़ा।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1 और न ही 2"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 21A, inserted in 2002, guarantees this in the manner the State determines by law.",
+     "hi": "सही: 2002 में जोड़ा गया अनुच्छेद 21क यह अधिकार देता है, उस रीति से जो राज्य क़ानून द्वारा तय करे।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the 86th Amendment (2002) inserted Article 21A, recast Article 45 and added Article 51A(k).",
+     "hi": "सही: 86वें संशोधन (2002) ने अनुच्छेद 21क जोड़ा, अनुच्छेद 45 को बदला और अनुच्छेद 51क(ट) भी जोड़ा।"
+    }
+   ],
+   "trap": {
+    "en": "One amendment touched three Parts of the Constitution; people who link it only to Part III miss the duty and the directive.",
+    "hi": "एक ही संशोधन ने संविधान के तीन भागों को छुआ; जो इसे केवल भाग III से जोड़ते हैं, वे कर्तव्य और निदेशक तत्व वाला हिस्सा भूल जाते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-009",
+   "topic": "Directive Principles",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Article 37 states that the Directive Principles shall be enforceable by any court.",
+     "2. A uniform civil code for citizens is a Directive Principle under Article 44.",
+     "3. Organisation of village panchayats is a Directive Principle under Article 40.",
+     "4. Separation of the judiciary from the executive in public services of the State is a Directive Principle under Article 50."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अनुच्छेद 37 कहता है कि निदेशक तत्व किसी भी न्यायालय द्वारा प्रवर्तनीय होंगे।",
+     "2. नागरिकों के लिए समान सिविल संहिता अनुच्छेद 44 के अंतर्गत एक निदेशक तत्व है।",
+     "3. ग्राम पंचायतों का संगठन अनुच्छेद 40 के अंतर्गत एक निदेशक तत्व है।",
+     "4. राज्य की लोक सेवाओं में न्यायपालिका को कार्यपालिका से अलग करना अनुच्छेद 50 के अंतर्गत एक निदेशक तत्व है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: Article 37 says the opposite: they are not enforceable by any court, yet are fundamental in the governance of the country.",
+     "hi": "ग़लत: अनुच्छेद 37 इसका उल्टा कहता है: ये किसी न्यायालय द्वारा प्रवर्तनीय नहीं हैं, फिर भी देश के शासन में मूलभूत हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 44 asks the State to endeavour to secure a uniform civil code.",
+     "hi": "सही: अनुच्छेद 44 राज्य से समान सिविल संहिता के लिए प्रयास करने को कहता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 40 is one of the Gandhian principles.",
+     "hi": "सही: अनुच्छेद 40 गांधीवादी सिद्धांतों में से एक है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Correct: Article 50 is the separation directive.",
+     "hi": "सही: अनुच्छेद 50 पृथक्करण का निदेश है।"
+    }
+   ],
+   "trap": {
+    "en": "The first statement half-quotes Article 37 and flips its key clause; the other three are routine article numbers.",
+    "hi": "पहला कथन अनुच्छेद 37 को आधा उद्धृत करके उसका मुख्य भाग उलट देता है; बाक़ी तीन सामान्य अनुच्छेद संख्याएँ हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-010",
+   "topic": "Directive Principles",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Article 31C protects laws giving effect to the Directive Principles in Article 39(b) and (c) from being struck down for violating Article 14 or 19.",
+     "Statement-II: The Supreme Court struck down the 42nd Amendment's attempt to extend this protection to laws implementing any Directive Principle."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: अनुच्छेद 31ग, अनुच्छेद 39(ख) और (ग) के निदेशक तत्वों को लागू करने वाले क़ानूनों को अनुच्छेद 14 या 19 के उल्लंघन के आधार पर रद्द होने से बचाता है।",
+     "कथन-II: सर्वोच्च न्यायालय ने 42वें संशोधन के उस प्रयास को रद्द कर दिया जिसमें यह संरक्षण किसी भी निदेशक तत्व को लागू करने वाले क़ानूनों तक बढ़ाया गया था।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: this is the protection inserted by the 25th Amendment (1971) and upheld in its first part in Kesavananda Bharati.",
+     "hi": "सही: यह संरक्षण 25वें संशोधन (1971) से जुड़ा और केशवानंद भारती में इसका पहला भाग वैध माना गया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Minerva Mills (1980) struck down the extension. It describes a later limit on Article 31C rather than the reason the protection exists, so it does not explain Statement-I.",
+     "hi": "सही: मिनर्वा मिल्स (1980) में यह विस्तार रद्द हुआ। यह अनुच्छेद 31ग पर बाद में लगी सीमा बताता है, संरक्षण का कारण नहीं, इसलिए कथन-I की व्याख्या नहीं करता।"
+    }
+   ],
+   "trap": {
+    "en": "Tests the two stages of Article 31C; those who think the 42nd Amendment version still stands, or that all of 31C fell, both slip.",
+    "hi": "यह अनुच्छेद 31ग के दो चरणों की जाँच करता है; जो मानते हैं कि 42वें संशोधन वाला रूप अब भी लागू है, या पूरा 31ग रद्द हो गया, दोनों चूकते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-011",
+   "topic": "Directive Principles",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Article 39A on equal justice and free legal aid was added by the 42nd Amendment.",
+     "2. Article 38(2), which asks the State to minimise inequalities in income, was added by the 42nd Amendment.",
+     "3. Article 45 now asks the State to provide early childhood care and education for all children until they complete six years of age."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 2 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. समान न्याय और निःशुल्क विधिक सहायता से संबंधित अनुच्छेद 39क, 42वें संशोधन द्वारा जोड़ा गया।",
+     "2. आय की असमानताओं को कम करने को कहने वाला अनुच्छेद 38(2), 42वें संशोधन द्वारा जोड़ा गया।",
+     "3. अनुच्छेद 45 अब राज्य से सभी बच्चों को छह वर्ष की आयु पूरी करने तक प्रारंभिक बाल्यावस्था देखरेख और शिक्षा देने को कहता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 2",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 42nd Amendment (1976) added Articles 39A, 43A and 48A, and recast Article 39(f).",
+     "hi": "सही: 42वें संशोधन (1976) ने अनुच्छेद 39क, 43क और 48क जोड़े तथा 39(च) को बदला।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: Article 38(2) came with the 44th Amendment (1978).",
+     "hi": "ग़लत: अनुच्छेद 38(2) 44वें संशोधन (1978) से आया।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: the 86th Amendment (2002) recast Article 45 once education for 6-14 became a right under Article 21A.",
+     "hi": "सही: 6-14 वर्ष की शिक्षा अनुच्छेद 21क में अधिकार बनने पर 86वें संशोधन (2002) ने अनुच्छेद 45 को नया रूप दिया।"
+    }
+   ],
+   "trap": {
+    "en": "The 42nd and 44th Amendments both reshaped Part IV; swapping them is the classic slip.",
+    "hi": "42वें और 44वें, दोनों संशोधनों ने भाग IV को बदला; इन्हें आपस में बदल देना आम ग़लती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-012",
+   "topic": "Fundamental Duties",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Fundamental Duties were added on the recommendation of the Swaran Singh Committee.",
+     "2. There are at present eleven Fundamental Duties in the Constitution.",
+     "3. The Fundamental Duties apply to foreigners living in India as well as to citizens.",
+     "4. Courts can directly enforce a Fundamental Duty through a writ, without any law made for that purpose."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मौलिक कर्तव्य स्वर्ण सिंह समिति की सिफ़ारिश पर जोड़े गए।",
+     "2. वर्तमान में संविधान में ग्यारह मौलिक कर्तव्य हैं।",
+     "3. मौलिक कर्तव्य नागरिकों के साथ-साथ भारत में रहने वाले विदेशियों पर भी लागू होते हैं।",
+     "4. न्यायालय किसी विशेष क़ानून के बिना, सीधे रिट द्वारा किसी मौलिक कर्तव्य को लागू करा सकते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 42nd Amendment (1976) inserted Part IV-A following this committee.",
+     "hi": "सही: इस समिति के बाद 42वें संशोधन (1976) से भाग IV-क जोड़ा गया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: ten were added in 1976 and the eleventh (Article 51A(k)) in 2002.",
+     "hi": "सही: 1976 में दस जोड़े गए और ग्यारहवाँ (अनुच्छेद 51क(ट)) 2002 में।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Article 51A begins 'It shall be the duty of every citizen of India'.",
+     "hi": "ग़लत: अनुच्छेद 51क 'भारत के प्रत्येक नागरिक का यह कर्तव्य होगा' से शुरू होता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: the Constitution provides no direct enforcement; Parliament can give them effect through laws, and courts use them when interpreting laws.",
+     "hi": "ग़लत: संविधान में सीधे प्रवर्तन की व्यवस्था नहीं है; संसद क़ानून बनाकर इन्हें लागू कर सकती है और न्यायालय क़ानूनों की व्याख्या में इनका सहारा लेते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Duties feel universal, so readers assume they bind everyone and are enforceable like rights; both assumptions are wrong.",
+    "hi": "कर्तव्य सबके लिए लगते हैं, इसलिए लोग मान लेते हैं कि ये हर व्यक्ति पर लागू हैं और अधिकारों की तरह प्रवर्तनीय हैं; दोनों धारणाएँ ग़लत हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-013",
+   "topic": "Fundamental Duties",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Constitution does not itself provide a direct legal remedy for the breach of a Fundamental Duty.",
+     "Statement-II: The Fundamental Duties were part of the Constitution as adopted in 1950."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: किसी मौलिक कर्तव्य के उल्लंघन पर संविधान स्वयं कोई प्रत्यक्ष विधिक उपचार नहीं देता।",
+     "कथन-II: मौलिक कर्तव्य 1950 में अंगीकृत मूल संविधान का भाग थे।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Part IV-A lists duties but attaches no penalty or remedy; that is left to ordinary law.",
+     "hi": "सही: भाग IV-क कर्तव्य तो गिनाता है, पर कोई दंड या उपचार नहीं जोड़ता; यह सामान्य क़ानून पर छोड़ा गया है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: Part IV-A was inserted in 1976 by the 42nd Amendment.",
+     "hi": "ग़लत: भाग IV-क 1976 में 42वें संशोधन द्वारा जोड़ा गया।"
+    }
+   ],
+   "trap": {
+    "en": "Because duties sit next to rights in textbooks, many place them in the original 1950 text.",
+    "hi": "पाठ्यपुस्तकों में कर्तव्य अधिकारों के पास दिखते हैं, इसलिए कई लोग इन्हें 1950 के मूल पाठ में मान लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-014",
+   "topic": "Parliament",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Speaker's decision on whether a Bill is a Money Bill is final.",
+     "2. The Rajya Sabha can hold a Money Bill for at most fourteen days.",
+     "3. A Money Bill may be introduced in either House of Parliament.",
+     "4. The President may return a Money Bill to the Houses for reconsideration."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कोई विधेयक धन विधेयक है या नहीं, इस पर लोकसभा अध्यक्ष का निर्णय अंतिम होता है।",
+     "2. राज्यसभा किसी धन विधेयक को अधिकतम चौदह दिन तक रोक सकती है।",
+     "3. धन विधेयक संसद के किसी भी सदन में पेश किया जा सकता है।",
+     "4. राष्ट्रपति धन विधेयक को पुनर्विचार के लिए सदनों को लौटा सकते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 110(3) makes the Speaker's certificate final.",
+     "hi": "सही: अनुच्छेद 110(3) अध्यक्ष के प्रमाणपत्र को अंतिम बनाता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: under Article 109, if the Rajya Sabha does not return it in fourteen days, it is deemed passed.",
+     "hi": "सही: अनुच्छेद 109 के अनुसार यदि राज्यसभा चौदह दिन में विधेयक नहीं लौटाती तो उसे पारित माना जाता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Article 109 allows introduction only in the Lok Sabha.",
+     "hi": "ग़लत: अनुच्छेद 109 के अनुसार यह केवल लोकसभा में पेश हो सकता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: the proviso to Article 111 lets the President return a Bill only if it is not a Money Bill.",
+     "hi": "ग़लत: अनुच्छेद 111 का परंतुक राष्ट्रपति को केवल ऐसा विधेयक लौटाने देता है जो धन विधेयक न हो।"
+    }
+   ],
+   "trap": {
+    "en": "Applies ordinary-Bill rules (introduce anywhere, return for reconsideration) to Money Bills, where they do not hold.",
+    "hi": "साधारण विधेयक के नियम (किसी भी सदन में पेश करना, पुनर्विचार के लिए लौटाना) धन विधेयक पर लगा देता है, जहाँ वे लागू नहीं होते।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-015",
+   "topic": "Parliament",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A joint sitting of the two Houses is presided over by the Speaker of the Lok Sabha.",
+     "2. A joint sitting can be called to resolve a deadlock over a Constitution Amendment Bill.",
+     "3. A joint sitting can be called to resolve a deadlock over a Money Bill."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दोनों सदनों की संयुक्त बैठक की अध्यक्षता लोकसभा अध्यक्ष करते हैं।",
+     "2. संविधान संशोधन विधेयक पर गतिरोध दूर करने के लिए संयुक्त बैठक बुलाई जा सकती है।",
+     "3. धन विधेयक पर गतिरोध दूर करने के लिए संयुक्त बैठक बुलाई जा सकती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) केवल 1 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 118(4) gives the chair to the Speaker; in the Speaker's absence the Deputy Speaker, then the Deputy Chairman of the Rajya Sabha.",
+     "hi": "सही: अनुच्छेद 118(4) अध्यक्षता लोकसभा अध्यक्ष को देता है; उनकी अनुपस्थिति में उपाध्यक्ष, फिर राज्यसभा के उपसभापति।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: Article 368 requires each House to pass an amendment separately by special majority; there is no joint sitting.",
+     "hi": "ग़लत: अनुच्छेद 368 में हर सदन को विशेष बहुमत से अलग-अलग संशोधन पारित करना होता है; संयुक्त बैठक का प्रावधान नहीं है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the Rajya Sabha cannot block a Money Bill, so no deadlock arises and Article 108 does not apply.",
+     "hi": "ग़लत: राज्यसभा धन विधेयक को रोक नहीं सकती, इसलिए गतिरोध नहीं बनता और अनुच्छेद 108 लागू नहीं होता।"
+    }
+   ],
+   "trap": {
+    "en": "The joint sitting sounds like a general deadlock-breaker; the trap is forgetting the two kinds of Bills it never covers.",
+    "hi": "संयुक्त बैठक हर गतिरोध का हल लगती है; जाल यह है कि उन दो प्रकार के विधेयकों को भूल जाएँ जिन पर यह कभी लागू नहीं होती।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-016",
+   "topic": "Parliament",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Rajya Sabha is a continuing chamber and is not subject to dissolution.",
+     "2. About one-third of the members of the Rajya Sabha retire every second year.",
+     "3. The Vice-President, while presiding over the Rajya Sabha, is a member of that House."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 2 and 3 only",
+     "(d) 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राज्यसभा एक स्थायी सदन है और इसका विघटन नहीं होता।",
+     "2. राज्यसभा के लगभग एक-तिहाई सदस्य हर दूसरे वर्ष सेवानिवृत्त होते हैं।",
+     "3. राज्यसभा की अध्यक्षता करते समय उपराष्ट्रपति उस सदन के सदस्य होते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) केवल 2 और 3",
+     "(d) केवल 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 83(1) says the Council of States shall not be subject to dissolution.",
+     "hi": "सही: अनुच्छेद 83(1) कहता है कि राज्यसभा का विघटन नहीं होगा।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: as nearly as possible one-third retire on the expiry of every second year.",
+     "hi": "सही: यथासंभव एक-तिहाई सदस्य हर दूसरे वर्ष की समाप्ति पर सेवानिवृत्त होते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong (so this is the answer): the Vice-President is the ex officio Chairman but not a member; that is why he does not vote in the first instance, only a casting vote.",
+     "hi": "ग़लत (इसलिए यही उत्तर है): उपराष्ट्रपति पदेन सभापति हैं, सदस्य नहीं; इसीलिए वे पहली बार में मत नहीं देते, केवल निर्णायक मत देते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Mixes the Chairman (Vice-President, not a member) with the Speaker (who is a member of the Lok Sabha).",
+    "hi": "सभापति (उपराष्ट्रपति, जो सदस्य नहीं हैं) और लोकसभा अध्यक्ष (जो सदन के सदस्य हैं) को आपस में मिला देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-017",
+   "topic": "Parliament",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. On dissolution of the Lok Sabha, the Speaker does not vacate office until just before the first meeting of the new House.",
+     "2. The Speaker can be removed by a resolution passed by a majority of all the then members of the Lok Sabha, after at least fourteen days' notice.",
+     "3. The Speaker can never vote in the first instance on any matter before the Lok Sabha."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लोकसभा का विघटन होने पर अध्यक्ष नई लोकसभा की पहली बैठक से ठीक पहले तक पद नहीं छोड़ते।",
+     "2. लोकसभा के तत्कालीन सभी सदस्यों के बहुमत से पारित संकल्प द्वारा, कम से कम चौदह दिन की सूचना के बाद, अध्यक्ष को हटाया जा सकता है।",
+     "3. अध्यक्ष लोकसभा के समक्ष किसी भी विषय पर कभी भी पहली बार में मत नहीं दे सकते।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the proviso to Article 94 keeps the Speaker in office until then.",
+     "hi": "सही: अनुच्छेद 94 का परंतुक अध्यक्ष को तब तक पद पर बनाए रखता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 94(c) and its proviso require this majority and fourteen days' notice.",
+     "hi": "सही: अनुच्छेद 94(ग) और उसका परंतुक यह बहुमत और चौदह दिन की सूचना माँगते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the word 'never' fails. Under Article 96(2), when a resolution for the Speaker's own removal is under consideration, the Speaker may vote in the first instance (but not on a tie).",
+     "hi": "ग़लत: 'कभी भी' शब्द कथन को ग़लत बनाता है। अनुच्छेद 96(2) के अनुसार जब अध्यक्ष को हटाने का संकल्प विचाराधीन हो, तब वे पहली बार में मत दे सकते हैं (पर मत बराबर होने पर नहीं)।"
+    }
+   ],
+   "trap": {
+    "en": "'Never' turns a mostly-true rule into a false one; the removal resolution is the one case where the Speaker votes first.",
+    "hi": "'कभी भी' शब्द एक लगभग सही नियम को ग़लत बना देता है; हटाने का संकल्प ही वह स्थिति है जब अध्यक्ष पहली बार में मत देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-018",
+   "topic": "Parliament",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Public Accounts Committee has members from both the Lok Sabha and the Rajya Sabha.",
+     "2. The Estimates Committee has members from both Houses of Parliament.",
+     "3. The Chairman of the Public Accounts Committee is appointed by the Speaker from among its members."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 3 only",
+     "(b) 2 only",
+     "(c) 1 and 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लोक लेखा समिति में लोकसभा और राज्यसभा दोनों के सदस्य होते हैं।",
+     "2. प्राक्कलन समिति में संसद के दोनों सदनों के सदस्य होते हैं।",
+     "3. लोक लेखा समिति के सभापति की नियुक्ति लोकसभा अध्यक्ष उसके सदस्यों में से करते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 3",
+     "(b) केवल 2",
+     "(c) केवल 1 और 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the PAC has 15 Lok Sabha and 7 Rajya Sabha members.",
+     "hi": "सही: लोक लेखा समिति में लोकसभा के 15 और राज्यसभा के 7 सदस्य होते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: all 30 members of the Estimates Committee are from the Lok Sabha.",
+     "hi": "ग़लत: प्राक्कलन समिति के सभी 30 सदस्य लोकसभा से होते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: the Speaker appoints the chair; by convention since 1967 it goes to a member of the Opposition.",
+     "hi": "सही: सभापति की नियुक्ति अध्यक्ष करते हैं; 1967 से परंपरा है कि यह पद विपक्ष के सदस्य को मिलता है।"
+    }
+   ],
+   "trap": {
+    "en": "The two financial committees sound alike; only one draws members from the Rajya Sabha.",
+    "hi": "दोनों वित्तीय समितियाँ मिलती-जुलती लगती हैं; पर केवल एक में राज्यसभा के सदस्य होते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-019",
+   "topic": "Parliament",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Tenth Schedule was added by the 52nd Constitutional Amendment Act, 1985.",
+     "2. A nominated member who joins a political party within six months of taking the seat is not disqualified.",
+     "3. The merger exception requires at least two-thirds of the members of the legislature party to agree to the merger.",
+     "4. The presiding officer's decision on disqualification under the Tenth Schedule is wholly outside judicial review."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दसवीं अनुसूची 52वें संविधान संशोधन अधिनियम, 1985 द्वारा जोड़ी गई।",
+     "2. कोई मनोनीत सदस्य सीट ग्रहण करने के छह महीने के भीतर किसी राजनीतिक दल में शामिल हो जाए तो वह निरर्हित नहीं होता।",
+     "3. विलय के अपवाद के लिए विधायक दल के कम से कम दो-तिहाई सदस्यों की सहमति आवश्यक है।",
+     "4. दसवीं अनुसूची के तहत निरर्हता पर पीठासीन अधिकारी का निर्णय पूरी तरह न्यायिक समीक्षा से बाहर है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the anti-defection law came with the 52nd Amendment.",
+     "hi": "सही: दल-बदल विरोधी क़ानून 52वें संशोधन से आया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the Schedule gives nominated members this six-month window.",
+     "hi": "सही: अनुसूची मनोनीत सदस्यों को छह महीने की यह छूट देती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: since the 91st Amendment (2003) removed the one-third 'split' exception, only a two-thirds merger protects members.",
+     "hi": "सही: 91वें संशोधन (2003) ने एक-तिहाई 'विभाजन' वाला अपवाद हटा दिया, अब केवल दो-तिहाई का विलय ही सदस्यों को बचाता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: Kihoto Hollohan (1992) held the presiding officer acts as a tribunal and the decision is open to judicial review.",
+     "hi": "ग़लत: किहोतो होलोहन (1992) में न्यायालय ने कहा कि पीठासीन अधिकारी अधिकरण की तरह कार्य करते हैं और उनका निर्णय न्यायिक समीक्षा के अधीन है।"
+    }
+   ],
+   "trap": {
+    "en": "The finality clause in the Schedule misleads readers into thinking courts cannot look at the decision at all.",
+    "hi": "अनुसूची का 'अंतिमता' वाला प्रावधान यह भ्रम देता है कि न्यायालय उस निर्णय को देख ही नहीं सकते।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-020",
+   "topic": "Parliament",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. As of December 2026, the Constitution allows the Lok Sabha a maximum of 550 elected members (up to 530 from States and up to 20 from Union Territories).",
+     "2. The President currently nominates two members of the Anglo-Indian community to the Lok Sabha.",
+     "3. As of December 2026, the allocation of Lok Sabha seats among States rests on the 1971 Census."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 2 and 3 only",
+     "(c) 1 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दिसंबर 2026 की स्थिति में, संविधान लोकसभा में अधिकतम 550 निर्वाचित सदस्यों (राज्यों से अधिकतम 530 और केंद्रशासित प्रदेशों से अधिकतम 20) की अनुमति देता है।",
+     "2. राष्ट्रपति वर्तमान में आंग्ल-भारतीय समुदाय के दो सदस्यों को लोकसभा में मनोनीत करते हैं।",
+     "3. दिसंबर 2026 की स्थिति में, राज्यों के बीच लोकसभा सीटों का आवंटन 1971 की जनगणना पर आधारित है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 2 और 3",
+     "(c) केवल 1 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 81(1) sets these ceilings. The Constitution (132nd Amendment) Bill, 2026, passed by Parliament in December 2026 and needing ratification by half the States, would raise them to 850 (815 + 35).",
+     "hi": "सही: अनुच्छेद 81(1) यही सीमाएँ तय करता है। दिसंबर 2026 में संसद से पारित संविधान (132वाँ संशोधन) विधेयक, 2026, जिसके लिए आधे राज्यों का अनुसमर्थन ज़रूरी है, इन्हें बढ़ाकर 850 (815 + 35) कर देगा।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: the 104th Amendment (2020) did not extend Anglo-Indian nomination under Article 331 beyond January 2020.",
+     "hi": "ग़लत: 104वें संशोधन (2020) ने अनुच्छेद 331 के तहत आंग्ल-भारतीय मनोनयन को जनवरी 2020 के बाद आगे नहीं बढ़ाया।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: the 84th Amendment (2001) froze the inter-State allocation on the 1971 figures until the first Census after 2026 is published; the 132nd Amendment Bill, 2026 would extend this freeze on each State's share to 2051.",
+     "hi": "सही: 84वें संशोधन (2001) ने राज्यों के बीच आवंटन को 2026 के बाद की पहली जनगणना के आँकड़े प्रकाशित होने तक 1971 के आँकड़ों पर स्थिर किया; 132वाँ संशोधन विधेयक, 2026 प्रत्येक राज्य के हिस्से पर यह रोक 2051 तक बढ़ा देगा।"
+    }
+   ],
+   "trap": {
+    "en": "Older books still print 552 members with two nominated Anglo-Indians; the nomination lapsed in 2020. Track the 132nd Amendment: once it is in force, the ceiling becomes 850.",
+    "hi": "पुरानी किताबों में अब भी 552 सदस्य और दो मनोनीत आंग्ल-भारतीय लिखे मिलते हैं; यह मनोनयन 2020 में समाप्त हो गया। 132वें संशोधन पर नज़र रखें: लागू होने पर यह सीमा 850 हो जाएगी।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-021",
+   "topic": "President and Governor",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Nominated members of the Rajya Sabha vote in the election of the President.",
+     "2. Nominated members of both Houses of Parliament vote in the election of the Vice-President.",
+     "3. Members of State Legislative Councils vote in the election of the President."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 and 3 only",
+     "(c) 3 only",
+     "(d) 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राज्यसभा के मनोनीत सदस्य राष्ट्रपति के निर्वाचन में मत देते हैं।",
+     "2. संसद के दोनों सदनों के मनोनीत सदस्य उपराष्ट्रपति के निर्वाचन में मत देते हैं।",
+     "3. राज्य विधान परिषदों के सदस्य राष्ट्रपति के निर्वाचन में मत देते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1 और 3",
+     "(c) केवल 3",
+     "(d) केवल 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: Article 54 includes only elected members of both Houses and of State Assemblies (including Delhi and Puducherry).",
+     "hi": "ग़लत: अनुच्छेद 54 में केवल दोनों सदनों के और राज्य विधानसभाओं (दिल्ली और पुदुचेरी सहित) के निर्वाचित सदस्य शामिल हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 66 uses 'members of both Houses', so nominated members vote too.",
+     "hi": "सही: अनुच्छेद 66 में 'दोनों सदनों के सदस्य' लिखा है, इसलिए मनोनीत सदस्य भी मत देते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Legislative Councils have no role in the presidential election.",
+     "hi": "ग़लत: विधान परिषदों की राष्ट्रपति निर्वाचन में कोई भूमिका नहीं है।"
+    }
+   ],
+   "trap": {
+    "en": "Swaps the electoral colleges of the President and Vice-President; nominated members vote in only one of them.",
+    "hi": "राष्ट्रपति और उपराष्ट्रपति के निर्वाचक मंडलों को आपस में बदल देता है; मनोनीत सदस्य केवल एक में मत देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-022",
+   "topic": "President and Governor",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The President can promulgate an ordinance only when both Houses of Parliament are not in session.",
+     "2. An ordinance lapses six weeks after Parliament reassembles unless approved earlier.",
+     "3. The Supreme Court has held that repeatedly re-promulgating ordinances without placing them before the legislature is a fraud on the Constitution."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रपति अध्यादेश केवल तभी जारी कर सकते हैं जब संसद के दोनों सदन सत्र में न हों।",
+     "2. संसद के पुनः समवेत होने के छह सप्ताह बाद अध्यादेश समाप्त हो जाता है, जब तक कि उससे पहले उसका अनुमोदन न हो।",
+     "3. सर्वोच्च न्यायालय ने माना है कि अध्यादेशों को विधायिका के समक्ष रखे बिना बार-बार जारी करना संविधान के साथ धोखा है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: Article 123 allows an ordinance except when both Houses are in session, so it is enough that one House is not sitting.",
+     "hi": "ग़लत: अनुच्छेद 123 के अनुसार अध्यादेश तब नहीं आ सकता जब दोनों सदन सत्र में हों; यानी एक सदन का सत्र में न होना पर्याप्त है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 123(2)(a) sets this six-week limit.",
+     "hi": "सही: अनुच्छेद 123(2)(क) यह छह सप्ताह की सीमा तय करता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: the Court said this in D.C. Wadhwa (1987) and again, by a seven-judge bench, in Krishna Kumar Singh (2017).",
+     "hi": "सही: न्यायालय ने यह डी.सी. वाधवा (1987) में कहा और फिर सात न्यायाधीशों की पीठ ने कृष्ण कुमार सिंह (2017) में दोहराया।"
+    }
+   ],
+   "trap": {
+    "en": "'Only when both are not in session' sounds like the rule but narrows it; the text needs just one House out of session.",
+    "hi": "'केवल तभी जब दोनों सत्र में न हों' नियम जैसा लगता है, पर उसे संकुचित कर देता है; पाठ के अनुसार एक सदन का सत्र में न होना काफ़ी है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-023",
+   "topic": "President and Governor",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The President, but not a Governor, can grant a pardon to a person sentenced by a court martial.",
+     "Statement-II: Article 72 expressly covers sentences passed by a court martial, while Article 161 has no such provision."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: सैन्य न्यायालय (कोर्ट मार्शल) द्वारा दंडित व्यक्ति को राष्ट्रपति क्षमा दे सकते हैं, राज्यपाल नहीं।",
+     "कथन-II: अनुच्छेद 72 में सैन्य न्यायालय के दंड का स्पष्ट उल्लेख है, जबकि अनुच्छेद 161 में ऐसा कोई प्रावधान नहीं है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: court-martial cases fall only within the President's pardoning power.",
+     "hi": "सही: सैन्य न्यायालय के मामले केवल राष्ट्रपति की क्षमादान शक्ति में आते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, and this textual difference is the reason for Statement-I, so II explains I.",
+     "hi": "सही, और पाठ का यही अंतर कथन-I का कारण है, इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "People assume the Governor mirrors the President's pardon power in a State; court-martial sentences are the clear gap.",
+    "hi": "लोग मान लेते हैं कि राज्य में राज्यपाल की क्षमादान शक्ति राष्ट्रपति जैसी ही है; सैन्य न्यायालय के दंड स्पष्ट अंतर हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-024",
+   "topic": "President and Governor",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A Governor holds office during the pleasure of the President.",
+     "2. The same person can be appointed Governor of two or more States.",
+     "3. The Constitution lists specific grounds on which a Governor may be removed.",
+     "4. A person must have completed 35 years of age to be appointed Governor."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राज्यपाल राष्ट्रपति के प्रसादपर्यंत पद धारण करते हैं।",
+     "2. एक ही व्यक्ति को दो या अधिक राज्यों का राज्यपाल नियुक्त किया जा सकता है।",
+     "3. संविधान में वे विशिष्ट आधार दिए गए हैं जिन पर राज्यपाल को हटाया जा सकता है।",
+     "4. राज्यपाल नियुक्त होने के लिए व्यक्ति की आयु 35 वर्ष पूरी होनी चाहिए।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 156(1).",
+     "hi": "सही: अनुच्छेद 156(1)।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the 7th Amendment (1956) added this to Article 153.",
+     "hi": "सही: 7वें संशोधन (1956) ने अनुच्छेद 153 में यह जोड़ा।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the Constitution lays down no grounds; in B.P. Singhal (2010) the Supreme Court said the pleasure cannot be withdrawn arbitrarily, but that limit comes from the Court, not the text.",
+     "hi": "ग़लत: संविधान में कोई आधार नहीं दिए गए; बी.पी. सिंघल (2010) में सर्वोच्च न्यायालय ने कहा कि प्रसाद मनमाने ढंग से वापस नहीं लिया जा सकता, पर यह सीमा न्यायालय से आई है, पाठ से नहीं।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Correct: Article 157.",
+     "hi": "सही: अनुच्छेद 157।"
+    }
+   ],
+   "trap": {
+    "en": "Confuses a judicial limit on removal with grounds written in the Constitution.",
+    "hi": "हटाने पर न्यायालय द्वारा लगाई गई सीमा को संविधान में लिखे आधारों से मिला देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-025",
+   "topic": "Prime Minister and Council of Ministers",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The total number of ministers, including the Prime Minister, cannot exceed 15 per cent of the total strength of the Lok Sabha.",
+     "2. In a State, the number of ministers including the Chief Minister cannot be fewer than twelve.",
+     "3. A person who is not a member of either House can be a minister for up to six consecutive months.",
+     "4. The 15 per cent ceiling applies to Cabinet ministers only, not to Ministers of State."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रधानमंत्री सहित मंत्रियों की कुल संख्या लोकसभा की कुल सदस्य संख्या के 15 प्रतिशत से अधिक नहीं हो सकती।",
+     "2. किसी राज्य में मुख्यमंत्री सहित मंत्रियों की संख्या बारह से कम नहीं हो सकती।",
+     "3. जो व्यक्ति किसी सदन का सदस्य नहीं है, वह लगातार छह महीने तक मंत्री रह सकता है।",
+     "4. 15 प्रतिशत की सीमा केवल कैबिनेट मंत्रियों पर लागू है, राज्य मंत्रियों पर नहीं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 75(1A), inserted by the 91st Amendment (2003).",
+     "hi": "सही: अनुच्छेद 75(1क), जो 91वें संशोधन (2003) से जोड़ा गया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 164(1A) sets a floor of twelve.",
+     "hi": "सही: अनुच्छेद 164(1क) बारह की न्यूनतम सीमा रखता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 75(5); he must become a member within that period.",
+     "hi": "सही: अनुच्छेद 75(5); उसे इस अवधि में सदस्य बनना होता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: the ceiling covers the whole Council of Ministers, all ranks included.",
+     "hi": "ग़लत: यह सीमा पूरी मंत्रिपरिषद पर, सभी स्तरों सहित, लागू है।"
+    }
+   ],
+   "trap": {
+    "en": "Narrows the 15 per cent ceiling to the Cabinet; it covers the entire Council of Ministers.",
+    "hi": "15 प्रतिशत की सीमा को केवल कैबिनेट तक सीमित कर देता है; जबकि यह पूरी मंत्रिपरिषद पर लागू है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-026",
+   "topic": "Prime Minister and Council of Ministers",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: A motion of no-confidence in the Council of Ministers can be moved only in the Lok Sabha.",
+     "Statement-II: The Constitution makes the Council of Ministers collectively responsible to the House of the People."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: मंत्रिपरिषद के विरुद्ध अविश्वास प्रस्ताव केवल लोकसभा में लाया जा सकता है।",
+     "कथन-II: संविधान मंत्रिपरिषद को लोकसभा के प्रति सामूहिक रूप से उत्तरदायी बनाता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the Rajya Sabha can debate and criticise, but cannot remove the government.",
+     "hi": "सही: राज्यसभा बहस और आलोचना कर सकती है, पर सरकार को हटा नहीं सकती।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 75(3). Because responsibility runs to the Lok Sabha alone, only that House can withdraw confidence, so II explains I.",
+     "hi": "सही: अनुच्छेद 75(3)। उत्तरदायित्व केवल लोकसभा के प्रति है, इसलिए केवल वही विश्वास वापस ले सकती है; अतः कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Some think II is only background; here the link is direct: responsibility to one House is why confidence can be withdrawn only there.",
+    "hi": "कुछ लोग कथन-II को केवल पृष्ठभूमि मानते हैं; यहाँ संबंध सीधा है: एक सदन के प्रति उत्तरदायित्व ही वह कारण है कि विश्वास केवल वहीं वापस लिया जा सकता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-027",
+   "topic": "Prime Minister and Council of Ministers",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Constitution requires the Prime Minister to be a member of the Lok Sabha.",
+     "2. The other ministers are appointed by the President on the advice of the Prime Minister.",
+     "3. It is the Prime Minister's duty to communicate to the President all decisions of the Council of Ministers on the administration of the Union and proposals for legislation."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 1, 2 and 3",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. संविधान के अनुसार प्रधानमंत्री का लोकसभा का सदस्य होना अनिवार्य है।",
+     "2. अन्य मंत्रियों की नियुक्ति राष्ट्रपति, प्रधानमंत्री की सलाह पर करते हैं।",
+     "3. संघ के प्रशासन और विधान के प्रस्तावों से संबंधित मंत्रिपरिषद के सभी निर्णयों की सूचना राष्ट्रपति को देना प्रधानमंत्री का कर्तव्य है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) 1, 2 और 3",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: the Prime Minister may be from either House; several Prime Ministers have sat in the Rajya Sabha.",
+     "hi": "ग़लत: प्रधानमंत्री किसी भी सदन से हो सकते हैं; कई प्रधानमंत्री राज्यसभा के सदस्य रहे हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 75(1).",
+     "hi": "सही: अनुच्छेद 75(1)।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 78(a).",
+     "hi": "सही: अनुच्छेद 78(क)।"
+    }
+   ],
+   "trap": {
+    "en": "Collective responsibility to the Lok Sabha is stretched into a rule that the Prime Minister must sit there.",
+    "hi": "लोकसभा के प्रति सामूहिक उत्तरदायित्व को खींचकर यह नियम बना दिया जाता है कि प्रधानमंत्री उसी सदन के सदस्य हों।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-028",
+   "topic": "Judiciary",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The number of Supreme Court judges is fixed by the Constitution and can be changed only by a constitutional amendment.",
+     "2. A Supreme Court judge holds office until the age of 65 years.",
+     "3. A High Court judge holds office until the age of 62 years.",
+     "4. A Supreme Court judge can be removed by the President only after an address by each House of Parliament, passed by special majority, on proved misbehaviour or incapacity."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सर्वोच्च न्यायालय के न्यायाधीशों की संख्या संविधान में निश्चित है और केवल संविधान संशोधन से ही बदली जा सकती है।",
+     "2. सर्वोच्च न्यायालय के न्यायाधीश 65 वर्ष की आयु तक पद पर रहते हैं।",
+     "3. उच्च न्यायालय के न्यायाधीश 62 वर्ष की आयु तक पद पर रहते हैं।",
+     "4. सर्वोच्च न्यायालय के न्यायाधीश को राष्ट्रपति, सिद्ध कदाचार या असमर्थता के आधार पर संसद के प्रत्येक सदन द्वारा विशेष बहुमत से पारित समावेदन के बाद ही हटा सकते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: Article 124(1) lets Parliament raise the number by ordinary law, as it has done several times.",
+     "hi": "ग़लत: अनुच्छेद 124(1) संसद को साधारण क़ानून से संख्या बढ़ाने देता है, और संसद ऐसा कई बार कर चुकी है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 124(2).",
+     "hi": "सही: अनुच्छेद 124(2)।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 217(1).",
+     "hi": "सही: अनुच्छेद 217(1)।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Correct: Article 124(4), with the procedure in the Judges (Inquiry) Act, 1968.",
+     "hi": "सही: अनुच्छेद 124(4), और प्रक्रिया न्यायाधीश (जाँच) अधिनियम, 1968 में।"
+    }
+   ],
+   "trap": {
+    "en": "Assumes the size of the Supreme Court is entrenched like its powers; Parliament changes it by ordinary law.",
+    "hi": "यह मान लेता है कि सर्वोच्च न्यायालय का आकार उसकी शक्तियों की तरह संविधान में जड़ा हुआ है; जबकि संसद इसे साधारण क़ानून से बदलती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-029",
+   "topic": "Judiciary",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Supreme Court struck down the National Judicial Appointments Commission in 2015.",
+     "Statement-II: The Court held that the NJAC arrangement undermined the independence of the judiciary, which is part of the basic structure."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: सर्वोच्च न्यायालय ने 2015 में राष्ट्रीय न्यायिक नियुक्ति आयोग (NJAC) को रद्द कर दिया।",
+     "कथन-II: न्यायालय ने माना कि NJAC व्यवस्था न्यायपालिका की स्वतंत्रता को कमज़ोर करती थी, जो मूल ढाँचे का भाग है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 99th Amendment and the NJAC Act were struck down in October 2015.",
+     "hi": "सही: अक्टूबर 2015 में 99वाँ संशोधन और NJAC अधिनियम रद्द किए गए।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, and this is the ground of the decision, so II explains I.",
+     "hi": "सही, और यही निर्णय का आधार था, इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Tests whether you know the ground of the ruling, not just the outcome; II gives the actual reason.",
+    "hi": "यह जाँचता है कि आप केवल परिणाम नहीं, निर्णय का आधार भी जानते हैं; कथन-II असली कारण बताता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-030",
+   "topic": "Judiciary",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Supreme Court is bound to give its opinion on every question the President refers to it under Article 143.",
+     "2. The Supreme Court's opinion under Article 143 is binding on the President."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अनुच्छेद 143 के अंतर्गत राष्ट्रपति द्वारा भेजे गए हर प्रश्न पर सर्वोच्च न्यायालय अपनी राय देने के लिए बाध्य है।",
+     "2. अनुच्छेद 143 के अंतर्गत सर्वोच्च न्यायालय की राय राष्ट्रपति पर बाध्यकारी है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1 और न ही 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: under Article 143(1) the Court 'may' report its opinion and has declined references before; only references under 143(2) are framed with 'shall'.",
+     "hi": "ग़लत: अनुच्छेद 143(1) में न्यायालय राय 'दे सकता है'; उसने पहले संदर्भ लौटाए भी हैं; केवल 143(2) के संदर्भों के लिए 'देगा' लिखा है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: the opinion is advisory; the President is not bound to follow it.",
+     "hi": "ग़लत: यह राय परामर्शी है; राष्ट्रपति उसे मानने के लिए बाध्य नहीं।"
+    }
+   ],
+   "trap": {
+    "en": "'Every' and 'binding' turn an advisory, discretionary power into a mandatory one.",
+    "hi": "'हर' और 'बाध्यकारी' शब्द एक परामर्शी और विवेकाधीन शक्ति को अनिवार्य बना देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-031",
+   "topic": "Federalism",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Residuary legislative powers rest with Parliament.",
+     "2. Education was moved from the State List to the Concurrent List by the 42nd Amendment.",
+     "3. If a State law on a Concurrent List subject conflicts with a Union law, the State law is always void to the extent of the conflict."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अवशिष्ट विधायी शक्तियाँ संसद के पास हैं।",
+     "2. 42वें संशोधन द्वारा शिक्षा को राज्य सूची से समवर्ती सूची में ले जाया गया।",
+     "3. यदि समवर्ती सूची के किसी विषय पर राज्य का क़ानून संघ के क़ानून से टकराए, तो टकराव की सीमा तक राज्य का क़ानून हमेशा शून्य होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 248 and Entry 97 of the Union List.",
+     "hi": "सही: अनुच्छेद 248 और संघ सूची की प्रविष्टि 97।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the 1976 amendment shifted education to Entry 25 of the Concurrent List.",
+     "hi": "सही: 1976 के संशोधन ने शिक्षा को समवर्ती सूची की प्रविष्टि 25 में डाला।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: under Article 254(2), a State law reserved for and given the President's assent prevails in that State, unless Parliament later legislates otherwise.",
+     "hi": "ग़लत: अनुच्छेद 254(2) के तहत, राष्ट्रपति के विचार के लिए आरक्षित और उनकी अनुमति पाया राज्य क़ानून उस राज्य में प्रभावी रहता है, जब तक संसद बाद में अलग क़ानून न बनाए।"
+    }
+   ],
+   "trap": {
+    "en": "'Always' hides the Article 254(2) exception for State laws that receive Presidential assent.",
+    "hi": "'हमेशा' शब्द अनुच्छेद 254(2) के उस अपवाद को छिपा देता है जो राष्ट्रपति की अनुमति पाए राज्य क़ानूनों के लिए है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-032",
+   "topic": "Federalism",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. If the Rajya Sabha passes a resolution supported by two-thirds of members present and voting, Parliament may legislate on a State List subject in the national interest.",
+     "2. Such a resolution remains in force for up to one year, and can be renewed.",
+     "3. A law passed by Parliament under Article 252 at the request of two or more States applies automatically to every State."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 2 and 3 only",
+     "(c) 1 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. यदि राज्यसभा उपस्थित और मत देने वाले सदस्यों के दो-तिहाई समर्थन से संकल्प पारित करे, तो संसद राष्ट्रीय हित में राज्य सूची के विषय पर क़ानून बना सकती है।",
+     "2. ऐसा संकल्प अधिकतम एक वर्ष तक प्रभावी रहता है और इसे नवीनीकृत किया जा सकता है।",
+     "3. दो या अधिक राज्यों के अनुरोध पर अनुच्छेद 252 के तहत संसद द्वारा बनाया गया क़ानून अपने आप हर राज्य पर लागू हो जाता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 2 और 3",
+     "(c) केवल 1",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 249(1).",
+     "hi": "सही: अनुच्छेद 249(1)।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 249(2) allows renewal one year at a time.",
+     "hi": "सही: अनुच्छेद 249(2) एक-एक वर्ष के लिए नवीनीकरण की अनुमति देता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: it applies to the requesting States and to any other State that later adopts it by resolution of its legislature.",
+     "hi": "ग़लत: यह केवल अनुरोध करने वाले राज्यों पर और उन राज्यों पर लागू होता है जो बाद में अपने विधानमंडल के संकल्प से इसे अपना लें।"
+    }
+   ],
+   "trap": {
+    "en": "Article 252 law is consent-based; the trap extends it to all States like a law under Article 249 or 250.",
+    "hi": "अनुच्छेद 252 का क़ानून सहमति पर आधारित है; जाल इसे अनुच्छेद 249 या 250 के क़ानून की तरह सभी राज्यों पर फैला देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-033",
+   "topic": "Federalism",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The President constitutes a Finance Commission every five years or earlier.",
+     "2. The recommendations of the Finance Commission are binding on the Union Government.",
+     "3. The Sixteenth Finance Commission's recommendations cover the five years beginning 1 April 2026."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रपति हर पाँच वर्ष में या उससे पहले वित्त आयोग का गठन करते हैं।",
+     "2. वित्त आयोग की सिफ़ारिशें केंद्र सरकार पर बाध्यकारी होती हैं।",
+     "3. सोलहवें वित्त आयोग की सिफ़ारिशें 1 अप्रैल 2026 से शुरू होने वाले पाँच वर्षों के लिए हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 280(1).",
+     "hi": "सही: अनुच्छेद 280(1)।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: the recommendations are advisory; the government lays them before Parliament with an explanatory memorandum on action taken.",
+     "hi": "ग़लत: सिफ़ारिशें परामर्शी हैं; सरकार की गई कार्रवाई के व्याख्यात्मक ज्ञापन के साथ इन्हें संसद में रखती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: its award period is 2026-27 to 2030-31.",
+     "hi": "सही: इसकी अवधि 2026-27 से 2030-31 है।"
+    }
+   ],
+   "trap": {
+    "en": "Because Finance Commission awards are almost always accepted, many treat them as legally binding.",
+    "hi": "वित्त आयोग की सिफ़ारिशें लगभग हमेशा मान ली जाती हैं, इसलिए कई लोग इन्हें क़ानूनन बाध्यकारी समझ लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-034",
+   "topic": "Federalism",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The GST Council is chaired by the Union Finance Minister.",
+     "2. In the GST Council, the vote of the Union carries one-third weight and the votes of all States together carry two-thirds.",
+     "3. A decision of the Council needs at least three-fourths of the weighted votes of members present and voting.",
+     "4. The Supreme Court has held that the Council's recommendations are persuasive and not binding on Parliament and State legislatures."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. GST परिषद की अध्यक्षता केंद्रीय वित्त मंत्री करते हैं।",
+     "2. GST परिषद में केंद्र के मत का भार एक-तिहाई और सभी राज्यों के मतों का संयुक्त भार दो-तिहाई होता है।",
+     "3. परिषद के निर्णय के लिए उपस्थित और मत देने वाले सदस्यों के भारित मतों का कम से कम तीन-चौथाई आवश्यक है।",
+     "4. सर्वोच्च न्यायालय ने माना है कि परिषद की सिफ़ारिशें प्रेरक हैं, संसद और राज्य विधानमंडलों पर बाध्यकारी नहीं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 279A(2).",
+     "hi": "सही: अनुच्छेद 279क(2)।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 279A(9).",
+     "hi": "सही: अनुच्छेद 279क(9)।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 279A(9) sets the three-fourths rule.",
+     "hi": "सही: अनुच्छेद 279क(9) तीन-चौथाई का नियम रखता है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Correct: the Court said so in Union of India v. Mohit Minerals (2022).",
+     "hi": "सही: न्यायालय ने यह मोहित मिनरल्स मामले (2022) में कहा।"
+    }
+   ],
+   "trap": {
+    "en": "When every statement is true, readers who expect a catch talk themselves out of 'All four'.",
+    "hi": "जब सभी कथन सही हों, तो कोई न कोई ग़लती ढूँढने वाले लोग 'चारों' से हटकर दूसरा विकल्प चुन लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-035",
+   "topic": "Federalism",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Zonal Councils are constitutional bodies set up under Article 263.",
+     "2. The Inter-State Council was first set up in 1990, following a recommendation of the Sarkaria Commission."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. क्षेत्रीय परिषदें अनुच्छेद 263 के अंतर्गत गठित संवैधानिक निकाय हैं।",
+     "2. अंतर-राज्य परिषद पहली बार 1990 में सरकारिया आयोग की सिफ़ारिश के बाद गठित की गई।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1 और न ही 2"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: Zonal Councils are statutory bodies under the States Reorganisation Act, 1956; Article 263 provides for the Inter-State Council.",
+     "hi": "ग़लत: क्षेत्रीय परिषदें राज्य पुनर्गठन अधिनियम, 1956 के तहत वैधानिक निकाय हैं; अनुच्छेद 263 अंतर-राज्य परिषद का प्रावधान करता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: it was set up by a Presidential order in 1990.",
+     "hi": "सही: इसका गठन 1990 में राष्ट्रपति के आदेश से हुआ।"
+    }
+   ],
+   "trap": {
+    "en": "Two coordination councils with similar roles; only one rests on the Constitution.",
+    "hi": "मिलती-जुलती भूमिका वाली दो समन्वय परिषदें हैं; केवल एक का आधार संविधान है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-036",
+   "topic": "Emergency",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A proclamation of National Emergency must be approved by both Houses within one month.",
+     "2. Each approving resolution needs a special majority of the House.",
+     "3. The Lok Sabha can disapprove the continuation of an Emergency by a simple majority.",
+     "4. A National Emergency can be declared on the ground of 'internal disturbance'."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय आपातकाल की उद्घोषणा का दोनों सदनों द्वारा एक महीने के भीतर अनुमोदन आवश्यक है।",
+     "2. अनुमोदन के प्रत्येक संकल्प के लिए सदन का विशेष बहुमत आवश्यक है।",
+     "3. लोकसभा साधारण बहुमत से आपातकाल को जारी रखने को अस्वीकार कर सकती है।",
+     "4. राष्ट्रीय आपातकाल 'आंतरिक अशांति' के आधार पर घोषित किया जा सकता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 44th Amendment cut the period from two months to one.",
+     "hi": "सही: 44वें संशोधन ने यह अवधि दो महीने से घटाकर एक महीना की।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: a majority of total membership and two-thirds of those present and voting.",
+     "hi": "सही: कुल सदस्य संख्या का बहुमत और उपस्थित व मत देने वालों का दो-तिहाई।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 352(7); one-tenth of Lok Sabha members can seek a special sitting for this.",
+     "hi": "सही: अनुच्छेद 352(7); लोकसभा के दसवें भाग सदस्य इसके लिए विशेष बैठक माँग सकते हैं।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: the 44th Amendment (1978) replaced 'internal disturbance' with 'armed rebellion'.",
+     "hi": "ग़लत: 44वें संशोधन (1978) ने 'आंतरिक अशांति' की जगह 'सशस्त्र विद्रोह' रखा।"
+    }
+   ],
+   "trap": {
+    "en": "'Internal disturbance' was the 1975 ground; it no longer exists in Article 352.",
+    "hi": "'आंतरिक अशांति' 1975 का आधार था; अब यह अनुच्छेद 352 में नहीं है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-037",
+   "topic": "Emergency",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A proclamation under Article 356 must be approved by both Houses within two months.",
+     "2. It can continue beyond one year only if a National Emergency is in operation and the Election Commission certifies that elections cannot be held.",
+     "3. After the S.R. Bommai judgment, a proclamation under Article 356 is immune from judicial review."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 and 3 only",
+     "(c) 1 and 3 only",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अनुच्छेद 356 के अंतर्गत उद्घोषणा का दोनों सदनों द्वारा दो महीने के भीतर अनुमोदन आवश्यक है।",
+     "2. यह एक वर्ष से आगे तभी जारी रह सकती है जब राष्ट्रीय आपातकाल लागू हो और निर्वाचन आयोग प्रमाणित करे कि चुनाव नहीं कराए जा सकते।",
+     "3. एस.आर. बोम्मई निर्णय के बाद अनुच्छेद 356 की उद्घोषणा न्यायिक समीक्षा से मुक्त है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2 और 3",
+     "(c) केवल 1 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 356(3).",
+     "hi": "सही: अनुच्छेद 356(3)।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 356(5), added by the 44th Amendment.",
+     "hi": "सही: अनुच्छेद 356(5), जो 44वें संशोधन से जुड़ा।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Bommai (1994) did the reverse: it held the proclamation open to judicial review and stressed the floor test.",
+     "hi": "ग़लत: बोम्मई (1994) ने इसका उल्टा किया: उद्घोषणा को न्यायिक समीक्षा के अधीन माना और सदन में बहुमत परीक्षण पर ज़ोर दिया।"
+    }
+   ],
+   "trap": {
+    "en": "Reverses the effect of the landmark case; Bommai opened Article 356 to review rather than shielding it.",
+    "hi": "ऐतिहासिक निर्णय का असर उलट देता है; बोम्मई ने अनुच्छेद 356 को समीक्षा के लिए खोला, उसे बचाया नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-038",
+   "topic": "Emergency",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: A Financial Emergency under Article 360 has never been proclaimed in India.",
+     "Statement-II: A Financial Emergency must be renewed by Parliament every six months to continue."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: भारत में अनुच्छेद 360 के अंतर्गत वित्तीय आपातकाल कभी घोषित नहीं हुआ।",
+     "कथन-II: वित्तीय आपातकाल को जारी रखने के लिए संसद को हर छह महीने में उसका नवीनीकरण करना होता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it has never been used.",
+     "hi": "सही: इसका कभी उपयोग नहीं हुआ।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: once approved by both Houses within two months, it continues until revoked; no periodic renewal is needed. Six-monthly renewal is the rule for National Emergency.",
+     "hi": "ग़लत: दो महीने के भीतर दोनों सदनों का अनुमोदन मिल जाने पर यह वापस लिए जाने तक चलता है; बार-बार नवीनीकरण नहीं चाहिए। छह-मासिक नवीनीकरण राष्ट्रीय आपातकाल का नियम है।"
+    }
+   ],
+   "trap": {
+    "en": "Borrows the six-month renewal rule of National Emergency for Financial Emergency.",
+    "hi": "राष्ट्रीय आपातकाल के छह-मासिक नवीनीकरण के नियम को वित्तीय आपातकाल पर लगा देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-039",
+   "topic": "Amendment of the Constitution",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A Bill to amend the Constitution can be introduced in either House of Parliament.",
+     "2. Such a Bill needs the prior recommendation of the President before it is introduced.",
+     "3. The President cannot withhold assent from a Constitution Amendment Bill duly passed under Article 368.",
+     "4. A deadlock between the Houses over such a Bill can be resolved in a joint sitting."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 2 and 4 only",
+     "(b) 1 and 3 only",
+     "(c) 4 only",
+     "(d) 2, 3 and 4"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. संविधान संशोधन विधेयक संसद के किसी भी सदन में पेश किया जा सकता है।",
+     "2. ऐसे विधेयक को पेश करने से पहले राष्ट्रपति की पूर्व सिफ़ारिश आवश्यक है।",
+     "3. अनुच्छेद 368 के तहत विधिवत पारित संविधान संशोधन विधेयक पर राष्ट्रपति अनुमति रोक नहीं सकते।",
+     "4. ऐसे विधेयक पर सदनों के बीच गतिरोध संयुक्त बैठक में सुलझाया जा सकता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 2 और 4",
+     "(b) केवल 1 और 3",
+     "(c) केवल 4",
+     "(d) 2, 3 और 4"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 368(2).",
+     "hi": "सही: अनुच्छेद 368(2)।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: no prior Presidential recommendation is needed, unlike Money Bills.",
+     "hi": "ग़लत: धन विधेयक के विपरीत, इसमें राष्ट्रपति की पूर्व सिफ़ारिश नहीं चाहिए।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: the 24th Amendment (1971) made assent obligatory.",
+     "hi": "सही: 24वें संशोधन (1971) ने अनुमति देना अनिवार्य बनाया।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: there is no joint sitting for amendments; each House must pass the Bill separately.",
+     "hi": "ग़लत: संशोधन के लिए संयुक्त बैठक नहीं होती; हर सदन को अलग से विधेयक पारित करना होता है।"
+    }
+   ],
+   "trap": {
+    "en": "Borrows Money Bill and ordinary Bill procedures and applies them to amendment Bills.",
+    "hi": "धन विधेयक और साधारण विधेयक की प्रक्रियाओं को संशोधन विधेयक पर लगा देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-040",
+   "topic": "Amendment of the Constitution",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The basic structure doctrine was laid down in the Kesavananda Bharati case (1973).",
+     "2. Article 368 defines which features form the basic structure.",
+     "3. In the Golaknath case (1967), the Supreme Court held that Parliament could not amend Fundamental Rights."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 2 only",
+     "(b) 1 and 2 only",
+     "(c) 3 only",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मूल ढाँचे का सिद्धांत केशवानंद भारती मामले (1973) में प्रतिपादित हुआ।",
+     "2. अनुच्छेद 368 परिभाषित करता है कि कौन-सी विशेषताएँ मूल ढाँचे का भाग हैं।",
+     "3. गोलकनाथ मामले (1967) में सर्वोच्च न्यायालय ने कहा कि संसद मौलिक अधिकारों में संशोधन नहीं कर सकती।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 2",
+     "(b) केवल 1 और 2",
+     "(c) केवल 3",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 13-judge bench held that Parliament cannot alter the basic structure.",
+     "hi": "सही: 13 न्यायाधीशों की पीठ ने कहा कि संसद मूल ढाँचे को नहीं बदल सकती।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: the term does not appear in the Constitution; its content has been built up by court judgments.",
+     "hi": "ग़लत: यह शब्द संविधान में है ही नहीं; इसकी विषय-वस्तु न्यायालयों के निर्णयों से बनी है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Golaknath took that view; the 24th Amendment and Kesavananda later changed the position.",
+     "hi": "सही: गोलकनाथ में यही मत था; बाद में 24वें संशोधन और केशवानंद ने स्थिति बदली।"
+    }
+   ],
+   "trap": {
+    "en": "Treats a judge-made doctrine as if it were written into Article 368.",
+    "hi": "न्यायालय द्वारा बने सिद्धांत को ऐसे मानता है मानो वह अनुच्छेद 368 में लिखा हो।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-041",
+   "topic": "Constitutional bodies",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The CAG is appointed by the President and can be removed only in the manner of a Supreme Court judge.",
+     "2. The CAG audits the accounts of both the Union and the States.",
+     "3. After leaving office, the CAG is eligible for further office under the Government of India.",
+     "4. The CAG's reports on the accounts of the Union are submitted to the President, who has them laid before each House of Parliament."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. CAG की नियुक्ति राष्ट्रपति करते हैं और उन्हें केवल सर्वोच्च न्यायालय के न्यायाधीश की तरह ही हटाया जा सकता है।",
+     "2. CAG केंद्र और राज्यों, दोनों के लेखाओं की लेखापरीक्षा करते हैं।",
+     "3. पद छोड़ने के बाद CAG भारत सरकार के अधीन किसी अन्य पद के पात्र होते हैं।",
+     "4. संघ के लेखाओं पर CAG के प्रतिवेदन राष्ट्रपति को सौंपे जाते हैं, जो उन्हें संसद के प्रत्येक सदन के समक्ष रखवाते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 148(1).",
+     "hi": "सही: अनुच्छेद 148(1)।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Articles 149-151 cover Union and State accounts.",
+     "hi": "सही: अनुच्छेद 149-151 केंद्र और राज्यों के लेखाओं को शामिल करते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: Article 148(4) bars further office under the Union or any State.",
+     "hi": "ग़लत: अनुच्छेद 148(4) केंद्र या किसी राज्य के अधीन आगे किसी पद पर रोक लगाता है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Correct: Article 151(1).",
+     "hi": "सही: अनुच्छेद 151(1)।"
+    }
+   ],
+   "trap": {
+    "en": "Post-retirement bars differ across bodies; the CAG's is absolute, unlike some others.",
+    "hi": "सेवानिवृत्ति के बाद के प्रतिबंध अलग-अलग निकायों में अलग हैं; CAG पर यह प्रतिबंध पूर्ण है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-042",
+   "topic": "Constitutional bodies",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Members of a State Public Service Commission are appointed by the Governor but can be removed only by the President.",
+     "2. The Chairman of the UPSC, after leaving office, is eligible for further employment under the Government of India.",
+     "3. The Chairman of a State Public Service Commission can be appointed Chairman or a member of the UPSC."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 2 and 3 only",
+     "(c) 1 and 3 only",
+     "(d) 1 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राज्य लोक सेवा आयोग के सदस्यों की नियुक्ति राज्यपाल करते हैं, पर उन्हें केवल राष्ट्रपति हटा सकते हैं।",
+     "2. UPSC के अध्यक्ष पद छोड़ने के बाद भारत सरकार के अधीन आगे नियोजन के पात्र होते हैं।",
+     "3. राज्य लोक सेवा आयोग के अध्यक्ष को UPSC का अध्यक्ष या सदस्य नियुक्त किया जा सकता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 2 और 3",
+     "(c) केवल 1 और 3",
+     "(d) केवल 1"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Articles 316 and 317.",
+     "hi": "सही: अनुच्छेद 316 और 317।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: Article 319(a) makes the UPSC Chairman ineligible for any further employment under the Union or a State.",
+     "hi": "ग़लत: अनुच्छेद 319(क) UPSC अध्यक्ष को केंद्र या राज्य के अधीन आगे किसी नियोजन के लिए अपात्र बनाता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 319(b) permits this.",
+     "hi": "सही: अनुच्छेद 319(ख) इसकी अनुमति देता है।"
+    }
+   ],
+   "trap": {
+    "en": "Mixes appointing and removing authorities, and the post-retirement rules for the UPSC and State commissions.",
+    "hi": "नियुक्ति और हटाने वाले प्राधिकारी, और UPSC व राज्य आयोगों के सेवानिवृत्ति बाद के नियम, आपस में मिला देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-043",
+   "topic": "Constitutional bodies",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Attorney General can speak in either House of Parliament but cannot vote.",
+     "2. The Attorney General is a full-time government counsel and is barred from all private practice.",
+     "3. To be appointed Attorney General, a person must be qualified to be appointed a Supreme Court judge."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 and 3 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. महान्यायवादी संसद के किसी भी सदन में बोल सकते हैं, पर मत नहीं दे सकते।",
+     "2. महान्यायवादी पूर्णकालिक सरकारी वकील हैं और उन पर हर प्रकार की निजी वकालत पर रोक है।",
+     "3. महान्यायवादी नियुक्त होने के लिए व्यक्ति में सर्वोच्च न्यायालय का न्यायाधीश बनने की योग्यता होनी चाहिए।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2 और 3",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 88.",
+     "hi": "सही: अनुच्छेद 88।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: the Attorney General is not barred from private practice; the restriction is against advising or appearing against the Government of India.",
+     "hi": "ग़लत: महान्यायवादी पर निजी वकालत की पूर्ण रोक नहीं है; रोक भारत सरकार के विरुद्ध सलाह देने या पेश होने पर है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 76(1).",
+     "hi": "सही: अनुच्छेद 76(1)।"
+    }
+   ],
+   "trap": {
+    "en": "'All private practice' overstates a narrow restriction.",
+    "hi": "'हर प्रकार की निजी वकालत' एक सीमित प्रतिबंध को बढ़ा-चढ़ाकर कहता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-044",
+   "topic": "Statutory bodies",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The NHRC is a statutory body set up under the Protection of Human Rights Act, 1993.",
+     "2. Only a person who has been Chief Justice of India can be appointed Chairperson of the NHRC.",
+     "3. The NHRC's recommendations are binding on the government concerned."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. NHRC मानव अधिकार संरक्षण अधिनियम, 1993 के तहत गठित एक वैधानिक निकाय है।",
+     "2. केवल वही व्यक्ति NHRC का अध्यक्ष नियुक्त हो सकता है जो भारत का मुख्य न्यायाधीश रह चुका हो।",
+     "3. NHRC की सिफ़ारिशें संबंधित सरकार पर बाध्यकारी होती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it is statutory, not constitutional.",
+     "hi": "सही: यह वैधानिक है, संवैधानिक नहीं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: the 2019 amendment allows a former Chief Justice of India or a former Supreme Court judge.",
+     "hi": "ग़लत: 2019 के संशोधन के बाद भारत के पूर्व मुख्य न्यायाधीश या सर्वोच्च न्यायालय के पूर्व न्यायाधीश, दोनों पात्र हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: its recommendations are not binding, though the government must report action taken.",
+     "hi": "ग़लत: इसकी सिफ़ारिशें बाध्यकारी नहीं हैं, हालाँकि सरकार को की गई कार्रवाई बतानी होती है।"
+    }
+   ],
+   "trap": {
+    "en": "Relies on the pre-2019 eligibility rule, which many notes have not updated.",
+    "hi": "2019 से पहले की पात्रता पर टिका है, जिसे कई नोट्स ने अब तक नहीं बदला।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-045",
+   "topic": "Statutory bodies",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Lokpal was set up under the Lokpal and Lokayuktas Act, 2013.",
+     "2. The Prime Minister falls within the Lokpal's jurisdiction, subject to specific safeguards.",
+     "3. The Lokpal is a constitutional body."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 2 and 3 only",
+     "(c) 1 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लोकपाल का गठन लोकपाल और लोकायुक्त अधिनियम, 2013 के तहत हुआ।",
+     "2. विशेष सुरक्षा उपायों के अधीन, प्रधानमंत्री लोकपाल के क्षेत्राधिकार में आते हैं।",
+     "3. लोकपाल एक संवैधानिक निकाय है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 2 और 3",
+     "(c) केवल 1",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the 2013 Act created it.",
+     "hi": "सही: 2013 के अधिनियम से इसका गठन हुआ।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: inquiries into the Prime Minister exclude subjects such as international relations and security, and need approval of a full bench with a two-thirds majority.",
+     "hi": "सही: प्रधानमंत्री से जुड़ी जाँच से अंतरराष्ट्रीय संबंध और सुरक्षा जैसे विषय बाहर हैं, और इसके लिए पूर्ण पीठ के दो-तिहाई बहुमत की स्वीकृति चाहिए।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: it is statutory; there is no constitutional provision for it.",
+     "hi": "ग़लत: यह वैधानिक है; संविधान में इसका प्रावधान नहीं है।"
+    }
+   ],
+   "trap": {
+    "en": "High-profile bodies are often assumed to be constitutional; check the source of power.",
+    "hi": "चर्चित निकायों को अक्सर संवैधानिक मान लिया जाता है; शक्ति का स्रोत जाँचिए।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-046",
+   "topic": "Local government",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Not less than one-third of the seats in every Panchayat are reserved for women.",
+     "2. Panchayat elections are conducted by the State Election Commission.",
+     "3. Every State must have a three-tier Panchayati Raj system, whatever its population.",
+     "4. A State Finance Commission is constituted every five years to review Panchayat finances."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 and 3 only",
+     "(b) 4 only",
+     "(c) 2 and 4 only",
+     "(d) 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. हर पंचायत में कम से कम एक-तिहाई सीटें महिलाओं के लिए आरक्षित हैं।",
+     "2. पंचायत चुनाव राज्य निर्वाचन आयोग कराता है।",
+     "3. हर राज्य में, उसकी जनसंख्या चाहे जो हो, त्रिस्तरीय पंचायती राज व्यवस्था होना अनिवार्य है।",
+     "4. पंचायतों की वित्तीय स्थिति की समीक्षा के लिए हर पाँच वर्ष में राज्य वित्त आयोग का गठन होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1 और 3",
+     "(b) केवल 4",
+     "(c) केवल 2 और 4",
+     "(d) केवल 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 243D(3); several States have raised this to one-half by their own laws.",
+     "hi": "सही: अनुच्छेद 243घ(3); कई राज्यों ने अपने क़ानूनों से इसे आधा कर दिया है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 243K.",
+     "hi": "सही: अनुच्छेद 243ट।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong (so this is the answer): Article 243B lets a State with population under 20 lakh skip the intermediate level.",
+     "hi": "ग़लत (इसलिए यही उत्तर है): अनुच्छेद 243ख के अनुसार 20 लाख से कम जनसंख्या वाला राज्य मध्यवर्ती स्तर नहीं रखने का विकल्प चुन सकता है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Correct: Article 243I.",
+     "hi": "सही: अनुच्छेद 243झ।"
+    }
+   ],
+   "trap": {
+    "en": "'Whatever its population' erases the 20-lakh exemption for the intermediate tier.",
+    "hi": "'जनसंख्या चाहे जो हो' वाक्यांश मध्यवर्ती स्तर के लिए 20 लाख की छूट को मिटा देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-047",
+   "topic": "Local government",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: A separate law, PESA (1996), was needed to extend Panchayat provisions to Fifth Schedule Areas.",
+     "Statement-II: Part IX of the Constitution does not apply on its own to Scheduled Areas; Parliament may extend it by law with exceptions and modifications."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: पंचायत प्रावधानों को पाँचवीं अनुसूची के क्षेत्रों तक फैलाने के लिए एक अलग क़ानून, पेसा (1996), की आवश्यकता पड़ी।",
+     "कथन-II: संविधान का भाग IX अनुसूचित क्षेत्रों पर अपने आप लागू नहीं होता; संसद क़ानून बनाकर अपवादों और संशोधनों के साथ इसे वहाँ लागू कर सकती है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the Panchayats (Extension to the Scheduled Areas) Act, 1996.",
+     "hi": "सही: पंचायत (अनुसूचित क्षेत्रों पर विस्तार) अधिनियम, 1996।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 243M. This exclusion is exactly why PESA was needed, so II explains I.",
+     "hi": "सही: अनुच्छेद 243ड। यही बहिष्करण पेसा की आवश्यकता का कारण है, इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Readers often know PESA but not why it exists; the link runs through Article 243M.",
+    "hi": "लोग अक्सर पेसा को जानते हैं, पर यह नहीं कि वह क्यों बना; संबंध अनुच्छेद 243ड से होकर जाता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-048",
+   "topic": "Elections",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Constitution does not fix the number of Election Commissioners.",
+     "2. The Chief Election Commissioner can be removed only in the manner and on the grounds of a Supreme Court judge.",
+     "3. An Election Commissioner other than the CEC cannot be removed except on the recommendation of the CEC.",
+     "4. Under the 2023 law on appointments, the Chief Justice of India is a member of the selection committee for Election Commissioners."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. संविधान निर्वाचन आयुक्तों की संख्या निश्चित नहीं करता।",
+     "2. मुख्य निर्वाचन आयुक्त को केवल सर्वोच्च न्यायालय के न्यायाधीश की रीति और आधारों पर ही हटाया जा सकता है।",
+     "3. मुख्य निर्वाचन आयुक्त के अतिरिक्त किसी अन्य निर्वाचन आयुक्त को मुख्य निर्वाचन आयुक्त की सिफ़ारिश के बिना नहीं हटाया जा सकता।",
+     "4. नियुक्तियों संबंधी 2023 के क़ानून के तहत भारत के मुख्य न्यायाधीश निर्वाचन आयुक्तों की चयन समिति के सदस्य हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Article 324(2) leaves the number to the President.",
+     "hi": "सही: अनुच्छेद 324(2) संख्या राष्ट्रपति पर छोड़ता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Article 324(5).",
+     "hi": "सही: अनुच्छेद 324(5)।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: Article 324(5) gives this protection.",
+     "hi": "सही: अनुच्छेद 324(5) यह संरक्षण देता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: the 2023 Act's committee is the Prime Minister, the Leader of the Opposition in the Lok Sabha (or leader of the largest opposition party) and a Union Cabinet Minister named by the Prime Minister.",
+     "hi": "ग़लत: 2023 के अधिनियम की समिति में प्रधानमंत्री, लोकसभा में विपक्ष के नेता (या सबसे बड़े विपक्षी दल के नेता) और प्रधानमंत्री द्वारा नामित एक केंद्रीय कैबिनेट मंत्री हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Carries over the interim 2023 court arrangement, which included the Chief Justice, into the Act that replaced it.",
+    "hi": "2023 के अंतरिम न्यायिक प्रबंध को, जिसमें मुख्य न्यायाधीश शामिल थे, उसकी जगह आए अधिनियम पर लागू कर देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-049",
+   "topic": "Elections",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A legislator convicted and sentenced to two years or more is disqualified from the date of conviction.",
+     "2. The Supreme Court struck down the provision that gave sitting legislators three months to appeal before disqualification took effect.",
+     "3. A candidate may contest a Lok Sabha general election from any number of constituencies."
+    ],
+    "question": "How many of the statements given above are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दो वर्ष या अधिक के कारावास से दंडित विधायक/सांसद दोषसिद्धि की तारीख़ से निरर्हित हो जाता है।",
+     "2. सर्वोच्च न्यायालय ने वह प्रावधान रद्द कर दिया जो वर्तमान विधायकों को निरर्हता लागू होने से पहले अपील के लिए तीन महीने देता था।",
+     "3. कोई उम्मीदवार लोकसभा आम चुनाव में कितने भी निर्वाचन क्षेत्रों से चुनाव लड़ सकता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Section 8(3) of the Representation of the People Act, 1951; the bar runs for six further years after release.",
+     "hi": "सही: लोक प्रतिनिधित्व अधिनियम, 1951 की धारा 8(3); रिहाई के बाद छह वर्ष और यह रोक रहती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Lily Thomas (2013) struck down Section 8(4).",
+     "hi": "सही: लिली थॉमस (2013) में धारा 8(4) रद्द हुई।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: since 1996 Section 33(7) limits a candidate to two constituencies in a general election.",
+     "hi": "ग़लत: 1996 से धारा 33(7) आम चुनाव में अधिकतम दो निर्वाचन क्षेत्रों की सीमा रखती है।"
+    }
+   ],
+   "trap": {
+    "en": "'Any number' ignores the two-constituency cap, which many forget because the limit is statutory, not constitutional.",
+    "hi": "'कितने भी' दो निर्वाचन क्षेत्रों की सीमा को अनदेखा करता है; यह सीमा वैधानिक है, संवैधानिक नहीं, इसलिए कई लोग इसे भूल जाते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-polity-050",
+   "topic": "Elections",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Supreme Court struck down the Electoral Bond Scheme in February 2024.",
+     "2. One ground was that anonymous funding violated voters' right to information under Article 19(1)(a)."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सर्वोच्च न्यायालय ने फ़रवरी 2024 में चुनावी बॉन्ड योजना को रद्द कर दिया।",
+     "2. एक आधार यह था कि गुमनाम चंदा अनुच्छेद 19(1)(क) के तहत मतदाताओं के सूचना के अधिकार का उल्लंघन करता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1 और न ही 2"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: a five-judge bench decided this in Association for Democratic Reforms v. Union of India (2024).",
+     "hi": "सही: पाँच न्यायाधीशों की पीठ ने एसोसिएशन फ़ॉर डेमोक्रेटिक रिफ़ॉर्म्स बनाम भारत संघ (2024) में यह निर्णय दिया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the Court read the voter's right to information into Article 19(1)(a).",
+     "hi": "सही: न्यायालय ने मतदाता के सूचना के अधिकार को अनुच्छेद 19(1)(क) में शामिल माना।"
+    }
+   ],
+   "trap": {
+    "en": "Many tie the ruling only to Article 14 or to company law changes and doubt the Article 19(1)(a) basis.",
+    "hi": "कई लोग इस निर्णय को केवल अनुच्छेद 14 या कंपनी क़ानून के बदलावों से जोड़ते हैं और अनुच्छेद 19(1)(क) वाले आधार पर संदेह करते हैं।"
+   },
+   "checkFlag": null
+  }
+ ]
+}

@@ -1,0 +1,2954 @@
+{
+ "schema": "aspiran/trapbank@1",
+ "subject": "science",
+ "asOf": "December 2026",
+ "status": "draft",
+ "questions": [
+  {
+   "id": "trap-science-001",
+   "topic": "Light in daily life",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The clear daytime sky appears blue.",
+     "Statement-II: Air molecules scatter shorter wavelengths of visible light more strongly than longer wavelengths."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: साफ़ दिन में आकाश नीला दिखाई देता है।",
+     "कथन-II: वायु के अणु दृश्य प्रकाश की छोटी तरंगदैर्ध्य को लंबी तरंगदैर्ध्य की तुलना में अधिक प्रकीर्णित करते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: this is everyday observation.",
+     "hi": "सही: यह रोज़मर्रा का अवलोकन है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, and this stronger scattering of blue light is exactly why the sky looks blue.",
+     "hi": "सही, और नीले प्रकाश का यही अधिक प्रकीर्णन आकाश के नीला दिखने का कारण है।"
+    }
+   ],
+   "trap": {
+    "en": "Students sometimes pick (b), thinking the sky is blue because it reflects the oceans.",
+    "hi": "कुछ छात्र (b) चुन लेते हैं, यह मानकर कि आकाश समुद्र के प्रतिबिंब से नीला है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-002",
+   "topic": "Light in daily life",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Red is used for danger signals because red light is scattered least by fog and smoke and can be seen from far.",
+     "2. Stars twinkle mainly because of atmospheric refraction, while planets usually do not."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Neither 1 nor 2",
+     "(d) Both 1 and 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ख़तरे के संकेतों में लाल रंग इसलिए होता है क्योंकि कोहरा और धुआँ लाल प्रकाश को सबसे कम प्रकीर्णित करते हैं और यह दूर से दिखता है।",
+     "2. तारे मुख्यतः वायुमंडलीय अपवर्तन के कारण टिमटिमाते हैं, जबकि ग्रह प्रायः नहीं टिमटिमाते।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) न तो 1, न ही 2",
+     "(d) 1 और 2 दोनों"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: red has the longest wavelength among visible colours and is scattered least.",
+     "hi": "सही: दृश्य रंगों में लाल की तरंगदैर्ध्य सबसे लंबी है और इसका प्रकीर्णन सबसे कम होता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: planets look like tiny discs rather than points, so the flicker averages out.",
+     "hi": "सही: ग्रह बिंदु न होकर छोटी चकतियों जैसे दिखते हैं, इसलिए टिमटिमाहट औसत होकर मिट जाती है।"
+    }
+   ],
+   "trap": {
+    "en": "Students mix up scattering and refraction and doubt one of the two explanations.",
+    "hi": "छात्र प्रकीर्णन और अपवर्तन में उलझकर किसी एक व्याख्या पर शक करते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-003",
+   "topic": "Optics",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to mirrors and lenses, consider the following statements:",
+    "statements": [
+     "1. A concave mirror can be used as a shaving mirror because it forms an enlarged, upright image of a face held close to it.",
+     "2. Convex mirrors are used as rear-view mirrors because they give a wider field of view.",
+     "3. Myopia (short-sightedness) is corrected with a convex lens."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "दर्पणों और लेंसों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अवतल दर्पण को दाढ़ी बनाने के दर्पण के रूप में प्रयोग किया जा सकता है, क्योंकि पास रखे चेहरे का यह बड़ा और सीधा प्रतिबिंब बनाता है।",
+     "2. उत्तल दर्पण पश्च-दृश्य दर्पण के रूप में इसलिए लगते हैं क्योंकि वे अधिक विस्तृत दृश्य-क्षेत्र देते हैं।",
+     "3. निकट-दृष्टि दोष (मायोपिया) को उत्तल लेंस से ठीक किया जाता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: an object inside the focus gives an enlarged virtual upright image.",
+     "hi": "सही: फ़ोकस के भीतर रखी वस्तु का आभासी, सीधा और बड़ा प्रतिबिंब बनता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: they always form small upright images of a wide area.",
+     "hi": "सही: वे बड़े क्षेत्र का छोटा और सीधा प्रतिबिंब बनाते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: myopia needs a concave (diverging) lens; a convex lens corrects hypermetropia.",
+     "hi": "ग़लत: निकट-दृष्टि दोष के लिए अवतल (अपसारी) लेंस चाहिए; उत्तल लेंस दूर-दृष्टि दोष ठीक करता है।"
+    }
+   ],
+   "trap": {
+    "en": "The lenses for the two common eye defects are swapped.",
+    "hi": "दो सामान्य नेत्र दोषों के लेंस आपस में बदल दिए गए हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-004",
+   "topic": "Sound",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "With reference to sound, consider the following statements:",
+    "statements": [
+     "1. Sound cannot travel through a vacuum.",
+     "2. Sound generally travels faster in steel than in air.",
+     "3. Ultrasound has frequencies below 20 Hz."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "ध्वनि के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ध्वनि निर्वात में नहीं चल सकती।",
+     "2. ध्वनि सामान्यतः वायु की तुलना में इस्पात में तेज़ चलती है।",
+     "3. पराध्वनि (अल्ट्रासाउंड) की आवृत्ति 20 Hz से कम होती है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: sound needs a material medium.",
+     "hi": "सही: ध्वनि को किसी माध्यम की ज़रूरत होती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: it is many times faster in solids such as steel.",
+     "hi": "सही: इस्पात जैसे ठोसों में यह कई गुना तेज़ होती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: ultrasound is above about 20 kHz; below 20 Hz is infrasound.",
+     "hi": "ग़लत: पराध्वनि लगभग 20 kHz से ऊपर होती है; 20 Hz से नीचे अवश्रव्य ध्वनि होती है।"
+    }
+   ],
+   "trap": {
+    "en": "The thresholds for ultrasound and infrasound are swapped.",
+    "hi": "पराध्वनि और अवश्रव्य ध्वनि की सीमाएँ बदल दी गई हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-005",
+   "topic": "Heat",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A pressure cooker cooks food faster because the higher pressure raises the boiling point of water.",
+     "2. At high altitudes water boils at a temperature above 100 degrees Celsius."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 2 only",
+     "(b) 1 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रेशर कुकर में खाना जल्दी पकता है क्योंकि अधिक दाब पानी का क्वथनांक बढ़ा देता है।",
+     "2. अधिक ऊँचाई पर पानी 100 डिग्री सेल्सियस से ऊपर के तापमान पर उबलता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 2",
+     "(b) केवल 1",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1, न ही 2"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: water inside boils at well above 100 degrees Celsius.",
+     "hi": "सही: भीतर पानी 100 डिग्री सेल्सियस से काफ़ी ऊपर उबलता है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: lower air pressure at altitude lowers the boiling point below 100 degrees Celsius.",
+     "hi": "ग़लत: ऊँचाई पर वायुदाब कम होने से क्वथनांक 100 डिग्री सेल्सियस से नीचे आ जाता है।"
+    }
+   ],
+   "trap": {
+    "en": "The pressure-boiling point link is reversed for mountains.",
+    "hi": "पहाड़ों के लिए दाब और क्वथनांक का संबंध उलट दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-006",
+   "topic": "Electricity at home",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "With reference to domestic electric circuits, consider the following statements:",
+    "statements": [
+     "1. Household appliances are connected in parallel.",
+     "2. A fuse wire is made of a material with a low melting point.",
+     "3. The earth wire carries the working current to an appliance during normal use."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 3 only",
+     "(b) 1 only",
+     "(c) 1 and 2 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "घरेलू विद्युत परिपथों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. घरेलू उपकरण समानांतर क्रम में जोड़े जाते हैं।",
+     "2. फ़्यूज़ का तार कम गलनांक वाले पदार्थ से बनता है।",
+     "3. सामान्य उपयोग में भू-तार उपकरण तक कार्यकारी धारा ले जाता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 3",
+     "(b) केवल 1",
+     "(c) केवल 1 और 2",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: each appliance gets the full supply voltage and can be switched on its own.",
+     "hi": "सही: हर उपकरण को पूरी वोल्टता मिलती है और उसे अलग से चालू किया जा सकता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: it melts and breaks the circuit when current is too high.",
+     "hi": "सही: अधिक धारा पर यह पिघलकर परिपथ तोड़ देता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the earth wire carries current only when there is a leakage fault, taking it safely to the ground.",
+     "hi": "ग़लत: भू-तार केवल रिसाव की स्थिति में धारा को सुरक्षित रूप से ज़मीन में ले जाता है।"
+    }
+   ],
+   "trap": {
+    "en": "The safety role of the earth wire is confused with the live wire's job.",
+    "hi": "भू-तार की सुरक्षा भूमिका को विद्युन्मय तार के काम से मिला दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-007",
+   "topic": "Properties of water",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Ice floats on liquid water.",
+     "Statement-II: Water contracts on freezing, so ice is denser than liquid water."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: बर्फ़ तरल पानी पर तैरती है।",
+     "कथन-II: जमने पर पानी सिकुड़ता है, इसलिए बर्फ़ तरल पानी से अधिक घनी होती है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: everyday observation.",
+     "hi": "सही: रोज़मर्रा का अवलोकन।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: water expands on freezing, so ice is less dense; that is why it floats.",
+     "hi": "ग़लत: जमने पर पानी फैलता है, इसलिए बर्फ़ कम घनी होती है; इसी कारण वह तैरती है।"
+    }
+   ],
+   "trap": {
+    "en": "The real cause is reversed into its opposite.",
+    "hi": "वास्तविक कारण को उल्टा कर दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-008",
+   "topic": "Energy technologies",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. LED lamps turn a larger share of electrical energy into light than incandescent bulbs.",
+     "2. Solar photovoltaic cells convert sunlight directly into electricity.",
+     "3. Most commercial solar cells are made of germanium."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. LED लैंप तापदीप्त बल्बों की तुलना में विद्युत ऊर्जा का बड़ा हिस्सा प्रकाश में बदलते हैं।",
+     "2. सौर फ़ोटोवोल्टिक सेल सूर्य के प्रकाश को सीधे बिजली में बदलते हैं।",
+     "3. अधिकांश व्यावसायिक सौर सेल जर्मेनियम से बनते हैं।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: incandescent bulbs lose most energy as heat.",
+     "hi": "सही: तापदीप्त बल्ब अधिकांश ऊर्जा ऊष्मा के रूप में गँवाते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: no heat engine is involved.",
+     "hi": "सही: इसमें कोई ऊष्मा इंजन नहीं लगता।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: silicon dominates commercial solar cells.",
+     "hi": "ग़लत: व्यावसायिक सौर सेलों में सिलिकॉन का वर्चस्व है।"
+    }
+   ],
+   "trap": {
+    "en": "Two semiconductor elements are swapped.",
+    "hi": "दो अर्धचालक तत्वों की अदला-बदली की गई है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-009",
+   "topic": "Chemistry in the home",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "With reference to common household chemicals, consider the following statements:",
+    "statements": [
+     "1. Baking soda is sodium hydrogen carbonate.",
+     "2. Washing soda is hydrated sodium carbonate.",
+     "3. Plaster of Paris is calcium sulphate dihydrate."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "आम घरेलू रसायनों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. खाने का सोडा सोडियम हाइड्रोजन कार्बोनेट है।",
+     "2. धोने का सोडा जलयोजित सोडियम कार्बोनेट है।",
+     "3. प्लास्टर ऑफ़ पेरिस कैल्शियम सल्फ़ेट डाइहाइड्रेट है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: NaHCO3.",
+     "hi": "सही: NaHCO3।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Na2CO3.10H2O.",
+     "hi": "सही: Na2CO3.10H2O।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the dihydrate is gypsum; Plaster of Paris is the hemihydrate (half a water molecule per unit).",
+     "hi": "ग़लत: डाइहाइड्रेट जिप्सम है; प्लास्टर ऑफ़ पेरिस हेमीहाइड्रेट (प्रति इकाई आधा जल अणु) है।"
+    }
+   ],
+   "trap": {
+    "en": "The water content of gypsum and Plaster of Paris is swapped.",
+    "hi": "जिप्सम और प्लास्टर ऑफ़ पेरिस के जल-अंश की अदला-बदली की गई है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-010",
+   "topic": "Acids and bases",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Antacids such as magnesium hydroxide neutralise excess acid in the stomach.",
+     "2. Tooth decay begins when the pH in the mouth falls below about 5.5.",
+     "3. Bleaching powder is chemically calcium carbonate."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मैग्नीशियम हाइड्रॉक्साइड जैसे प्रति-अम्ल पेट के अतिरिक्त अम्ल को उदासीन करते हैं।",
+     "2. मुँह का pH लगभग 5.5 से नीचे जाने पर दाँतों का क्षय शुरू होता है।",
+     "3. विरंजक चूर्ण रासायनिक रूप से कैल्शियम कार्बोनेट है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: a mild base neutralises the acid.",
+     "hi": "सही: एक हल्का क्षार अम्ल को उदासीन करता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: below this, tooth enamel starts to dissolve.",
+     "hi": "सही: इससे नीचे दाँतों का इनेमल घुलने लगता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: bleaching powder is calcium oxychloride (CaOCl2); calcium carbonate is limestone or chalk.",
+     "hi": "ग़लत: विरंजक चूर्ण कैल्शियम ऑक्सीक्लोराइड (CaOCl2) है; कैल्शियम कार्बोनेट चूना-पत्थर या खड़िया है।"
+    }
+   ],
+   "trap": {
+    "en": "Two calcium compounds with similar names are confused.",
+    "hi": "मिलते-जुलते नाम वाले दो कैल्शियम यौगिकों को मिला दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-011",
+   "topic": "Hard water",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "With reference to hardness of water, consider the following statements:",
+    "statements": [
+     "1. Temporary hardness, caused by bicarbonates of calcium and magnesium, can be removed by boiling.",
+     "2. Permanent hardness, caused by chlorides and sulphates, can also be removed by boiling."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "जल की कठोरता के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कैल्शियम और मैग्नीशियम के बाइकार्बोनेट से होने वाली अस्थायी कठोरता उबालकर दूर की जा सकती है।",
+     "2. क्लोराइड और सल्फ़ेट से होने वाली स्थायी कठोरता भी उबालकर दूर की जा सकती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1, न ही 2"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: boiling turns the bicarbonates into insoluble carbonates.",
+     "hi": "सही: उबालने से बाइकार्बोनेट अघुलनशील कार्बोनेट में बदल जाते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: it needs treatment such as washing soda or ion exchange.",
+     "hi": "ग़लत: इसके लिए धोने का सोडा या आयन-विनिमय जैसा उपचार चाहिए।"
+    }
+   ],
+   "trap": {
+    "en": "A method that works for one type is extended to both.",
+    "hi": "एक प्रकार पर काम करने वाला तरीक़ा दोनों पर लागू कर दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-012",
+   "topic": "Fuels",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "With reference to fuels used in India, consider the following statements:",
+    "statements": [
+     "1. CNG consists mainly of methane.",
+     "2. LPG consists mainly of propane and butane.",
+     "3. A strong-smelling sulphur compound is added to LPG because the gas itself has almost no smell."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "भारत में प्रयुक्त ईंधनों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. CNG मुख्यतः मीथेन से बनी होती है।",
+     "2. LPG मुख्यतः प्रोपेन और ब्यूटेन से बनी होती है।",
+     "3. LPG में तेज़ गंध वाला सल्फ़र यौगिक मिलाया जाता है क्योंकि गैस में स्वयं लगभग कोई गंध नहीं होती।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: compressed natural gas is mostly methane.",
+     "hi": "सही: संपीडित प्राकृतिक गैस मुख्यतः मीथेन है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: these are liquefied under pressure.",
+     "hi": "सही: इन्हें दाब से द्रवित किया जाता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: an odorant such as ethyl mercaptan helps detect leaks.",
+     "hi": "सही: एथिल मरकैप्टन जैसा गंधक रिसाव पहचानने में मदद करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Students assume the smell of cooking gas is natural and reject statement 3.",
+    "hi": "छात्र मानते हैं कि रसोई गैस की गंध प्राकृतिक है और कथन 3 को ग़लत समझते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-013",
+   "topic": "Soaps and detergents",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Soap does not lather well in hard water.",
+     "Statement-II: Detergents also form insoluble scum with calcium and magnesium ions, just as soaps do."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: कठोर जल में साबुन ठीक से झाग नहीं बनाता।",
+     "कथन-II: साबुन की तरह अपमार्जक भी कैल्शियम और मैग्नीशियम आयनों के साथ अघुलनशील मैल बनाते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: everyday observation.",
+     "hi": "सही: रोज़मर्रा का अवलोकन।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: detergents do not form insoluble scum, which is why they work in hard water.",
+     "hi": "ग़लत: अपमार्जक अघुलनशील मैल नहीं बनाते, इसीलिए वे कठोर जल में भी काम करते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "The behaviour of soap is wrongly extended to detergents.",
+    "hi": "साबुन के व्यवहार को ग़लत तरीक़े से अपमार्जकों पर लागू कर दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-014",
+   "topic": "Metals and corrosion",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Galvanisation means coating iron or steel with zinc.",
+     "2. Rusting of iron needs both oxygen and water.",
+     "3. Stainless steel is an alloy of iron containing chromium."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. यशदलेपन (गैल्वनीकरण) का अर्थ है लोहे या इस्पात पर ज़िंक की परत चढ़ाना।",
+     "2. लोहे में जंग लगने के लिए ऑक्सीजन और पानी दोनों चाहिए।",
+     "3. स्टेनलेस स्टील क्रोमियम युक्त लोहे की मिश्रधातु है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: zinc protects iron even if the coat is scratched.",
+     "hi": "सही: परत खरोंचने पर भी ज़िंक लोहे की रक्षा करता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: iron kept in dry air or in boiled, sealed water does not rust easily.",
+     "hi": "सही: सूखी हवा या उबले, बंद पानी में रखा लोहा आसानी से जंग नहीं खाता।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: chromium (often with nickel) forms a protective oxide layer.",
+     "hi": "सही: क्रोमियम (प्रायः निकल के साथ) सुरक्षात्मक ऑक्साइड परत बनाता है।"
+    }
+   ],
+   "trap": {
+    "en": "Students expect a planted error and stop at 'only two'.",
+    "hi": "छात्र किसी छिपी ग़लती की आशंका में 'केवल दो' पर रुक जाते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-015",
+   "topic": "Polymers and materials",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to polymers, consider the following statements:",
+    "statements": [
+     "1. Teflon is polytetrafluoroethylene.",
+     "2. Bakelite is a thermosetting plastic.",
+     "3. PVC is a thermosetting plastic that cannot be remoulded."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "बहुलकों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. टेफ़्लॉन पॉलीटेट्राफ़्लोरोएथिलीन है।",
+     "2. बैकेलाइट एक ताप-दृढ़ प्लास्टिक है।",
+     "3. PVC एक ताप-दृढ़ प्लास्टिक है जिसे दोबारा ढाला नहीं जा सकता।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it is used for non-stick coatings.",
+     "hi": "सही: इसका प्रयोग नॉन-स्टिक परत में होता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: once set, it does not soften on heating.",
+     "hi": "सही: एक बार जमने के बाद यह गर्म करने पर नरम नहीं होता।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: PVC is a thermoplastic and softens on heating.",
+     "hi": "ग़लत: PVC तापसुघट्य प्लास्टिक है और गर्म करने पर नरम होता है।"
+    }
+   ],
+   "trap": {
+    "en": "Thermoplastic and thermosetting labels are swapped.",
+    "hi": "तापसुघट्य और ताप-दृढ़ के लेबल बदल दिए गए हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-016",
+   "topic": "Nutrition",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to vitamins and deficiency diseases, consider the following statements:",
+    "statements": [
+     "1. Vitamin C: scurvy",
+     "2. Vitamin D: rickets",
+     "3. Vitamin B1 (thiamine): beriberi",
+     "4. Vitamin K: night blindness"
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "विटामिन और उनकी कमी से होने वाले रोगों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. विटामिन C: स्कर्वी",
+     "2. विटामिन D: रिकेट्स",
+     "3. विटामिन B1 (थायमिन): बेरी-बेरी",
+     "4. विटामिन K: रतौंधी"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: scurvy causes bleeding gums.",
+     "hi": "सही: स्कर्वी में मसूड़ों से ख़ून आता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: rickets softens children's bones.",
+     "hi": "सही: रिकेट्स में बच्चों की हड्डियाँ कमज़ोर होती हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: beriberi affects nerves and heart.",
+     "hi": "सही: बेरी-बेरी तंत्रिकाओं और हृदय को प्रभावित करता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: night blindness comes from vitamin A deficiency; vitamin K is needed for blood clotting.",
+     "hi": "ग़लत: रतौंधी विटामिन A की कमी से होती है; विटामिन K रक्त के थक्के जमने के लिए ज़रूरी है।"
+    }
+   ],
+   "trap": {
+    "en": "One letter is changed in a familiar pair.",
+    "hi": "एक परिचित युग्म में केवल अक्षर बदला गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-017",
+   "topic": "Human blood",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to human blood, consider the following statements:",
+    "statements": [
+     "1. People with blood group O negative are often called universal donors of red cells.",
+     "2. People with blood group AB positive are often called universal recipients of red cells.",
+     "3. Haemoglobin contains copper, which binds oxygen."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "मानव रक्त के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. O ऋणात्मक रक्त समूह वाले लोगों को प्रायः लाल रक्त कोशिकाओं का सर्वदाता कहा जाता है।",
+     "2. AB धनात्मक रक्त समूह वाले लोगों को प्रायः लाल रक्त कोशिकाओं का सर्वग्राही कहा जाता है।",
+     "3. हीमोग्लोबिन में ताँबा होता है, जो ऑक्सीजन से जुड़ता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: their red cells carry no A, B or Rh D antigen.",
+     "hi": "सही: उनकी लाल कोशिकाओं पर A, B या Rh D प्रतिजन नहीं होता।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: their plasma has no anti-A or anti-B antibodies.",
+     "hi": "सही: उनके प्लाज़्मा में एंटी-A या एंटी-B प्रतिरक्षी नहीं होते।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: haemoglobin contains iron.",
+     "hi": "ग़लत: हीमोग्लोबिन में लोहा होता है।"
+    }
+   ],
+   "trap": {
+    "en": "A different metal is slipped into a familiar fact.",
+    "hi": "एक परिचित तथ्य में दूसरी धातु डाल दी गई है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-018",
+   "topic": "Human physiology",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "With reference to the human digestive and endocrine systems, consider the following statements:",
+    "statements": [
+     "1. Insulin is produced by beta cells of the islets of Langerhans in the pancreas.",
+     "2. The liver is the largest gland in the human body.",
+     "3. Bile is produced by the gall bladder."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 3 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "मानव पाचन और अंतःस्रावी तंत्र के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. इंसुलिन अग्न्याशय के लैंगरहैंस द्वीपों की बीटा कोशिकाओं से बनता है।",
+     "2. यकृत मानव शरीर की सबसे बड़ी ग्रंथि है।",
+     "3. पित्त का निर्माण पित्ताशय करता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 3",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: alpha cells make glucagon.",
+     "hi": "सही: अल्फ़ा कोशिकाएँ ग्लूकागॉन बनाती हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: bile is made in the liver and only stored in the gall bladder.",
+     "hi": "ग़लत: पित्त यकृत में बनता है और पित्ताशय में केवल संग्रहित होता है।"
+    }
+   ],
+   "trap": {
+    "en": "Storage is confused with production.",
+    "hi": "संग्रह को निर्माण समझ लिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-019",
+   "topic": "Nutrition",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Iodised salt is promoted in India to prevent goitre.",
+     "Statement-II: The thyroid gland needs iodine to make its hormones."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: भारत में घेंघा रोकने के लिए आयोडीन युक्त नमक को बढ़ावा दिया जाता है।",
+     "कथन-II: थायरॉइड ग्रंथि को अपने हार्मोन बनाने के लिए आयोडीन चाहिए।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: universal salt iodisation is a long-running public health policy.",
+     "hi": "सही: नमक का सार्वभौमिक आयोडीनीकरण एक पुरानी जन-स्वास्थ्य नीति है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, and this is why iodine shortage leads to goitre.",
+     "hi": "सही, और इसी कारण आयोडीन की कमी से घेंघा होता है।"
+    }
+   ],
+   "trap": {
+    "en": "A real explanation; doubting it leads to (b).",
+    "hi": "यह सच्ची व्याख्या है; इस पर शक (b) की ओर ले जाता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-020",
+   "topic": "Antibiotics",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Antibiotics do not act against viruses such as those that cause the common cold.",
+     "2. Penicillin was discovered by Alexander Fleming."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Neither 1 nor 2",
+     "(d) Both 1 and 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. एंटीबायोटिक सामान्य ज़ुकाम पैदा करने वाले वायरसों जैसे विषाणुओं पर काम नहीं करते।",
+     "2. पेनिसिलिन की खोज अलेक्ज़ेंडर फ़्लेमिंग ने की।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) न तो 1, न ही 2",
+     "(d) 1 और 2 दोनों"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: antibiotics target bacteria; misuse for colds feeds antimicrobial resistance.",
+     "hi": "सही: एंटीबायोटिक जीवाणुओं पर काम करते हैं; ज़ुकाम में इनका ग़लत प्रयोग रोगाणुरोधी प्रतिरोध बढ़ाता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Fleming noticed it in 1928.",
+     "hi": "सही: फ़्लेमिंग ने इसे 1928 में देखा।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 1 reads like an extreme claim, but it is true.",
+    "hi": "कथन 1 अतिवादी दावे जैसा लगता है, पर यह सही है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-021",
+   "topic": "Genetics",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to human genetics, consider the following statements:",
+    "statements": [
+     "1. Human body (somatic) cells normally have 46 chromosomes.",
+     "2. The sex of a child is decided by the sex chromosome received from the father.",
+     "3. Mitochondrial DNA is inherited mainly from the father."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "मानव आनुवंशिकी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मानव शरीर (कायिक) कोशिकाओं में सामान्यतः 46 गुणसूत्र होते हैं।",
+     "2. बच्चे का लिंग पिता से मिले लिंग गुणसूत्र से तय होता है।",
+     "3. माइटोकॉन्ड्रियल DNA मुख्यतः पिता से मिलता है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: 23 pairs.",
+     "hi": "सही: 23 जोड़े।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the father's sperm carries either X or Y.",
+     "hi": "सही: पिता का शुक्राणु X या Y में से एक ले जाता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: it comes mainly from the mother through the egg.",
+     "hi": "ग़लत: यह मुख्यतः माँ से अंडाणु के ज़रिए मिलता है।"
+    }
+   ],
+   "trap": {
+    "en": "Inheritance lines are swapped between parents.",
+    "hi": "वंशागति की रेखाएँ माता-पिता के बीच बदल दी गई हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-022",
+   "topic": "Communicable diseases",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to diseases and the type of organism causing them, consider the following statements:",
+    "statements": [
+     "1. Tuberculosis: bacterium",
+     "2. Malaria: protozoan",
+     "3. Dengue: virus",
+     "4. Typhoid: virus"
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1, 2 and 3 only",
+     "(b) 1 and 4 only",
+     "(c) 2, 3 and 4 only",
+     "(d) 1, 2, 3 and 4"
+    ]
+   },
+   "hi": {
+    "stem": "रोगों और उन्हें पैदा करने वाले जीवों के प्रकार के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. क्षय रोग (TB): जीवाणु",
+     "2. मलेरिया: प्रोटोज़ोआ",
+     "3. डेंगू: विषाणु",
+     "4. टाइफ़ाइड: विषाणु"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1, 2 और 3",
+     "(b) केवल 1 और 4",
+     "(c) केवल 2, 3 और 4",
+     "(d) 1, 2, 3 और 4"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Mycobacterium tuberculosis.",
+     "hi": "सही: माइकोबैक्टीरियम ट्यूबरकुलोसिस।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Plasmodium.",
+     "hi": "सही: प्लाज़्मोडियम।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: dengue virus.",
+     "hi": "सही: डेंगू विषाणु।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: typhoid is caused by the bacterium Salmonella Typhi.",
+     "hi": "ग़लत: टाइफ़ाइड साल्मोनेला टाइफ़ी जीवाणु से होता है।"
+    }
+   ],
+   "trap": {
+    "en": "A bacterial disease is listed as viral.",
+    "hi": "जीवाणु-जनित रोग को विषाणु-जनित बता दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-023",
+   "topic": "Vector-borne diseases",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to disease vectors, consider the following statements:",
+    "statements": [
+     "1. Dengue and chikungunya are spread mainly by Aedes mosquitoes.",
+     "2. Malaria is spread by female Anopheles mosquitoes.",
+     "3. Kala-azar is spread by the tsetse fly."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "रोग वाहकों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. डेंगू और चिकनगुनिया मुख्यतः एडीज़ मच्छरों से फैलते हैं।",
+     "2. मलेरिया मादा एनोफ़िलीज़ मच्छरों से फैलता है।",
+     "3. कालाज़ार सी-सी (त्सेत्से) मक्खी से फैलता है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Aedes aegypti is the main vector.",
+     "hi": "सही: एडीज़ इजिप्टी मुख्य वाहक है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: kala-azar is spread by sandflies; the tsetse fly spreads African sleeping sickness.",
+     "hi": "ग़लत: कालाज़ार बालू-मक्खी से फैलता है; त्सेत्से मक्खी अफ़्रीकी निद्रा रोग फैलाती है।"
+    }
+   ],
+   "trap": {
+    "en": "A vector from a different continent's disease is swapped in.",
+    "hi": "दूसरे महाद्वीप के रोग का वाहक बदलकर रख दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-024",
+   "topic": "Vaccines",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "With reference to vaccines, consider the following statements:",
+    "statements": [
+     "1. BCG vaccine is given against tuberculosis.",
+     "2. mRNA vaccines permanently change the DNA of the person's cells.",
+     "3. Covaxin is an inactivated whole-virus vaccine."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "टीकों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. BCG टीका क्षय रोग के विरुद्ध दिया जाता है।",
+     "2. mRNA टीके व्यक्ति की कोशिकाओं के DNA को स्थायी रूप से बदल देते हैं।",
+     "3. कोवैक्सिन एक निष्क्रिय संपूर्ण-विषाणु टीका है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it is given at birth under the national immunisation schedule.",
+     "hi": "सही: यह राष्ट्रीय टीकाकरण कार्यक्रम में जन्म के समय दिया जाता है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: mRNA does not enter the nucleus or alter DNA, and it breaks down within days.",
+     "hi": "ग़लत: mRNA केंद्रक में जाकर DNA नहीं बदलता और कुछ ही दिनों में नष्ट हो जाता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: it uses killed SARS-CoV-2.",
+     "hi": "सही: इसमें निष्क्रिय SARS-CoV-2 है।"
+    }
+   ],
+   "trap": {
+    "en": "A popular myth is stated as science.",
+    "hi": "एक प्रचलित भ्रम को विज्ञान के रूप में रखा गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-025",
+   "topic": "Disease elimination",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "With reference to India's public health milestones, consider the following statements:",
+    "statements": [
+     "1. India was certified polio-free, as part of WHO's South-East Asia Region, in 2014.",
+     "2. India was validated as having eliminated maternal and neonatal tetanus in 2015.",
+     "3. India was declared free of yaws before it was certified polio-free."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "भारत की जन-स्वास्थ्य उपलब्धियों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भारत को WHO के दक्षिण-पूर्व एशिया क्षेत्र के भाग के रूप में 2014 में पोलियो-मुक्त प्रमाणित किया गया।",
+     "2. 2015 में भारत को मातृ एवं नवजात टेटनस उन्मूलन के लिए मान्यता मिली।",
+     "3. भारत को पोलियो-मुक्त प्रमाणन से पहले यॉज़-मुक्त घोषित किया गया।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) केवल 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: certification came in March 2014.",
+     "hi": "सही: प्रमाणन मार्च 2014 में मिला।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: validation came in 2015.",
+     "hi": "सही: मान्यता 2015 में मिली।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: WHO declared India yaws-free in 2016, after polio certification.",
+     "hi": "ग़लत: WHO ने भारत को 2016 में, पोलियो प्रमाणन के बाद, यॉज़-मुक्त घोषित किया।"
+    }
+   ],
+   "trap": {
+    "en": "Order of two certifications is reversed.",
+    "hi": "दो प्रमाणनों का क्रम उलट दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-026",
+   "topic": "Zoonotic diseases",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Rabies is almost always fatal once symptoms appear.",
+     "2. Fruit bats are the natural reservoir of the Nipah virus.",
+     "3. Mpox is caused by a bacterium."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लक्षण दिखने के बाद रेबीज़ लगभग हमेशा जानलेवा होता है।",
+     "2. फल खाने वाले चमगादड़ निपाह विषाणु के प्राकृतिक भंडार हैं।",
+     "3. एमपॉक्स एक जीवाणु से होता है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: which is why post-exposure vaccination must start early.",
+     "hi": "सही: इसीलिए काटने के बाद टीकाकरण जल्दी शुरू होना चाहिए।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: Pteropus bats carry the virus.",
+     "hi": "सही: टेरोपस चमगादड़ यह विषाणु रखते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: mpox is caused by a virus related to smallpox.",
+     "hi": "ग़लत: एमपॉक्स चेचक से संबंधित एक विषाणु से होता है।"
+    }
+   ],
+   "trap": {
+    "en": "The type of pathogen is changed for a disease in the news.",
+    "hi": "चर्चित रोग के रोगाणु का प्रकार बदल दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-027",
+   "topic": "Immunity",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: A vaccine can protect a person from a disease they have never had.",
+     "Statement-II: Vaccines work by giving the person ready-made antibodies."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: टीका व्यक्ति को ऐसे रोग से बचा सकता है जो उसे कभी हुआ ही न हो।",
+     "कथन-II: टीके व्यक्ति को बने-बनाए प्रतिरक्षी (एंटीबॉडी) देकर काम करते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: that is the purpose of vaccination.",
+     "hi": "सही: टीकाकरण का उद्देश्य यही है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: vaccines carry antigens that make the body produce its own antibodies and memory cells; ready-made antibodies are passive immunisation.",
+     "hi": "ग़लत: टीकों में प्रतिजन होते हैं जिनसे शरीर स्वयं प्रतिरक्षी और स्मृति कोशिकाएँ बनाता है; बने-बनाए प्रतिरक्षी निष्क्रिय प्रतिरक्षण है।"
+    }
+   ],
+   "trap": {
+    "en": "Antigen and antibody are confused.",
+    "hi": "प्रतिजन और प्रतिरक्षी को मिला दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-028",
+   "topic": "Biotechnology",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "With reference to genetic engineering, consider the following statements:",
+    "statements": [
+     "1. CRISPR-Cas9 uses a guide RNA to lead the Cas9 enzyme to a chosen DNA sequence.",
+     "2. Bt cotton carries genes from the soil bacterium Bacillus thuringiensis.",
+     "3. Bt cotton was developed mainly to resist herbicides."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 3 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "आनुवंशिक अभियांत्रिकी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. CRISPR-Cas9 में एक मार्गदर्शक RNA, Cas9 एंजाइम को चुने हुए DNA अनुक्रम तक ले जाता है।",
+     "2. Bt कपास में मिट्टी के जीवाणु बैसिलस थुरिंजिएंसिस के जीन होते हैं।",
+     "3. Bt कपास मुख्यतः खरपतवारनाशी सहने के लिए विकसित की गई।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 3",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Cas9 then cuts the DNA at that site.",
+     "hi": "सही: फिर Cas9 उसी स्थान पर DNA काटता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the genes make a protein toxic to bollworms.",
+     "hi": "सही: ये जीन बॉलवर्म के लिए विषैला प्रोटीन बनाते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: it was developed to resist insect pests such as the bollworm.",
+     "hi": "ग़लत: इसे बॉलवर्म जैसे कीटों से बचाव के लिए विकसित किया गया।"
+    }
+   ],
+   "trap": {
+    "en": "Insect resistance is swapped for herbicide tolerance, a different GM trait.",
+    "hi": "कीट-प्रतिरोध को खरपतवारनाशी-सहनशीलता से बदल दिया गया है, जो अलग GM गुण है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-029",
+   "topic": "Stem cells and cloning",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Dolly the sheep was the first mammal cloned from an adult body cell.",
+     "2. Embryonic stem cells are pluripotent.",
+     "3. Induced pluripotent stem cells are made by reprogramming adult cells."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भेड़ डॉली किसी वयस्क शरीर-कोशिका से क्लोन किया गया पहला स्तनधारी था।",
+     "2. भ्रूणीय स्टेम कोशिकाएँ बहुशक्त (प्लुरिपोटेंट) होती हैं।",
+     "3. प्रेरित बहुशक्त स्टेम कोशिकाएँ वयस्क कोशिकाओं की पुनःप्रोग्रामिंग से बनती हैं।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: Dolly was born in 1996.",
+     "hi": "सही: डॉली का जन्म 1996 में हुआ।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: they can form almost any cell type.",
+     "hi": "सही: वे लगभग किसी भी प्रकार की कोशिका बना सकती हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: this avoids the use of embryos.",
+     "hi": "सही: इससे भ्रूण के प्रयोग से बचा जा सकता है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 1's 'first' looks like an extreme word, but it is accurate.",
+    "hi": "कथन 1 का 'पहला' अतिवादी शब्द लगता है, पर यह सही है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-030",
+   "topic": "DNA technology",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "With reference to DNA techniques, consider the following statements:",
+    "statements": [
+     "1. The polymerase chain reaction (PCR) makes many copies of a chosen DNA segment.",
+     "2. DNA fingerprinting relies on regions of DNA that are identical in all humans."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "DNA तकनीकों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पॉलिमरेज़ शृंखला अभिक्रिया (PCR) चुने हुए DNA खंड की अनेक प्रतियाँ बनाती है।",
+     "2. DNA फ़िंगरप्रिंटिंग उन DNA क्षेत्रों पर निर्भर करती है जो सभी मनुष्यों में एक जैसे होते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1, न ही 2"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it amplifies DNA.",
+     "hi": "सही: यह DNA का प्रवर्धन करती है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: it uses highly variable repeat regions that differ between people.",
+     "hi": "ग़लत: यह अत्यधिक परिवर्तनशील दोहराव वाले क्षेत्रों का प्रयोग करती है जो व्यक्तियों में भिन्न होते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "The logic is reversed: identification needs differences, not sameness.",
+    "hi": "तर्क उलटा है: पहचान के लिए भिन्नता चाहिए, समानता नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-031",
+   "topic": "Gene therapy",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Gene therapy aims to treat disease by correcting, replacing or silencing a faulty gene.",
+     "Statement-II: Changes made by somatic gene therapy are passed on to the patient's children."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: जीन थेरेपी का उद्देश्य दोषपूर्ण जीन को सुधारकर, बदलकर या निष्क्रिय करके रोग का उपचार करना है।",
+     "कथन-II: कायिक जीन थेरेपी से किए गए बदलाव रोगी की संतानों तक पहुँचते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: somatic changes are not in eggs or sperm, so they are not inherited; germline editing would be.",
+     "hi": "ग़लत: कायिक बदलाव अंडाणु या शुक्राणु में नहीं होते, इसलिए वंशागत नहीं होते; जनन-रेखा संपादन वंशागत होता।"
+    }
+   ],
+   "trap": {
+    "en": "Somatic and germline editing are treated as the same.",
+    "hi": "कायिक और जनन-रेखा संपादन को एक जैसा मान लिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-032",
+   "topic": "Applied biotechnology",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Golden rice has been engineered to produce beta-carotene.",
+     "2. Human insulin for medical use is produced with genetically modified microbes."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) Both 1 and 2",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. गोल्डन राइस को बीटा-कैरोटीन बनाने के लिए अभियांत्रिक किया गया है।",
+     "2. चिकित्सा में प्रयुक्त मानव इंसुलिन आनुवंशिक रूप से संशोधित सूक्ष्मजीवों से बनाया जाता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1 और 2 दोनों",
+     "(d) न तो 1, न ही 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: beta-carotene is a precursor of vitamin A.",
+     "hi": "सही: बीटा-कैरोटीन विटामिन A का पूर्ववर्ती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: recombinant insulin replaced animal insulin.",
+     "hi": "सही: पुनर्योगज इंसुलिन ने पशु-इंसुलिन की जगह ली।"
+    }
+   ],
+   "trap": {
+    "en": "A 'NOT correct' item with nothing wrong.",
+    "hi": "'सही नहीं' वाला प्रश्न जिसमें कुछ भी ग़लत नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-033",
+   "topic": "Satellite orbits",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "With reference to satellite orbits, consider the following statements:",
+    "statements": [
+     "1. A geostationary orbit lies about 35,786 km above the equator.",
+     "2. A geostationary satellite takes about as long to orbit as the earth takes to rotate once.",
+     "3. Sun-synchronous orbits are higher than the geostationary orbit."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 and 3 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "उपग्रह कक्षाओं के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भूस्थिर कक्षा भूमध्य रेखा से लगभग 35,786 km ऊपर होती है।",
+     "2. भूस्थिर उपग्रह को एक परिक्रमा में लगभग उतना ही समय लगता है जितना पृथ्वी को एक घूर्णन में।",
+     "3. सूर्य-तुल्यकाली कक्षाएँ भूस्थिर कक्षा से ऊँची होती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2 और 3",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: about 23 hours 56 minutes, so it seems fixed above one point.",
+     "hi": "सही: लगभग 23 घंटे 56 मिनट, इसलिए यह एक बिंदु के ऊपर स्थिर लगता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: they are low polar orbits, usually a few hundred to under a thousand km high.",
+     "hi": "ग़लत: ये निम्न ध्रुवीय कक्षाएँ हैं, प्रायः कुछ सौ से एक हज़ार km से कम ऊँचाई पर।"
+    }
+   ],
+   "trap": {
+    "en": "Orbit heights are reversed.",
+    "hi": "कक्षाओं की ऊँचाइयाँ उलट दी गई हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-034",
+   "topic": "Indian space missions",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "With reference to ISRO missions, consider the following statements:",
+    "statements": [
+     "1. Chandrayaan-3's lander touched down in the lunar south polar region in August 2023.",
+     "2. Aditya-L1 was placed in a halo orbit around the first Sun-Earth Lagrange point.",
+     "3. The Mars Orbiter Mission was launched on a PSLV rocket.",
+     "4. Chandrayaan-2's orbiter was lost along with its lander in 2019."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "ISRO के मिशनों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. चंद्रयान-3 का लैंडर अगस्त 2023 में चंद्रमा के दक्षिणी ध्रुवीय क्षेत्र में उतरा।",
+     "2. आदित्य-L1 को सूर्य-पृथ्वी के पहले लैग्रांज बिंदु के चारों ओर हेलो कक्षा में स्थापित किया गया।",
+     "3. मंगल कक्षित्र मिशन PSLV रॉकेट से प्रक्षेपित हुआ।",
+     "4. चंद्रयान-2 का कक्षित्र 2019 में अपने लैंडर के साथ नष्ट हो गया।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) चारों"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: landing was on 23 August 2023.",
+     "hi": "सही: अवतरण 23 अगस्त 2023 को हुआ।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: it reached the halo orbit in January 2024.",
+     "hi": "सही: यह जनवरी 2024 में हेलो कक्षा में पहुँचा।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: PSLV-C25 launched it in November 2013.",
+     "hi": "सही: PSLV-C25 ने इसे नवंबर 2013 में प्रक्षेपित किया।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: only the Vikram lander was lost; the orbiter kept working in lunar orbit.",
+     "hi": "ग़लत: केवल विक्रम लैंडर नष्ट हुआ; कक्षित्र चंद्र कक्षा में काम करता रहा।"
+    }
+   ],
+   "trap": {
+    "en": "The lander's failure is stretched to the whole mission.",
+    "hi": "लैंडर की विफलता को पूरे मिशन पर फैला दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-035",
+   "topic": "Launch vehicles",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "With reference to Indian launch vehicles, consider the following statements:",
+    "statements": [
+     "1. The PSLV uses both solid and liquid propellant stages.",
+     "2. Chandrayaan-3 was launched by LVM3 (formerly GSLV Mk III).",
+     "3. A cryogenic stage uses liquid hydrogen and liquid oxygen."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1, 2 and 3",
+     "(b) 1 only",
+     "(c) 1 and 2 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "भारतीय प्रक्षेपण यानों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. PSLV में ठोस और द्रव दोनों प्रणोदक चरण होते हैं।",
+     "2. चंद्रयान-3 को LVM3 (पहले GSLV Mk III) से प्रक्षेपित किया गया।",
+     "3. क्रायोजेनिक चरण में द्रव हाइड्रोजन और द्रव ऑक्सीजन का प्रयोग होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) 1, 2 और 3",
+     "(b) केवल 1",
+     "(c) केवल 1 और 2",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: its stages alternate between solid and liquid.",
+     "hi": "सही: इसके चरण बारी-बारी से ठोस और द्रव हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: both are stored at very low temperatures.",
+     "hi": "सही: दोनों बहुत कम तापमान पर रखे जाते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "A renamed rocket (GSLV Mk III to LVM3) makes students doubt statement 2.",
+    "hi": "नाम बदलने (GSLV Mk III से LVM3) के कारण छात्र कथन 2 पर शक करते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-036",
+   "topic": "Satellite navigation",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: NavIC is India's own satellite navigation system.",
+     "Statement-II: NavIC is designed to give global coverage, like GPS."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: NavIC भारत की अपनी उपग्रह नौवहन प्रणाली है।",
+     "कथन-II: NavIC को GPS की तरह वैश्विक कवरेज देने के लिए बनाया गया है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it is built and run by ISRO.",
+     "hi": "सही: इसे ISRO ने बनाया और चलाता है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: it is a regional system covering India and an area of about 1,500 km around it.",
+     "hi": "ग़लत: यह क्षेत्रीय प्रणाली है जो भारत और उसके आसपास लगभग 1,500 km क्षेत्र को कवर करती है।"
+    }
+   ],
+   "trap": {
+    "en": "Regional scope is inflated to global.",
+    "hi": "क्षेत्रीय दायरे को वैश्विक बना दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-037",
+   "topic": "Space science basics",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A light-year is a unit of distance.",
+     "2. Astronauts on the International Space Station float because there is no gravity at that height.",
+     "3. At a Lagrange point a small object can keep a steady position relative to two large bodies."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रकाश-वर्ष दूरी की इकाई है।",
+     "2. अंतर्राष्ट्रीय अंतरिक्ष स्टेशन पर अंतरिक्ष यात्री इसलिए तैरते हैं क्योंकि उस ऊँचाई पर गुरुत्व नहीं होता।",
+     "3. लैग्रांज बिंदु पर एक छोटी वस्तु दो बड़े पिंडों के सापेक्ष स्थिर स्थिति बनाए रख सकती है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: the distance light travels in a year.",
+     "hi": "सही: एक वर्ष में प्रकाश द्वारा तय दूरी।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Wrong: gravity there is still about 90% of surface gravity; they float because they are in continuous free fall.",
+     "hi": "ग़लत: वहाँ गुरुत्व अब भी सतह का लगभग 90% है; वे निरंतर मुक्त पतन में होने के कारण तैरते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: that is why observatories like Aditya-L1 use them.",
+     "hi": "सही: इसीलिए आदित्य-L1 जैसी वेधशालाएँ इनका प्रयोग करती हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Weightlessness is wrongly explained as absence of gravity.",
+    "hi": "भारहीनता को ग़लत तरीक़े से गुरुत्व की अनुपस्थिति बताया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-038",
+   "topic": "Space technology",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "With reference to ISRO's SpaDeX mission, consider the following statements:",
+    "statements": [
+     "1. It demonstrated the docking of two satellites in orbit.",
+     "2. With it India became the fourth country to dock spacecraft in orbit."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) Both 1 and 2",
+     "(b) 1 only",
+     "(c) 2 only",
+     "(d) Neither 1 nor 2"
+    ]
+   },
+   "hi": {
+    "stem": "ISRO के SpaDeX मिशन के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. इसने कक्षा में दो उपग्रहों की डॉकिंग का प्रदर्शन किया।",
+     "2. इससे भारत कक्षा में अंतरिक्ष यानों की डॉकिंग करने वाला चौथा देश बना।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) 1 और 2 दोनों",
+     "(b) केवल 1",
+     "(c) केवल 2",
+     "(d) न तो 1, न ही 2"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: docking was achieved in January 2025.",
+     "hi": "सही: डॉकिंग जनवरी 2025 में हुई।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: after the United States, Russia and China.",
+     "hi": "सही: अमेरिका, रूस और चीन के बाद।"
+    }
+   ],
+   "trap": {
+    "en": "Students unsure whether docking succeeded pick '1 only' or 'neither'.",
+    "hi": "डॉकिंग की सफलता पर अनिश्चित छात्र 'केवल 1' या 'कोई नहीं' चुन लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-039",
+   "topic": "Nuclear energy",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "With reference to India's nuclear power programme, consider the following statements:",
+    "statements": [
+     "1. Pressurised heavy water reactors use heavy water as moderator.",
+     "2. The three-stage programme aims in the long run to use India's thorium reserves.",
+     "3. Today's nuclear power reactors produce energy by fusing hydrogen nuclei."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "भारत के परमाणु ऊर्जा कार्यक्रम के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दाबित भारी जल रिएक्टरों में भारी जल मंदक के रूप में प्रयुक्त होता है।",
+     "2. तीन-चरणीय कार्यक्रम का दीर्घकालिक लक्ष्य भारत के थोरियम भंडारों का उपयोग है।",
+     "3. आज के परमाणु बिजलीघर हाइड्रोजन नाभिकों के संलयन से ऊर्जा बनाते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: heavy water is both moderator and coolant in PHWRs.",
+     "hi": "सही: PHWR में भारी जल मंदक और शीतलक दोनों है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: thorium use is the third stage.",
+     "hi": "सही: थोरियम का उपयोग तीसरा चरण है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: all working power reactors use fission of heavy nuclei such as uranium-235.",
+     "hi": "ग़लत: सभी चालू बिजली रिएक्टर यूरेनियम-235 जैसे भारी नाभिकों के विखंडन का प्रयोग करते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Fission and fusion are confused.",
+    "hi": "विखंडन और संलयन को मिला दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-040",
+   "topic": "Nuclear physics",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Sun's energy comes mainly from nuclear fusion.",
+     "Statement-II: Fusion produces less long-lived radioactive waste than fission."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: सूर्य की ऊर्जा मुख्यतः नाभिकीय संलयन से आती है।",
+     "कथन-II: संलयन, विखंडन की तुलना में कम दीर्घजीवी रेडियोधर्मी अपशिष्ट पैदा करता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: hydrogen fuses into helium in the core.",
+     "hi": "सही: केंद्र में हाइड्रोजन संलयित होकर हीलियम बनती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, but this is an advantage of fusion for power plants, not the reason the Sun runs on fusion.",
+     "hi": "सही, किंतु यह बिजलीघरों के लिए संलयन का लाभ है, सूर्य में संलयन होने का कारण नहीं।"
+    }
+   ],
+   "trap": {
+    "en": "A true fact about fusion is offered as the reason for an unrelated truth.",
+    "hi": "संलयन के बारे में एक सही तथ्य को असंबंधित सत्य का कारण बनाकर रखा गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-041",
+   "topic": "Radiation",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "With reference to radiation, consider the following statements:",
+    "statements": [
+     "1. Alpha particles can be stopped by a sheet of paper.",
+     "2. Gamma rays carry no electric charge.",
+     "3. Cobalt-60 is used in radiotherapy for cancer."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "विकिरण के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अल्फ़ा कणों को काग़ज़ की एक शीट रोक सकती है।",
+     "2. गामा किरणों पर कोई विद्युत आवेश नहीं होता।",
+     "3. कोबाल्ट-60 का प्रयोग कैंसर की विकिरण चिकित्सा में होता है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: they have very low penetrating power.",
+     "hi": "सही: उनकी भेदन क्षमता बहुत कम होती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: they are electromagnetic waves.",
+     "hi": "सही: ये विद्युतचुंबकीय तरंगें हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: it emits gamma rays.",
+     "hi": "सही: यह गामा किरणें उत्सर्जित करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Students over-correct and assume one radiation fact must be planted.",
+    "hi": "छात्र ज़रूरत से ज़्यादा सावधानी में मान लेते हैं कि कोई तथ्य ग़लत डाला गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-042",
+   "topic": "Nuclear energy",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Kudankulam nuclear power plant was built with Russian cooperation.",
+     "2. The Prototype Fast Breeder Reactor is located at Kalpakkam.",
+     "3. Fast breeder reactors use heavy water as coolant."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 3 only",
+     "(b) 1 only",
+     "(c) 1 and 3 only",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कुडनकुलम परमाणु बिजलीघर रूसी सहयोग से बना।",
+     "2. प्रोटोटाइप फ़ास्ट ब्रीडर रिएक्टर कलपक्कम में है।",
+     "3. फ़ास्ट ब्रीडर रिएक्टरों में शीतलक के रूप में भारी जल प्रयुक्त होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 3",
+     "(b) केवल 1",
+     "(c) केवल 1 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it uses Russian-designed VVER reactors.",
+     "hi": "सही: इसमें रूसी डिज़ाइन के VVER रिएक्टर हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: in Tamil Nadu.",
+     "hi": "सही: तमिलनाडु में।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: the PFBR uses liquid sodium as coolant and needs no moderator.",
+     "hi": "ग़लत: PFBR में शीतलक द्रव सोडियम है और इसे मंदक की ज़रूरत नहीं होती।"
+    }
+   ],
+   "trap": {
+    "en": "A feature of PHWRs is given to fast reactors.",
+    "hi": "PHWR की विशेषता फ़ास्ट रिएक्टरों को दे दी गई है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-043",
+   "topic": "Communication technology",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. 5G networks can use higher frequency bands, including millimetre waves, to give higher data rates.",
+     "2. Li-Fi transmits data using light.",
+     "3. A blockchain is a central database controlled by a single authority."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. 5G नेटवर्क अधिक डेटा दर देने के लिए मिलीमीटर तरंगों सहित ऊँचे आवृत्ति बैंड का प्रयोग कर सकते हैं।",
+     "2. Li-Fi प्रकाश के ज़रिए डेटा भेजता है।",
+     "3. ब्लॉकचेन एक केंद्रीय डेटाबेस है जिसे एक ही प्राधिकरण नियंत्रित करता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: higher bands carry more data but over shorter distances.",
+     "hi": "सही: ऊँचे बैंड अधिक डेटा ले जाते हैं पर कम दूरी तक।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: usually through LED lighting.",
+     "hi": "सही: प्रायः LED प्रकाश से।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: it is a distributed ledger shared across many nodes.",
+     "hi": "ग़लत: यह कई नोडों में साझा वितरित बहीखाता है।"
+    }
+   ],
+   "trap": {
+    "en": "The defining feature of blockchain is reversed.",
+    "hi": "ब्लॉकचेन की मूल विशेषता उलट दी गई है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-044",
+   "topic": "Quantum technology",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "With reference to quantum technology, consider the following statements:",
+    "statements": [
+     "1. A qubit can exist in a superposition of 0 and 1.",
+     "2. Quantum key distribution can reveal attempts to intercept the key.",
+     "3. India's National Quantum Mission was approved by the Union Cabinet in 2023."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "क्वांटम प्रौद्योगिकी के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. क्यूबिट 0 और 1 की अध्यारोपण अवस्था में रह सकता है।",
+     "2. क्वांटम कुंजी वितरण कुंजी को बीच में पकड़ने के प्रयासों को उजागर कर सकता है।",
+     "3. भारत के राष्ट्रीय क्वांटम मिशन को केंद्रीय मंत्रिमंडल ने 2023 में मंज़ूरी दी।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: measuring a quantum state disturbs it.",
+     "hi": "सही: क्वांटम अवस्था को मापने से वह बदल जाती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct: approved in April 2023.",
+     "hi": "सही: अप्रैल 2023 में मंज़ूरी मिली।"
+    }
+   ],
+   "trap": {
+    "en": "Students unsure of the mission's date settle for 'only two'.",
+    "hi": "मिशन की तिथि पर अनिश्चित छात्र 'केवल दो' चुन लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-045",
+   "topic": "Cyber security",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "With reference to cyber security terms, consider the following statements:",
+    "statements": [
+     "1. Phishing: fake messages or sites that trick users into revealing details",
+     "2. Ransomware: malware that locks or encrypts data and demands payment",
+     "3. Distributed denial of service: flooding a server with traffic so it cannot serve users",
+     "4. Firewall: malicious software that copies itself across a network"
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 4 only",
+     "(b) 2, 3 and 4 only",
+     "(c) 1, 2 and 3 only",
+     "(d) 1, 2, 3 and 4"
+    ]
+   },
+   "hi": {
+    "stem": "साइबर सुरक्षा शब्दों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. फ़िशिंग: नक़ली संदेश या साइट जो उपयोगकर्ता से जानकारी निकलवा लेते हैं",
+     "2. रैनसमवेयर: डेटा को लॉक या कूटबद्ध कर भुगतान माँगने वाला मैलवेयर",
+     "3. डिस्ट्रिब्यूटेड डिनायल ऑफ़ सर्विस: सर्वर पर इतना ट्रैफ़िक भेजना कि वह उपयोगकर्ताओं को सेवा न दे सके",
+     "4. फ़ायरवॉल: नेटवर्क में ख़ुद की प्रतियाँ फैलाने वाला दुर्भावनापूर्ण सॉफ़्टवेयर"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 4",
+     "(b) केवल 2, 3 और 4",
+     "(c) केवल 1, 2 और 3",
+     "(d) 1, 2, 3 और 4"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Wrong: that describes a worm; a firewall filters network traffic to protect a system.",
+     "hi": "ग़लत: यह वर्म का वर्णन है; फ़ायरवॉल नेटवर्क ट्रैफ़िक छानकर प्रणाली की रक्षा करता है।"
+    }
+   ],
+   "trap": {
+    "en": "A defensive tool is given the definition of an attack.",
+    "hi": "एक रक्षात्मक उपकरण को हमले की परिभाषा दे दी गई है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-046",
+   "topic": "Optical fibre",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Optical fibres carry data as electric currents through glass.",
+     "Statement-II: Optical fibres work on the principle of total internal reflection."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: प्रकाशीय तंतु काँच में विद्युत धारा के रूप में डेटा ले जाते हैं।",
+     "कथन-II: प्रकाशीय तंतु पूर्ण आंतरिक परावर्तन के सिद्धांत पर काम करते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Wrong: they carry data as pulses of light.",
+     "hi": "ग़लत: वे डेटा को प्रकाश-स्पंदों के रूप में ले जाते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct: the core has a higher refractive index than the cladding.",
+     "hi": "सही: कोर का अपवर्तनांक आवरण से अधिक होता है।"
+    }
+   ],
+   "trap": {
+    "en": "Copper cables and fibre are mixed up in statement I.",
+    "hi": "कथन-I में ताँबे के तार और तंतु को मिला दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-047",
+   "topic": "Defence technology: missiles",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "With reference to Indian missiles, consider the following statements:",
+    "statements": [
+     "1. BrahMos is a supersonic cruise missile developed jointly by India and Russia.",
+     "2. The Agni series are surface-to-surface ballistic missiles.",
+     "3. Nag is an anti-tank guided missile."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "भारतीय मिसाइलों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ब्रह्मोस भारत और रूस द्वारा संयुक्त रूप से विकसित सुपरसोनिक क्रूज़ मिसाइल है।",
+     "2. अग्नि शृंखला सतह-से-सतह बैलिस्टिक मिसाइलें हैं।",
+     "3. नाग एक टैंक-रोधी निर्देशित मिसाइल है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it is named after the Brahmaputra and Moskva rivers.",
+     "hi": "सही: इसका नाम ब्रह्मपुत्र और मॉस्क्वा नदियों पर है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    }
+   ],
+   "trap": {
+    "en": "Students expect a swapped missile role and drop a true statement.",
+    "hi": "छात्र मिसाइल की भूमिका बदली होने की आशंका में एक सही कथन छोड़ देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-048",
+   "topic": "Defence technology: platforms",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. INS Vikrant, commissioned in 2022, is India's first indigenously built aircraft carrier.",
+     "2. Tejas is a light combat aircraft developed in India.",
+     "3. INS Arihant is a conventional diesel-electric submarine."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. 2022 में नौसेना में शामिल INS विक्रांत भारत में बना पहला विमानवाहक पोत है।",
+     "2. तेजस भारत में विकसित हल्का लड़ाकू विमान है।",
+     "3. INS अरिहंत एक पारंपरिक डीज़ल-विद्युत पनडुब्बी है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct: it was built at Cochin Shipyard.",
+     "hi": "सही: इसे कोचीन शिपयार्ड में बनाया गया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: it is a nuclear-powered ballistic missile submarine.",
+     "hi": "ग़लत: यह परमाणु-चालित बैलिस्टिक मिसाइल पनडुब्बी है।"
+    }
+   ],
+   "trap": {
+    "en": "The propulsion of a strategic submarine is downgraded.",
+    "hi": "सामरिक पनडुब्बी की प्रणोदन प्रणाली को बदल दिया गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-049",
+   "topic": "Defence technology: concepts",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Stealth aircraft are shaped and coated to reduce their radar cross-section.",
+     "Statement-II: Hypersonic speed means more than five times the speed of sound."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct, but Statement-II is incorrect",
+     "(d) Statement-I is incorrect, but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: स्टेल्थ विमानों का आकार और परत इस तरह बनाए जाते हैं कि उनका रडार क्रॉस-सेक्शन घटे।",
+     "कथन-II: हाइपरसोनिक गति का अर्थ ध्वनि की गति के पाँच गुने से अधिक है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता है",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct, but speed has nothing to do with radar cross-section, so it does not explain statement I.",
+     "hi": "सही, किंतु गति का रडार क्रॉस-सेक्शन से संबंध नहीं, इसलिए यह कथन-I की व्याख्या नहीं करता।"
+    }
+   ],
+   "trap": {
+    "en": "Two true defence facts are presented as cause and effect.",
+    "hi": "रक्षा के दो सही तथ्यों को कारण-परिणाम के रूप में रखा गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-science-050",
+   "topic": "Advanced materials",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "With reference to advanced materials, consider the following statements:",
+    "statements": [
+     "1. Graphene is a single layer of carbon atoms arranged in a hexagonal lattice.",
+     "2. A superconductor shows zero electrical resistance below a critical temperature.",
+     "3. Carbon fibre composites are used in aircraft because they are denser than steel."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "उन्नत पदार्थों के संदर्भ में, निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ग्रैफ़ीन षट्कोणीय जालक में व्यवस्थित कार्बन परमाणुओं की एकल परत है।",
+     "2. अतिचालक एक क्रांतिक तापमान से नीचे शून्य विद्युत प्रतिरोध दिखाता है।",
+     "3. कार्बन फ़ाइबर कंपोज़िट विमानों में इसलिए प्रयुक्त होते हैं क्योंकि वे इस्पात से अधिक घने होते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Correct.",
+     "hi": "सही।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Wrong: they are used because they are light yet strong, being much less dense than steel.",
+     "hi": "ग़लत: इनका प्रयोग इसलिए होता है क्योंकि वे हल्के पर मज़बूत हैं, इस्पात से कहीं कम घने।"
+    }
+   ],
+   "trap": {
+    "en": "The real reason (lightness) is reversed.",
+    "hi": "असली कारण (हल्कापन) उलट दिया गया है।"
+   },
+   "checkFlag": null
+  }
+ ]
+}

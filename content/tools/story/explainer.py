@@ -555,16 +555,22 @@ if os.environ.get("ART_ENGINE") in PAINTER:   # e.g. ART_ENGINE=zimage: that pai
     ART_SIZES = [(os.environ["ART_ENGINE"], 576, 1024)] + [x for x in ART_SIZES if x[0] != os.environ["ART_ENGINE"]]
 
 
+def paintable(s):
+    """A segment that gets a painting: a drawn diagram (painted behind it) or a "needsPicture" segment (the painting is the picture)."""
+    return "src" not in s and (isinstance(s.get("anim"), dict) or bool(s.get("needsPicture")))
+
+
 def paint_art(folder, segs, en_segs, title):
     """Paint art/NN.png for every drawn-diagram segment that has none, with the local painter (ART_SIZES) in Aspiran Studio, one call per picture.
     If the Mac's GPU times out it retries smaller; if that fails too, the video is built without paintings for the rest."""
     art = folder / "art"; art.mkdir(exist_ok=True)
     sizes = list(ART_SIZES)
-    need = [i for i, s in enumerate(segs, 1) if isinstance(s.get("anim"), dict) and "src" not in s and not (art / f"{i:02d}.png").exists()
-            and not s.get("art") and not (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art")]
+    need = [i for i, s in enumerate(segs, 1) if paintable(s) and not (art / f"{i:02d}.png").exists()
+            and not s.get("art") and not s.get("needsPicture") and not (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art")]
     scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
-    written = [i for i, s in enumerate(segs, 1) if isinstance(s.get("anim"), dict) and "src" not in s
-               and (s.get("art") or (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art"))]
+    written = [i for i, s in enumerate(segs, 1) if paintable(s)
+               and (s.get("art") or s.get("needsPicture") or (en_segs[i - 1] if i - 1 < len(en_segs) else {}).get("art"))]
+    if not (folder / "explainer.json").exists(): written = []   # Hindi-only script: the reviewer reads the English file
     rv = json.loads((art / "review.json").read_text()) if (art / "review.json").exists() else {}
     unreviewed = [i for i in written if f"{i:02d}" not in rv]
     if [i for i in need if f"{i:02d}" not in scenes] or (unreviewed and "--no-review" not in sys.argv):
@@ -575,12 +581,12 @@ def paint_art(folder, segs, en_segs, title):
         if ok is None: print("    (no local scenes: install mlx-lm once with  uv pip install --python ~/AspiranStudio/.venv/bin/python mlx-lm )", flush=True)
         scenes = json.loads((art / "scenes.json").read_text()) if (art / "scenes.json").exists() else {}
     for i, s in enumerate(segs, 1):
-        if not isinstance(s.get("anim"), dict) or "src" in s: continue
+        if not paintable(s): continue
         dest = art / f"{i:02d}.png"
         if dest.exists(): continue
         if not sizes: continue
         en = en_segs[i - 1] if i - 1 < len(en_segs) else {}
-        scene = s.get("art") or en.get("art") or scenes.get(f"{i:02d}") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
+        scene = s.get("art") or s.get("needsPicture") or en.get("art") or en.get("needsPicture") or scenes.get(f"{i:02d}") or f"{title}. {en.get('say') or (en.get('anim') or {}).get('title', '')}"
         print(f"  painting {i:02d}: {scene[:70]}", flush=True)
         while sizes:
             eng, w, h = sizes[0]
@@ -861,6 +867,12 @@ def build_one(folder, no_voice=False, lang="en", eleven=False):
     if "--no-paint" not in sys.argv: paint_art(folder, spec["segments"], en_spec["segments"], en_spec.get("title", ""))
     for i, s in enumerate(spec["segments"], 1):
         if isinstance(s.get("anim"), dict) and (folder / "art" / f"{i:02d}.png").exists(): s["anim"]["_bg"] = str(folder / "art" / f"{i:02d}.png")
+        if s.get("needsPicture") and "src" not in s and "anim" not in s:   # the painting is the picture; a plain one if painting failed
+            pic = folder / "art" / f"{i:02d}.png"
+            if not pic.exists():
+                pic = folder / "art" / f"{i:02d}-plain.png"; pic.parent.mkdir(exist_ok=True)
+                im = Image.new("RGB", (W, H)); _sky(ImageDraw.Draw(im), (16, 20, 36), (30, 40, 66)); im.save(pic)
+            s["src"] = str(pic.relative_to(folder)); s.setdefault("kb", "in"); s.setdefault("fit", "cover")
     adir = folder / "audio" / ("hi" if lang == "hi" else "")
     check = {} if no_voice else record(spec, adir, lang, eleven)
     if no_voice: check = json.loads((adir / "check.json").read_text())

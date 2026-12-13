@@ -1,0 +1,151 @@
+{
+ "n": 326,
+ "id": "repo-rate-and-mpc",
+ "title": "रेपो दर और मौद्रिक नीति समिति",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र और रेखाचित्र: Aspiran"
+ },
+ "segments": [
+  {
+   "needsPicture": "Generic classical central bank building facade, no logo or signage",
+   "kb": "in",
+   "fit": "blur",
+   "say": "आपकी होम लोन की किस्त छह लोगों के एक फ़ैसले से बदल सकती है। ये छह लोग हैं मौद्रिक नीति समिति, और उनका सबसे बड़ा औज़ार है रेपो दर।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "रेपो दर क्या है",
+    "items": [
+     "RBI बैंकों को अल्पावधि क़र्ज़ देता है",
+     "बदले में सरकारी प्रतिभूतियाँ गिरवी",
+     "इस क़र्ज़ की ब्याज दर = रेपो दर"
+    ]
+   },
+   "say": "जब बैंकों को थोड़े समय के लिए पैसा चाहिए, तो वे सरकारी प्रतिभूतियाँ गिरवी रखकर रिज़र्व बैंक से उधार लेते हैं। इस उधार पर लगने वाली ब्याज दर रेपो दर है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "दर का असर",
+    "items": [
+     "रेपो बढ़ी",
+     "बैंकों का उधार महँगा",
+     "क़र्ज़ की दरें बढ़ीं",
+     "मांग घटी, महँगाई पर लगाम"
+    ]
+   },
+   "say": "रेपो बढ़ती है तो बैंकों का पैसा महँगा होता है, वे भी क़र्ज़ महँगा करते हैं, लोग और कंपनियाँ कम उधार लेते हैं, और मांग घटने से महँगाई पर लगाम लगती है। दर घटे तो उल्टा होता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "मौद्रिक नीति समिति: छह सदस्य",
+    "left": {
+     "title": "RBI से तीन",
+     "items": [
+      "गवर्नर, अध्यक्ष",
+      "मौद्रिक नीति वाले डिप्टी गवर्नर",
+      "केंद्रीय बोर्ड द्वारा नामित एक अधिकारी"
+     ]
+    },
+    "right": {
+     "title": "बाहर से तीन",
+     "items": [
+      "केंद्र सरकार नियुक्त करती है",
+      "चार साल का कार्यकाल"
+     ]
+    }
+   },
+   "say": "रिज़र्व बैंक अधिनियम में दो हज़ार सोलह के संशोधन से यह समिति बनी। तीन सदस्य रिज़र्व बैंक से, गवर्नर की अध्यक्षता में, और तीन बाहरी विशेषज्ञ, जिन्हें केंद्र सरकार चार साल के लिए नियुक्त करती है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "वोट कैसे पड़ते हैं",
+    "items": [
+     "हर सदस्य का एक मत",
+     "बराबरी पर गवर्नर का निर्णायक मत",
+     "साल में कम से कम चार बैठकें"
+    ]
+   },
+   "say": "हर सदस्य का एक मत होता है, और मत बराबर बँटें तो गवर्नर का दूसरा, निर्णायक मत चलता है। क़ानून साल में कम से कम चार बैठकें माँगता है; व्यवहार में छह बैठकें होती हैं।",
+   "numbers": [
+    {
+     "text": "6",
+     "sub": "बैठकें, आम तौर पर हर साल",
+     "word": "छह"
+    }
+   ]
+  },
+  {
+   "needsPicture": "Calculator, pen and loan papers on a table with a small model house",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "रेपो दर हर बैठक के बाद बदल सकती है, इसलिए कोई पुराना आँकड़ा रटिए मत; परीक्षा से पहले ताज़ा दर रिज़र्व बैंक की वेबसाइट पर देखिए। इसके दोनों ओर स्थायी जमा सुविधा और सीमांत स्थायी सुविधा की दरें होती हैं।"
+  },
+  {
+   "needsPicture": "Abstract financial chart with a rupee symbol, soft blue tones",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए: रेपो दर का काम, समिति की बनावट, और ब्याज दर से महँगाई तक का रास्ता।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Reserve Bank of India Act, 1934, Sections 45ZB-45ZE (inserted by the Finance Act, 2016): constitution of the Monetary Policy Committee, six members, voting and casting vote of the Governor, at least four meetings a year",
+  "RBI, Monetary Policy Statements and press releases: repo rate, Standing Deposit Facility and Marginal Standing Facility rates (current values to be read from the latest statement)",
+  "RBI, Monetary Policy Report (half-yearly): transmission of policy rates to lending rates"
+ ],
+ "quiz": [
+  {
+   "q": "मौद्रिक नीति समिति में कितने सदस्य होते हैं?",
+   "options": [
+    "चार",
+    "पाँच",
+    "सात",
+    "छह"
+   ],
+   "answerIndex": 3,
+   "why": "तीन RBI से और तीन केंद्र सरकार द्वारा नियुक्त बाहरी सदस्य।"
+  },
+  {
+   "q": "रेपो दर बढ़ने का सामान्य असर क्या होता है?",
+   "options": [
+    "क़र्ज़ सस्ता होता है",
+    "क़र्ज़ महँगा होता है और मांग घटती है",
+    "महँगाई तुरंत बढ़ती है",
+    "सरकार का कर राजस्व बढ़ता है"
+   ],
+   "answerIndex": 1,
+   "why": "बैंकों के लिए पैसा महँगा होता है, क़र्ज़ की दरें बढ़ती हैं और मांग घटती है।"
+  },
+  {
+   "q": "MPC के बाहरी सदस्यों को कौन नियुक्त करता है?",
+   "options": [
+    "केंद्र सरकार",
+    "RBI गवर्नर",
+    "संसद",
+    "सुप्रीम कोर्ट"
+   ],
+   "answerIndex": 0,
+   "why": "RBI अधिनियम की धारा 45ZB के तहत केंद्र सरकार इन्हें चार साल के लिए नियुक्त करती है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, not reviewed. Written directly in Hindi; a Hindi-medium reviewer should read it against the NCERT Hindi editions before approval. Built on the Mac with Aspiran Studio (Maya 2 voice, paintings for needsPicture segments). English review note: Composition and voting rules are from the RBI Act (Sections 45ZB onwards); verify the section numbers. The current repo rate is deliberately not stated anywhere because it changes at each MPC meeting. Moving facts: repo, SDF and MSF rates; the number of meetings held in the year; any change to the MPC's composition.",
+ "titleEn": "The Repo Rate and the Monetary Policy Committee",
+ "lang": "hi",
+ "status": "draft"
+}

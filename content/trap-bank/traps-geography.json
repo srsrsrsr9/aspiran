@@ -1,0 +1,3098 @@
+{
+ "schema": "aspiran/trapbank@1",
+ "subject": "geography",
+ "asOf": "December 2026",
+ "status": "draft",
+ "questions": [
+  {
+   "id": "trap-geography-001",
+   "topic": "Earth's interior",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. P-waves travel faster than S-waves.",
+     "2. S-waves can pass through the liquid outer core.",
+     "3. The S-wave shadow zone was key evidence that the outer core is liquid."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 3 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. P-तरंगें S-तरंगों से तेज़ चलती हैं।",
+     "2. S-तरंगें तरल बाह्य क्रोड से होकर गुज़र सकती हैं।",
+     "3. S-तरंगों का छाया क्षेत्र इस बात का प्रमुख प्रमाण बना कि बाह्य क्रोड तरल है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 3",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "P-waves are the first to reach a seismograph, which is why they are called primary waves.",
+     "hi": "P-तरंगें भूकंपमापी तक सबसे पहले पहुँचती हैं; इसीलिए इन्हें प्राथमिक तरंगें कहते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "S-waves cannot travel through liquids, so they stop at the outer core.",
+     "hi": "S-तरंगें तरल माध्यम से नहीं गुज़र सकतीं, इसलिए बाह्य क्रोड पर रुक जाती हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "S-waves are not recorded over a large area on the far side from an earthquake, which shows that something blocks them.",
+     "hi": "भूकंप के विपरीत ओर एक बड़े क्षेत्र में S-तरंगें दर्ज नहीं होतीं, जिससे पता चलता है कि कोई चीज़ उन्हें रोक रही है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 2 contradicts statement 3; students who read them separately can mark both true.",
+    "hi": "कथन 2, कथन 3 का खंडन करता है; दोनों को अलग-अलग पढ़ने वाले छात्र दोनों को सही मान सकते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-002",
+   "topic": "Plate tectonics",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Mid-Atlantic Ridge marks a divergent plate boundary.",
+     "2. The San Andreas Fault is a transform boundary.",
+     "3. The Himalayas formed where one oceanic plate sank beneath another oceanic plate."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मध्य-अटलांटिक कटक एक अपसारी प्लेट सीमा को दर्शाता है।",
+     "2. सैन एंड्रियास भ्रंश एक रूपांतर (ट्रांसफ़ॉर्म) सीमा है।",
+     "3. हिमालय वहाँ बना जहाँ एक महासागरीय प्लेट दूसरी महासागरीय प्लेट के नीचे धँसी।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Plates move apart there and new oceanic crust forms.",
+     "hi": "वहाँ प्लेटें एक-दूसरे से दूर जाती हैं और नई महासागरीय पर्पटी बनती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "The Pacific and North American plates slide past each other along it.",
+     "hi": "इसके साथ प्रशांत और उत्तर अमेरिकी प्लेटें एक-दूसरे के बग़ल से खिसकती हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "The Himalayas rose from the collision of two continental masses, the Indian and Eurasian plates, after the ocean between them closed.",
+     "hi": "हिमालय दो महाद्वीपीय भू-भागों, भारतीय और यूरेशियाई प्लेटों, की टक्कर से उठा, जब उनके बीच का महासागर बंद हो गया।"
+    }
+   ],
+   "trap": {
+    "en": "Ocean-ocean convergence makes island arcs such as the Mariana Islands; mixing up the three kinds of convergence is the trap.",
+    "hi": "महासागर-महासागर अभिसरण से मारियाना जैसे द्वीप-चाप बनते हैं; अभिसरण के तीन प्रकारों को मिला देना ही यहाँ का जाल है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-003",
+   "topic": "Volcanoes",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Barren Island in the Andaman Sea has an active volcano.",
+     "2. Narcondam Island is a volcanic island.",
+     "3. Shield volcanoes are steep-sided cones built mainly by explosive ash eruptions."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 3 only",
+     "(b) 1 only",
+     "(c) 1 and 3 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अंडमान सागर में स्थित बैरन द्वीप पर एक सक्रिय ज्वालामुखी है।",
+     "2. नारकोंडम द्वीप ज्वालामुखीय द्वीप है।",
+     "3. शील्ड ज्वालामुखी तीव्र ढाल वाले शंकु हैं, जो मुख्यतः विस्फोटक राख-उद्गार से बनते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 3",
+     "(b) केवल 1",
+     "(c) केवल 1 और 3",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It is the only confirmed active volcano in India and has erupted several times in recent decades.",
+     "hi": "यह भारत का एकमात्र पुष्ट सक्रिय ज्वालामुखी है और हाल के दशकों में कई बार फूटा है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Narcondam, also in the Andaman Sea, is generally described as a dormant volcano.",
+     "hi": "नारकोंडम भी अंडमान सागर में है और सामान्यतः इसे सुप्त ज्वालामुखी बताया जाता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Shield volcanoes have gentle slopes built by runny basaltic lava, as in Hawaii; steep cones of ash and lava layers are composite volcanoes.",
+     "hi": "शील्ड ज्वालामुखियों की ढाल मंद होती है, जो पतले बेसाल्टी लावा से बनती है, जैसे हवाई में; राख और लावा की परतों वाले तीव्र शंकु मिश्रित ज्वालामुखी होते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "The broad, low shape of a shield is the clue; students mix up shield and composite types.",
+    "hi": "ढाल (शील्ड) का चौड़ा और नीचा आकार ही संकेत है; छात्र शील्ड और मिश्रित ज्वालामुखी को मिला देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-004",
+   "topic": "Landforms",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. U-shaped valleys are typically carved by glaciers.",
+     "2. Stalagmites hang from the roofs of limestone caves.",
+     "3. Oxbow lakes form when a meander loop is cut off from the main river."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1 and 2 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. U-आकार की घाटियाँ प्रायः हिमनदों द्वारा काटी जाती हैं।",
+     "2. स्टैलैग्माइट चूना-पत्थर की गुफाओं की छत से लटकते हैं।",
+     "3. गोखुर झील तब बनती है जब किसी विसर्प (मियांडर) का घेरा मुख्य नदी से कट जाता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) केवल 1 और 2",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "A glacier grinds the floor and sides together and widens the valley; rivers in their upper course cut V-shaped valleys.",
+     "hi": "हिमनद तल और किनारों को एक साथ घिसकर घाटी चौड़ी करता है; नदियाँ ऊपरी मार्ग में V-आकार की घाटियाँ काटती हैं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Stalactites hang from the roof; stalagmites rise from the floor.",
+     "hi": "छत से स्टैलैक्टाइट लटकते हैं; स्टैलैग्माइट फ़र्श से ऊपर उठते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "This happens in the plains, where rivers wind across flat land.",
+     "hi": "ऐसा मैदानों में होता है, जहाँ नदियाँ समतल भूमि पर घुमावदार मार्ग बनाती हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Stalactite and stalagmite differ by two letters; a memory aid: the 'c' goes with ceiling, the 'g' with ground.",
+    "hi": "स्टैलैक्टाइट और स्टैलैग्माइट में दो अक्षरों का अंतर है; याद रखने का तरीक़ा: 'c' वाला छत (ceiling) से, 'g' वाला ज़मीन (ground) से।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-005",
+   "topic": "Rocks",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Marble is a metamorphic rock formed from limestone.",
+     "2. Slate is formed by the metamorphism of shale.",
+     "3. Granite is a sedimentary rock.",
+     "4. Fossils are found mostly in sedimentary rocks."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. संगमरमर चूना-पत्थर से बनी कायांतरित चट्टान है।",
+     "2. स्लेट, शेल के कायांतरण से बनती है।",
+     "3. ग्रेनाइट एक अवसादी चट्टान है।",
+     "4. जीवाश्म अधिकतर अवसादी चट्टानों में मिलते हैं।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) सभी चार"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Heat and pressure recrystallise limestone into marble.",
+     "hi": "ताप और दाब चूना-पत्थर को पुनः क्रिस्टलित करके संगमरमर बना देते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Shale, a fine-grained sedimentary rock, turns into slate under pressure.",
+     "hi": "महीन कणों वाली अवसादी चट्टान शेल दाब के प्रभाव से स्लेट बन जाती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Granite is an intrusive igneous rock that cooled slowly from magma deep underground.",
+     "hi": "ग्रेनाइट अंतर्वेधी आग्नेय चट्टान है, जो धरती के भीतर मैग्मा के धीरे-धीरे ठंडा होने से बनी।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Remains are buried in layers of sediment; the heat of igneous and metamorphic processes usually destroys them.",
+     "hi": "जीव-अवशेष अवसाद की परतों में दबते हैं; आग्नेय और कायांतरण की प्रक्रियाओं का ताप प्रायः उन्हें नष्ट कर देता है।"
+    }
+   ],
+   "trap": {
+    "en": "Four-statement 'how many' items punish a single slip; students who doubt the parent-rock pairs drop to 'Only two'.",
+    "hi": "चार कथनों वाले 'कितने' प्रश्न एक चूक की सज़ा देते हैं; मूल चट्टान वाले जोड़ों पर संदेह करने वाले 'केवल दो' पर आ जाते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-006",
+   "topic": "Layers of the atmosphere",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The troposphere is thicker over the equator than over the poles.",
+     "2. Temperature rises with height in the stratosphere.",
+     "3. Most weather events, such as clouds and rain, take place in the stratosphere."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. क्षोभमंडल ध्रुवों की तुलना में विषुवत रेखा पर अधिक मोटा है।",
+     "2. समतापमंडल में ऊँचाई के साथ तापमान बढ़ता है।",
+     "3. बादल और वर्षा जैसी अधिकांश मौसमी घटनाएँ समतापमंडल में होती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Strong convection over the hot equator lifts it to about 18 km, against about 8 km at the poles.",
+     "hi": "गर्म विषुवत रेखा पर प्रबल संवहन इसे लगभग 18 किमी तक ले जाता है, जबकि ध्रुवों पर यह लगभग 8 किमी है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Ozone in this layer absorbs ultraviolet radiation and warms it.",
+     "hi": "इस परत की ओज़ोन पराबैंगनी विकिरण सोखकर इसे गर्म करती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Weather happens in the troposphere, which holds nearly all the water vapour.",
+     "hi": "मौसम क्षोभमंडल में बनता है, जिसमें लगभग सारी जलवाष्प होती है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 2 runs against the general rule that air cools with height, so students reject it.",
+    "hi": "कथन 2 इस सामान्य नियम के विपरीत है कि ऊँचाई के साथ हवा ठंडी होती है, इसलिए छात्र इसे ग़लत मान लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-007",
+   "topic": "Temperature inversion and albedo",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Temperature inversion is favoured by long winter nights, clear skies and calm air.",
+     "2. During an inversion, the air near the ground is warmer than the air above it.",
+     "3. Fresh snow reflects a larger share of sunlight than a dense forest does."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 3 only",
+     "(c) 1 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लंबी सर्द रातें, साफ़ आकाश और शांत हवा तापमान व्युत्क्रमण के लिए अनुकूल हैं।",
+     "2. व्युत्क्रमण के दौरान धरातल के पास की हवा ऊपर की हवा से गर्म होती है।",
+     "3. ताज़ा हिम, घने वन की तुलना में धूप का अधिक भाग परावर्तित करता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 3",
+     "(c) केवल 1 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "The ground loses heat quickly to a clear sky and cools the air touching it.",
+     "hi": "साफ़ आकाश में धरती जल्दी ऊष्मा खोती है और अपने संपर्क की हवा को ठंडा कर देती है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "An inversion reverses the normal pattern: a cold layer sits below warmer air.",
+     "hi": "व्युत्क्रमण का अर्थ ही सामान्य स्थिति का उलटना है: ठंडी परत नीचे और गर्म हवा ऊपर रहती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Fresh snow has a very high albedo; dark forest canopies absorb most of the incoming light.",
+     "hi": "ताज़ा हिम का एल्बिडो बहुत अधिक होता है; वनों का गहरा छत्र अधिकांश प्रकाश सोख लेता है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 2 describes normal conditions and calls them an inversion.",
+    "hi": "कथन 2 सामान्य स्थिति का वर्णन करके उसे व्युत्क्रमण कह देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-008",
+   "topic": "Planetary winds",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Coriolis force is greatest at the equator.",
+     "2. Winds are deflected to the right in the Northern Hemisphere.",
+     "3. Trade winds blow from the subtropical high-pressure belts towards the equatorial low."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1 and 2 only",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कोरिओलिस बल विषुवत रेखा पर सबसे अधिक होता है।",
+     "2. उत्तरी गोलार्ध में पवनें दाईं ओर मुड़ जाती हैं।",
+     "3. व्यापारिक पवनें उपोष्ण उच्च-दाब पेटियों से विषुवतीय निम्न-दाब की ओर चलती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) केवल 1 और 2",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "It is zero at the equator and greatest at the poles.",
+     "hi": "यह विषुवत रेखा पर शून्य और ध्रुवों पर अधिकतम होता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "The earth's rotation deflects moving air to the right in the north and to the left in the south.",
+     "hi": "पृथ्वी के घूर्णन के कारण उत्तर में चलती हवा दाईं ओर और दक्षिण में बाईं ओर मुड़ती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Deflected by the Coriolis force, they become the north-east and south-east trades.",
+     "hi": "कोरिओलिस बल से मुड़कर ये उत्तर-पूर्वी और दक्षिण-पूर्वी व्यापारिक पवनें बनती हैं।"
+    }
+   ],
+   "trap": {
+    "en": "The equator gets the most heat, so students guess it gets the most of everything; the Coriolis effect works the other way.",
+    "hi": "विषुवत रेखा को सबसे अधिक ऊष्मा मिलती है, इसलिए छात्र मान लेते हैं कि हर चीज़ वहीं सबसे अधिक होगी; कोरिओलिस प्रभाव उल्टा चलता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-009",
+   "topic": "Western disturbances",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: In winter, north-west India gets some rain from western disturbances.",
+     "Statement-II: The subtropical westerly jet stream steers western disturbances from the Mediterranean region towards India."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct but Statement-II is incorrect",
+     "(d) Statement-I is incorrect but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: सर्दियों में उत्तर-पश्चिम भारत में पश्चिमी विक्षोभों से कुछ वर्षा होती है।",
+     "कथन-II: उपोष्ण पछुआ जेट धारा पश्चिमी विक्षोभों को भूमध्यसागरीय क्षेत्र से भारत की ओर ले आती है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "This winter rain is valuable for the rabi wheat crop.",
+     "hi": "यह शीतकालीन वर्षा रबी की गेहूँ फ़सल के लिए उपयोगी है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Because the jet carries these systems in, Statement-II explains Statement-I.",
+     "hi": "चूँकि जेट धारा ही इन तंत्रों को लाती है, इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Students link India's rain only with the monsoon and doubt a westerly source.",
+    "hi": "छात्र भारत की वर्षा को केवल मानसून से जोड़ते हैं और पछुआ स्रोत पर संदेह करते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-010",
+   "topic": "El Nino and the Indian Ocean Dipole",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. El Nino refers to an unusual warming of surface waters in the central and eastern equatorial Pacific.",
+     "2. A positive Indian Ocean Dipole is generally favourable for India's southwest monsoon rainfall.",
+     "3. Every El Nino year has brought a drought to India."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. एल नीनो मध्य और पूर्वी विषुवतीय प्रशांत महासागर के सतही जल के असामान्य रूप से गर्म होने को कहते हैं।",
+     "2. धनात्मक हिंद महासागर द्विध्रुव (IOD) सामान्यतः भारत की दक्षिण-पश्चिम मानसूनी वर्षा के लिए अनुकूल होता है।",
+     "3. हर एल नीनो वर्ष में भारत में सूखा पड़ा है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It weakens the usual upwelling of cold water off the coast of Peru.",
+     "hi": "इससे पेरू तट के पास ठंडे जल का सामान्य ऊपर उठना कमज़ोर पड़ जाता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "A warmer western Indian Ocean supports convection and the supply of moisture towards India.",
+     "hi": "पश्चिमी हिंद महासागर का गर्म होना भारत की ओर संवहन और नमी की आपूर्ति को बल देता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "El Nino raises the risk of a weak monsoon, but several El Nino years have had normal rain, often when the IOD was positive.",
+     "hi": "एल नीनो कमज़ोर मानसून का जोखिम बढ़ाता है, पर कई एल नीनो वर्षों में सामान्य वर्षा हुई है, प्रायः जब IOD धनात्मक था।"
+    }
+   ],
+   "trap": {
+    "en": "'Every' turns a tendency into a rule; the link between ENSO and the monsoon is one of probability, not certainty.",
+    "hi": "'हर' एक प्रवृत्ति को नियम बना देता है; ENSO और मानसून का संबंध संभावना का है, निश्चितता का नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-011",
+   "topic": "Tropical cyclones",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Tropical cyclones rarely form within about 5 degrees of the equator because the Coriolis force there is too weak.",
+     "2. In the Northern Hemisphere, tropical cyclones rotate clockwise.",
+     "3. Tropical cyclones weaken after landfall because their supply of moisture is cut off."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 3 only",
+     "(c) 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. विषुवत रेखा के लगभग 5 अंश के भीतर उष्णकटिबंधीय चक्रवात शायद ही बनते हैं, क्योंकि वहाँ कोरिओलिस बल बहुत क्षीण होता है।",
+     "2. उत्तरी गोलार्ध में उष्णकटिबंधीय चक्रवात घड़ी की सुई की दिशा में घूमते हैं।",
+     "3. स्थल पर पहुँचने के बाद उष्णकटिबंधीय चक्रवात कमज़ोर पड़ते हैं, क्योंकि उनकी नमी की आपूर्ति कट जाती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 3",
+     "(c) केवल 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Without enough Coriolis force, the air cannot start to spin around a low.",
+     "hi": "पर्याप्त कोरिओलिस बल के बिना हवा निम्न दाब के चारों ओर घूमना शुरू नहीं कर पाती।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "They rotate anticlockwise in the Northern Hemisphere and clockwise in the Southern.",
+     "hi": "उत्तरी गोलार्ध में वे घड़ी की सुई की विपरीत दिशा में और दक्षिणी गोलार्ध में घड़ी की दिशा में घूमते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Warm sea water supplies the latent heat that powers the storm; land cannot.",
+     "hi": "गर्म समुद्री जल वह गुप्त ऊष्मा देता है जो तूफ़ान को ऊर्जा देती है; स्थल यह नहीं दे सकता।"
+    }
+   ],
+   "trap": {
+    "en": "Deflection to the right and anticlockwise rotation sound contradictory, so students flip the direction.",
+    "hi": "दाईं ओर मुड़ना और घड़ी की विपरीत दिशा में घूमना विरोधी लगते हैं, इसलिए छात्र दिशा उलट देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-012",
+   "topic": "Mediterranean climate",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Mediterranean climate regions receive most of their rain in winter.",
+     "2. Mediterranean climate occurs mainly on the eastern margins of continents.",
+     "3. Citrus fruits and grapes are typical crops of Mediterranean regions."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भूमध्यसागरीय जलवायु वाले क्षेत्रों में अधिकांश वर्षा सर्दियों में होती है।",
+     "2. भूमध्यसागरीय जलवायु मुख्यतः महाद्वीपों के पूर्वी किनारों पर पाई जाती है।",
+     "3. खट्टे फल और अंगूर भूमध्यसागरीय क्षेत्रों की विशिष्ट फ़सलें हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) केवल 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Winter westerlies bring rain; summers are dry under subtropical high pressure.",
+     "hi": "सर्दियों में पछुआ पवनें वर्षा लाती हैं; गर्मियाँ उपोष्ण उच्च दाब के कारण शुष्क रहती हैं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "It occurs on western margins, roughly between 30 and 40 degrees latitude, as in central Chile and California.",
+     "hi": "यह पश्चिमी किनारों पर, लगभग 30 से 40 अंश अक्षांशों के बीच मिलती है, जैसे मध्य चिली और कैलिफ़ोर्निया।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Dry, sunny summers suit the ripening of fruit, and the region is known for orchards and vineyards.",
+     "hi": "शुष्क, धूप वाली गर्मियाँ फलों के पकने के अनुकूल हैं; यह क्षेत्र बाग़ों और अंगूर के बाग़ानों के लिए जाना जाता है।"
+    }
+   ],
+   "trap": {
+    "en": "Eastern-margin climates get summer rain (the China type); swapping the margin is the trap.",
+    "hi": "पूर्वी किनारों की जलवायु में गर्मियों में वर्षा होती है (चीनी प्रकार); किनारों की अदला-बदली ही जाल है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-013",
+   "topic": "Ocean currents",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Gulf Stream is a warm current.",
+     "2. The Benguela Current is a warm current along the coast of south-west Africa.",
+     "3. Where the Gulf Stream meets the Labrador Current near Newfoundland, fog is common and fishing grounds are rich.",
+     "4. The Humboldt (Peru) Current is a cold current."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. गल्फ़ स्ट्रीम एक गर्म धारा है।",
+     "2. बेंगुएला धारा दक्षिण-पश्चिम अफ़्रीका के तट के साथ बहने वाली गर्म धारा है।",
+     "3. न्यूफ़ाउंडलैंड के पास जहाँ गल्फ़ स्ट्रीम और लैब्राडोर धारा मिलती हैं, वहाँ कोहरा आम है और मत्स्य क्षेत्र समृद्ध हैं।",
+     "4. हम्बोल्ट (पेरू) धारा एक ठंडी धारा है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) सभी चार"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It carries warm water from the Gulf of Mexico across the North Atlantic.",
+     "hi": "यह मैक्सिको की खाड़ी से गर्म जल उत्तरी अटलांटिक के पार ले जाती है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "It is a cold current; it helps keep the Namib coast dry.",
+     "hi": "यह ठंडी धारा है; यह नामीब तट को शुष्क रखने में सहायक है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "The mixing of warm and cold water creates fog and supports plankton, which feeds fish; the Grand Banks lie here.",
+     "hi": "गर्म और ठंडे जल के मिलने से कोहरा बनता है और प्लवक पनपते हैं, जो मछलियों का भोजन हैं; ग्रैंड बैंक्स यहीं हैं।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "It flows north along the west coast of South America.",
+     "hi": "यह दक्षिण अमेरिका के पश्चिमी तट के साथ उत्तर की ओर बहती है।"
+    }
+   ],
+   "trap": {
+    "en": "A useful rule: in the tropics and subtropics, currents along the western coasts of continents are mostly cold.",
+    "hi": "एक उपयोगी नियम: उष्ण और उपोष्ण कटिबंध में महाद्वीपों के पश्चिमी तटों की धाराएँ प्रायः ठंडी होती हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-014",
+   "topic": "Ocean salinity",
+   "trapType": "extreme-word",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Surface salinity is generally higher in the subtropics than near the equator.",
+     "2. The Baltic Sea has low salinity because of large river inflow and low evaporation.",
+     "3. Salinity of the open ocean rises steadily from the poles all the way to the equator."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सतही लवणता सामान्यतः विषुवत रेखा के पास की तुलना में उपोष्ण कटिबंध में अधिक होती है।",
+     "2. बाल्टिक सागर की लवणता कम है, क्योंकि उसमें नदियों का बहुत जल आता है और वाष्पीकरण कम होता है।",
+     "3. खुले महासागर की लवणता ध्रुवों से विषुवत रेखा तक लगातार बढ़ती जाती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "The subtropics have high evaporation and little rain; heavy equatorial rain dilutes the sea.",
+     "hi": "उपोष्ण कटिबंध में वाष्पीकरण अधिक और वर्षा कम होती है; विषुवत रेखा पर भारी वर्षा समुद्र को पतला कर देती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "It is a nearly enclosed, cool sea fed by many rivers.",
+     "hi": "यह लगभग घिरा हुआ, ठंडा सागर है, जिसमें अनेक नदियाँ गिरती हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Salinity peaks in the subtropics and dips at the equator, so the rise is not steady.",
+     "hi": "लवणता उपोष्ण कटिबंध में अधिकतम होती है और विषुवत रेखा पर घटती है, इसलिए वृद्धि लगातार नहीं है।"
+    }
+   ],
+   "trap": {
+    "en": "Heat suggests evaporation, so students expect the hottest belt to be the saltiest; rainfall breaks that rule.",
+    "hi": "ऊष्मा से वाष्पीकरण का अनुमान होता है, इसलिए छात्र सबसे गर्म पेटी को सबसे खारी मानते हैं; वर्षा यह नियम तोड़ देती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-015",
+   "topic": "Tides",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Spring tides occur only during the spring season.",
+     "2. Spring tides occur when the sun, the moon and the earth are roughly in a line.",
+     "3. Neap tides occur around the first and last quarter phases of the moon."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 2 only",
+     "(b) 1 and 2 only",
+     "(c) 1 only",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. बृहत् ज्वार (स्प्रिंग टाइड) केवल वसंत ऋतु में आते हैं।",
+     "2. बृहत् ज्वार तब आते हैं जब सूर्य, चंद्रमा और पृथ्वी लगभग एक सीध में होते हैं।",
+     "3. लघु ज्वार (निप टाइड) चंद्रमा की प्रथम और अंतिम चतुर्थांश अवस्थाओं के आसपास आते हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 2",
+     "(b) केवल 1 और 2",
+     "(c) केवल 1",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "'Spring' here means a springing up of water; spring tides occur twice every lunar month, at new moon and full moon.",
+     "hi": "यहाँ 'स्प्रिंग' का अर्थ जल का उछलना है; बृहत् ज्वार हर चंद्र मास में दो बार, अमावस्या और पूर्णिमा पर आते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "The pulls of the sun and moon add together, giving higher high tides.",
+     "hi": "सूर्य और चंद्रमा का खिंचाव मिल जाता है, जिससे ज्वार अधिक ऊँचा होता है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "The sun and moon then pull at right angles, so the tidal range is smallest.",
+     "hi": "तब सूर्य और चंद्रमा समकोण पर खींचते हैं, इसलिए ज्वार-परास सबसे कम होता है।"
+    }
+   ],
+   "trap": {
+    "en": "The English name invites a seasonal reading; Hindi-medium students meet the same trap through translated notes.",
+    "hi": "अंग्रेज़ी नाम ऋतु वाला अर्थ सुझाता है; अनुवादित नोट्स से हिंदी माध्यम के छात्र भी इसी जाल में आते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-016",
+   "topic": "Himalayan ranges",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Shiwaliks form the outermost range of the Himalayas.",
+     "2. Duns such as Dehradun are longitudinal valleys lying between the Lesser Himalaya and the Shiwaliks.",
+     "3. The Karewa deposits of the Kashmir valley are known for saffron cultivation.",
+     "4. The Himadri is the lowest of the three main Himalayan ranges."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 and 3 only",
+     "(c) 2 and 3 only",
+     "(d) 1, 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. शिवालिक हिमालय की सबसे बाहरी श्रेणी है।",
+     "2. देहरादून जैसे दून, लघु हिमालय और शिवालिक के बीच स्थित अनुदैर्ध्य घाटियाँ हैं।",
+     "3. कश्मीर घाटी के करेवा निक्षेप केसर की खेती के लिए जाने जाते हैं।",
+     "4. हिमाद्रि तीन मुख्य हिमालयी श्रेणियों में सबसे नीची है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1 और 3",
+     "(c) केवल 2 और 3",
+     "(d) केवल 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "They are the youngest and lowest range, made of unconsolidated sediments.",
+     "hi": "यह सबसे नवीन और सबसे नीची श्रेणी है, जो असंगठित अवसादों से बनी है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "These flat valleys run along the length of the ranges.",
+     "hi": "ये समतल घाटियाँ श्रेणियों की लंबाई के समानांतर फैली हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "These lake-laid deposits, around Pampore for example, support saffron.",
+     "hi": "झीलों से बने ये निक्षेप, जैसे पंपोर के आसपास, केसर की खेती को सहारा देते हैं।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "The Himadri, or Greater Himalaya, is the highest and most continuous range, with peaks such as Everest and Kanchenjunga.",
+     "hi": "हिमाद्रि, यानी वृहत् हिमालय, सबसे ऊँची और सबसे निरंतर श्रेणी है, जिसमें एवरेस्ट और कंचनजंगा जैसी चोटियाँ हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Students remember the order of the ranges but not which is highest; the outermost range is the youngest and lowest.",
+    "hi": "छात्रों को श्रेणियों का क्रम याद रहता है, पर यह नहीं कि सबसे ऊँची कौन-सी है; सबसे बाहरी श्रेणी सबसे नवीन और सबसे नीची है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-017",
+   "topic": "Peninsular plateau",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Western Ghats are more continuous than the Eastern Ghats.",
+     "2. Anamudi is the highest peak of peninsular India.",
+     "3. On average, the Eastern Ghats are higher than the Western Ghats."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पश्चिमी घाट, पूर्वी घाट की तुलना में अधिक निरंतर हैं।",
+     "2. अनामुडी प्रायद्वीपीय भारत की सबसे ऊँची चोटी है।",
+     "3. औसत रूप से पूर्वी घाट, पश्चिमी घाट से ऊँचे हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "The Eastern Ghats are broken into separate hills by rivers flowing to the Bay of Bengal.",
+     "hi": "पूर्वी घाट बंगाल की खाड़ी में गिरने वाली नदियों द्वारा अलग-अलग पहाड़ियों में बँट गए हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "It lies in the Anaimalai hills of Kerala.",
+     "hi": "यह केरल की अनाईमलाई पहाड़ियों में है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "The Western Ghats are higher on average, and their height increases from north to south.",
+     "hi": "पश्चिमी घाट औसतन अधिक ऊँचे हैं, और उनकी ऊँचाई उत्तर से दक्षिण की ओर बढ़ती है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 3 reverses a comparison that any relief map makes obvious.",
+    "hi": "कथन 3 वह तुलना उलट देता है जो किसी भी उच्चावच मानचित्र पर साफ़ दिखती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-018",
+   "topic": "Northern plains",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Bhangar is older alluvium lying above the level of floods.",
+     "2. Khadar is newer alluvium renewed by floods almost every year.",
+     "3. The Bhabar is a marshy, damp belt where underground streams re-emerge."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 3 only",
+     "(c) 3 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. बांगर पुराना जलोढ़ है, जो बाढ़ के स्तर से ऊपर स्थित है।",
+     "2. खादर नया जलोढ़ है, जिसका लगभग हर वर्ष बाढ़ से नवीनीकरण होता है।",
+     "3. भाबर एक दलदली, नम पट्टी है जहाँ भूमिगत धाराएँ फिर से सतह पर आती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 3",
+     "(c) केवल 3",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It often contains calcareous nodules called kankar.",
+     "hi": "इसमें प्रायः कंकड़ नामक चूनेदार गुटिकाएँ मिलती हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Fresh silt makes khadar very fertile.",
+     "hi": "ताज़ा गाद खादर को बहुत उपजाऊ बनाती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "That describes the Terai. The Bhabar is a narrow belt of pebbles at the foot of the Shiwaliks where streams sink underground.",
+     "hi": "यह तराई का वर्णन है। भाबर शिवालिक के पाद पर कंकड़-पत्थरों की संकरी पट्टी है, जहाँ धाराएँ भूमि के नीचे लुप्त हो जाती हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Bhabar and Terai are adjacent belts that behave in opposite ways; the question swaps their descriptions.",
+    "hi": "भाबर और तराई आपस में सटी पट्टियाँ हैं, पर उनका व्यवहार उल्टा है; प्रश्न उनके विवरण आपस में बदल देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-019",
+   "topic": "Indian islands",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Ten Degree Channel separates the Andaman Islands from the Nicobar Islands.",
+     "2. The Lakshadweep islands are of coral origin.",
+     "3. The Nine Degree Channel separates the Andaman Islands from Myanmar."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दस डिग्री चैनल अंडमान द्वीपसमूह को निकोबार द्वीपसमूह से अलग करता है।",
+     "2. लक्षद्वीप के द्वीप प्रवाल से बने हैं।",
+     "3. नौ डिग्री चैनल अंडमान द्वीपसमूह को म्यांमार से अलग करता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It lies between Little Andaman and Car Nicobar.",
+     "hi": "यह लिटिल अंडमान और कार निकोबार के बीच है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "They are atolls and coral reefs built on a submarine ridge.",
+     "hi": "ये समुद्र के भीतर एक कटक पर बने प्रवाल द्वीप (एटॉल) और भित्तियाँ हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "The Nine Degree Channel lies in the Lakshadweep region, separating Minicoy from the main group of islands.",
+     "hi": "नौ डिग्री चैनल लक्षद्वीप क्षेत्र में है और मिनिकॉय को शेष मुख्य द्वीपों से अलग करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Channel names are numbers, so they are easy to shuffle between the Andaman Sea and the Arabian Sea.",
+    "hi": "चैनलों के नाम संख्याएँ हैं, इसलिए अंडमान सागर और अरब सागर के बीच उन्हें गड्डमड्ड करना आसान है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-020",
+   "topic": "Peninsular rivers",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Narmada flows westward through a rift valley.",
+     "2. The Narmada forms a large delta before entering the Arabian Sea.",
+     "3. The Godavari has the largest river basin in peninsular India."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 3 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. नर्मदा एक भ्रंश घाटी से होकर पश्चिम की ओर बहती है।",
+     "2. नर्मदा अरब सागर में गिरने से पहले एक बड़ा डेल्टा बनाती है।",
+     "3. प्रायद्वीपीय भारत में सबसे बड़ा नदी बेसिन गोदावरी का है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 3",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 3"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It flows between the Vindhya and Satpura ranges along a rift.",
+     "hi": "यह विंध्य और सतपुड़ा श्रेणियों के बीच एक भ्रंश के साथ बहती है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "It forms an estuary; west-flowing rivers such as the Narmada and Tapi do not build large deltas.",
+     "hi": "यह ज्वारनदमुख (एस्चुअरी) बनाती है; नर्मदा और तापी जैसी पश्चिमवाहिनी नदियाँ बड़े डेल्टा नहीं बनातीं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Its size has earned it the name Dakshin Ganga.",
+     "hi": "अपने विस्तार के कारण इसे दक्षिण गंगा कहा जाता है।"
+    }
+   ],
+   "trap": {
+    "en": "Big rivers are assumed to build deltas; fast flow through a narrow rift prevents that here.",
+    "hi": "बड़ी नदी के बारे में मान लिया जाता है कि वह डेल्टा बनाएगी; संकरी भ्रंश घाटी में तेज़ प्रवाह यहाँ ऐसा नहीं होने देता।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-021",
+   "topic": "Indus river system",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Under the Indus Waters Treaty, 1960, the Ravi, Beas and Sutlej were allocated to India.",
+     "2. The Chenab is one of the eastern rivers under the treaty.",
+     "3. The Jhelum rises from a spring at Verinag in the Kashmir valley."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 3 only",
+     "(c) 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सिंधु जल संधि, 1960 के तहत रावी, ब्यास और सतलुज भारत को आवंटित की गईं।",
+     "2. संधि के तहत चिनाब पूर्वी नदियों में से एक है।",
+     "3. झेलम कश्मीर घाटी में वेरीनाग के एक झरने से निकलती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 3",
+     "(c) केवल 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "These are the eastern rivers; the Indus, Jhelum and Chenab are the western rivers. India has held the treaty in abeyance since April 2025, but the allocation in the treaty text is unchanged.",
+     "hi": "ये पूर्वी नदियाँ हैं; सिंधु, झेलम और चिनाब पश्चिमी नदियाँ हैं। भारत ने अप्रैल 2025 से संधि को स्थगित रखा है, पर संधि के पाठ में यह बँटवारा नहीं बदला है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "The Chenab is a western river; under the treaty text India may make limited uses of it, such as run-of-river hydropower.",
+     "hi": "चिनाब पश्चिमी नदी है; संधि के पाठ के अनुसार भारत इसका सीमित उपयोग कर सकता है, जैसे नदी-प्रवाह आधारित जलविद्युत।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "It flows through Srinagar and Wular Lake before entering Pakistan.",
+     "hi": "यह पाकिस्तान में प्रवेश से पहले श्रीनगर और वुलर झील से होकर बहती है।"
+    }
+   ],
+   "trap": {
+    "en": "The Chenab flows through Himachal and Jammu, so students place it among India's eastern rivers.",
+    "hi": "चिनाब हिमाचल और जम्मू से होकर बहती है, इसलिए छात्र उसे भारत की पूर्वी नदियों में गिन लेते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-022",
+   "topic": "Ganga river system",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Bhagirathi and the Alaknanda meet at Devprayag to form the Ganga.",
+     "2. The Son is a left-bank tributary of the Ganga.",
+     "3. The Kosi is called the 'sorrow of Bihar' for its floods and shifting course."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भागीरथी और अलकनंदा देवप्रयाग में मिलकर गंगा बनाती हैं।",
+     "2. सोन गंगा की बाएँ तट की सहायक नदी है।",
+     "3. कोसी को बाढ़ और बार-बार मार्ग बदलने के कारण 'बिहार का शोक' कहा जाता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Devprayag is in Uttarakhand.",
+     "hi": "देवप्रयाग उत्तराखंड में है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "The Son rises in the peninsular uplands and joins from the south, as a right-bank tributary.",
+     "hi": "सोन प्रायद्वीपीय उच्चभूमि से निकलकर दक्षिण से मिलती है, यानी यह दाएँ तट की सहायक नदी है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "It brings heavy silt from the Himalayas and changes course across north Bihar.",
+     "hi": "यह हिमालय से भारी गाद लाती है और उत्तर बिहार में मार्ग बदलती रहती है।"
+    }
+   ],
+   "trap": {
+    "en": "Banks are named facing downstream; tributaries from the south join the Ganga on its right.",
+    "hi": "तट धारा की दिशा में मुँह करके पहचाने जाते हैं; दक्षिण से आने वाली सहायक नदियाँ गंगा के दाएँ तट पर मिलती हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-023",
+   "topic": "Brahmaputra",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. In Tibet, the Brahmaputra is known as the Tsangpo.",
+     "2. The Brahmaputra enters India through Sikkim.",
+     "3. In Bangladesh, the main stream of the Brahmaputra is called the Padma."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. तिब्बत में ब्रह्मपुत्र को सांगपो कहते हैं।",
+     "2. ब्रह्मपुत्र सिक्किम से होकर भारत में प्रवेश करती है।",
+     "3. बांग्लादेश में ब्रह्मपुत्र की मुख्य धारा को पद्मा कहा जाता है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It flows east across southern Tibet before turning south into India.",
+     "hi": "यह दक्षिणी तिब्बत में पूर्व की ओर बहकर फिर दक्षिण मुड़ती है और भारत में प्रवेश करती है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "It enters through Arunachal Pradesh, where it is called the Siang or Dihang.",
+     "hi": "यह अरुणाचल प्रदेश से प्रवेश करती है, जहाँ इसे सियांग या दिहांग कहते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "In Bangladesh the Brahmaputra is called the Jamuna; the Padma is the name of the Ganga there.",
+     "hi": "बांग्लादेश में ब्रह्मपुत्र को जमुना कहते हैं; पद्मा वहाँ गंगा का नाम है।"
+    }
+   ],
+   "trap": {
+    "en": "River names change across borders; the Jamuna of Bangladesh is not the Yamuna, and the Padma is the Ganga.",
+    "hi": "सीमा पार नदियों के नाम बदल जाते हैं; बांग्लादेश की जमुना, यमुना नहीं है, और पद्मा गंगा है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-024",
+   "topic": "Retreating monsoon",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Tamil Nadu coast receives a large part of its annual rainfall between October and December.",
+     "Statement-II: During the southwest monsoon, the Tamil Nadu coast lies in a rain-shadow area."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct but Statement-II is incorrect",
+     "(d) Statement-I is incorrect but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: तमिलनाडु तट को अपनी वार्षिक वर्षा का बड़ा भाग अक्टूबर से दिसंबर के बीच मिलता है।",
+     "कथन-II: दक्षिण-पश्चिम मानसून के दौरान तमिलनाडु तट वृष्टि-छाया क्षेत्र में रहता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "This rain comes from the retreating monsoon and north-east winds that pick up moisture over the Bay of Bengal.",
+     "hi": "यह वर्षा लौटते मानसून और बंगाल की खाड़ी से नमी लेने वाली उत्तर-पूर्वी पवनों से आती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "This is true, but it explains why the coast is relatively dry in June-September, not why it gets rain in October-December.",
+     "hi": "यह सही है, पर इससे यह पता चलता है कि जून-सितंबर में तट अपेक्षाकृत शुष्क क्यों रहता है, यह नहीं कि अक्टूबर-दिसंबर में वर्षा क्यों होती है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement-II is related and true, which tempts (a); it explains the dry season, not the wet one.",
+    "hi": "कथन-II संबंधित और सही है, जो (a) की ओर खींचता है; पर वह शुष्क मौसम समझाता है, वर्षा वाला नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-025",
+   "topic": "Southwest monsoon",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The southwest monsoon normally sets in over Kerala around the first of June.",
+     "2. The Arabian Sea branch brings heavy rain to the windward side of the Western Ghats.",
+     "3. The Bay of Bengal branch is turned westward along the Ganga plains by the Himalayas.",
+     "4. Rainfall in the northern plains increases from east to west."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 4 only",
+     "(b) 1 and 4 only",
+     "(c) 2 and 4 only",
+     "(d) 3 and 4 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. दक्षिण-पश्चिम मानसून सामान्यतः लगभग एक जून को केरल पहुँचता है।",
+     "2. अरब सागर शाखा पश्चिमी घाट की पवनाभिमुख ढाल पर भारी वर्षा लाती है।",
+     "3. बंगाल की खाड़ी शाखा हिमालय से टकराकर गंगा के मैदान के साथ पश्चिम की ओर मुड़ जाती है।",
+     "4. उत्तरी मैदानों में वर्षा पूर्व से पश्चिम की ओर बढ़ती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 4",
+     "(b) केवल 1 और 4",
+     "(c) केवल 2 और 4",
+     "(d) केवल 3 और 4"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "The India Meteorological Department's normal onset date over Kerala is about 1 June.",
+     "hi": "भारत मौसम विज्ञान विभाग (IMD) के अनुसार केरल में मानसून आगमन की सामान्य तिथि लगभग 1 जून है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Moist winds rise over the Ghats and cool; the leeward side gets much less rain.",
+     "hi": "नम पवनें घाट पर चढ़कर ठंडी होती हैं; पवनविमुख ओर बहुत कम वर्षा होती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "This is why rain spreads from the east up the plains.",
+     "hi": "इसी कारण वर्षा पूर्व से मैदानों में पश्चिम की ओर फैलती है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "It decreases from east to west, as the winds lose moisture moving inland; Kolkata gets more rain than Delhi.",
+     "hi": "यह पूर्व से पश्चिम की ओर घटती है, क्योंकि भीतर बढ़ते हुए पवनों की नमी कम होती जाती है; कोलकाता में दिल्ली से अधिक वर्षा होती है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement 3 says the winds move westward, which leads students to think rain grows in that direction too.",
+    "hi": "कथन 3 बताता है कि पवनें पश्चिम की ओर बढ़ती हैं, जिससे छात्र मान लेते हैं कि वर्षा भी उसी ओर बढ़ती होगी।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-026",
+   "topic": "Local weather of the hot season",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Mango showers are pre-monsoon showers along the coasts of Kerala and Karnataka.",
+     "2. Kalbaisakhi are evening thunderstorms in West Bengal and Assam in the hot season.",
+     "3. Loo is a cold, moist wind of the Himalayan foothills in winter.",
+     "4. Blossom showers help coffee plants flower in Kerala and nearby areas."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 and 4 only",
+     "(c) 2 and 4 only",
+     "(d) 1, 2 and 4 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. आम्र वर्षा (मैंगो शावर) केरल और कर्नाटक के तटों पर मानसून-पूर्व बौछारें हैं।",
+     "2. काल बैसाखी गर्मी के मौसम में पश्चिम बंगाल और असम में शाम के समय आने वाले तड़ित-झंझा हैं।",
+     "3. लू हिमालय की तलहटी में सर्दियों में चलने वाली ठंडी, नम पवन है।",
+     "4. फूलों वाली बौछार (ब्लॉसम शावर) केरल और आसपास के क्षेत्रों में कॉफ़ी के पौधों को फूलने में मदद करती है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1 और 4",
+     "(c) केवल 2 और 4",
+     "(d) केवल 1, 2 और 4"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "They help mangoes ripen early.",
+     "hi": "ये आमों को जल्दी पकने में मदद करती हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "These nor'westers help tea, jute and rice.",
+     "hi": "ये 'नॉर्वेस्टर' चाय, जूट और धान के लिए सहायक हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Loo is a hot, dry wind that blows across the northern plains in May and June.",
+     "hi": "लू एक गर्म, शुष्क पवन है जो मई-जून में उत्तरी मैदानों में चलती है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "These pre-monsoon showers come when coffee needs to blossom.",
+     "hi": "ये मानसून-पूर्व बौछारें ठीक उस समय आती हैं जब कॉफ़ी में फूल आने होते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Four local names for hot-season weather are easy to mix up; Loo is the one that brings heat, not rain.",
+    "hi": "गर्मी के मौसम के चार स्थानीय नाम आसानी से गड्डमड्ड होते हैं; लू वह है जो वर्षा नहीं, गर्मी लाती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-027",
+   "topic": "Soils of India",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Black soils hold moisture well and develop deep cracks when dry.",
+     "2. Laterite soils form under high temperature and heavy rainfall, which leach the soil intensely.",
+     "3. Red soils get their colour from a high humus content.",
+     "4. Alluvial soils are the most widespread soils in India."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 and 3 only",
+     "(b) 3 only",
+     "(c) 2 and 3 only",
+     "(d) 3 and 4 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. काली मिट्टी नमी को अच्छी तरह रोकती है और सूखने पर उसमें गहरी दरारें पड़ जाती हैं।",
+     "2. लैटेराइट मिट्टी ऊँचे तापमान और भारी वर्षा में बनती है, जिससे मिट्टी का तीव्र निक्षालन होता है।",
+     "3. लाल मिट्टी का रंग उसमें अधिक ह्यूमस होने से आता है।",
+     "4. जलोढ़ मिट्टी भारत में सबसे अधिक विस्तार वाली मिट्टी है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1 और 3",
+     "(b) केवल 3",
+     "(c) केवल 2 और 3",
+     "(d) केवल 3 और 4"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "The cracks let air in, so black soil is said to 'plough itself'; it suits cotton.",
+     "hi": "दरारों से हवा भीतर जाती है, इसलिए कहा जाता है कि काली मिट्टी 'स्वयं जुत जाती है'; यह कपास के लिए उपयुक्त है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Leaching removes silica and nutrients and leaves behind oxides of iron and aluminium.",
+     "hi": "निक्षालन सिलिका और पोषक तत्व बहा ले जाता है और लोहे तथा एल्युमिनियम के ऑक्साइड छोड़ देता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "The red colour comes from iron oxides spread through crystalline rocks; red soils are usually poor in humus.",
+     "hi": "लाल रंग क्रिस्टलीय चट्टानों में फैले लौह ऑक्साइड से आता है; लाल मिट्टी में ह्यूमस प्रायः कम होता है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "They cover the northern plains and the river deltas of the east coast.",
+     "hi": "यह उत्तरी मैदानों और पूर्वी तट के नदी डेल्टाओं में फैली है।"
+    }
+   ],
+   "trap": {
+    "en": "Rich colour is linked with fertility in common thinking; soil colour usually reflects minerals, not organic matter.",
+    "hi": "आम सोच में गहरा रंग उर्वरता से जुड़ता है; मिट्टी का रंग प्रायः खनिजों को दर्शाता है, कार्बनिक पदार्थ को नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-028",
+   "topic": "Soil erosion",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Chambal valley is marked by extensive ravines.",
+     "Statement-II: Gully erosion cuts deep channels into loose soil that lacks plant cover."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct but Statement-II is incorrect",
+     "(d) Statement-I is incorrect but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: चंबल घाटी में बड़े पैमाने पर बीहड़ (खड्ड) हैं।",
+     "कथन-II: अवनालिका अपरदन वनस्पति-विहीन ढीली मिट्टी में गहरे नाले काट देता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "These badlands stretch across parts of Madhya Pradesh, Rajasthan and Uttar Pradesh.",
+     "hi": "ये उत्खात भूमि मध्य प्रदेश, राजस्थान और उत्तर प्रदेश के हिस्सों में फैली है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Gully erosion is the process that produced the ravines, so Statement-II explains Statement-I.",
+     "hi": "अवनालिका अपरदन ही बीहड़ों के बनने की प्रक्रिया है, इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Students expect one statement to be the trap; here both are true and the second is the cause.",
+    "hi": "छात्र मानते हैं कि एक कथन जाल होगा; यहाँ दोनों सही हैं और दूसरा कारण है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-029",
+   "topic": "Cropping seasons",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Mustard is a rabi crop.",
+     "2. Cotton is mainly a rabi crop in India.",
+     "3. Watermelon and cucumber are typical zaid crops."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 3 only",
+     "(c) 1 and 3 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सरसों रबी की फ़सल है।",
+     "2. भारत में कपास मुख्यतः रबी की फ़सल है।",
+     "3. तरबूज़ और खीरा ज़ायद की विशिष्ट फ़सलें हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 3",
+     "(c) केवल 1 और 3",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It is sown in October-November and harvested in spring.",
+     "hi": "इसे अक्टूबर-नवंबर में बोया और वसंत में काटा जाता है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Cotton is mainly a kharif crop, sown with the monsoon.",
+     "hi": "कपास मुख्यतः ख़रीफ़ फ़सल है, जो मानसून के साथ बोई जाती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Zaid is the short summer season between rabi and kharif.",
+     "hi": "ज़ायद रबी और ख़रीफ़ के बीच का छोटा ग्रीष्मकालीन मौसम है।"
+    }
+   ],
+   "trap": {
+    "en": "Cotton is picked through the winter months, which makes students file it under rabi.",
+    "hi": "कपास की चुनाई सर्दियों में चलती है, इसलिए छात्र उसे रबी में रख देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-030",
+   "topic": "Crop requirements",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Tea grows best on well-drained hill slopes with frequent rain through the year.",
+     "2. Jute is grown mainly in the Ganga-Brahmaputra delta region.",
+     "3. Cotton needs heavy rain during its picking season."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. चाय वर्ष भर बार-बार वर्षा वाले, अच्छे जल-निकास वाले पहाड़ी ढलानों पर सबसे अच्छी उगती है।",
+     "2. जूट मुख्यतः गंगा-ब्रह्मपुत्र डेल्टा क्षेत्र में उगाया जाता है।",
+     "3. कपास को चुनाई के मौसम में भारी वर्षा चाहिए।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Tea needs plenty of moisture, but its roots cannot stand waterlogging.",
+     "hi": "चाय को भरपूर नमी चाहिए, पर उसकी जड़ें जलभराव नहीं सह सकतीं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "It needs fertile, flood-renewed soil and plenty of water for retting the fibre.",
+     "hi": "इसे बाढ़ से नवीनीकृत उपजाऊ मिट्टी और रेशे सड़ाने के लिए भरपूर जल चाहिए।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Cotton needs bright, dry weather at picking; rain then spoils the fibre.",
+     "hi": "चुनाई के समय कपास को साफ़, शुष्क मौसम चाहिए; तब की वर्षा रेशे को ख़राब कर देती है।"
+    }
+   ],
+   "trap": {
+    "en": "Crops need water to grow, but harvest-time needs are often the opposite; statement 3 tests that difference.",
+    "hi": "फ़सल को बढ़ने के लिए पानी चाहिए, पर कटाई के समय की ज़रूरत प्रायः उल्टी होती है; कथन 3 यही अंतर जाँचता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-031",
+   "topic": "World grasslands",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following pairs (Grassland : Region):",
+    "statements": [
+     "1. Pampas : Argentina",
+     "2. Veld : South Africa",
+     "3. Downs : Australia",
+     "4. Llanos : Venezuela and Colombia"
+    ],
+    "question": "How many of the pairs given above are correctly matched?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित युग्मों पर विचार कीजिए (घास का मैदान : क्षेत्र):",
+    "statements": [
+     "1. पम्पास : अर्जेंटीना",
+     "2. वेल्ड : दक्षिण अफ़्रीका",
+     "3. डाउन्स : ऑस्ट्रेलिया",
+     "4. लानोस : वेनेज़ुएला और कोलंबिया"
+    ],
+    "question": "उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) सभी चार"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Temperate grasslands of the Rio de la Plata region, used for wheat and cattle.",
+     "hi": "रियो डी ला प्लाटा क्षेत्र के शीतोष्ण घास के मैदान, जहाँ गेहूँ उगाया जाता है और पशुपालन होता है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Temperate grasslands on the South African plateau.",
+     "hi": "दक्षिण अफ़्रीकी पठार के शीतोष्ण घास के मैदान।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Temperate grasslands of eastern Australia, known for sheep rearing.",
+     "hi": "पूर्वी ऑस्ट्रेलिया के शीतोष्ण घास के मैदान, जो भेड़ पालन के लिए प्रसिद्ध हैं।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Tropical grasslands of the Orinoco basin.",
+     "hi": "ओरिनोको बेसिन के उष्णकटिबंधीय घास के मैदान।"
+    }
+   ],
+   "trap": {
+    "en": "Students expect at least one mismatch in a pairs question and rarely pick 'All four'.",
+    "hi": "युग्म वाले प्रश्न में छात्र कम से कम एक ग़लत जोड़ा मानकर चलते हैं और 'सभी चार' शायद ही चुनते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-032",
+   "topic": "Straits",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following pairs (Strait : Waters it joins):",
+    "statements": [
+     "1. Bab-el-Mandeb : Red Sea and Gulf of Aden",
+     "2. Bosporus : Black Sea and Sea of Marmara",
+     "3. Strait of Hormuz : Red Sea and Arabian Sea",
+     "4. Strait of Malacca : Andaman Sea and South China Sea"
+    ],
+    "question": "How many of the pairs given above are correctly matched?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित युग्मों पर विचार कीजिए (जलसंधि : जिन जल-क्षेत्रों को जोड़ती है):",
+    "statements": [
+     "1. बाब-अल-मंदेब : लाल सागर और अदन की खाड़ी",
+     "2. बोस्पोरस : काला सागर और मरमरा सागर",
+     "3. होर्मुज़ जलसंधि : लाल सागर और अरब सागर",
+     "4. मलक्का जलसंधि : अंडमान सागर और दक्षिण चीन सागर"
+    ],
+    "question": "उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) सभी चार"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It is the southern gateway of the Red Sea.",
+     "hi": "यह लाल सागर का दक्षिणी द्वार है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "It runs through Istanbul.",
+     "hi": "यह इस्तांबुल से होकर गुज़रती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Hormuz joins the Persian Gulf with the Gulf of Oman.",
+     "hi": "होर्मुज़ फ़ारस की खाड़ी को ओमान की खाड़ी से जोड़ती है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "It runs between the Malay Peninsula and Sumatra.",
+     "hi": "यह मलय प्रायद्वीप और सुमात्रा के बीच है।"
+    }
+   ],
+   "trap": {
+    "en": "Hormuz and Bab-el-Mandeb are both West Asian chokepoints; the trap gives one the other's waters.",
+    "hi": "होर्मुज़ और बाब-अल-मंदेब दोनों पश्चिम एशिया के संकरे समुद्री मार्ग हैं; जाल एक के जल-क्षेत्र दूसरे को दे देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-033",
+   "topic": "World mountain ranges",
+   "trapType": "partly-true",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Ural Mountains are conventionally taken as part of the boundary between Europe and Asia.",
+     "2. The Atlas Mountains lie in north-west Africa.",
+     "3. The Great Dividing Range runs along the western coast of Australia."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. यूराल पर्वत को परंपरागत रूप से यूरोप और एशिया की सीमा का भाग माना जाता है।",
+     "2. एटलस पर्वत उत्तर-पश्चिम अफ़्रीका में स्थित हैं।",
+     "3. ग्रेट डिवाइडिंग रेंज ऑस्ट्रेलिया के पश्चिमी तट के साथ फैली है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "They run north-south through Russia.",
+     "hi": "ये रूस में उत्तर-दक्षिण दिशा में फैले हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "They stretch across Morocco, Algeria and Tunisia.",
+     "hi": "ये मोरक्को, अल्जीरिया और ट्यूनीशिया में फैले हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "It runs along the eastern side of Australia.",
+     "hi": "यह ऑस्ट्रेलिया के पूर्वी भाग के साथ फैली है।"
+    }
+   ],
+   "trap": {
+    "en": "Swapping directions (west for east) is a standard map trap.",
+    "hi": "दिशाओं की अदला-बदली (पूर्व की जगह पश्चिम) मानचित्र प्रश्नों का आम जाल है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-034",
+   "topic": "Types of mountains",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Aravalli range is among the oldest fold mountain systems in the world.",
+     "2. The Vosges and the Black Forest are fold mountains.",
+     "3. The Rockies are older than the Aravallis."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अरावली श्रेणी विश्व की सबसे प्राचीन वलित पर्वत प्रणालियों में से है।",
+     "2. वॉस्जेस और ब्लैक फ़ॉरेस्ट वलित पर्वत हैं।",
+     "3. रॉकी पर्वत अरावली से पुराने हैं।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "It is the worn-down remnant of ancient mountain building.",
+     "hi": "यह प्राचीन पर्वत-निर्माण का घिसा हुआ अवशेष है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "They are block mountains, standing on either side of the Rhine rift valley.",
+     "hi": "ये ब्लॉक पर्वत हैं, जो राइन भ्रंश घाटी के दोनों ओर खड़े हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "The Rockies are young fold mountains, far younger than the Aravallis.",
+     "hi": "रॉकी नवीन वलित पर्वत हैं, अरावली से बहुत कम आयु के।"
+    }
+   ],
+   "trap": {
+    "en": "Height is mistaken for age; the high Rockies are young, the low Aravallis are old.",
+    "hi": "ऊँचाई को आयु समझ लिया जाता है; ऊँचे रॉकी नवीन हैं, नीची अरावली प्राचीन।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-035",
+   "topic": "Hot deserts",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: The Atacama Desert is one of the driest places on earth.",
+     "Statement-II: The cold Humboldt Current cools the air above it, which keeps the air stable and discourages rain along the coast."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct but Statement-II is incorrect",
+     "(d) Statement-I is incorrect but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: अटाकामा मरुस्थल पृथ्वी के सबसे शुष्क स्थानों में से है।",
+     "कथन-II: ठंडी हम्बोल्ट धारा अपने ऊपर की हवा को ठंडा करती है, जिससे हवा स्थिर रहती है और तट पर वर्षा नहीं हो पाती।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Some parts have gone years without measurable rain.",
+     "hi": "इसके कुछ भागों में वर्षों तक मापने योग्य वर्षा नहीं हुई है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "This is a main reason for the dryness, so Statement-II explains Statement-I.",
+     "hi": "यह शुष्कता का एक प्रमुख कारण है, इसलिए कथन-II, कथन-I की व्याख्या करता है।"
+    }
+   ],
+   "trap": {
+    "en": "Students link cold currents with fog and fish, and miss that the same cooling blocks rain.",
+    "hi": "छात्र ठंडी धाराओं को कोहरे और मछलियों से जोड़ते हैं, पर भूल जाते हैं कि यही ठंडक वर्षा रोकती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-036",
+   "topic": "Coal in India",
+   "trapType": "scope-confusion",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Most of India's coal reserves are in Gondwana formations.",
+     "2. Neyveli in Tamil Nadu is known for lignite.",
+     "3. Tertiary coal is found mainly in the Damodar valley."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1, 2 and 3",
+     "(d) 1 and 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भारत के कोयला भंडार का अधिकांश भाग गोंडवाना संरचनाओं में है।",
+     "2. तमिलनाडु का नेवेली लिग्नाइट के लिए प्रसिद्ध है।",
+     "3. टर्शियरी कोयला मुख्यतः दामोदर घाटी में मिलता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) 1, 2 और 3",
+     "(d) केवल 1 और 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "These lie mainly in the Damodar, Mahanadi, Godavari and Son valleys.",
+     "hi": "ये मुख्यतः दामोदर, महानदी, गोदावरी और सोन घाटियों में हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Lignite is a low-grade brown coal used mainly for power generation.",
+     "hi": "लिग्नाइट निम्न श्रेणी का भूरा कोयला है, जो मुख्यतः बिजली बनाने में प्रयुक्त होता है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Tertiary coal occurs mainly in the north-east, in Assam, Meghalaya, Arunachal Pradesh and Nagaland; the Damodar valley has Gondwana coal.",
+     "hi": "टर्शियरी कोयला मुख्यतः उत्तर-पूर्व, यानी असम, मेघालय, अरुणाचल प्रदेश और नागालैंड में मिलता है; दामोदर घाटी में गोंडवाना कोयला है।"
+    }
+   ],
+   "trap": {
+    "en": "The two ages of coal are taught side by side; the trap moves one into the other's region.",
+    "hi": "कोयले के दोनों युग साथ-साथ पढ़ाए जाते हैं; जाल एक को दूसरे के क्षेत्र में रख देता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-037",
+   "topic": "Mineral locations",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following pairs (Place : Mineral):",
+    "statements": [
+     "1. Bailadila : Iron ore",
+     "2. Khetri : Copper",
+     "3. Jaduguda : Bauxite",
+     "4. Kolar : Mica"
+    ],
+    "question": "How many of the pairs given above are correctly matched?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित युग्मों पर विचार कीजिए (स्थान : खनिज):",
+    "statements": [
+     "1. बैलाडीला : लौह अयस्क",
+     "2. खेतड़ी : ताँबा",
+     "3. जादूगोड़ा : बॉक्साइट",
+     "4. कोलार : अभ्रक"
+    ],
+    "question": "उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) सभी चार"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Bailadila in Chhattisgarh has high-grade haematite.",
+     "hi": "छत्तीसगढ़ के बैलाडीला में उच्च श्रेणी का हेमेटाइट है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Khetri in Rajasthan is a major copper belt.",
+     "hi": "राजस्थान का खेतड़ी प्रमुख ताँबा पट्टी है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Jaduguda in Jharkhand is known for uranium.",
+     "hi": "झारखंड का जादूगोड़ा यूरेनियम के लिए जाना जाता है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Kolar in Karnataka is known for its old gold fields, where mining has stopped.",
+     "hi": "कर्नाटक का कोलार अपनी पुरानी सोने की खानों के लिए जाना जाता है, जहाँ खनन बंद हो चुका है।"
+    }
+   ],
+   "trap": {
+    "en": "Famous mining towns are remembered by name, not by mineral; two pairs here borrow the wrong mineral.",
+    "hi": "प्रसिद्ध खनन नगर नाम से याद रहते हैं, खनिज से नहीं; यहाँ दो युग्मों में ग़लत खनिज जोड़ा गया है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-038",
+   "topic": "Industrial location",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: Sugar mills in India are usually located near ports so that sugar can be exported easily.",
+     "Statement-II: Sugarcane begins to lose its sucrose content soon after it is cut and is bulky to transport."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct but Statement-II is incorrect",
+     "(d) Statement-I is incorrect but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: भारत में चीनी मिलें प्रायः बंदरगाहों के पास स्थित होती हैं, ताकि चीनी का निर्यात आसानी से हो सके।",
+     "कथन-II: गन्ना कटने के कुछ समय बाद ही अपना सुक्रोज़ खोने लगता है और उसे ढोना भारी पड़ता है।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Mills are located close to cane-growing areas, not ports.",
+     "hi": "मिलें गन्ना उत्पादन क्षेत्रों के पास होती हैं, बंदरगाहों के पास नहीं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "This is exactly why mills sit near the fields: the raw material is weight-losing and perishable.",
+     "hi": "इसी कारण मिलें खेतों के पास होती हैं: कच्चा माल भार घटाने वाला और जल्दी ख़राब होने वाला है।"
+    }
+   ],
+   "trap": {
+    "en": "Statement-II is the true reason for a different location; seeing a sound reason, students assume the claim beside it is right too.",
+    "hi": "कथन-II एक अलग स्थान का सही कारण है; सही कारण देखकर छात्र मान लेते हैं कि साथ दिया गया दावा भी सही होगा।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-039",
+   "topic": "Iron and steel plants",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following pairs (Steel plant : State):",
+    "statements": [
+     "1. Rourkela : Odisha",
+     "2. Bhilai : Chhattisgarh",
+     "3. Bokaro : West Bengal",
+     "4. Durgapur : West Bengal"
+    ],
+    "question": "How many of the pairs given above are correctly matched?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) Only three",
+     "(d) All four"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित युग्मों पर विचार कीजिए (इस्पात संयंत्र : राज्य):",
+    "statements": [
+     "1. राउरकेला : ओडिशा",
+     "2. भिलाई : छत्तीसगढ़",
+     "3. बोकारो : पश्चिम बंगाल",
+     "4. दुर्गापुर : पश्चिम बंगाल"
+    ],
+    "question": "उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) केवल तीन",
+     "(d) सभी चार"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Rourkela was set up with German collaboration.",
+     "hi": "राउरकेला जर्मनी के सहयोग से स्थापित हुआ।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Bhilai was set up with Soviet collaboration.",
+     "hi": "भिलाई सोवियत संघ के सहयोग से स्थापित हुआ।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Bokaro is in Jharkhand.",
+     "hi": "बोकारो झारखंड में है।"
+    },
+    {
+     "n": 4,
+     "correct": true,
+     "en": "Durgapur was set up with British collaboration.",
+     "hi": "दुर्गापुर ब्रिटेन के सहयोग से स्थापित हुआ।"
+    }
+   ],
+   "trap": {
+    "en": "Plants of the Damodar region lie close to the Jharkhand-West Bengal border, so their States get swapped.",
+    "hi": "दामोदर क्षेत्र के संयंत्र झारखंड और पश्चिम बंगाल की सीमा के पास हैं, इसलिए उनके राज्य आपस में बदल जाते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-040",
+   "topic": "Dams and rivers",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following pairs (Dam : River):",
+    "statements": [
+     "1. Bhakra : Sutlej",
+     "2. Tehri : Bhagirathi",
+     "3. Hirakud : Mahanadi",
+     "4. Sardar Sarovar : Tapi"
+    ],
+    "question": "Which of the pairs given above is/are correctly matched?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1, 2 and 3 only",
+     "(c) 1 and 3 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित युग्मों पर विचार कीजिए (बाँध : नदी):",
+    "statements": [
+     "1. भाखड़ा : सतलुज",
+     "2. टिहरी : भागीरथी",
+     "3. हीराकुड : महानदी",
+     "4. सरदार सरोवर : तापी"
+    ],
+    "question": "उपर्युक्त युग्मों में से कौन-सा/से सही सुमेलित है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1, 2 और 3",
+     "(c) केवल 1 और 3",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Bhakra is in Himachal Pradesh, near the Punjab border.",
+     "hi": "भाखड़ा हिमाचल प्रदेश में, पंजाब की सीमा के पास है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Tehri is in Uttarakhand.",
+     "hi": "टिहरी उत्तराखंड में है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Hirakud is near Sambalpur in Odisha.",
+     "hi": "हीराकुड ओडिशा में संबलपुर के पास है।"
+    },
+    {
+     "n": 4,
+     "correct": false,
+     "en": "Sardar Sarovar is on the Narmada in Gujarat.",
+     "hi": "सरदार सरोवर गुजरात में नर्मदा पर है।"
+    }
+   ],
+   "trap": {
+    "en": "The Narmada and the Tapi are both west-flowing rivers reaching the sea in Gujarat, which makes the swap convincing.",
+    "hi": "नर्मदा और तापी दोनों पश्चिमवाहिनी नदियाँ हैं जो गुजरात में समुद्र तक पहुँचती हैं, इसलिए अदला-बदली विश्वसनीय लगती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-041",
+   "topic": "Census 2011 population features",
+   "trapType": "outdated-fact",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. According to Census 2011, Kerala had the highest sex ratio among the States.",
+     "2. According to Census 2011, Bihar had the highest population density among the States.",
+     "3. According to Census 2011, India's overall sex ratio was above 1,000 females per 1,000 males."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 2 only",
+     "(c) 1 and 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. जनगणना 2011 के अनुसार राज्यों में सबसे ऊँचा लिंगानुपात केरल का था।",
+     "2. जनगणना 2011 के अनुसार राज्यों में सबसे अधिक जनसंख्या घनत्व बिहार का था।",
+     "3. जनगणना 2011 के अनुसार भारत का कुल लिंगानुपात प्रति 1,000 पुरुषों पर 1,000 महिलाओं से अधिक था।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 2",
+     "(c) केवल 1 और 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Kerala recorded 1,084 females per 1,000 males.",
+     "hi": "केरल में प्रति 1,000 पुरुषों पर 1,084 महिलाएँ दर्ज हुईं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Bihar recorded about 1,100 persons per sq km.",
+     "hi": "बिहार में प्रति वर्ग किमी लगभग 1,100 व्यक्ति दर्ज हुए।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "It was 943 females per 1,000 males.",
+     "hi": "यह प्रति 1,000 पुरुषों पर 943 महिलाएँ था।"
+    }
+   ],
+   "trap": {
+    "en": "Kerala's figure above 1,000 makes students assume the national figure is close to it. Census-dated facts also age: check whether a newer census has been released.",
+    "hi": "केरल का 1,000 से अधिक आँकड़ा देखकर छात्र मान लेते हैं कि राष्ट्रीय आँकड़ा भी आसपास होगा। जनगणना-आधारित तथ्य पुराने भी पड़ते हैं: देखें कि नई जनगणना के आँकड़े आए हैं या नहीं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-042",
+   "topic": "Demographic transition",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. In the second stage of the demographic transition, death rates fall while birth rates remain high.",
+     "2. Population grows fastest in the first stage, when birth and death rates are both high.",
+     "3. In the last stage, both birth and death rates are low."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. जनांकिकीय संक्रमण की दूसरी अवस्था में मृत्यु दर घटती है, जबकि जन्म दर ऊँची बनी रहती है।",
+     "2. जनसंख्या सबसे तेज़ी से पहली अवस्था में बढ़ती है, जब जन्म और मृत्यु दोनों दरें ऊँची होती हैं।",
+     "3. अंतिम अवस्था में जन्म और मृत्यु दोनों दरें कम होती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) केवल 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Better food, sanitation and medicine cut deaths before families start having fewer children.",
+     "hi": "बेहतर भोजन, स्वच्छता और दवाओं से मौतें घटती हैं, जबकि परिवार अभी कम बच्चे नहीं करते।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "In the first stage high births are cancelled out by high deaths, so growth is slow; the fastest growth comes in the second stage.",
+     "hi": "पहली अवस्था में ऊँची जन्म दर को ऊँची मृत्यु दर काट देती है, इसलिए वृद्धि धीमी रहती है; सबसे तेज़ वृद्धि दूसरी अवस्था में होती है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Population then grows slowly or levels off.",
+     "hi": "तब जनसंख्या धीरे बढ़ती है या स्थिर हो जाती है।"
+    }
+   ],
+   "trap": {
+    "en": "'High birth rate' is read as 'fast growth'; growth depends on the gap between births and deaths.",
+    "hi": "'ऊँची जन्म दर' को 'तेज़ वृद्धि' समझ लिया जाता है; वृद्धि जन्म और मृत्यु के अंतर पर निर्भर करती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-043",
+   "topic": "Rural and urban settlements",
+   "trapType": "wrong-number-or-date",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Compact settlements are common in fertile alluvial plains.",
+     "2. To be a census town, a place needs a population of at least 5,000 and a density of at least 400 persons per sq km, among other conditions.",
+     "3. At least 75 per cent of the male main workers in a census town must work outside agriculture."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. उपजाऊ जलोढ़ मैदानों में सघन (संहत) बस्तियाँ आम हैं।",
+     "2. जनगणना नगर होने के लिए किसी स्थान की जनसंख्या कम से कम 5,000 और घनत्व कम से कम 400 व्यक्ति प्रति वर्ग किमी होना चाहिए, साथ ही अन्य शर्तें भी।",
+     "3. जनगणना नगर में कम से कम 75 प्रतिशत पुरुष मुख्य श्रमिक कृषि से बाहर के कार्यों में लगे होने चाहिए।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Level, productive land supports many people living close together.",
+     "hi": "समतल, उपजाऊ भूमि पर बहुत से लोग पास-पास रह सकते हैं।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "These are criteria used by the Census of India.",
+     "hi": "ये भारत की जनगणना के मानदंड हैं।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "This third test separates an urban place from a large village.",
+     "hi": "यह तीसरी कसौटी नगरीय स्थान को बड़े गाँव से अलग करती है।"
+    }
+   ],
+   "trap": {
+    "en": "Three precise numbers in a row make students suspect that one has been altered.",
+    "hi": "लगातार तीन सटीक संख्याएँ देखकर छात्र संदेह करते हैं कि किसी एक को बदला गया होगा।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-044",
+   "topic": "Urban terms",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. A conurbation forms when separate towns and cities grow and merge into one continuous urban area.",
+     "2. The term megalopolis was popularised by Jean Gottmann for the urban belt from Boston to Washington.",
+     "3. A primate city is the smallest city at the bottom of a country's urban hierarchy."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सन्नगर (कॉनर्बेशन) तब बनता है जब अलग-अलग कस्बे और शहर बढ़कर एक निरंतर नगरीय क्षेत्र में मिल जाते हैं।",
+     "2. मेगालोपोलिस शब्द को ज़्याँ गॉटमैन ने बोस्टन से वॉशिंगटन तक की नगरीय पट्टी के लिए लोकप्रिय बनाया।",
+     "3. प्रमुख नगर (प्राइमेट सिटी) किसी देश के नगरीय पदानुक्रम में सबसे नीचे का सबसे छोटा नगर होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "The term was coined by Patrick Geddes.",
+     "hi": "यह शब्द पैट्रिक गेडिस ने दिया।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "It describes a chain of metropolitan areas forming one urban region.",
+     "hi": "यह महानगरीय क्षेत्रों की उस शृंखला को कहते हैं जो मिलकर एक नगरीय प्रदेश बनाती है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "A primate city is the largest city, many times bigger than the next, and dominant in national life.",
+     "hi": "प्रमुख नगर सबसे बड़ा नगर होता है, अगले नगर से कई गुना बड़ा, और राष्ट्रीय जीवन पर हावी रहता है।"
+    }
+   ],
+   "trap": {
+    "en": "'Primate' suggests 'primitive' to some readers; it comes from 'first'.",
+    "hi": "'प्राइमेट' शब्द से कुछ लोगों को 'आदिम' का भाव आता है; इसका मूल अर्थ 'प्रथम' है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-045",
+   "topic": "Migration",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "Statement-I: In India, women form the majority of migrants counted by place of last residence.",
+     "Statement-II: Most women migrants in India move in search of employment."
+    ],
+    "question": "Which one of the following is correct in respect of the above statements?",
+    "options": [
+     "(a) Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+     "(b) Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+     "(c) Statement-I is correct but Statement-II is incorrect",
+     "(d) Statement-I is incorrect but Statement-II is correct"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: भारत में अंतिम निवास-स्थान के आधार पर गिने गए प्रवासियों में बहुमत महिलाओं का है।",
+     "कथन-II: भारत में अधिकांश महिला प्रवासी रोज़गार की तलाश में स्थान बदलती हैं।"
+    ],
+    "question": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "(a) कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "(b) कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "(c) कथन-I सही है, किंतु कथन-II ग़लत है",
+     "(d) कथन-I ग़लत है, किंतु कथन-II सही है"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Census 2011 data show women far outnumbering men among such migrants.",
+     "hi": "जनगणना 2011 के आँकड़ों में ऐसे प्रवासियों में महिलाएँ पुरुषों से कहीं अधिक हैं।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Marriage is the reason most often reported by women migrants; work is the leading reason among men.",
+     "hi": "महिला प्रवासी सबसे अधिक विवाह को कारण बताती हैं; पुरुषों में प्रमुख कारण काम-धंधा है।"
+    }
+   ],
+   "trap": {
+    "en": "News coverage links migration with jobs, so students apply the male pattern to women.",
+    "hi": "समाचारों में प्रवास को नौकरी से जोड़ा जाता है, इसलिए छात्र पुरुषों का पैटर्न महिलाओं पर लागू कर देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-046",
+   "topic": "Shifting cultivation",
+   "trapType": "similar-name",
+   "en": {
+    "stem": "Consider the following pairs (Local name of shifting cultivation : Region):",
+    "statements": [
+     "1. Jhum : North-east India",
+     "2. Milpa : Mexico and Central America",
+     "3. Roca : Malaysia"
+    ],
+    "question": "How many of the pairs given above are correctly matched?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित युग्मों पर विचार कीजिए (स्थानांतरी कृषि का स्थानीय नाम : क्षेत्र):",
+    "statements": [
+     "1. झूम : उत्तर-पूर्व भारत",
+     "2. मिल्पा : मैक्सिको और मध्य अमेरिका",
+     "3. रोका : मलेशिया"
+    ],
+    "question": "उपर्युक्त में से कितने युग्म सही सुमेलित हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 1,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Jhum is practised on hill slopes in States such as Mizoram and Nagaland.",
+     "hi": "झूम मिज़ोरम और नागालैंड जैसे राज्यों की पहाड़ी ढलानों पर होती है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "Milpa fields traditionally mix maize, beans and squash.",
+     "hi": "मिल्पा खेतों में परंपरागत रूप से मक्का, सेम और कद्दू साथ उगाए जाते हैं।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Roca is the Brazilian name; in Malaysia and Indonesia it is called ladang.",
+     "hi": "रोका ब्राज़ील का नाम है; मलेशिया और इंडोनेशिया में इसे लदांग कहते हैं।"
+    }
+   ],
+   "trap": {
+    "en": "Many regional names for one practice invite swaps between continents.",
+    "hi": "एक ही पद्धति के कई क्षेत्रीय नाम महाद्वीपों के बीच अदला-बदली को न्योता देते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-047",
+   "topic": "Longitude and time",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Indian Standard Time is based on the 82°30' E meridian.",
+     "2. One degree of longitude corresponds to four minutes of time.",
+     "3. A ship crossing the International Date Line from west to east moves its calendar one day forward."
+    ],
+    "question": "Which of the statements given above is/are correct?",
+    "options": [
+     "(a) 1 and 2 only",
+     "(b) 1 only",
+     "(c) 2 only",
+     "(d) 1, 2 and 3"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भारतीय मानक समय 82°30' पूर्व देशांतर पर आधारित है।",
+     "2. देशांतर का एक अंश समय के चार मिनट के बराबर है।",
+     "3. अंतरराष्ट्रीय तिथि रेखा को पश्चिम से पूर्व की ओर पार करने वाला जहाज़ अपना कैलेंडर एक दिन आगे कर देता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "(a) केवल 1 और 2",
+     "(b) केवल 1",
+     "(c) केवल 2",
+     "(d) 1, 2 और 3"
+    ]
+   },
+   "answerIndex": 0,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "This makes IST five and a half hours ahead of Greenwich Mean Time.",
+     "hi": "इसी से IST ग्रीनविच माध्य समय से साढ़े पाँच घंटे आगे है।"
+    },
+    {
+     "n": 2,
+     "correct": true,
+     "en": "The earth turns 360 degrees in 24 hours, that is 15 degrees an hour.",
+     "hi": "पृथ्वी 24 घंटे में 360 अंश घूमती है, यानी एक घंटे में 15 अंश।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Crossing eastward, the ship sets its calendar back a day and repeats a date; crossing westward it moves a day forward.",
+     "hi": "पूर्व की ओर पार करने पर जहाज़ कैलेंडर एक दिन पीछे करता है और एक तिथि दोहराई जाती है; पश्चिम की ओर पार करने पर एक दिन आगे बढ़ता है।"
+    }
+   ],
+   "trap": {
+    "en": "Going east puts clocks ahead, and students carry that over to the date line, where the date drops back.",
+    "hi": "पूर्व की ओर जाने पर घड़ी आगे होती है, और छात्र वही नियम तिथि रेखा पर लगा देते हैं, जहाँ तिथि पीछे हो जाती है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-048",
+   "topic": "Seasons",
+   "trapType": "reversed-cause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The earth is closest to the sun in early January.",
+     "2. Seasons are caused mainly by changes in the earth's distance from the sun.",
+     "3. On the June solstice, the noon sun is overhead at the Tropic of Cancer."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 and 3 only",
+     "(d) 2 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पृथ्वी जनवरी की शुरुआत में सूर्य के सबसे निकट होती है।",
+     "2. ऋतुएँ मुख्यतः पृथ्वी और सूर्य की दूरी में बदलाव के कारण होती हैं।",
+     "3. जून संक्रांति पर दोपहर का सूर्य कर्क रेखा पर सिर के ठीक ऊपर होता है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2 और 3",
+     "(d) केवल 2"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "This position is called perihelion; it falls in the northern winter.",
+     "hi": "इस स्थिति को उपसौर कहते हैं; यह उत्तरी गोलार्ध की सर्दी में पड़ती है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Seasons come from the tilt of the earth's axis, which changes the angle of sunlight and the length of the day; distance matters little.",
+     "hi": "ऋतुएँ पृथ्वी के अक्ष के झुकाव से होती हैं, जो धूप के कोण और दिन की लंबाई को बदलता है; दूरी का प्रभाव नगण्य है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "This is the northernmost line the overhead sun reaches.",
+     "hi": "यह वह सबसे उत्तरी रेखा है जहाँ तक सूर्य सिर के ठीक ऊपर पहुँचता है।"
+    }
+   ],
+   "trap": {
+    "en": "If you believe distance causes seasons, statement 1 looks wrong; both statements test the same idea.",
+    "hi": "यदि आप मानते हैं कि दूरी ऋतुएँ बनाती है, तो कथन 1 ग़लत लगता है; दोनों कथन एक ही समझ की जाँच करते हैं।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-049",
+   "topic": "Lakes of India",
+   "trapType": "except-clause",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. Loktak Lake is known for floating masses of vegetation called phumdis.",
+     "2. Sambhar is a freshwater lake fed by melting snow.",
+     "3. Chilika is a brackish-water lagoon on the Odisha coast."
+    ],
+    "question": "Which of the statements given above is/are NOT correct?",
+    "options": [
+     "(a) 1 only",
+     "(b) 1 and 2 only",
+     "(c) 2 only",
+     "(d) 2 and 3 only"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लोकटक झील 'फुमदी' नामक तैरती वनस्पति के समूहों के लिए जानी जाती है।",
+     "2. सांभर हिम के पिघलने से भरने वाली मीठे पानी की झील है।",
+     "3. चिल्का ओडिशा तट पर खारे पानी का लैगून है।"
+    ],
+    "question": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "(a) केवल 1",
+     "(b) केवल 1 और 2",
+     "(c) केवल 2",
+     "(d) केवल 2 और 3"
+    ]
+   },
+   "answerIndex": 2,
+   "why": [
+    {
+     "n": 1,
+     "correct": true,
+     "en": "Keibul Lamjao, a floating national park on the phumdis, is home to the sangai deer.",
+     "hi": "फुमदियों पर बना तैरता राष्ट्रीय उद्यान केइबुल लामजाओ संगाई हिरण का घर है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Sambhar is an inland salt lake in Rajasthan and a major source of salt.",
+     "hi": "सांभर राजस्थान की अंतःस्थलीय खारी झील है और नमक का बड़ा स्रोत है।"
+    },
+    {
+     "n": 3,
+     "correct": true,
+     "en": "Sea water and river water mix in it, and it is a major winter home for migratory birds.",
+     "hi": "इसमें समुद्री और नदी जल मिलता है, और यह प्रवासी पक्षियों का प्रमुख शीतकालीन ठिकाना है।"
+    }
+   ],
+   "trap": {
+    "en": "In a NOT question, an unusual-sounding true fact (a floating national park) draws attention away from the plainly false one.",
+    "hi": "'सही नहीं' वाले प्रश्न में असामान्य लगने वाला सही तथ्य (तैरता राष्ट्रीय उद्यान) ध्यान भटकाता है, और स्पष्ट ग़लत कथन छूट जाता है।"
+   },
+   "checkFlag": null
+  },
+  {
+   "id": "trap-geography-050",
+   "topic": "Oil fields",
+   "trapType": "swapped-institution",
+   "en": {
+    "stem": "Consider the following statements:",
+    "statements": [
+     "1. The Digboi oil field lies in Arunachal Pradesh.",
+     "2. Mumbai High is an onshore oil field.",
+     "3. The Ankleshwar oil field is in Assam."
+    ],
+    "question": "How many of the above statements are correct?",
+    "options": [
+     "(a) Only one",
+     "(b) Only two",
+     "(c) All three",
+     "(d) None"
+    ]
+   },
+   "hi": {
+    "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. डिगबोई तेल क्षेत्र अरुणाचल प्रदेश में है।",
+     "2. मुंबई हाई एक स्थलीय (ऑनशोर) तेल क्षेत्र है।",
+     "3. अंकलेश्वर तेल क्षेत्र असम में है।"
+    ],
+    "question": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "(a) केवल एक",
+     "(b) केवल दो",
+     "(c) तीनों",
+     "(d) कोई नहीं"
+    ]
+   },
+   "answerIndex": 3,
+   "why": [
+    {
+     "n": 1,
+     "correct": false,
+     "en": "Digboi is in Assam and is one of the oldest oil fields in India.",
+     "hi": "डिगबोई असम में है और भारत के सबसे पुराने तेल क्षेत्रों में से है।"
+    },
+    {
+     "n": 2,
+     "correct": false,
+     "en": "Mumbai High lies offshore in the Arabian Sea.",
+     "hi": "मुंबई हाई अरब सागर में अपतटीय (ऑफ़शोर) क्षेत्र है।"
+    },
+    {
+     "n": 3,
+     "correct": false,
+     "en": "Ankleshwar is in Gujarat.",
+     "hi": "अंकलेश्वर गुजरात में है।"
+    }
+   ],
+   "trap": {
+    "en": "Each statement is close to a true fact, and 'None' feels unsafe, so students settle on 'Only one'.",
+    "hi": "हर कथन किसी सही तथ्य के क़रीब है, और 'कोई नहीं' जोखिम भरा लगता है, इसलिए छात्र 'केवल एक' पर रुक जाते हैं।"
+   },
+   "checkFlag": null
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "n": 345,
+ "id": "forex-reserves",
+ "title": "विदेशी मुद्रा भंडार",
+ "format": "calm",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र और रेखाचित्र: Aspiran"
+ },
+ "segments": [
+  {
+   "needsPicture": "Stack of gold bars in a secure vault, soft light, no markings readable",
+   "kb": "in",
+   "fit": "blur",
+   "say": "उन्नीस सौ इक्यानवे में भारत का विदेशी मुद्रा भंडार कुछ ही हफ़्तों के आयात जितना बचा था, और देश को सोना गिरवी रखना पड़ा। आज यह भंडार क्या है?"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भंडार के चार हिस्से",
+    "items": [
+     "विदेशी मुद्रा परिसंपत्तियाँ",
+     "सोना",
+     "विशेष आहरण अधिकार (SDR)",
+     "IMF में आरक्षित किस्त"
+    ]
+   },
+   "say": "भंडार के चार हिस्से हैं: विदेशी मुद्रा परिसंपत्तियाँ, सोना, आईएमएफ़ के विशेष आहरण अधिकार, और आईएमएफ़ में आरक्षित किस्त। सबसे बड़ा हिस्सा पहला है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "डॉलर ही नहीं",
+    "items": [
+     "भंडार डॉलर, यूरो, येन, पाउंड में",
+     "अधिकतर विदेशी सरकारी बॉन्ड में लगा",
+     "सब डॉलर में गिना जाता है"
+    ]
+   },
+   "say": "इसमें डॉलर के अलावा यूरो, पाउंड और येन भी हैं, इसलिए इन मुद्राओं के बदलने से भी भंडार का डॉलर आँकड़ा बदल जाता है।"
+  },
+  {
+   "needsPicture": "Exterior of a central bank style building with columns, generic, no name or emblem visible",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "इसका संरक्षक आरबीआई है, जो इसे सुरक्षा, तरलता और फिर कमाई, इसी क्रम में ध्यान रखकर निवेश करता है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भंडार किस काम आता है",
+    "items": [
+     "आयात का भुगतान",
+     "रुपये के तेज़ उतार-चढ़ाव पर रोक",
+     "विदेशी कर्ज़ चुकाने का भरोसा",
+     "निवेशकों का विश्वास"
+    ]
+   },
+   "say": "भंडार संकट में आयात चुकाता है, रुपये के तेज़ उतार-चढ़ाव को थामता है, और विदेशी निवेशकों को भरोसा देता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "कितना काफ़ी है",
+    "left": {
+     "title": "आयात कवर",
+     "items": [
+      "कितने महीनों का आयात चुका सकता है",
+      "पुराना नियम: कम से कम तीन महीने"
+     ]
+    },
+    "right": {
+     "title": "अल्पकालिक कर्ज़",
+     "items": [
+      "एक साल में चुकाने वाला विदेशी कर्ज़",
+      "भंडार इससे ज़्यादा होना चाहिए"
+     ]
+    }
+   },
+   "say": "पर्याप्तता दो तरह से आँकी जाती है: भंडार कितने महीनों का आयात चुका सकता है, और क्या यह एक साल में चुकाने वाले विदेशी कर्ज़ से ज़्यादा है।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "भंडार की क़ीमत",
+    "items": [
+     "विदेशी बॉन्ड पर कम ब्याज",
+     "रुपये में बदलाव से नुक़सान का जोखिम",
+     "बहुत बड़ा भंडार भी महँगा"
+    ]
+   },
+   "say": "पर भंडार मुफ़्त नहीं है: विदेशी बॉन्ड पर ब्याज कम मिलता है, जबकि देश ख़ुद ऊँचे ब्याज पर उधार लेता है।"
+  },
+  {
+   "needsPicture": "Cargo containers stacked at a port under a clear sky, aerial view",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए ताज़ा आँकड़ा आरबीआई के साप्ताहिक परिशिष्ट से लीजिए, और भंडार को उसकी बनावट और आयात कवर से आँकिए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "RBI, Weekly Statistical Supplement: components of foreign exchange reserves (foreign currency assets, gold, SDRs, reserve tranche position in the IMF)",
+  "RBI, Half-yearly Report on Management of Foreign Exchange Reserves: legal framework under the RBI Act, 1934; objectives of safety, liquidity and return; multi-currency composition and valuation changes",
+  "RBI, history volumes: 1991 balance of payments crisis, gold pledged to raise foreign currency",
+  "NCERT Class 12, Indian Economic Development, ch. 3 (Liberalisation, Privatisation and Globalisation): the 1991 crisis and low foreign exchange reserves"
+ ],
+ "quiz": [
+  {
+   "q": "भारत के विदेशी मुद्रा भंडार में इनमें से कौन-सा शामिल नहीं है?",
+   "options": [
+    "विशेष आहरण अधिकार (SDR)",
+    "IMF में आरक्षित किस्त",
+    "सोना",
+    "विदेशी निवेशकों के भारतीय शेयर"
+   ],
+   "answerIndex": 3,
+   "why": "भंडार में विदेशी मुद्रा परिसंपत्तियाँ, सोना, SDR और आरक्षित किस्त होते हैं; भारत में विदेशी निवेशकों के शेयर इसमें नहीं गिने जाते।"
+  },
+  {
+   "q": "भंडार का सबसे बड़ा हिस्सा कौन-सा है?",
+   "options": [
+    "विदेशी मुद्रा परिसंपत्तियाँ",
+    "सोना",
+    "SDR",
+    "आरक्षित किस्त"
+   ],
+   "answerIndex": 0,
+   "why": "RBI के आँकड़ों में विदेशी मुद्रा परिसंपत्तियाँ भंडार का सबसे बड़ा हिस्सा हैं।"
+  },
+  {
+   "q": "डॉलर के मुक़ाबले यूरो कमज़ोर हो जाए, तो भंडार के डॉलर आँकड़े पर क्या असर हो सकता है?",
+   "options": [
+    "कोई असर नहीं",
+    "आँकड़ा बढ़ सकता है",
+    "आँकड़ा घट सकता है",
+    "भंडार में सोना घट जाता है"
+   ],
+   "answerIndex": 2,
+   "why": "भंडार डॉलर में गिना जाता है, इसलिए उसमें रखे यूरो का डॉलर मूल्य घटने से कुल आँकड़ा घट सकता है।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, not reviewed. Written directly in Hindi; a Hindi-medium reviewer should read it against the NCERT Hindi editions before approval. Built on the Mac with Aspiran Studio (Maya 2 voice, paintings for needsPicture segments). English review note: No reserve level is spoken or shown: the figure moves every week and must be taken from RBI's latest Weekly Statistical Supplement if a reviewer wants it on screen. Check the 1991 wording and the import-cover rule of thumb. The vault and building pictures must carry no real institution's name or emblem.",
+ "titleEn": "India's Forex Reserves",
+ "lang": "hi",
+ "status": "draft"
+}

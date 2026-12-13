@@ -1,0 +1,152 @@
+{
+ "n": 330,
+ "id": "how-upi-works",
+ "title": "UPI कैसे काम करता है",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "hi",
+ "endcard": {
+  "from": 1,
+  "line": "चित्र और रेखाचित्र: Aspiran"
+ },
+ "segments": [
+  {
+   "needsPicture": "Hand scanning a QR code at a small vegetable stall with a phone, hands only",
+   "kb": "in",
+   "fit": "blur",
+   "say": "सब्ज़ी के ठेले पर लगा एक क्यूआर कोड, और कुछ सेकंड में पैसा एक बैंक से दूसरे बैंक में। इन कुछ सेकंडों में असल में होता क्या है?"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "UPI क्या है",
+    "items": [
+     "NPCI ने 2016 में शुरू किया",
+     "NPCI: RBI और बैंक संघ की पहल, लाभ-रहित कंपनी",
+     "एक ऐप से कई बैंक खाते"
+    ]
+   },
+   "say": "यूपीआई को भारतीय राष्ट्रीय भुगतान निगम, यानी एनपीसीआई, ने दो हज़ार सोलह में शुरू किया। एनपीसीआई रिज़र्व बैंक और भारतीय बैंक संघ की पहल पर बनी एक लाभ-रहित कंपनी है।"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "एक भुगतान का सफ़र",
+    "items": [
+     "UPI ID या QR से भुगतान",
+     "UPI PIN से मंज़ूरी",
+     "आपका बैंक → NPCI स्विच",
+     "पाने वाले का बैंक, खाते में पैसा"
+    ]
+   },
+   "say": "आप ऐप में राशि डालकर यूपीआई पिन देते हैं। आपका बैंक खाते से पैसा काटकर संदेश एनपीसीआई के स्विच को भेजता है, स्विच पाने वाले के बैंक तक पहुँचाता है, और वह बैंक खाते में पैसा डाल देता है।"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "ऐप या बैंक?",
+    "left": {
+     "title": "भुगतान ऐप",
+     "items": [
+      "सिर्फ़ इंटरफ़ेस",
+      "पैसा नहीं रखता"
+     ]
+    },
+    "right": {
+     "title": "बैंक",
+     "items": [
+      "खाता और पैसा वहीं",
+      "असल लेनदेन बैंकों के बीच"
+     ]
+    }
+   },
+   "say": "ध्यान दीजिए, भुगतान ऐप पैसा अपने पास नहीं रखता। पैसा हमेशा बैंक खाते से बैंक खाते में जाता है; ऐप सिर्फ़ दरवाज़ा है। इसी को अंतर-संचालनीयता कहते हैं: किसी भी ऐप से किसी भी बैंक तक।"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "क्यों फैला",
+    "items": [
+     "चौबीसों घंटे, तुरंत",
+     "₹2,000 तक के भुगतान पर दुकानदार से शुल्क नहीं",
+     "QR कोड सस्ता और आसान"
+    ]
+   },
+   "say": "यह चौबीसों घंटे चलता है, और दो हज़ार रुपये तक के व्यापारी भुगतान पर दुकानदार से कोई शुल्क नहीं लगता; इससे बड़े कुछ भुगतानों पर शुल्क का ढाँचा घोषित हुआ है, पर उसका लागू होना टल गया है। दो हज़ार छब्बीस में एक महीने में पच्चीस अरब के आसपास लेनदेन होने लगे।",
+   "numbers": [
+    {
+     "text": "25 अरब+",
+     "sub": "मासिक लेनदेन, अक्टूबर 2026 (NPCI)",
+     "word": "पच्चीस"
+    }
+   ]
+  },
+  {
+   "needsPicture": "Travellers in an airport terminal using phones, no identifiable faces",
+   "kb": "pan",
+   "fit": "blur",
+   "say": "अब यूपीआई सीमा पार भी जा रहा है। सिंगापुर की पे-नाउ प्रणाली से इसका जुड़ाव हुआ है, और कई देशों में भारतीय यात्री इससे भुगतान कर सकते हैं। साइबर धोखाधड़ी इसकी बड़ी चुनौती है।"
+  },
+  {
+   "needsPicture": "Abstract digital network of glowing nodes and lines on a dark background",
+   "kb": "out",
+   "fit": "blur",
+   "say": "जीएस पेपर तीन के लिए: डिजिटल सार्वजनिक ढाँचे का उदाहरण, वित्तीय समावेशन, और सुरक्षा की चुनौतियाँ। लेनदेन के ताज़ा आँकड़े एनपीसीआई की वेबसाइट से लीजिए।"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NPCI, UPI product overview: launched 2016; interoperable, real-time bank-account-to-bank-account payments authorised by UPI PIN",
+  "NPCI, About Us: umbrella organisation for retail payments set up under the guidance of RBI and the Indian Banks' Association as a not-for-profit company",
+  "NPCI data (reported by DD News, 1 December 2026): 25.47 billion UPI transactions in October 2026 and 24.72 billion in November 2026",
+  "RBI and Monetary Authority of Singapore, February 2023: UPI-PayNow linkage (PIB release)",
+  "Payment and Settlement Systems Act, 2007, Section 10A as amended by the Taxation and Other Laws (Amendment) Act, 2026; Department of Financial Services notification S.O. 5067(E), 14 September 2026: UPI and RuPay debit card payments up to Rs 2,000 charge-free; NPCI circular of 15 September 2026 set 0.4 per cent MDR on specified merchant payments above Rs 2,000 from 15 October 2026, deferred by NPCI on 13 October 2026 with no new date"
+ ],
+ "quiz": [
+  {
+   "q": "UPI किस संस्था ने विकसित किया?",
+   "options": [
+    "SEBI",
+    "NPCI",
+    "NABARD",
+    "SBI"
+   ],
+   "answerIndex": 1,
+   "why": "भारतीय राष्ट्रीय भुगतान निगम (NPCI) UPI चलाता है।"
+  },
+  {
+   "q": "UPI भुगतान में पैसा कहाँ से कहाँ जाता है?",
+   "options": [
+    "ऐप के वॉलेट से ऐप के वॉलेट में",
+    "RBI के खाते में",
+    "बैंक खाते से बैंक खाते में",
+    "नक़द में"
+   ],
+   "answerIndex": 2,
+   "why": "ऐप केवल इंटरफ़ेस है; पैसा बैंक खातों के बीच जाता है।"
+  },
+  {
+   "q": "UPI किस वर्ष शुरू हुआ?",
+   "options": [
+    "2016",
+    "2014",
+    "2019",
+    "2012"
+   ],
+   "answerIndex": 0,
+   "why": "NPCI ने UPI 2016 में शुरू किया।"
+  }
+ ],
+ "reviewNote": "HINDI DRAFT, not reviewed. Written directly in Hindi; a Hindi-medium reviewer should read it against the NCERT Hindi editions before approval. Built on the Mac with Aspiran Studio (Maya 2 voice, paintings for needsPicture segments). English review note: Check the transaction flow wording with NPCI documentation (payer PSP, NPCI switch, beneficiary bank). Updated 11 Dec 2026: monthly volume about 25 billion (October 2026, NPCI). Zero MDR now applies by law only to payments up to Rs 2,000; NPCI's 0.4 per cent MDR on specified merchant payments above Rs 2,000 was deferred on 13 October 2026 with no new date (press reports in December 2026 mention April 2027): recheck before release. Moving facts: monthly volumes; countries accepting UPI; any MDR change.",
+ "titleEn": "How UPI Works",
+ "lang": "hi",
+ "status": "draft"
+}
