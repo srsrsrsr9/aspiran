@@ -1,0 +1,2109 @@
+{
+ "schema": "upsc-pods/mock-source@1",
+ "id": "trap-economy",
+ "title": "Prelims traps: Economy",
+ "hi": {
+  "title": "प्रीलिम्स के जाल: अर्थव्यवस्था"
+ },
+ "paper": "prelims-gs1",
+ "section": "Trap set",
+ "minutes": 60,
+ "marking": {
+  "right": 2,
+  "wrong": -0.66,
+  "blank": 0
+ },
+ "note": "50 original economy questions built around the traps UPSC sets: swapped institutions, reversed causes, half-true statements, extreme words. Each answer explains every statement and names the trap.",
+ "sources": [
+  "NCERT textbooks (Classes VI to XII)",
+  "Constitution of India (legislative.gov.in)",
+  "PIB, PRS and ministry websites"
+ ],
+ "verify": "Check every answer. Facts as of December 2026; open items are in content/trap-bank/TO-CHECK.md.",
+ "questions": [
+  {
+   "topic": "National income",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Subtracting depreciation from GDP at market prices gives NDP at market prices.",
+    "2. GNP equals GDP plus net factor income from abroad.",
+    "3. NNP at factor cost is what is usually called national income.",
+    "4. Government transfer payments such as old-age pensions are counted in GDP."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: gross minus depreciation gives net.\n2. Correct: adding net factor income from abroad moves from domestic to national.\n3. Correct: national income in the strict sense is NNP at factor cost.\n4. Wrong: transfer payments are not payments for current production, so they are left out of GDP.\nThe trap: Three textbook identities lull you into accepting the fourth; spending by government is not the same as production.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. बाज़ार क़ीमतों पर GDP से मूल्यह्रास घटाने पर बाज़ार क़ीमतों पर NDP मिलता है।",
+     "2. GNP, GDP और विदेश से शुद्ध साधन आय के योग के बराबर होता है।",
+     "3. साधन लागत पर NNP को ही सामान्यतः राष्ट्रीय आय कहा जाता है।",
+     "4. वृद्धावस्था पेंशन जैसे सरकारी हस्तांतरण भुगतान GDP में गिने जाते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "चारों"
+    ],
+    "why": "1. सही: सकल में से मूल्यह्रास घटाने पर शुद्ध मिलता है।\n2. सही: विदेश से शुद्ध साधन आय जोड़ने पर घरेलू से राष्ट्रीय पर पहुँचते हैं।\n3. सही: कड़े अर्थ में राष्ट्रीय आय साधन लागत पर NNP है।\n4. ग़लत: हस्तांतरण भुगतान चालू उत्पादन के बदले नहीं होते, इसलिए GDP में नहीं गिने जाते।\nजाल: तीन पाठ्यपुस्तकीय सूत्र आपको चौथा कथन भी मान लेने को उकसाते हैं; सरकार का हर व्यय उत्पादन नहीं होता।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-001"
+  },
+  {
+   "topic": "National income",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Nominal GDP can rise in a year in which real GDP falls.",
+    "Statement-II: Nominal GDP is valued at current prices, so it also rises when the general price level rises."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: if prices rise faster than output falls, nominal GDP still goes up.\n2. Correct, and this is exactly why nominal GDP can rise while real output falls, so II explains I.\nThe trap: Readers who equate any GDP rise with more output reject Statement-I; the price effect explains it.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: किसी वर्ष में वास्तविक GDP घटने पर भी सांकेतिक GDP बढ़ सकता है।",
+     "कथन-II: सांकेतिक GDP चालू क़ीमतों पर मापा जाता है, इसलिए सामान्य क़ीमत स्तर बढ़ने पर भी यह बढ़ता है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: यदि क़ीमतें उत्पादन की गिरावट से तेज़ी से बढ़ें, तो सांकेतिक GDP फिर भी बढ़ेगा।\n2. सही, और यही कारण है कि वास्तविक उत्पादन घटने पर भी सांकेतिक GDP बढ़ सकता है; इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: जो हर GDP वृद्धि को अधिक उत्पादन मान लेते हैं, वे कथन-I को ग़लत समझते हैं; क़ीमत का प्रभाव इसकी व्याख्या करता है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-002"
+  },
+  {
+   "topic": "National income",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The GDP deflator covers all goods and services produced in the economy, including those not bought by consumers.",
+    "2. Prices of imported consumer goods enter the GDP deflator directly.",
+    "3. The CPI measures the cost of a basket whose weights are fixed from a base period."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: it is built from nominal and real GDP, so it covers capital goods and government output too.\n2. Wrong: imports are not domestic production, so their prices affect the CPI but not the deflator directly.\n3. Correct: the CPI uses fixed base-period weights, while the deflator's weights change with current output.\nThe trap: Treats the two price indices as covering the same goods; imports are the clearest difference.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. GDP अपस्फीतिक अर्थव्यवस्था में उत्पादित सभी वस्तुओं और सेवाओं को शामिल करता है, उन्हें भी जो उपभोक्ता नहीं ख़रीदते।",
+     "2. आयातित उपभोक्ता वस्तुओं की क़ीमतें सीधे GDP अपस्फीतिक में शामिल होती हैं।",
+     "3. CPI एक ऐसी टोकरी की लागत मापता है जिसके भार आधार अवधि से निश्चित होते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: यह सांकेतिक और वास्तविक GDP से बनता है, इसलिए पूँजीगत वस्तुएँ और सरकारी उत्पादन भी इसमें आते हैं।\n2. ग़लत: आयात घरेलू उत्पादन नहीं हैं, इसलिए उनकी क़ीमतें CPI को प्रभावित करती हैं, अपस्फीतिक को सीधे नहीं।\n3. सही: CPI में आधार अवधि के निश्चित भार होते हैं, जबकि अपस्फीतिक के भार चालू उत्पादन के साथ बदलते हैं।\nजाल: दोनों मूल्य सूचकांकों को एक ही वस्तुओं वाला मान लेता है; आयात इनका सबसे स्पष्ट अंतर है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-003"
+  },
+  {
+   "topic": "National income",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Human Development Index is published by the UNDP.",
+    "2. The income dimension of the HDI uses GDP per capita.",
+    "3. A Gini coefficient of zero indicates perfect equality of income."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 and 3 only",
+    "1, 2 and 3",
+    "1 and 3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: it appears in the UNDP's Human Development Report.\n2. Wrong: the HDI uses GNI per capita at purchasing power parity.\n3. Correct: zero means equal incomes; one means one person has everything.\nThe trap: GDP and GNI per capita sound interchangeable; the HDI uses the national, not the domestic, measure.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मानव विकास सूचकांक UNDP प्रकाशित करता है।",
+     "2. HDI का आय आयाम प्रति व्यक्ति GDP का उपयोग करता है।",
+     "3. शून्य गिनी गुणांक आय की पूर्ण समानता दर्शाता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2 और 3",
+     "1, 2 और 3",
+     "केवल 1 और 3"
+    ],
+    "why": "1. सही: यह UNDP की मानव विकास रिपोर्ट में आता है।\n2. ग़लत: HDI क्रय शक्ति समता पर प्रति व्यक्ति GNI का उपयोग करता है।\n3. सही: शून्य का अर्थ है सबकी आय बराबर; एक का अर्थ है सारी आय एक व्यक्ति के पास।\nजाल: प्रति व्यक्ति GDP और GNI एक जैसे लगते हैं; HDI राष्ट्रीय माप का उपयोग करता है, घरेलू का नहीं।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-economy-004"
+  },
+  {
+   "topic": "Money and banking",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. M3 is the measure usually called broad money.",
+    "2. M1 includes the time deposits of banks.",
+    "3. M4 includes total post office savings deposits.",
+    "4. Reserve money includes currency in circulation and bankers' deposits with the RBI."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: M3 = M1 plus time deposits with banks.\n2. Wrong: M1 is currency with the public, demand deposits with banks and other deposits with the RBI; time deposits enter at M3.\n3. Correct: M4 adds total post office deposits to M3.\n4. Correct: reserve money (M0) also includes other deposits with the RBI.\nThe trap: The M-series differ by one component each; placing time deposits one step too early is the usual slip.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. M3 को सामान्यतः व्यापक मुद्रा कहा जाता है।",
+     "2. M1 में बैंकों की सावधि जमाएँ शामिल होती हैं।",
+     "3. M4 में डाकघर की कुल बचत जमाएँ शामिल होती हैं।",
+     "4. आरक्षित मुद्रा में प्रचलन में मुद्रा और RBI के पास बैंकों की जमाएँ शामिल होती हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "चारों"
+    ],
+    "why": "1. सही: M3 = M1 और बैंकों की सावधि जमाएँ।\n2. ग़लत: M1 में जनता के पास मुद्रा, बैंकों की माँग जमाएँ और RBI के पास अन्य जमाएँ होती हैं; सावधि जमाएँ M3 में जुड़ती हैं।\n3. सही: M4 में M3 के साथ डाकघर की कुल जमाएँ जुड़ती हैं।\n4. सही: आरक्षित मुद्रा (M0) में RBI के पास अन्य जमाएँ भी शामिल हैं।\nजाल: M-श्रृंखला के माप एक-एक घटक से अलग होते हैं; सावधि जमाओं को एक कदम पहले रख देना आम ग़लती है।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-economy-005"
+  },
+  {
+   "topic": "Money and banking",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Banks keep the Cash Reserve Ratio as a cash balance with the RBI.",
+    "2. Banks earn interest from the RBI on their CRR balances.",
+    "3. SLR can be held in cash, gold or unencumbered approved securities.",
+    "4. Under the Banking Regulation Act, the RBI can set SLR at up to 40 per cent of net demand and time liabilities."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 and 2 only",
+    "3 and 4 only",
+    "4 only",
+    "2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: CRR is held with the RBI.\n2. Wrong (so this is the answer): the RBI pays no interest on CRR balances, which is why banks see CRR as a cost.\n3. Correct: SLR assets are kept by the bank itself.\n4. Correct: Section 24 sets a 40 per cent ceiling; the 2007 amendment removed the earlier floor.\nThe trap: Blurs CRR and SLR: SLR assets such as government securities earn returns, CRR balances do not.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. बैंक नक़द आरक्षित अनुपात (CRR) को RBI के पास नक़द शेष के रूप में रखते हैं।",
+     "2. बैंकों को अपने CRR शेष पर RBI से ब्याज मिलता है।",
+     "3. SLR नक़दी, सोने या भाररहित स्वीकृत प्रतिभूतियों के रूप में रखा जा सकता है।",
+     "4. बैंकिंग विनियमन अधिनियम के तहत RBI, SLR को शुद्ध माँग और सावधि देनदारियों के अधिकतम 40 प्रतिशत तक तय कर सकता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1 और 2",
+     "केवल 3 और 4",
+     "केवल 4",
+     "केवल 2"
+    ],
+    "why": "1. सही: CRR, RBI के पास रखा जाता है।\n2. ग़लत (इसलिए यही उत्तर है): RBI, CRR शेष पर कोई ब्याज नहीं देता, इसीलिए बैंक CRR को लागत मानते हैं।\n3. सही: SLR की परिसंपत्तियाँ बैंक स्वयं रखता है।\n4. सही: धारा 24 में 40 प्रतिशत की ऊपरी सीमा है; 2007 के संशोधन ने पहले वाली न्यूनतम सीमा हटा दी।\nजाल: CRR और SLR को मिला देता है: सरकारी प्रतिभूतियों जैसी SLR परिसंपत्तियों पर प्रतिफल मिलता है, CRR शेष पर नहीं।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-006"
+  },
+  {
+   "topic": "Money and banking",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: A rise in the Cash Reserve Ratio reduces the money multiplier.",
+    "Statement-II: A higher CRR leaves banks a smaller share of each deposit to lend onward."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: more of each deposit is locked up, so less new money is created.\n2. Correct, and this is the mechanism behind Statement-I, so II explains I.\nThe trap: Checks that you can connect the reserve rule to credit creation rather than treating the two as separate facts.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: नक़द आरक्षित अनुपात बढ़ने से मुद्रा गुणक घटता है।",
+     "कथन-II: ऊँचा CRR बैंकों के पास हर जमा का कम हिस्सा आगे उधार देने के लिए छोड़ता है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: हर जमा का अधिक भाग रुक जाता है, इसलिए कम नई मुद्रा बनती है।\n2. सही, और यही कथन-I के पीछे की प्रक्रिया है; इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: यह देखता है कि आप आरक्षित नियम को साख सृजन से जोड़ पाते हैं या दोनों को अलग तथ्य मानते हैं।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-007"
+  },
+  {
+   "topic": "Money and banking",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. A loan generally becomes a non-performing asset when interest or principal stays overdue for more than 90 days.",
+    "2. The SARFAESI Act, 2002 lets secured creditors enforce their security without going through a court.",
+    "3. Under the Insolvency and Bankruptcy Code, a corporate insolvency resolution must be completed within 180 days with no extension allowed."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: the 90-day overdue norm is the RBI's general rule for term loans.\n2. Correct: banks can take possession of secured assets after notice under the Act.\n3. Wrong: 180 days can be extended by 90 days, and the 2019 amendment set an overall limit of 330 days including litigation.\nThe trap: 'No extension allowed' turns the default time frame into an absolute one.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सामान्यतः जब ब्याज या मूलधन 90 दिनों से अधिक बकाया रहे, तो ऋण गैर-निष्पादित परिसंपत्ति (NPA) बन जाता है।",
+     "2. SARFAESI अधिनियम, 2002 सुरक्षित लेनदारों को न्यायालय गए बिना अपनी प्रतिभूति लागू करने देता है।",
+     "3. दिवाला और शोधन अक्षमता संहिता के तहत कॉरपोरेट दिवाला समाधान बिना किसी विस्तार के 180 दिनों में पूरा होना अनिवार्य है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: सावधि ऋणों के लिए RBI का सामान्य नियम 90 दिन का है।\n2. सही: अधिनियम के तहत नोटिस के बाद बैंक प्रतिभूत परिसंपत्तियों पर क़ब्ज़ा ले सकते हैं।\n3. ग़लत: 180 दिनों को 90 दिन बढ़ाया जा सकता है, और 2019 के संशोधन ने मुक़दमेबाज़ी सहित कुल 330 दिन की सीमा रखी।\nजाल: 'बिना किसी विस्तार के' वाक्यांश सामान्य समय-सीमा को पूर्ण सीमा बना देता है।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-economy-008"
+  },
+  {
+   "topic": "Money and banking",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Payments banks cannot lend or issue credit cards.",
+    "2. A payments bank may hold demand deposits of up to two lakh rupees per customer at the end of the day.",
+    "3. A payments bank must invest at least 75 per cent of its demand deposit balances in SLR-eligible government securities or treasury bills."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: they can issue debit cards but cannot take credit risk.\n2. Correct: the limit was raised from one lakh to two lakh rupees in 2021.\n3. Correct: the rest can be kept as deposits with scheduled commercial banks, up to 25 per cent.\nThe trap: Readers who remember the original one-lakh cap, or expect a catch in every item, reject a statement that is true.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पेमेंट्स बैंक ऋण नहीं दे सकते और क्रेडिट कार्ड जारी नहीं कर सकते।",
+     "2. पेमेंट्स बैंक दिन के अंत में प्रति ग्राहक अधिकतम दो लाख रुपये तक माँग जमा रख सकता है।",
+     "3. पेमेंट्स बैंक को अपनी माँग जमा का कम से कम 75 प्रतिशत SLR-पात्र सरकारी प्रतिभूतियों या ट्रेज़री बिलों में लगाना होता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: वे डेबिट कार्ड दे सकते हैं, पर ऋण जोखिम नहीं ले सकते।\n2. सही: 2021 में यह सीमा एक लाख से बढ़ाकर दो लाख रुपये की गई।\n3. सही: शेष, अधिकतम 25 प्रतिशत, अनुसूचित वाणिज्यिक बैंकों में जमा रखा जा सकता है।\nजाल: जो एक लाख की पुरानी सीमा याद रखते हैं, या हर प्रश्न में ग़लती ढूँढते हैं, वे एक सही कथन को अस्वीकार कर देते हैं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-economy-009"
+  },
+  {
+   "topic": "RBI and monetary policy",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Monetary Policy Committee has six members, three of them from the RBI.",
+    "2. The RBI Governor has a casting vote if the MPC is evenly split.",
+    "3. The inflation target of 4 per cent CPI inflation, with a band of 2 to 6 per cent, is set by the Central Government in consultation with the RBI.",
+    "4. MPC decisions on the repo rate need the approval of the Union Finance Ministry."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: the Governor, a Deputy Governor and one RBI officer, plus three external members named by the government.\n2. Correct: Section 45ZL of the RBI Act gives the Governor a second or casting vote.\n3. Correct: Section 45ZA of the RBI Act gives the government this role.\n4. Wrong: the government sets the target, but the MPC's rate decision is binding on the RBI with no ministry approval.\nThe trap: Stretches the government's role in setting the target into a role in setting the rate.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मौद्रिक नीति समिति में छह सदस्य हैं, जिनमें से तीन RBI से होते हैं।",
+     "2. मौद्रिक नीति समिति में मत बराबर होने पर RBI गवर्नर का निर्णायक मत होता है।",
+     "3. 2 से 6 प्रतिशत के दायरे के साथ 4 प्रतिशत CPI मुद्रास्फीति का लक्ष्य केंद्र सरकार RBI के परामर्श से तय करती है।",
+     "4. रेपो दर पर मौद्रिक नीति समिति के निर्णयों को केंद्रीय वित्त मंत्रालय की स्वीकृति चाहिए।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "चारों"
+    ],
+    "why": "1. सही: गवर्नर, एक डिप्टी गवर्नर और एक RBI अधिकारी, तथा सरकार द्वारा नामित तीन बाहरी सदस्य।\n2. सही: RBI अधिनियम की धारा 45ZL गवर्नर को दूसरा या निर्णायक मत देती है।\n3. सही: RBI अधिनियम की धारा 45ZA सरकार को यह भूमिका देती है।\n4. ग़लत: लक्ष्य सरकार तय करती है, पर दर पर मौद्रिक नीति समिति का निर्णय RBI पर बाध्यकारी है; मंत्रालय की स्वीकृति नहीं चाहिए।\nजाल: लक्ष्य तय करने में सरकार की भूमिका को दर तय करने तक खींच देता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-010"
+  },
+  {
+   "topic": "RBI and monetary policy",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The repo rate is the rate at which the RBI lends to banks against government securities.",
+    "2. The Standing Deposit Facility lets the RBI absorb liquidity from banks without giving collateral.",
+    "3. The Marginal Standing Facility rate is set below the repo rate."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "2 and 3 only",
+    "1 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: repo is collateralised short-term lending by the RBI.\n2. Correct: the SDF, introduced in 2022, is the floor of the liquidity corridor and needs no collateral.\n3. Wrong: MSF is the ceiling of the corridor, above the repo rate, as a penal window for emergency borrowing.\nThe trap: Flips the corridor: the emergency window sits above the repo rate, not below it.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. रेपो दर वह दर है जिस पर RBI सरकारी प्रतिभूतियों के बदले बैंकों को उधार देता है।",
+     "2. स्थायी जमा सुविधा (SDF) से RBI बिना संपार्श्विक दिए बैंकों से तरलता सोख सकता है।",
+     "3. सीमांत स्थायी सुविधा (MSF) दर रेपो दर से नीचे रखी जाती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 2 और 3",
+     "केवल 1",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. सही: रेपो, RBI का संपार्श्विक-आधारित अल्पकालिक ऋण है।\n2. सही: 2022 में शुरू हुई SDF तरलता गलियारे की निचली सीमा है और इसमें संपार्श्विक नहीं चाहिए।\n3. ग़लत: MSF गलियारे की ऊपरी सीमा है, रेपो दर से ऊपर, ताकि आपात उधारी महँगी रहे।\nजाल: गलियारे को उलट देता है: आपात उधारी की खिड़की रेपो दर से ऊपर होती है, नीचे नहीं।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-011"
+  },
+  {
+   "topic": "RBI and monetary policy",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: When the RBI buys government securities in the open market, liquidity in the banking system rises.",
+    "Statement-II: The RBI pays for such purchases by crediting the reserve balances of banks."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: an OMO purchase injects liquidity; a sale withdraws it.\n2. Correct, and the credit to bank reserves is how the liquidity rises, so II explains I.\nThe trap: Many reverse the direction of open market operations; buying adds money, selling removes it.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: जब RBI खुले बाज़ार में सरकारी प्रतिभूतियाँ ख़रीदता है, तो बैंकिंग प्रणाली में तरलता बढ़ती है।",
+     "कथन-II: RBI ऐसी ख़रीद का भुगतान बैंकों के आरक्षित शेष में राशि जमा करके करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: OMO ख़रीद तरलता डालती है; बिक्री उसे खींचती है।\n2. सही, और बैंकों के आरक्षित शेष में जमा होना ही तरलता बढ़ने का तरीक़ा है; इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: कई लोग खुले बाज़ार परिचालन की दिशा उलट देते हैं; ख़रीद से मुद्रा बढ़ती है, बिक्री से घटती है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-012"
+  },
+  {
+   "topic": "RBI and monetary policy",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The RBI was set up under the RBI Act, 1934 and began operations in 1935.",
+    "2. The RBI was nationalised in 1949.",
+    "3. The RBI issues all currency notes and coins in India."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: it started functioning on 1 April 1935.\n2. Correct: it was nationalised with effect from 1 January 1949.\n3. Wrong: coins and the one-rupee note are issued by the Government of India; the RBI puts coins into circulation.\nThe trap: Gives the RBI the government's role in minting coins and issuing the one-rupee note.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. RBI की स्थापना RBI अधिनियम, 1934 के तहत हुई और इसने 1935 में काम शुरू किया।",
+     "2. 1949 में RBI का राष्ट्रीयकरण हुआ।",
+     "3. भारत में सभी करेंसी नोट और सिक्के RBI जारी करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: इसने 1 अप्रैल 1935 से काम शुरू किया।\n2. सही: 1 जनवरी 1949 से इसका राष्ट्रीयकरण हुआ।\n3. ग़लत: सिक्के और एक रुपये का नोट भारत सरकार जारी करती है; RBI सिक्कों को प्रचलन में लाता है।\nजाल: सिक्के ढालने और एक रुपये का नोट जारी करने की सरकार की भूमिका RBI को दे देता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-013"
+  },
+  {
+   "topic": "RBI and monetary policy",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Since October 2019, banks must link new floating-rate retail loans and loans to micro and small enterprises to an external benchmark.",
+    "2. The MCLR system replaced the base rate system in 2016.",
+    "3. Under the external benchmark system, a bank may link loans to any benchmark it chooses, including its own cost of funds."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: the RBI mandated external benchmarks from 1 October 2019 to speed up transmission.\n2. Correct: MCLR applied to loans from April 2016.\n3. Wrong: the permitted benchmarks are the repo rate, government treasury bill yields or other FBIL benchmarks; an internal cost-of-funds rate defeats the purpose.\nThe trap: Blends the internal-benchmark era (base rate, MCLR) with the external-benchmark rules that replaced it.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अक्टूबर 2019 से बैंकों को नए फ़्लोटिंग-दर खुदरा ऋणों और सूक्ष्म व लघु उद्यमों के ऋणों को किसी बाहरी बेंचमार्क से जोड़ना होता है।",
+     "2. 2016 में MCLR प्रणाली ने आधार दर प्रणाली का स्थान लिया।",
+     "3. बाहरी बेंचमार्क प्रणाली में बैंक ऋणों को अपनी पसंद के किसी भी बेंचमार्क से, अपनी निधि लागत सहित, जोड़ सकता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. सही: तेज़ संचरण के लिए RBI ने 1 अक्टूबर 2019 से बाहरी बेंचमार्क अनिवार्य किए।\n2. सही: अप्रैल 2016 से ऋणों पर MCLR लागू हुई।\n3. ग़लत: अनुमत बेंचमार्क रेपो दर, सरकारी ट्रेज़री बिल प्रतिफल या FBIL के अन्य बेंचमार्क हैं; आंतरिक निधि लागत से उद्देश्य ही विफल हो जाता है।\nजाल: आंतरिक बेंचमार्क के दौर (आधार दर, MCLR) को उसकी जगह आए बाहरी बेंचमार्क नियमों से मिला देता है।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-economy-014"
+  },
+  {
+   "topic": "Inflation",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The RBI's inflation target is defined in terms of CPI (Combined).",
+    "2. The Wholesale Price Index covers services as well as goods.",
+    "3. The WPI is compiled by the Office of the Economic Adviser in DPIIT.",
+    "4. The CPI (Combined) is released by the National Statistics Office under MoSPI."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "2 and 3 only",
+    "2 only",
+    "3 and 4 only"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: the target is set on headline CPI (Combined) inflation.\n2. Wrong (so this is the answer): the WPI covers goods only (primary articles, fuel and power, manufactured products).\n3. Correct: DPIIT's Office of the Economic Adviser releases the WPI.\n4. Correct: the NSO under MoSPI releases the CPI.\nThe trap: Swaps the publishers of WPI and CPI and gives the WPI a services coverage it lacks.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. RBI का मुद्रास्फीति लक्ष्य CPI (संयुक्त) के आधार पर परिभाषित है।",
+     "2. थोक मूल्य सूचकांक में वस्तुओं के साथ सेवाएँ भी शामिल हैं।",
+     "3. WPI का संकलन DPIIT का आर्थिक सलाहकार कार्यालय करता है।",
+     "4. CPI (संयुक्त) MoSPI के अंतर्गत राष्ट्रीय सांख्यिकी कार्यालय जारी करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2 और 3",
+     "केवल 2",
+     "केवल 3 और 4"
+    ],
+    "why": "1. सही: लक्ष्य शीर्ष CPI (संयुक्त) मुद्रास्फीति पर तय है।\n2. ग़लत (इसलिए यही उत्तर है): WPI में केवल वस्तुएँ हैं (प्राथमिक वस्तुएँ, ईंधन व बिजली, विनिर्मित उत्पाद)।\n3. सही: DPIIT का आर्थिक सलाहकार कार्यालय WPI जारी करता है।\n4. सही: MoSPI के अंतर्गत NSO, CPI जारी करता है।\nजाल: WPI और CPI के प्रकाशकों को आपस में बदलता है और WPI को सेवाओं वाला बना देता है, जो वह नहीं है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-015"
+  },
+  {
+   "topic": "Inflation",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Cost-push inflation arises when input costs such as wages or fuel rise.",
+    "2. Stagflation is a mix of high inflation with stagnant output and high unemployment.",
+    "3. Disinflation means a fall in the general price level."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: supply-side cost increases push prices up.\n2. Correct: that combination is stagflation.\n3. Wrong: disinflation is a fall in the rate of inflation; prices still rise, only more slowly. A fall in the price level is deflation.\nThe trap: Disinflation and deflation sound alike but describe different things.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लागत-जनित मुद्रास्फीति तब होती है जब मज़दूरी या ईंधन जैसी आगत लागतें बढ़ती हैं।",
+     "2. मुद्रास्फीतिजनित मंदी ऊँची मुद्रास्फीति, स्थिर उत्पादन और ऊँची बेरोज़गारी का मेल है।",
+     "3. अवस्फीति (डिसइन्फ़्लेशन) का अर्थ है सामान्य क़ीमत स्तर में गिरावट।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: आपूर्ति पक्ष की लागत बढ़ने से क़ीमतें ऊपर जाती हैं।\n2. सही: यही मेल मुद्रास्फीतिजनित मंदी है।\n3. ग़लत: अवस्फीति मुद्रास्फीति की दर में कमी है; क़ीमतें फिर भी बढ़ती हैं, बस धीमे। क़ीमत स्तर का गिरना अपस्फीति (डिफ़्लेशन) है।\nजाल: अवस्फीति और अपस्फीति मिलते-जुलते लगते हैं, पर अलग-अलग स्थितियाँ बताते हैं।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-economy-016"
+  },
+  {
+   "topic": "Inflation",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Unexpected inflation tends to hurt lenders who have lent at fixed nominal interest rates.",
+    "Statement-II: Unexpected inflation reduces the real value of the fixed sums that borrowers repay."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: lenders receive money that buys less than expected.\n2. Correct, and this fall in the real value of repayments is why lenders lose, so II explains I.\nThe trap: Some think inflation helps whoever holds money; it is debtors with fixed repayments who gain.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: अप्रत्याशित मुद्रास्फीति उन ऋणदाताओं को नुक़सान पहुँचाती है जिन्होंने निश्चित सांकेतिक ब्याज दर पर उधार दिया है।",
+     "कथन-II: अप्रत्याशित मुद्रास्फीति उधारकर्ताओं द्वारा लौटाई जाने वाली निश्चित राशियों का वास्तविक मूल्य घटा देती है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: ऋणदाताओं को वह राशि मिलती है जिससे अपेक्षा से कम ख़रीदा जा सकता है।\n2. सही, और वापसी के वास्तविक मूल्य में यही गिरावट ऋणदाताओं के नुक़सान का कारण है; इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: कुछ लोग सोचते हैं कि मुद्रास्फीति से धन रखने वाले को लाभ होता है; असल में निश्चित भुगतान वाले कर्ज़दार लाभ में रहते हैं।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-017"
+  },
+  {
+   "topic": "Inflation",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Core inflation usually leaves out food and fuel prices.",
+    "2. Headline inflation is measured on the full consumption basket.",
+    "3. Monetary policy is generally more effective against inflation from a poor harvest than against inflation from excess demand."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: food and fuel are excluded because they are volatile and supply-driven.\n2. Correct: headline inflation includes every item in the index.\n3. Wrong: interest rates work mainly on demand; they cannot raise the supply of a crop that has failed.\nThe trap: Reverses where monetary policy bites; it is strongest against demand-pull, weakest against supply shocks.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कोर मुद्रास्फीति में सामान्यतः खाद्य और ईंधन की क़ीमतें शामिल नहीं होतीं।",
+     "2. शीर्ष (हेडलाइन) मुद्रास्फीति पूरी उपभोग टोकरी पर मापी जाती है।",
+     "3. मौद्रिक नीति सामान्यतः माँग की अधिकता से आई मुद्रास्फीति की तुलना में ख़राब फ़सल से आई मुद्रास्फीति के विरुद्ध अधिक प्रभावी होती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: खाद्य और ईंधन अस्थिर और आपूर्ति-आधारित होते हैं, इसलिए हटाए जाते हैं।\n2. सही: शीर्ष मुद्रास्फीति में सूचकांक की हर मद शामिल होती है।\n3. ग़लत: ब्याज दरें मुख्यतः माँग पर असर करती हैं; वे विफल फ़सल की आपूर्ति नहीं बढ़ा सकतीं।\nजाल: मौद्रिक नीति के असर की दिशा उलट देता है; यह माँग-जनित मुद्रास्फीति पर सबसे प्रभावी है, आपूर्ति झटकों पर सबसे कम।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-018"
+  },
+  {
+   "topic": "Budget and fiscal policy",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Fiscal deficit is total expenditure minus revenue receipts and non-debt capital receipts.",
+    "2. Primary deficit is fiscal deficit minus interest payments.",
+    "3. Revenue deficit is revenue expenditure minus revenue receipts.",
+    "4. Effective revenue deficit is revenue deficit minus grants for the creation of capital assets."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: it equals the government's total borrowing need.\n2. Correct: it shows borrowing for current needs other than past interest.\n3. Correct: a revenue deficit means borrowing to meet day-to-day spending.\n4. Correct: grants that build capital assets (for example to States) are taken out of the revenue deficit.\nThe trap: Four deficits with near-identical names; those who doubt one of the formulas drop 'All four'.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राजकोषीय घाटा कुल व्यय में से राजस्व प्राप्तियाँ और ग़ैर-ऋण पूँजीगत प्राप्तियाँ घटाने पर मिलता है।",
+     "2. प्राथमिक घाटा राजकोषीय घाटे में से ब्याज भुगतान घटाने पर मिलता है।",
+     "3. राजस्व घाटा राजस्व व्यय में से राजस्व प्राप्तियाँ घटाने पर मिलता है।",
+     "4. प्रभावी राजस्व घाटा राजस्व घाटे में से पूँजीगत परिसंपत्तियों के सृजन हेतु अनुदान घटाने पर मिलता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "चारों"
+    ],
+    "why": "1. सही: यह सरकार की कुल उधारी आवश्यकता है।\n2. सही: यह पिछले ब्याज के अलावा वर्तमान ज़रूरतों के लिए उधारी दिखाता है।\n3. सही: राजस्व घाटे का अर्थ है रोज़मर्रा के व्यय के लिए उधार लेना।\n4. सही: पूँजीगत परिसंपत्तियाँ बनाने वाले अनुदान (जैसे राज्यों को) राजस्व घाटे से घटाए जाते हैं।\nजाल: लगभग एक जैसे नामों वाले चार घाटे हैं; किसी एक सूत्र पर संदेह करने वाले 'चारों' छोड़ देते हैं।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-economy-019"
+  },
+  {
+   "topic": "Budget and fiscal policy",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Constitution calls the budget the 'Annual Financial Statement' (Article 112).",
+    "2. Expenditure charged on the Consolidated Fund of India is not voted on, though it may be discussed.",
+    "3. The salaries of Union Ministers are charged on the Consolidated Fund of India.",
+    "4. The Contingency Fund of India is placed at the disposal of the President."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: the word 'budget' does not appear in Article 112.\n2. Correct: Article 113(1).\n3. Wrong: ministers' salaries are voted expenditure; charged items include the President's emoluments, judges' salaries, the CAG and debt charges.\n4. Correct: Article 267(1).\nThe trap: Adds ministers to the list of charged items, which is reserved for offices that need independence from the House.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. संविधान बजट को 'वार्षिक वित्तीय विवरण' कहता है (अनुच्छेद 112)।",
+     "2. भारत की संचित निधि पर भारित व्यय पर मतदान नहीं होता, हालाँकि उस पर चर्चा हो सकती है।",
+     "3. केंद्रीय मंत्रियों के वेतन भारत की संचित निधि पर भारित हैं।",
+     "4. भारत की आकस्मिकता निधि राष्ट्रपति के अधिकार में रखी गई है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "चारों"
+    ],
+    "why": "1. सही: अनुच्छेद 112 में 'बजट' शब्द नहीं है।\n2. सही: अनुच्छेद 113(1)।\n3. ग़लत: मंत्रियों के वेतन मतदान योग्य व्यय हैं; भारित मदों में राष्ट्रपति की परिलब्धियाँ, न्यायाधीशों के वेतन, CAG और ऋण भार आते हैं।\n4. सही: अनुच्छेद 267(1)।\nजाल: मंत्रियों को भारित मदों की सूची में जोड़ देता है, जबकि वह सूची उन पदों के लिए है जिन्हें सदन से स्वतंत्रता चाहिए।"
+   },
+   "trapType": "except-clause",
+   "sourceId": "trap-economy-020"
+  },
+  {
+   "topic": "Budget and fiscal policy",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: From 2026-27, the Union Government has said it will use the ratio of central government debt to GDP as its main fiscal anchor.",
+    "Statement-II: The Fiscal Responsibility and Budget Management Act was enacted in 2003."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: the 2025-26 Budget said fiscal policy from 2026-27 would aim to keep central debt on a declining path, towards about 50 per cent of GDP by March 2031.\n2. Correct: the FRBM Act dates from 2003. Its enactment date is not the reason for the newer debt anchor, so II does not explain I.\nThe trap: Readers who know only the annual fiscal deficit target miss the shift to a debt anchor, and may force a causal link.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: 2026-27 से केंद्र सरकार ने केंद्र सरकार के ऋण और GDP के अनुपात को अपना मुख्य राजकोषीय आधार बनाने की बात कही है।",
+     "कथन-II: राजकोषीय उत्तरदायित्व और बजट प्रबंधन अधिनियम 2003 में बना।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: 2025-26 के बजट में कहा गया कि 2026-27 से राजकोषीय नीति केंद्र के ऋण को घटते क्रम में रखेगी, ताकि मार्च 2031 तक यह GDP के लगभग 50 प्रतिशत की ओर आए।\n2. सही: FRBM अधिनियम 2003 का है। इसके बनने की तिथि नए ऋण आधार का कारण नहीं है, इसलिए कथन-II, कथन-I की व्याख्या नहीं करता।\nजाल: जो केवल वार्षिक राजकोषीय घाटे के लक्ष्य को जानते हैं, वे ऋण आधार की ओर बदलाव चूक जाते हैं और ज़बरदस्ती कारण-संबंध जोड़ लेते हैं।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-economy-021"
+  },
+  {
+   "topic": "Budget and fiscal policy",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Disinvestment proceeds are non-debt capital receipts.",
+    "2. Recovery of loans given by the government is a capital receipt.",
+    "3. Interest received by the government on loans it has given is a capital receipt."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "2 and 3 only",
+    "1 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: selling government equity reduces assets without creating debt.\n2. Correct: it reduces the government's financial assets.\n3. Wrong: interest is a revenue receipt; only the principal repaid is a capital receipt.\nThe trap: Loan principal and loan interest come from the same borrower but fall in different accounts.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. विनिवेश से प्राप्त राशि ग़ैर-ऋण पूँजीगत प्राप्ति है।",
+     "2. सरकार द्वारा दिए गए ऋणों की वसूली पूँजीगत प्राप्ति है।",
+     "3. सरकार द्वारा दिए गए ऋणों पर प्राप्त ब्याज पूँजीगत प्राप्ति है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 2 और 3",
+     "केवल 1",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. सही: सरकारी हिस्सेदारी बेचने से परिसंपत्तियाँ घटती हैं, ऋण नहीं बनता।\n2. सही: इससे सरकार की वित्तीय परिसंपत्तियाँ घटती हैं।\n3. ग़लत: ब्याज राजस्व प्राप्ति है; केवल लौटाया गया मूलधन पूँजीगत प्राप्ति है।\nजाल: ऋण का मूलधन और ब्याज एक ही उधारकर्ता से आते हैं, पर अलग-अलग खातों में जाते हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-022"
+  },
+  {
+   "topic": "Taxation and GST",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. GST was introduced through the 101st Constitutional Amendment Act, 2016.",
+    "2. Alcoholic liquor for human consumption is outside GST.",
+    "3. Petrol, diesel, crude oil, natural gas and aviation turbine fuel are permanently excluded from GST by the Constitution.",
+    "4. IGST on inter-State supplies is levied and collected by the Union."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: the 101st Amendment created the GST framework.\n2. Correct: it is excluded from the definition of GST in Article 366(12A).\n3. Wrong: these five products are within the constitutional scope of GST; GST will apply from a date the GST Council recommends.\n4. Correct: Article 269A.\nThe trap: 'Permanently excluded by the Constitution' confuses a deferral with an exclusion; only alcohol is constitutionally outside.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. GST, 101वें संविधान संशोधन अधिनियम, 2016 के ज़रिए लाया गया।",
+     "2. मानव उपभोग के लिए मादक शराब GST से बाहर है।",
+     "3. पेट्रोल, डीज़ल, कच्चा तेल, प्राकृतिक गैस और विमानन टरबाइन ईंधन संविधान द्वारा स्थायी रूप से GST से बाहर रखे गए हैं।",
+     "4. अंतर-राज्यीय आपूर्ति पर IGST केंद्र लगाता और वसूलता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "चारों"
+    ],
+    "why": "1. सही: 101वें संशोधन ने GST का ढाँचा बनाया।\n2. सही: अनुच्छेद 366(12क) में GST की परिभाषा से यह बाहर है।\n3. ग़लत: ये पाँच उत्पाद संवैधानिक रूप से GST के दायरे में हैं; GST उस तिथि से लगेगा जिसकी सिफ़ारिश GST परिषद करे।\n4. सही: अनुच्छेद 269क।\nजाल: 'संविधान द्वारा स्थायी रूप से बाहर' एक स्थगन को बहिष्करण बना देता है; संविधानतः केवल शराब बाहर है।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-economy-023"
+  },
+  {
+   "topic": "Taxation and GST",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Since September 2025, GST has mainly two rates, 5 and 18 per cent, with a special 40 per cent rate for a small set of goods.",
+    "2. The constitutional amendment promised States compensation for GST revenue losses for ten years."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: the GST Council's rate rationalisation took effect on 22 September 2025, replacing the earlier four main slabs.\n2. Wrong: Section 18 of the 101st Amendment provided for compensation for five years.\nThe trap: Older notes still list four slabs; and the compensation period is often stretched to the period over which the cess was later extended.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सितंबर 2025 से GST में मुख्यतः दो दरें हैं, 5 और 18 प्रतिशत, और कुछ चुनिंदा वस्तुओं के लिए 40 प्रतिशत की विशेष दर।",
+     "2. संविधान संशोधन ने राज्यों को GST से राजस्व हानि की भरपाई दस वर्षों तक करने का वादा किया था।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: GST परिषद का दर-युक्तिकरण 22 सितंबर 2025 से लागू हुआ और पहले के चार मुख्य स्लैब बदल गए।\n2. ग़लत: 101वें संशोधन की धारा 18 में पाँच वर्षों तक क्षतिपूर्ति का प्रावधान था।\nजाल: पुराने नोट्स में अब भी चार स्लैब लिखे हैं; और क्षतिपूर्ति की अवधि को अक्सर उस अवधि से मिला दिया जाता है जिस तक उपकर बाद में बढ़ाया गया।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-economy-024"
+  },
+  {
+   "topic": "Taxation and GST",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Corporation tax is a direct tax.",
+    "2. Customs duty is an indirect tax.",
+    "3. The Income-tax Act, 2025 replaced the Income-tax Act, 1961 with effect from 1 April 2026."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: it is levied on company profits and borne by the company.\n2. Correct: its burden can be passed on to buyers.\n3. Correct: the new Act took effect from 1 April 2026.\nThe trap: Readers who still cite the 1961 Act as current law mark the third statement wrong.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. निगम कर एक प्रत्यक्ष कर है।",
+     "2. सीमा शुल्क एक अप्रत्यक्ष कर है।",
+     "3. आयकर अधिनियम, 2025 ने 1 अप्रैल 2026 से आयकर अधिनियम, 1961 का स्थान लिया।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: यह कंपनी के लाभ पर लगता है और कंपनी ही इसका भार उठाती है।\n2. सही: इसका भार ख़रीदारों पर डाला जा सकता है।\n3. सही: नया अधिनियम 1 अप्रैल 2026 से लागू हुआ।\nजाल: जो अब भी 1961 के अधिनियम को वर्तमान क़ानून मानते हैं, वे तीसरे कथन को ग़लत मान लेते हैं।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-economy-025"
+  },
+  {
+   "topic": "Taxation and GST",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: A tax is regressive when it takes a larger share of income from lower-income groups than from higher-income groups.",
+    "Statement-II: Indirect taxes on goods of mass consumption tend to be regressive."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: this is the definition of a regressive tax.\n2. Correct: poorer households spend more of their income on such goods. But this is an example of a regressive tax, not the reason for the definition, so II does not explain I.\nThe trap: An example is not an explanation; the pairing tempts you to pick 'explains'.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: कोई कर तब प्रतिगामी होता है जब वह कम आय वाले समूहों की आय का बड़ा हिस्सा लेता है, बनिस्बत अधिक आय वालों के।",
+     "कथन-II: बड़े पैमाने पर उपभोग की वस्तुओं पर अप्रत्यक्ष कर प्रायः प्रतिगामी होते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: यही प्रतिगामी कर की परिभाषा है।\n2. सही: ग़रीब परिवार अपनी आय का बड़ा हिस्सा ऐसी वस्तुओं पर ख़र्च करते हैं। पर यह प्रतिगामी कर का उदाहरण है, परिभाषा का कारण नहीं; इसलिए कथन-II, कथन-I की व्याख्या नहीं करता।\nजाल: उदाहरण व्याख्या नहीं होता; यह जोड़ी आपको 'व्याख्या करता है' चुनने के लिए उकसाती है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-026"
+  },
+  {
+   "topic": "Taxation and GST",
+   "nodes": [
+    "pre-5",
+    "gs3-2"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Tax buoyancy measures how tax revenue responds to GDP growth, including the effect of changes in tax rates and base.",
+    "2. Tax elasticity measures the same response after removing the effect of such discretionary changes."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: buoyancy uses actual revenue, whatever caused the change.\n2. Correct: elasticity isolates the automatic response of the tax system.\nThe trap: Two near-synonyms; readers often swap which one includes policy changes.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कर उत्प्लावकता यह मापती है कि GDP वृद्धि पर कर राजस्व कैसे प्रतिक्रिया देता है, जिसमें कर दरों और आधार में बदलाव का प्रभाव भी शामिल है।",
+     "2. कर लोच यही प्रतिक्रिया ऐसे विवेकाधीन बदलावों का प्रभाव हटाकर मापती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: उत्प्लावकता वास्तविक राजस्व लेती है, बदलाव का कारण चाहे जो हो।\n2. सही: लोच कर प्रणाली की स्वचालित प्रतिक्रिया को अलग करके देखती है।\nजाल: दो लगभग पर्यायवाची शब्द हैं; लोग अक्सर बदल देते हैं कि किसमें नीतिगत बदलाव शामिल हैं।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-economy-027"
+  },
+  {
+   "topic": "External sector",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The current account covers trade in goods and services, primary income and secondary income.",
+    "2. Foreign direct investment is recorded in the capital account of India's balance of payments.",
+    "3. Remittances sent home by Indians working abroad are recorded in the capital account."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 2 only",
+    "3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: these are the current account's components.\n2. Correct: in India's presentation, foreign investment (FDI and portfolio) is part of the capital account.\n3. Wrong (so this is the answer): private transfers such as remittances are secondary income in the current account.\nThe trap: Remittances feel like a capital flow because they are large sums of money; they are current transfers.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. चालू खाते में वस्तुओं और सेवाओं का व्यापार, प्राथमिक आय और द्वितीयक आय शामिल होती है।",
+     "2. भारत के भुगतान संतुलन में प्रत्यक्ष विदेशी निवेश पूँजी खाते में दर्ज होता है।",
+     "3. विदेश में काम करने वाले भारतीयों द्वारा भेजा गया धन पूँजी खाते में दर्ज होता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2 और 3",
+     "केवल 1 और 2",
+     "केवल 3"
+    ],
+    "why": "1. सही: यही चालू खाते के घटक हैं।\n2. सही: भारत की प्रस्तुति में विदेशी निवेश (FDI और पोर्टफ़ोलियो) पूँजी खाते का भाग है।\n3. ग़लत (इसलिए यही उत्तर है): प्रेषित धन जैसे निजी हस्तांतरण चालू खाते में द्वितीयक आय हैं।\nजाल: प्रेषित धन बड़ी राशि होने के कारण पूँजी प्रवाह जैसा लगता है; पर यह चालू हस्तांतरण है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-028"
+  },
+  {
+   "topic": "External sector",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. A depreciation of the rupee makes Indian exports cheaper in foreign-currency terms.",
+    "2. The rupee is fully convertible on the capital account.",
+    "3. The rupee has been convertible on the current account since 1994."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: each dollar buys more rupees' worth of Indian goods.\n2. Wrong: capital account convertibility is partial, with limits such as on external borrowing and resident remittances.\n3. Correct: India accepted IMF Article VIII obligations in August 1994.\nThe trap: 'Fully' stretches a gradual, partial opening into complete convertibility.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. रुपये के मूल्यह्रास से विदेशी मुद्रा में भारतीय निर्यात सस्ता हो जाता है।",
+     "2. रुपया पूँजी खाते पर पूर्णतः परिवर्तनीय है।",
+     "3. रुपया 1994 से चालू खाते पर परिवर्तनीय है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: हर डॉलर से अधिक रुपये की भारतीय वस्तुएँ ख़रीदी जा सकती हैं।\n2. ग़लत: पूँजी खाते पर परिवर्तनीयता आंशिक है, जैसे बाह्य उधारी और निवासियों के प्रेषण पर सीमाएँ हैं।\n3. सही: भारत ने अगस्त 1994 में IMF के अनुच्छेद VIII के दायित्व स्वीकार किए।\nजाल: 'पूर्णतः' एक धीरे-धीरे और आंशिक खुलाव को पूर्ण परिवर्तनीयता बना देता है।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-economy-029"
+  },
+  {
+   "topic": "External sector",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: A country running a current account deficit must finance it through net capital inflows or by drawing down its reserves.",
+    "Statement-II: In accounting terms, the balance of payments as a whole must always balance."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: the gap has to be met by foreign money coming in or by using reserves.\n2. Correct, and this identity is the reason for Statement-I, so II explains I.\nThe trap: People think a 'balance of payments deficit' contradicts the identity; the identity holds once reserves are counted.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: चालू खाता घाटे वाले देश को इसकी पूर्ति शुद्ध पूँजी अंतर्प्रवाह से या अपने भंडार घटाकर करनी होती है।",
+     "कथन-II: लेखांकन की दृष्टि से पूरा भुगतान संतुलन हमेशा संतुलित होना चाहिए।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: इस अंतर को विदेशी धन के आने से या भंडार के उपयोग से ही भरा जा सकता है।\n2. सही, और यही सर्वसमिका कथन-I का कारण है; इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: लोग सोचते हैं कि 'भुगतान संतुलन घाटा' इस सर्वसमिका के विपरीत है; भंडार को गिनते ही सर्वसमिका सही बैठती है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-030"
+  },
+  {
+   "topic": "External sector",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Foreign currency assets form the largest component of India's foreign exchange reserves.",
+    "2. Special Drawing Rights held by India are part of its foreign exchange reserves.",
+    "3. India's reserve tranche position in the IMF is part of its foreign exchange reserves."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: foreign currency assets are by far the largest part, though gold's share has risen.\n2. Correct: SDRs are one of the four components.\n3. Correct: the reserve tranche position is the fourth component, with foreign currency assets, gold and SDRs.\nThe trap: IMF-linked items look like loans or quotas rather than reserves, so readers drop them.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भारत के विदेशी मुद्रा भंडार का सबसे बड़ा घटक विदेशी मुद्रा परिसंपत्तियाँ हैं।",
+     "2. भारत के पास मौजूद विशेष आहरण अधिकार (SDR) उसके विदेशी मुद्रा भंडार का भाग हैं।",
+     "3. IMF में भारत की आरक्षित किश्त स्थिति उसके विदेशी मुद्रा भंडार का भाग है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: विदेशी मुद्रा परिसंपत्तियाँ सबसे बड़ा भाग हैं, हालाँकि सोने का हिस्सा बढ़ा है।\n2. सही: SDR चार घटकों में से एक है।\n3. सही: विदेशी मुद्रा परिसंपत्तियों, सोने और SDR के साथ आरक्षित किश्त स्थिति चौथा घटक है।\nजाल: IMF से जुड़ी मदें भंडार की बजाय ऋण या कोटा जैसी लगती हैं, इसलिए लोग उन्हें छोड़ देते हैं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-economy-031"
+  },
+  {
+   "topic": "External sector",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Foreign Trade Policy 2023 came into effect on 1 April 2023.",
+    "2. The Foreign Trade Policy 2023 has a fixed five-year term ending in 2028."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: it took effect from 1 April 2023.\n2. Wrong: unlike earlier five-year policies, FTP 2023 has no end date and is updated as needed.\nThe trap: Carries the old five-year pattern over to a policy that dropped it.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. विदेश व्यापार नीति 2023, 1 अप्रैल 2023 से लागू हुई।",
+     "2. विदेश व्यापार नीति 2023 की पाँच वर्ष की निश्चित अवधि है, जो 2028 में समाप्त होगी।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: यह 1 अप्रैल 2023 से लागू हुई।\n2. ग़लत: पहले की पंचवर्षीय नीतियों के विपरीत, FTP 2023 की कोई समाप्ति तिथि नहीं है और ज़रूरत के अनुसार इसे अद्यतन किया जाता है।\nजाल: पुराने पंचवर्षीय ढर्रे को उस नीति पर लगा देता है जिसने उसे छोड़ दिया।"
+   },
+   "trapType": "wrong-number-or-date",
+   "sourceId": "trap-economy-032"
+  },
+  {
+   "topic": "External sector",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. FDI under the automatic route does not need prior government approval.",
+    "2. FDI in multi-brand retail trading is allowed under the automatic route."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: the investor only reports to the RBI after the investment.\n2. Wrong: multi-brand retail allows up to 51 per cent only through the government route, with conditions.\nThe trap: Single-brand retail is under the automatic route; the trap carries that over to multi-brand.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. स्वचालित मार्ग से आने वाले FDI के लिए सरकार की पूर्व स्वीकृति नहीं चाहिए।",
+     "2. बहु-ब्रांड खुदरा व्यापार में FDI स्वचालित मार्ग से अनुमत है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: निवेशक को निवेश के बाद केवल RBI को सूचना देनी होती है।\n2. ग़लत: बहु-ब्रांड खुदरा में अधिकतम 51 प्रतिशत केवल सरकारी मार्ग से, शर्तों के साथ, अनुमत है।\nजाल: एकल-ब्रांड खुदरा स्वचालित मार्ग में है; जाल इसे बहु-ब्रांड पर लागू कर देता है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-033"
+  },
+  {
+   "topic": "Agriculture",
+   "nodes": [
+    "pre-5",
+    "gs3-3"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Minimum support prices are announced by the Government on the recommendations of the CACP.",
+    "2. The Commission for Agricultural Costs and Prices is a statutory body.",
+    "3. For sugarcane, the Centre fixes a Fair and Remunerative Price rather than an MSP."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: the Cabinet Committee on Economic Affairs decides on CACP's advice.\n2. Wrong: the CACP is an attached office of the Ministry of Agriculture, set up by executive decision in 1965; it has no statute.\n3. Correct: the FRP is fixed under the Sugarcane (Control) Order.\nThe trap: Important bodies are assumed to rest on a statute; the CACP does not.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. न्यूनतम समर्थन मूल्य की घोषणा सरकार CACP की सिफ़ारिशों पर करती है।",
+     "2. कृषि लागत और मूल्य आयोग एक वैधानिक निकाय है।",
+     "3. गन्ने के लिए केंद्र MSP के बजाय उचित और लाभकारी मूल्य (FRP) तय करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: CACP की सलाह पर आर्थिक मामलों की मंत्रिमंडलीय समिति निर्णय लेती है।\n2. ग़लत: CACP कृषि मंत्रालय का संबद्ध कार्यालय है, जिसे 1965 में कार्यकारी निर्णय से बनाया गया; इसका कोई क़ानून नहीं है।\n3. सही: FRP गन्ना (नियंत्रण) आदेश के तहत तय होता है।\nजाल: महत्वपूर्ण निकायों को क़ानून पर आधारित मान लिया जाता है; CACP ऐसा नहीं है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-034"
+  },
+  {
+   "topic": "Agriculture",
+   "nodes": [
+    "pre-5",
+    "gs3-3"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. PM-KISAN gives eligible farmer families ₹6,000 a year in three equal instalments.",
+    "2. PM-KISAN is fully funded by the Central Government.",
+    "3. Landless agricultural labourers are covered under PM-KISAN."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 and 3 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: ₹2,000 every four months, by direct benefit transfer.\n2. Correct: it is a Central Sector Scheme.\n3. Wrong: it is for landholding farmer families; landless labourers are outside it.\nThe trap: 'Farmer' is read broadly; the scheme is tied to land records.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. PM-KISAN पात्र किसान परिवारों को साल में ₹6,000 तीन बराबर किश्तों में देता है।",
+     "2. PM-KISAN पूरी तरह केंद्र सरकार द्वारा वित्तपोषित है।",
+     "3. भूमिहीन खेतिहर मज़दूर PM-KISAN में शामिल हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2 और 3",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. सही: हर चार महीने में ₹2,000, प्रत्यक्ष लाभ अंतरण से।\n2. सही: यह केंद्रीय क्षेत्र की योजना है।\n3. ग़लत: यह भूमिधारक किसान परिवारों के लिए है; भूमिहीन मज़दूर इससे बाहर हैं।\nजाल: 'किसान' शब्द को व्यापक अर्थ में पढ़ लिया जाता है; जबकि योजना भू-अभिलेखों से जुड़ी है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-035"
+  },
+  {
+   "topic": "Agriculture",
+   "nodes": [
+    "pre-5",
+    "gs3-3"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Agricultural income is not taxed under the Union's income tax law.",
+    "Statement-II: The Seventh Schedule places taxes on agricultural income in the State List."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: agricultural income is exempt from Union income tax.\n2. Correct: State List Entry 46, while Union List Entry 82 covers income other than agricultural income. The Union has no power to tax it, so II explains I.\nThe trap: Many see the exemption as a policy concession; it follows from the division of taxing powers.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: केंद्र के आयकर क़ानून के तहत कृषि आय पर कर नहीं लगता।",
+     "कथन-II: सातवीं अनुसूची कृषि आय पर करों को राज्य सूची में रखती है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: कृषि आय केंद्रीय आयकर से मुक्त है।\n2. सही: राज्य सूची की प्रविष्टि 46, जबकि संघ सूची की प्रविष्टि 82 कृषि आय के अलावा आय पर है। केंद्र के पास इस पर कर लगाने की शक्ति नहीं है, इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: कई लोग इस छूट को नीतिगत रियायत मानते हैं; यह असल में कराधान शक्तियों के बँटवारे से निकलती है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-036"
+  },
+  {
+   "topic": "Agriculture",
+   "nodes": [
+    "pre-5",
+    "gs3-3"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The National Food Security Act, 2013 covers up to 75 per cent of the rural and 50 per cent of the urban population.",
+    "2. Priority households are entitled to 35 kg of foodgrains per household per month.",
+    "3. Antyodaya Anna Yojana households are entitled to 35 kg of foodgrains per household per month.",
+    "4. From January 2024, foodgrains under the Act are provided free of cost under PMGKAY for five years."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "3 only",
+    "2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: these are the coverage ceilings in the Act.\n2. Wrong (so this is the answer): priority households get 5 kg per person per month; 35 kg per household is the Antyodaya entitlement.\n3. Correct: AAY households get 35 kg per household.\n4. Correct: the government decided to give NFSA grains free for five years from 1 January 2024.\nThe trap: Swaps the per-person and per-household units between the two categories.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय खाद्य सुरक्षा अधिनियम, 2013 ग्रामीण जनसंख्या के अधिकतम 75 प्रतिशत और शहरी जनसंख्या के 50 प्रतिशत को शामिल करता है।",
+     "2. प्राथमिकता वाले परिवार प्रति परिवार प्रति माह 35 किलो अनाज के हक़दार हैं।",
+     "3. अंत्योदय अन्न योजना वाले परिवार प्रति परिवार प्रति माह 35 किलो अनाज के हक़दार हैं।",
+     "4. जनवरी 2024 से इस अधिनियम के तहत अनाज PMGKAY के अंतर्गत पाँच वर्षों तक निःशुल्क दिया जा रहा है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 3",
+     "केवल 2"
+    ],
+    "why": "1. सही: अधिनियम में यही कवरेज सीमाएँ हैं।\n2. ग़लत (इसलिए यही उत्तर है): प्राथमिकता वाले परिवारों को प्रति व्यक्ति प्रति माह 5 किलो मिलता है; प्रति परिवार 35 किलो अंत्योदय का हक़ है।\n3. सही: AAY परिवारों को प्रति परिवार 35 किलो मिलता है।\n4. सही: सरकार ने 1 जनवरी 2024 से पाँच वर्षों तक NFSA का अनाज निःशुल्क देने का निर्णय लिया।\nजाल: दोनों श्रेणियों के बीच प्रति व्यक्ति और प्रति परिवार की इकाइयाँ बदल देता है।"
+   },
+   "trapType": "wrong-number-or-date",
+   "sourceId": "trap-economy-037"
+  },
+  {
+   "topic": "Agriculture",
+   "nodes": [
+    "pre-5",
+    "gs3-3"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The national electronic agriculture market (e-NAM) was launched in 2016.",
+    "2. Markets and fairs, the subject under which States regulate agricultural produce markets, is in the State List."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: e-NAM was launched in April 2016.\n2. Correct: Entry 28 of the State List; this is why APMC laws are State laws.\nThe trap: A national platform makes people think the Centre regulates mandis; markets remain a State subject.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय इलेक्ट्रॉनिक कृषि बाज़ार (e-NAM) 2016 में शुरू किया गया।",
+     "2. बाज़ार और मेले, जिस विषय के तहत राज्य कृषि उपज मंडियों का विनियमन करते हैं, राज्य सूची में है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: e-NAM अप्रैल 2016 में शुरू हुआ।\n2. सही: राज्य सूची की प्रविष्टि 28; इसी कारण APMC क़ानून राज्यों के क़ानून हैं।\nजाल: राष्ट्रीय मंच देखकर लोग मान लेते हैं कि मंडियों का विनियमन केंद्र करता है; बाज़ार राज्य का विषय ही है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-038"
+  },
+  {
+   "topic": "Industry",
+   "nodes": [
+    "pre-5",
+    "gs3-4"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Fertilisers are one of the industries covered by the Index of Core Industries.",
+    "2. In the Index of Core Industries with base year 2022-23, electricity carries the highest weight.",
+    "3. The Index of Core Industries is released by MoSPI."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 and 3 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: the 2022-23 series, released in July 2026, covers nine: coal, crude oil, natural gas, refinery products, fertilisers, steel, cement, electricity and the newly added iron ore.\n2. Correct: in the new series electricity (about 31 per cent) is ahead of refinery products (about 23 per cent) and steel; refinery products led only in the old 2011-12 series.\n3. Wrong: it is released by the Office of the Economic Adviser, DPIIT; MoSPI releases the IIP.\nThe trap: Swaps the publishers of the core index and the IIP; readers working from the old 2011-12 series still count eight industries and name refinery products as the heaviest.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. उर्वरक प्रमुख उद्योगों के सूचकांक में शामिल उद्योगों में से एक है।",
+     "2. आधार वर्ष 2022-23 वाले प्रमुख उद्योगों के सूचकांक में बिजली का भार सबसे अधिक है।",
+     "3. प्रमुख उद्योगों का सूचकांक MoSPI जारी करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2 और 3",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. सही: जुलाई 2026 में जारी 2022-23 शृंखला में नौ उद्योग हैं: कोयला, कच्चा तेल, प्राकृतिक गैस, रिफ़ाइनरी उत्पाद, उर्वरक, इस्पात, सीमेंट, बिजली और नया जोड़ा गया लौह अयस्क।\n2. सही: नई शृंखला में बिजली (लगभग 31 प्रतिशत) रिफ़ाइनरी उत्पादों (लगभग 23 प्रतिशत) और इस्पात से आगे है; रिफ़ाइनरी उत्पाद केवल पुरानी 2011-12 शृंखला में सबसे आगे थे।\n3. ग़लत: इसे DPIIT का आर्थिक सलाहकार कार्यालय जारी करता है; MoSPI, IIP जारी करता है।\nजाल: कोर सूचकांक और IIP के प्रकाशकों को आपस में बदल देता है; पुरानी 2011-12 शृंखला से पढ़ने वाले अब भी आठ उद्योग गिनते हैं और रिफ़ाइनरी उत्पादों को सबसे भारी मद मानते हैं।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-039"
+  },
+  {
+   "topic": "Industry",
+   "nodes": [
+    "pre-5",
+    "gs3-4"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. MSMEs are classified on a composite of investment in plant and machinery and annual turnover.",
+    "2. Manufacturing and service enterprises are classified using different thresholds."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: the composite criterion has applied since July 2020.\n2. Wrong: the separate manufacturing and services limits of the 2006 Act were replaced in 2020 by common thresholds.\nThe trap: Relies on the older two-track definition still found in many books.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. MSME का वर्गीकरण संयंत्र और मशीनरी में निवेश तथा वार्षिक कारोबार, दोनों के संयुक्त मानदंड पर होता है।",
+     "2. विनिर्माण और सेवा उद्यमों के वर्गीकरण के लिए अलग-अलग सीमाएँ हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: जुलाई 2020 से संयुक्त मानदंड लागू है।\n2. ग़लत: 2006 के अधिनियम की विनिर्माण और सेवा की अलग सीमाएँ 2020 में साझा सीमाओं से बदल दी गईं।\nजाल: उस पुरानी दोहरी परिभाषा पर टिका है जो अब भी कई किताबों में मिलती है।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-economy-040"
+  },
+  {
+   "topic": "Industry",
+   "nodes": [
+    "pre-5",
+    "gs3-4"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Production Linked Incentive schemes were announced for 14 key sectors.",
+    "2. PLI incentives are linked to incremental sales of goods made in India over a base year.",
+    "3. PLI schemes give an upfront capital subsidy on the amount invested."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: 14 sectors were covered in the 2020-21 announcements.\n2. Correct: payment depends on incremental output and sales.\n3. Wrong: incentives are paid after performance, not upfront on investment.\nThe trap: Confuses an output-linked incentive with a capital subsidy.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. उत्पादन से जुड़ी प्रोत्साहन (PLI) योजनाएँ 14 प्रमुख क्षेत्रों के लिए घोषित की गईं।",
+     "2. PLI प्रोत्साहन भारत में बने सामान की आधार वर्ष की तुलना में बढ़ी हुई बिक्री से जुड़े हैं।",
+     "3. PLI योजनाएँ निवेश की गई राशि पर अग्रिम पूँजी सब्सिडी देती हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: 2020-21 की घोषणाओं में 14 क्षेत्र शामिल थे।\n2. सही: भुगतान बढ़े हुए उत्पादन और बिक्री पर निर्भर है।\n3. ग़लत: प्रोत्साहन प्रदर्शन के बाद मिलता है, निवेश पर अग्रिम नहीं।\nजाल: उत्पादन से जुड़े प्रोत्साहन को पूँजी सब्सिडी समझ लेता है।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-economy-041"
+  },
+  {
+   "topic": "Financial markets",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. SEBI received statutory powers in 1992.",
+    "2. SEBI has regulated commodity derivatives markets since the Forward Markets Commission was merged into it in 2015.",
+    "3. SEBI regulates insurance companies."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 2 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: the SEBI Act, 1992.\n2. Correct: the FMC merged with SEBI in September 2015.\n3. Wrong: insurance is regulated by IRDAI.\nThe trap: Gives SEBI the jurisdiction of another financial regulator.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. SEBI को 1992 में वैधानिक शक्तियाँ मिलीं।",
+     "2. 2015 में वायदा बाज़ार आयोग के SEBI में विलय के बाद से SEBI कमोडिटी डेरिवेटिव बाज़ारों का विनियमन करता है।",
+     "3. SEBI बीमा कंपनियों का विनियमन करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2 और 3",
+     "केवल 1 और 2",
+     "1, 2 और 3"
+    ],
+    "why": "1. सही: SEBI अधिनियम, 1992।\n2. सही: सितंबर 2015 में FMC का SEBI में विलय हुआ।\n3. ग़लत: बीमा का विनियमन IRDAI करता है।\nजाल: SEBI को किसी दूसरे वित्तीय नियामक का क्षेत्राधिकार दे देता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-042"
+  },
+  {
+   "topic": "Financial markets",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Treasury bills are money market instruments.",
+    "2. Commercial paper is a capital market instrument.",
+    "3. Certificates of deposit are money market instruments."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "3 only",
+    "2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: they mature within a year.\n2. Wrong (so this is the answer): commercial paper is short-term unsecured borrowing, a money market instrument.\n3. Correct: CDs are short-term deposits in tradable form.\nThe trap: 'Commercial paper' sounds like a corporate bond, but it is short-term.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ट्रेज़री बिल मुद्रा बाज़ार के उपकरण हैं।",
+     "2. वाणिज्यिक पत्र पूँजी बाज़ार का उपकरण है।",
+     "3. जमा प्रमाणपत्र मुद्रा बाज़ार के उपकरण हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 3",
+     "केवल 2"
+    ],
+    "why": "1. सही: इनकी परिपक्वता एक वर्ष के भीतर होती है।\n2. ग़लत (इसलिए यही उत्तर है): वाणिज्यिक पत्र अल्पकालिक असुरक्षित उधारी है, यानी मुद्रा बाज़ार का उपकरण।\n3. सही: जमा प्रमाणपत्र व्यापार योग्य रूप में अल्पकालिक जमाएँ हैं।\nजाल: 'वाणिज्यिक पत्र' कंपनी बॉन्ड जैसा लगता है, पर यह अल्पकालिक है।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-economy-043"
+  },
+  {
+   "topic": "Financial markets",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: When market interest rates rise, the prices of existing fixed-coupon bonds fall.",
+    "Statement-II: Because the coupon is fixed, an existing bond's price must fall for its yield to match the higher market rate."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I",
+    "Statement-I is correct, but Statement-II is incorrect",
+    "Statement-I is incorrect, but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: bond prices and yields move in opposite directions.\n2. Correct, and this is why the price falls, so II explains I.\nThe trap: Many expect higher rates to make bonds more attractive and so dearer; for bonds already issued the effect is the reverse.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: बाज़ार ब्याज दरें बढ़ने पर निश्चित कूपन वाले मौजूदा बॉन्डों की क़ीमतें गिरती हैं।",
+     "कथन-II: कूपन निश्चित होने के कारण, मौजूदा बॉन्ड का प्रतिफल ऊँची बाज़ार दर के बराबर होने के लिए उसकी क़ीमत को गिरना ही होता है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की सही व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की सही व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. सही: बॉन्ड की क़ीमतें और प्रतिफल उल्टी दिशा में चलते हैं।\n2. सही, और यही क़ीमत गिरने का कारण है; इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: कई लोग सोचते हैं कि ऊँची दरें बॉन्डों को अधिक आकर्षक और महँगा बनाएँगी; पहले से जारी बॉन्डों पर असर उल्टा होता है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-economy-044"
+  },
+  {
+   "topic": "Financial markets",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Pension Fund Regulatory and Development Authority is a statutory body.",
+    "2. The Atal Pension Yojana is administered through the PFRDA."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 2,
+   "why": "1. Correct: PFRDA gets statutory status from the PFRDA Act, 2013.\n2. Correct: APY is administered by the PFRDA through the NPS architecture.\nThe trap: Pension schemes are often assumed to sit with EPFO or a ministry rather than with PFRDA.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पेंशन निधि विनियामक और विकास प्राधिकरण एक वैधानिक निकाय है।",
+     "2. अटल पेंशन योजना PFRDA के माध्यम से संचालित होती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: PFRDA को PFRDA अधिनियम, 2013 से वैधानिक दर्जा मिला।\n2. सही: APY का संचालन PFRDA, NPS ढाँचे के ज़रिए करता है।\nजाल: पेंशन योजनाओं को अक्सर EPFO या किसी मंत्रालय के अधीन मान लिया जाता है, PFRDA के अधीन नहीं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-045"
+  },
+  {
+   "topic": "Government schemes",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Pradhan Mantri Jan Dhan Yojana was launched in 2014 as a national mission for financial inclusion.",
+    "2. A Jan Dhan account can be opened with zero balance.",
+    "3. Every Jan Dhan account holder gets an overdraft facility from the day the account is opened, without conditions."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: it was launched in August 2014.\n2. Correct: no minimum balance is required.\n3. Wrong: the overdraft (up to ₹10,000) is subject to eligibility conditions such as satisfactory account operation and age.\nThe trap: 'Every' and 'without conditions' turn a conditional benefit into an automatic one.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रधानमंत्री जन धन योजना 2014 में वित्तीय समावेशन के राष्ट्रीय मिशन के रूप में शुरू हुई।",
+     "2. जन धन खाता शून्य शेष के साथ खोला जा सकता है।",
+     "3. हर जन धन खाताधारक को खाता खुलने के दिन से ही, बिना शर्त, ओवरड्राफ़्ट सुविधा मिलती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: यह अगस्त 2014 में शुरू हुई।\n2. सही: न्यूनतम शेष की आवश्यकता नहीं है।\n3. ग़लत: ओवरड्राफ़्ट (₹10,000 तक) पात्रता शर्तों के अधीन है, जैसे खाते का संतोषजनक संचालन और आयु।\nजाल: 'हर' और 'बिना शर्त' एक सशर्त लाभ को स्वचालित बना देते हैं।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-economy-046"
+  },
+  {
+   "topic": "Government schemes",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. MUDRA mainly refinances lending institutions rather than lending directly to micro enterprises.",
+    "2. MUDRA loan categories include Shishu, Kishore and Tarun, based on loan size.",
+    "3. Collateral security is compulsory for loans under the Pradhan Mantri MUDRA Yojana."
+   ],
+   "ask": "How many of the statements given above are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. Correct: banks, NBFCs and MFIs give the loans; MUDRA supports them.\n2. Correct: these are the main categories, with Tarun Plus added later for larger loans.\n3. Wrong: PMMY loans are collateral-free.\nThe trap: Treats MUDRA as a direct lender with normal bank collateral rules.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. MUDRA मुख्यतः ऋण देने वाली संस्थाओं को पुनर्वित्त देता है, सूक्ष्म उद्यमों को सीधे ऋण नहीं।",
+     "2. ऋण के आकार के आधार पर MUDRA ऋणों की श्रेणियों में शिशु, किशोर और तरुण शामिल हैं।",
+     "3. प्रधानमंत्री मुद्रा योजना के ऋणों के लिए संपार्श्विक प्रतिभूति अनिवार्य है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कितने सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. सही: ऋण बैंक, NBFC और MFI देते हैं; MUDRA उन्हें सहायता देता है।\n2. सही: ये मुख्य श्रेणियाँ हैं; बड़े ऋणों के लिए बाद में तरुण प्लस जोड़ा गया।\n3. ग़लत: PMMY के ऋण बिना संपार्श्विक के होते हैं।\nजाल: MUDRA को सामान्य बैंक संपार्श्विक नियमों वाला सीधा ऋणदाता मान लेता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-047"
+  },
+  {
+   "topic": "Government schemes",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Ayushman Bharat PM-JAY gives health cover of up to ₹5 lakh per family per year for secondary and tertiary hospitalisation.",
+    "2. PM-JAY covers outpatient consultation expenses."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: this is the scheme's cover.\n2. Wrong: it covers hospitalisation (with some pre- and post-hospitalisation costs), not routine outpatient care.\nThe trap: A health insurance label leads readers to assume all medical costs are covered.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. आयुष्मान भारत PM-JAY द्वितीयक और तृतीयक अस्पताल भर्ती के लिए प्रति परिवार प्रति वर्ष ₹5 लाख तक का स्वास्थ्य कवर देती है।",
+     "2. PM-JAY बाह्य रोगी परामर्श का ख़र्च भी कवर करती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1 और 2 दोनों",
+     "न तो 1 और न ही 2"
+    ],
+    "why": "1. सही: यही योजना का कवर है।\n2. ग़लत: यह अस्पताल भर्ती (और उससे पहले-बाद के कुछ ख़र्च) को कवर करती है, सामान्य बाह्य रोगी देखभाल को नहीं।\nजाल: स्वास्थ्य बीमा का नाम देखकर लोग मान लेते हैं कि हर चिकित्सा ख़र्च कवर है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-economy-048"
+  },
+  {
+   "topic": "International institutions",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The SDR basket has five currencies, including the Chinese renminbi.",
+    "2. India is a founding member of the IMF.",
+    "3. The IBRD lends mainly to the poorest countries on concessional terms."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 2 only",
+    "2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. Correct: the US dollar, euro, renminbi, yen and pound sterling.\n2. Correct: India was among the original members in 1945.\n3. Wrong: concessional lending to the poorest countries is done by the IDA; the IBRD lends to middle-income and creditworthy countries.\nThe trap: Swaps the roles of the two World Bank arms, IBRD and IDA.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. SDR टोकरी में पाँच मुद्राएँ हैं, जिनमें चीनी रेनमिनबी भी है।",
+     "2. भारत IMF का संस्थापक सदस्य है।",
+     "3. IBRD मुख्यतः सबसे ग़रीब देशों को रियायती शर्तों पर ऋण देता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 2",
+     "केवल 2",
+     "केवल 1 और 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. सही: अमेरिकी डॉलर, यूरो, रेनमिनबी, येन और पाउंड स्टर्लिंग।\n2. सही: भारत 1945 में मूल सदस्यों में था।\n3. ग़लत: सबसे ग़रीब देशों को रियायती ऋण IDA देता है; IBRD मध्यम आय और साख वाले देशों को ऋण देता है।\nजाल: विश्व बैंक की दो शाखाओं, IBRD और IDA, की भूमिकाएँ बदल देता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-economy-049"
+  },
+  {
+   "topic": "International institutions",
+   "nodes": [
+    "pre-5",
+    "gs3-1"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The New Development Bank is headquartered in Shanghai.",
+    "2. The Asian Infrastructure Investment Bank is headquartered in Beijing.",
+    "3. India is the largest shareholder in the AIIB."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "2 only",
+    "3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Correct: the BRICS bank is based in Shanghai.\n2. Correct: the AIIB is based in Beijing.\n3. Wrong (so this is the answer): China is the largest shareholder; India is the second largest.\nThe trap: India's large role in the AIIB is true but it is second, not first.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. न्यू डेवलपमेंट बैंक का मुख्यालय शंघाई में है।",
+     "2. एशियन इन्फ्रास्ट्रक्चर इन्वेस्टमेंट बैंक का मुख्यालय बीजिंग में है।",
+     "3. भारत AIIB का सबसे बड़ा शेयरधारक है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2",
+     "केवल 3"
+    ],
+    "why": "1. सही: BRICS का यह बैंक शंघाई में है।\n2. सही: AIIB बीजिंग में है।\n3. ग़लत (इसलिए यही उत्तर है): सबसे बड़ा शेयरधारक चीन है; भारत दूसरे स्थान पर है।\nजाल: AIIB में भारत की बड़ी भूमिका सही है, पर वह दूसरे स्थान पर है, पहले पर नहीं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-economy-050"
+  }
+ ]
+}
