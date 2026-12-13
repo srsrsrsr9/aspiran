@@ -29,6 +29,8 @@
     "test:friends": "node --import ./test/dev-auth.mjs test/friends.mjs",
     "models": "node scripts/serve-models.mjs",
     "import": "node scripts/import-pack.mjs",
+    "approve": "node scripts/pack-approve.mjs",
+    "unapprove": "node scripts/pack-approve.mjs --undo",
     "import:brief": "node scripts/import-brief.mjs",
     "import:ca": "node scripts/import-ca.mjs",
     "import:chai": "node scripts/import-chai.mjs",

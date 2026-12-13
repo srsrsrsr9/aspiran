@@ -11,7 +11,7 @@
 //                                     "passages" list) and "table" (rows of strings, header first; "hi.table" too).
 // Node ids are checked against the papers and topics in the app's Syllabus.kt ("gs3-2" is GS3's second topic,
 // "pre-4" the fourth Prelims one). Each item carries an editor flag saying what to verify. Nothing here is
-// approved: the pack lands on the desk as drafts.
+// approved by the pack itself: npm run import publishes what it adds (add --draft to leave them for the desk).
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
