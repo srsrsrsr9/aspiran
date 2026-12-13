@@ -163,6 +163,15 @@ export const PLAN_CAMPAIGNS: PlanCampaign[] = [
   "target": "https://aspiran.in/hi/",
   "starts": "2026-12-11",
   "ends": "2027-01-08"
+ },
+ {
+  "id": "optionals",
+  "name": "All 48 optionals (say it loud)",
+  "aim": "Make optionals a headline: all 48 (23 literatures too), Geography, PSIR and Sociology written in full in Hindi and English, in the free app. Launch burst, then a Saturday spotlight that teaches one real question.",
+  "target": "https://aspiran.in/hi/optionals/",
+  "magnet": "optionals",
+  "starts": "2026-12-14",
+  "ends": "2027-01-16"
  }
 ];
 
@@ -1494,6 +1503,84 @@ const POSTS: PlanPost[] = [
   "target": "https://aspiran.in/hi/"
  },
  {
+  "id": "d010-opt-launch-whatsapp",
+  "day": 10,
+  "due": "2026-12-14",
+  "campaign": "optionals",
+  "channel": "whatsapp",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optionals launch · WhatsApp",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}\n\nकिसी optional वाले दोस्त को भेजिए 🙏",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d010-opt-launch-telegram",
+  "day": 10,
+  "due": "2026-12-14",
+  "campaign": "optionals",
+  "channel": "telegram",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optionals launch · Telegram",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d010-opt-launch-x-en",
+  "day": 10,
+  "due": "2026-12-14",
+  "campaign": "optionals",
+  "channel": "x",
+  "format": "post",
+  "lang": "en",
+  "title": "Optionals launch · X",
+  "body": "All 48 UPSC optionals. Yes, all of them.\n\nCoaching apps sell one optional at a time, ₹7,500 to ₹21,000 each.\nAspiran has all 48, the 23 literatures too. No separate optional course to buy.\n\n✅ Geography, PSIR, Sociology: the whole syllabus written, 259 topics, Hindi and English\n✅ Every topic: a note, questions, an answer frame, recall cards\n✅ Anthropology, History, Public Administration: notes in, more every week\n✅ The other 42: both papers mapped, books, questions to write\n\nRemember: your optional is 500 marks. Twice any single GS paper.\n\nFind yours, free: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d010-opt-launch-instagram",
+  "day": 10,
+  "due": "2026-12-14",
+  "campaign": "optionals",
+  "channel": "instagram",
+  "format": "carousel",
+  "lang": "hi",
+  "title": "Optionals launch · Instagram carousel",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: बायो में लिंक\n\n#UPSC #UPSCOptional #UPSCHindi #PSIR #Sociology #Geography",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": "Carousel: slide 1 'सारे 48 optionals। हाँ, सारे।', slide 2 the price line, slides 3-5 the three ticks, slide 6 '500 marks', last slide 'बायो में लिंक'. Instagram captions don't make links clickable: the bio link counts these."
+ },
+ {
+  "id": "d010-opt-launch-facebook",
+  "day": 10,
+  "due": "2026-12-14",
+  "campaign": "optionals",
+  "channel": "facebook",
+  "format": "post",
+  "lang": "hi",
+  "title": "Optionals launch · Facebook",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d010-opt-launch-linkedin",
+  "day": 10,
+  "due": "2026-12-14",
+  "campaign": "optionals",
+  "channel": "linkedin",
+  "format": "post",
+  "lang": "en",
+  "title": "Optionals launch · LinkedIn",
+  "body": "A UPSC optional is two papers and 500 marks: twice any single GS paper. Yet most aspirants pay for it separately, ₹7,500 to ₹21,000 for one subject, and mostly in English.\n\nWe think that's backwards. Aspiran now covers all 48 optionals, the 23 literatures included. Geography, PSIR and Sociology are written in full (259 topics), every topic with a note, questions, an answer frame and recall cards, in Hindi and English. It comes with the free app.\n\nIf you teach, mentor or know someone choosing an optional, this is for them: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
   "id": "d011-chai-instagram",
   "day": 11,
   "due": "2026-12-15",
@@ -1856,6 +1943,19 @@ const POSTS: PlanPost[] = [
   "campaign": "on-camera",
   "lang": "hi",
   "target": "https://aspiran.in/hi/"
+ },
+ {
+  "id": "d012-opt-quora-quora",
+  "day": 12,
+  "due": "2026-12-16",
+  "campaign": "optionals",
+  "channel": "quora",
+  "format": "answer",
+  "lang": "hi",
+  "title": "Quora (हिंदी): optional के लिए कहाँ से पढ़ें",
+  "body": "खोजिए: “UPSC optional के लिए कौन सी coaching लें” या “Hindi medium में कौन सा optional लें”. ऐसे सवाल चुनिए जिनके 1,000+ views हों।\n\nजवाब:\nOptional चुनने से पहले तीन बातें देखिए, coaching बाद में।\n\n1. Syllabus छोटा है या बड़ा? PSIR और Sociology का syllabus छोटा और स्थिर है। History बहुत बड़ा है।\n2. GS से कितना overlap है? Geography GS1, GS3 और Prelims तीनों में काम आती है। PSIR GS2 और Essay में।\n3. आपकी भाषा में अच्छा material है या नहीं? Hindi medium के लिए ये सबसे बड़ा सवाल है।\n\nचुनने से पहले हर optional के दोनों papers का पूरा syllabus, यूनिट दर यूनिट, और पिछले सवाल ख़ुद देखिए। Geography, PSIR और Sociology के पूरे notes (हर topic, हिंदी और English में) और सारे 48 optionals का map यहाँ मुफ़्त है: {link}\n\n(खुलासा: यह जवाब Aspiran की टीम से है।)",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": "Answer as the Aspiran account, and keep the disclosure line. One link only, at the end."
  },
  {
   "id": "d013-chai-instagram",
@@ -2389,6 +2489,58 @@ const POSTS: PlanPost[] = [
   "body": "Three stories from today's news that matter for UPSC (Sat 19 Dec):\n\n1. [story 1]\n→ [gist 1]\n\n2. [story 2]\n→ [gist 2]\n\n3. [story 3]\n→ [gist 3]\n\nQuiz: [question]\n[options]\nAnswer: [answer]\n\nWhy each one matters for Prelims and Mains, in today's free Chai cards: {link}\n\n#UPSC #CurrentAffairs #CivilServices",
   "target": "https://aspiran.in/current-affairs/",
   "notes": "Fills in from the day's published Chai (6 am): the three stories, one fact each, and a quiz question with its answer. The Image button draws the stories as a picture."
+ },
+ {
+  "id": "d015-opt-geography-whatsapp",
+  "day": 15,
+  "due": "2026-12-19",
+  "campaign": "optionals",
+  "channel": "whatsapp",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optional spotlight: Geography · WhatsApp",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/geography/",
+  "notes": null
+ },
+ {
+  "id": "d015-opt-geography-telegram",
+  "day": 15,
+  "due": "2026-12-19",
+  "campaign": "optionals",
+  "channel": "telegram",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optional spotlight: Geography · Telegram",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/geography/",
+  "notes": null
+ },
+ {
+  "id": "d015-opt-geography-x-en",
+  "day": 15,
+  "due": "2026-12-19",
+  "campaign": "optionals",
+  "channel": "x",
+  "format": "post",
+  "lang": "en",
+  "title": "Optional spotlight: Geography · X",
+  "body": "Optional: Geography\n\nThe whole syllabus, written: 75 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Here it comes with the free app.\n\nOne question from the notes: Name three types of evidence for continental drift.\nAnswer (think first): Jigsaw fit of coastlines, matching fossils like Glossopteris, and glacial deposits in now-tropical regions.\n\nAll of Geography: {link}",
+  "target": "https://aspiran.in/hi/optionals/geography/",
+  "notes": null
+ },
+ {
+  "id": "d015-opt-geography-instagram",
+  "day": 15,
+  "due": "2026-12-19",
+  "campaign": "optionals",
+  "channel": "instagram",
+  "format": "post",
+  "lang": "hi",
+  "title": "Optional spotlight: Geography · Instagram",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #GeographyOptional",
+  "target": "https://aspiran.in/hi/optionals/geography/",
+  "notes": "Picture: the question on one card, the answer on the next. Instagram captions don't make links clickable: the bio link counts these."
  },
  {
   "id": "d016-chai-instagram",
@@ -3626,6 +3778,58 @@ const POSTS: PlanPost[] = [
   "notes": "Fills in from the day's published Chai (6 am): the three stories, one fact each, and a quiz question with its answer. The Image button draws the stories as a picture."
  },
  {
+  "id": "d022-opt-psir-whatsapp",
+  "day": 22,
+  "due": "2026-12-26",
+  "campaign": "optionals",
+  "channel": "whatsapp",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optional spotlight: PSIR · WhatsApp",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/psir/",
+  "notes": null
+ },
+ {
+  "id": "d022-opt-psir-telegram",
+  "day": 22,
+  "due": "2026-12-26",
+  "campaign": "optionals",
+  "channel": "telegram",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optional spotlight: PSIR · Telegram",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/psir/",
+  "notes": null
+ },
+ {
+  "id": "d022-opt-psir-x-en",
+  "day": 22,
+  "due": "2026-12-26",
+  "campaign": "optionals",
+  "channel": "x",
+  "format": "post",
+  "lang": "en",
+  "title": "Optional spotlight: PSIR · X",
+  "body": "Optional: PSIR\n\nThe whole syllabus, written: 110 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Here it comes with the free app.\n\nOne question from the notes: What is political theory?\nAnswer (think first): Systematic thinking about the state, power and public values such as liberty, equality and justice, asking both what is and what ought to be.\n\nAll of PSIR: {link}",
+  "target": "https://aspiran.in/hi/optionals/psir/",
+  "notes": null
+ },
+ {
+  "id": "d022-opt-psir-instagram",
+  "day": 22,
+  "due": "2026-12-26",
+  "campaign": "optionals",
+  "channel": "instagram",
+  "format": "post",
+  "lang": "hi",
+  "title": "Optional spotlight: PSIR · Instagram",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #PSIROptional",
+  "target": "https://aspiran.in/hi/optionals/psir/",
+  "notes": "Picture: the question on one card, the answer on the next. Instagram captions don't make links clickable: the bio link counts these."
+ },
+ {
   "id": "d023-chai-instagram",
   "day": 23,
   "due": "2026-12-27",
@@ -4861,6 +5065,58 @@ const POSTS: PlanPost[] = [
   "notes": "Fills in from the day's published Chai (6 am): the three stories, one fact each, and a quiz question with its answer. The Image button draws the stories as a picture."
  },
  {
+  "id": "d029-opt-sociology-whatsapp",
+  "day": 29,
+  "due": "2027-01-02",
+  "campaign": "optionals",
+  "channel": "whatsapp",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optional spotlight: Sociology · WhatsApp",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/sociology/",
+  "notes": null
+ },
+ {
+  "id": "d029-opt-sociology-telegram",
+  "day": 29,
+  "due": "2027-01-02",
+  "campaign": "optionals",
+  "channel": "telegram",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optional spotlight: Sociology · Telegram",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/sociology/",
+  "notes": null
+ },
+ {
+  "id": "d029-opt-sociology-x-en",
+  "day": 29,
+  "due": "2027-01-02",
+  "campaign": "optionals",
+  "channel": "x",
+  "format": "post",
+  "lang": "en",
+  "title": "Optional spotlight: Sociology · X",
+  "body": "Optional: Sociology\n\nThe whole syllabus, written: 74 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Here it comes with the free app.\n\nOne question from the notes: What is anomie?\nAnswer (think first): Durkheim's term for a state of weak or confused norms, when rapid change leaves people without clear rules to guide them.\n\nAll of Sociology: {link}",
+  "target": "https://aspiran.in/hi/optionals/sociology/",
+  "notes": null
+ },
+ {
+  "id": "d029-opt-sociology-instagram",
+  "day": 29,
+  "due": "2027-01-02",
+  "campaign": "optionals",
+  "channel": "instagram",
+  "format": "post",
+  "lang": "hi",
+  "title": "Optional spotlight: Sociology · Instagram",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #SociologyOptional",
+  "target": "https://aspiran.in/hi/optionals/sociology/",
+  "notes": "Picture: the question on one card, the answer on the next. Instagram captions don't make links clickable: the bio link counts these."
+ },
+ {
   "id": "d030-chai-instagram",
   "day": 30,
   "due": "2027-01-03",
@@ -6057,6 +6313,58 @@ const POSTS: PlanPost[] = [
   "notes": "Fills in from the day's published Chai (6 am): the three stories, one fact each, and a quiz question with its answer. The Image button draws the stories as a picture."
  },
  {
+  "id": "d036-opt-lit-whatsapp",
+  "day": 36,
+  "due": "2027-01-09",
+  "campaign": "optionals",
+  "channel": "whatsapp",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optionals: the 23 literatures · WhatsApp",
+  "body": "📜 UPSC में 23 literature optionals हैं। Maithili, Tamil, Odia, Urdu, Sanskrit, Santhali...\n\nज़्यादातर coaching apps इनमें से एक-दो ही पढ़ाते हैं। Aspiran पर सारे 23 हैं: दोनों papers, साहित्य के मुख्य पड़ाव, कहाँ से शुरू करें, किताबें और सवाल।\n\n💡 पता है? Literature optional में answer आमतौर पर उसी भाषा में लिखे जाते हैं। Notification में script के नियम ज़रूर देखिए।\n\nअपनी भाषा देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d036-opt-lit-telegram",
+  "day": 36,
+  "due": "2027-01-09",
+  "campaign": "optionals",
+  "channel": "telegram",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optionals: the 23 literatures · Telegram",
+  "body": "📜 UPSC में 23 literature optionals हैं। Maithili, Tamil, Odia, Urdu, Sanskrit, Santhali...\n\nज़्यादातर coaching apps इनमें से एक-दो ही पढ़ाते हैं। Aspiran पर सारे 23 हैं: दोनों papers, साहित्य के मुख्य पड़ाव, कहाँ से शुरू करें, किताबें और सवाल।\n\n💡 पता है? Literature optional में answer आमतौर पर उसी भाषा में लिखे जाते हैं। Notification में script के नियम ज़रूर देखिए।\n\nअपनी भाषा देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d036-opt-lit-x-en",
+  "day": 36,
+  "due": "2027-01-09",
+  "campaign": "optionals",
+  "channel": "x",
+  "format": "post",
+  "lang": "en",
+  "title": "Optionals: the 23 literatures · X",
+  "body": "UPSC has 23 literature optionals. Maithili, Tamil, Odia, Urdu, Sanskrit, Santhali...\n\nMost coaching apps teach one or two. Aspiran has all 23: both papers, the landmarks of each literature, where to start, books and questions.\n\nDid you know? Literature answers are normally written in that language. Check the notification for the script rules.\n\nFind yours: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d036-opt-lit-facebook",
+  "day": 36,
+  "due": "2027-01-09",
+  "campaign": "optionals",
+  "channel": "facebook",
+  "format": "post",
+  "lang": "hi",
+  "title": "Optionals: the 23 literatures · Facebook",
+  "body": "📜 UPSC में 23 literature optionals हैं। Maithili, Tamil, Odia, Urdu, Sanskrit, Santhali...\n\nज़्यादातर coaching apps इनमें से एक-दो ही पढ़ाते हैं। Aspiran पर सारे 23 हैं: दोनों papers, साहित्य के मुख्य पड़ाव, कहाँ से शुरू करें, किताबें और सवाल।\n\n💡 पता है? Literature optional में answer आमतौर पर उसी भाषा में लिखे जाते हैं। Notification में script के नियम ज़रूर देखिए।\n\nअपनी भाषा देखिए: {link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
   "id": "d037-chai-instagram",
   "day": 37,
   "due": "2027-01-10",
@@ -7095,6 +7403,45 @@ const POSTS: PlanPost[] = [
   "body": "Three stories from today's news that matter for UPSC (Sat 16 Jan):\n\n1. [story 1]\n→ [gist 1]\n\n2. [story 2]\n→ [gist 2]\n\n3. [story 3]\n→ [gist 3]\n\nQuiz: [question]\n[options]\nAnswer: [answer]\n\nWhy each one matters for Prelims and Mains, in today's free Chai cards: {link}\n\n#UPSC #CurrentAffairs #CivilServices",
   "target": "https://aspiran.in/current-affairs/",
   "notes": "Fills in from the day's published Chai (6 am): the three stories, one fact each, and a quiz question with its answer. The Image button draws the stories as a picture."
+ },
+ {
+  "id": "d043-opt-grow-whatsapp",
+  "day": 43,
+  "due": "2027-01-16",
+  "campaign": "optionals",
+  "channel": "whatsapp",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optionals: the growing three · WhatsApp",
+  "body": "📈 Anthropology (23), History (18) और Public Administration (18): इनके topic notes Aspiran पर आ चुके हैं, हिंदी और English में, और हर हफ़्ते बढ़ रहे हैं।\n\nGeography, PSIR और Sociology पहले से पूरे हैं। Optional का अलग course ख़रीदने से पहले एक बार देख लीजिए।\n\n{link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d043-opt-grow-telegram",
+  "day": 43,
+  "due": "2027-01-16",
+  "campaign": "optionals",
+  "channel": "telegram",
+  "format": "channel",
+  "lang": "hi",
+  "title": "Optionals: the growing three · Telegram",
+  "body": "📈 Anthropology (23), History (18) और Public Administration (18): इनके topic notes Aspiran पर आ चुके हैं, हिंदी और English में, और हर हफ़्ते बढ़ रहे हैं।\n\nGeography, PSIR और Sociology पहले से पूरे हैं। Optional का अलग course ख़रीदने से पहले एक बार देख लीजिए।\n\n{link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
+ },
+ {
+  "id": "d043-opt-grow-x-en",
+  "day": 43,
+  "due": "2027-01-16",
+  "campaign": "optionals",
+  "channel": "x",
+  "format": "post",
+  "lang": "en",
+  "title": "Optionals: the growing three · X",
+  "body": "Anthropology (23 topics), History (18) and Public Administration (18): notes now in Aspiran, Hindi and English, growing every week.\n\nGeography, PSIR and Sociology are already complete. Have a look before you buy a separate optional course.\n\n{link}",
+  "target": "https://aspiran.in/hi/optionals/",
+  "notes": null
  },
  {
   "id": "d044-chai-instagram",

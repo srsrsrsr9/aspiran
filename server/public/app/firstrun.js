@@ -102,6 +102,20 @@ function bubble(who, ...kids) {
   return h(`div.fr-msg.${who}`, who === "chotu" && h("span.fr-av", kulhad(quietNow() ? "night" : toneNow(), 30)), h("div.fr-bub", ...kids));
 }
 
+// Chotu's answer to "Your Mains optional?" (13 Dec 2026, owner: say loudly that all 48 optionals are here). Counts come
+// from the library, so the line never claims notes the app doesn't have.
+const OPT_KEY = { PSIR: "psir", Sociology: "sociology", Geography: "geography", Anthropology: "anthropology", History: "history", "Public Administration": "public-administration" };
+function optionalLine(v) {
+  const key = OPT_KEY[v];
+  const n = key ? items().filter((i) => i.kind === "optional-node" && i.data?.optional === key).length : 0;
+  if (n) return L(`Good news: ${n} ${v} topics are already written in the app, in Hindi and English. No separate optional course to buy. Find them in Practice → Optional subject.`,
+    `अच्छी ख़बर: ${v} के ${n} topics ऐप में पहले से लिखे हैं, हिंदी और English में। Optional का अलग course ख़रीदने की ज़रूरत नहीं। Practice → Optional subject में मिलेंगे।`);
+  if (v === "none") return L("No problem. When you pick one, all 48 optionals are here, the 23 literatures too.", "कोई बात नहीं। जब चुनें, सारे 48 optionals यहीं हैं, 23 literature भी।");
+  if (v == null) return L("Whenever you want it: all 48 optionals are in Practice → Optional subject.", "जब चाहिए: सारे 48 optionals Practice → Optional subject में हैं।");
+  return L("All 48 optionals are in Aspiran, the 23 literatures too: both papers, where to start, books and questions. Practice → Optional subject.",
+    "Aspiran में सारे 48 optionals हैं, 23 literature भी: दोनों papers, कहाँ से शुरू करें, किताबें और सवाल। Practice → Optional subject में।");
+}
+
 export function viewSetup() {
   if (setupDone() && !setupState().step) { setTimeout(() => (location.hash = "#reveal"), 0); return h("div"); }
   const s = setupState(), name = C.profile()?.name;
@@ -121,6 +135,7 @@ export function viewSetup() {
       const v = s.a[q.key];
       const picked = q.opts.find(([k]) => k === v);
       log.push(bubble("me", h("p", picked ? word(picked[1]) : L("Skipped", "छोड़ दिया"))));
+      if (q.key === "optional" && !night) log.push(bubble("chotu", h("p", optionalLine(v))));
       return;
     }
     log.push(h("div.chips.fr-opts", { role: "group", "aria-label": word(q.q) },
