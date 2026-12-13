@@ -31,7 +31,7 @@ English and Hindi first; Telugu is the pilot language.
   GitHub runs all three on every push that touches `server/`.
 - `npm run deploy` deploys production. Claude runs it (owner decided 1 Nov 2026) after `npm run check` and the tests pass,
   applies any new migrations first, then checks the live pages. The owner still publishes Android releases.
-- `npm run import -- <pack folder>` imports a content pack. Everything lands as drafts.
+- `npm run import -- <pack folder>` imports a content pack and publishes what it added or changed (English, plus Hindi where present); broken items stay drafts. `--draft` keeps it all as drafts; `npm run approve -- <pack id>` / `npm run unapprove -- <pack id>` publish or take back a whole pack.
 
 ## Standing rules
 - Never change a live flag or type a password. For anything the owner must run (secrets, Play Console,

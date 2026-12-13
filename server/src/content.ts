@@ -382,6 +382,15 @@ export async function contentApi(req: Request, env: Env, path: string, s: Staff)
     return importPack(env, imp[1], q.has("from") ? { from: Math.max(0, Number(q.get("from")) || 0), count: Math.min(60, Math.max(1, Number(q.get("count")) || 40)) } : undefined);
   }
 
+  // Publish what an import brought in, so Claude-prepared packs go live without a click per item on the desk
+  // (owner, 14 Nov and 13 Dec 2026). Body { ids?: string[], undo?: boolean }; no ids means every draft of the pack.
+  const appr = path.match(/^packs\/([^/]+)\/approve$/);
+  if (appr && req.method === "POST") {
+    if (!can(s, "approve:en") || !can(s, "approve:hi")) return bad("Only a key that approves English and Hindi can publish a whole pack.", 403);
+    const body = await req.json<any>().catch(() => ({}));
+    return approvePack(env, appr[1], Array.isArray(body.ids) ? body.ids.map(String) : null, !!body.undo, approverName(s, null), who);
+  }
+
   if (path === "packs" && req.method === "GET") {
     const { results } = await env.DB.prepare("SELECT id, imported_at, log FROM packs ORDER BY id DESC").all();
     return json(results.map((r: any) => ({ ...r, log: JSON.parse(r.log ?? "[]") })));
@@ -573,6 +582,45 @@ async function readJson(env: Env, pack: string, path: string) {
   const obj = await env.MEDIA!.get(`${pack}/${path}`);
   if (!obj) throw new Error(`${path} wasn't uploaded`);
   return JSON.parse(await obj.text());
+}
+
+/** Flags that mean the item is broken or must never go out; such an item stays a draft for a person to look at. */
+const HOLD = /never approve|can't play|out of range|answers differ|isn't one of the options|doesn't exist|must be the paper|without an official key/i;
+
+/**
+ * Approves a pack's drafts in English, and in Hindi where the item has Hindi, as the editorial name ("Editorial team").
+ * Items with a HOLD flag stay drafts. `ids` narrows it to what one import added or changed, so older drafts someone
+ * left unapproved on purpose stay as they are. `undo` takes the pack's approvals back (Unapprove on the desk, in bulk).
+ * Hidden items are never touched. Every change writes a content_versions row, as a click on the desk does.
+ */
+async function approvePack(env: Env, pack: string, ids: string[] | null, undo: boolean, editor: string, who: string): Promise<Response> {
+  if (!SAFE_PACK.test(pack)) return bad("Bad pack id");
+  await ensureSchema(env);
+  const want = ids ? new Set(ids) : null;
+  const { results } = await env.DB.prepare(
+    `SELECT id, flags, instr(json, '"hi"') > 0 AS has_hi FROM library WHERE pack = ? AND status = ?`,
+  ).bind(pack, undo ? "approved" : "draft").all<{ id: string; flags: string; has_hi: number }>();
+  const rows = want ? results.filter((r) => want.has(r.id)) : results;
+  const held: { id: string; why: string[] }[] = [];
+  const go: typeof rows = [];
+  for (const r of rows) {
+    const why = undo ? [] : (JSON.parse(r.flags ?? "[]") as string[]).filter((f) => HOLD.test(f));
+    if (why.length) held.push({ id: r.id, why });
+    else go.push(r);
+  }
+  const day = istDay();
+  const now = new Date().toISOString();
+  const stmts = go.flatMap((r) => [
+    undo
+      ? env.DB.prepare("UPDATE library SET status = 'draft', en_editor = NULL, en_checked_on = NULL, hi_editor = NULL, hi_checked_on = NULL, approvals = NULL WHERE id = ?").bind(r.id)
+      : env.DB.prepare("UPDATE library SET status = 'approved', en_editor = ?, en_checked_on = ?, hi_editor = ?, hi_checked_on = ? WHERE id = ? AND status = 'draft'")
+          .bind(editor, day, r.has_hi ? editor : null, r.has_hi ? day : null, r.id),
+    env.DB.prepare("INSERT INTO content_versions (item_type, item_id, json, action, actor, at) SELECT 'library', id, json, ?, ?, ? FROM library WHERE id = ?")
+      .bind(undo ? `unapprove (pack ${pack})` : `approve en${r.has_hi ? "+hi" : ""} (${editor}, pack ${pack})`, who.slice(0, 80), now, r.id),
+  ]);
+  // One batch is one call to D1; 100 statements each keeps every batch small.
+  for (let i = 0; i < stmts.length; i += 100) await env.DB.batch(stmts.slice(i, i + 100));
+  return json({ ok: true, done: go.map((r) => r.id), hindi: go.filter((r) => r.has_hi).length, held });
 }
 
 async function importPack(env: Env, pack: string, part?: { from: number; count: number }): Promise<Response> {

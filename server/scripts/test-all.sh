@@ -16,7 +16,7 @@ EXTRA[posts]="--var CASHFREE_APP_ID: --var CASHFREE_SECRET_KEY: --var TELEGRAM_B
 # The social-reach suite runs its own stand-in for Telegram and X on the port after the server's.
 EXTRA[social]="--var CASHFREE_APP_ID: --var CASHFREE_SECRET_KEY: --var SOCIAL_TOKEN_KEY:local-test --var GOOGLE_OAUTH_CLIENT_ID:local-client --var GOOGLE_OAUTH_CLIENT_SECRET:local-secret --var TELEGRAM_BOT_TOKEN:local-test-bot --var TELEGRAM_API_BASE:http://127.0.0.1:$((PORT + 1)) --var TELEGRAM_PREVIEW_BASE:http://127.0.0.1:$((PORT + 1)) --var X_API_KEY:ck --var X_API_SECRET:cs --var X_ACCESS_TOKEN:at --var X_ACCESS_SECRET:as --var X_API_BASE:http://127.0.0.1:$((PORT + 1))"
 NOAUTH=(auth play-listing metrics password roadmap try models-hf institutes insights coach marketing campaigns abm leads social)   # suites that sign in by themselves
-SUITES=($@); (( $#SUITES )) || SUITES=(smoke auth community rooms friends chotu jeetu coach voice languages mocks metrics roadmap payments password ca pyq try models-hf factwatch interactives chai providers institutes insights posts site reviews marketing campaigns abm play-listing leads social)
+SUITES=($@); (( $#SUITES )) || SUITES=(smoke auth community rooms friends chotu jeetu coach voice languages mocks pack-approve metrics roadmap payments password ca pyq try models-hf factwatch interactives chai providers institutes insights posts site reviews marketing campaigns abm play-listing leads social)
 # Whatever is still listening on the test port goes: the server's own worker process can outlive it.
 free_port() {
   pkill -9 -f "dev --port $PORT" 2>/dev/null

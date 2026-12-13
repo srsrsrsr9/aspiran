@@ -1,5 +1,5 @@
 // Imports the owner's content batches (the claude.ai Project's output, saved in content/brief/aspiran-content) into the
-// desk as drafts, through the same pack upload as import-pack.mjs.
+// desk and publishes them, through the same pack upload as import-pack.mjs (add --draft to leave them as drafts).
 //   npm run import:brief -- ../content/brief/aspiran-content
 // Syllabus notes (B14–B22) and full mocks (B23, B24) are not here: they live in content/syllabus and content/mocks and go
 // in with scripts/syllabus.mjs.
@@ -104,4 +104,4 @@ if (missing.length) console.log(`Listed in a batch but not in the folder (not ma
 if (unknown.length) console.log(`Not imported (no kind for these yet): ${unknown.join(", ")}`);
 writeFileSync(join(out, "manifest.json"), JSON.stringify({ schema: "upsc-pods/pack-manifest@1", packId, createdOn: day, files, entry: { brief: entry } }, null, 2));
 console.log(`${entry.length} files from ${new Set(listed.map((l) => l.batch)).size} batches → pack ${packId}`);
-execFileSync(process.execPath, [join(import.meta.dirname, "import-pack.mjs"), out], { stdio: "inherit" });
+execFileSync(process.execPath, [join(import.meta.dirname, "import-pack.mjs"), out, ...process.argv.slice(3).filter((a) => a === "--draft")], { stdio: "inherit" });
