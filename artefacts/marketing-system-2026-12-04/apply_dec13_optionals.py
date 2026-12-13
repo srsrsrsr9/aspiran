@@ -154,7 +154,7 @@ for day, sub, en_name, hi_name, nid, i in GROW:
       hb.replace("{link}", "बायो में लिंक") + "\n\n#UPSC #UPSCOptional", tgt,
       notes="Picture: the question on one card, the answer on the next. The bio link counts these.")
 
-# Literature of the week (Wednesdays): one literature, its landmarks, from the website's literature pages.
+# Literature of the week (Tuesdays): one literature, its landmarks, from the website's literature pages.
 LITS = [(39, "hindi", "Hindi", "हिंदी", ["Adikal: Apabhramsha to early Hindi", "Bhaktikal: Kabir, Jayasi, Surdas, Tulsidas", "Ritikal", "Adhunik kal: Bharatendu and Dwivedi eras"]),
         (46, "maithili", "Maithili", "मैथिली", ["Origin and development of Maithili", "Jyotirishwar's Varnaratnakara", "Vidyapati", "Medieval drama (Kirtaniya Natak)"]),
         (53, "tamil", "Tamil", "तमिल", ["Tolkappiyam and Sangam literature", "Thirukkural and the post-Sangam age", "Silappatikaram and Manimekalai", "Bhakti: Alvars and Nayanmars; Kamban"]),
