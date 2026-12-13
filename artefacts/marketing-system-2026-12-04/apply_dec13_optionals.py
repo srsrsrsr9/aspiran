@@ -128,9 +128,87 @@ add(43, "grow", "whatsapp", "channel", "hi", "Optionals: the growing three · Wh
 add(43, "grow", "telegram", "channel", "hi", "Optionals: the growing three · Telegram", GROW_HI)
 add(43, "grow", "x", "post", "en", "Optionals: the growing three · X", GROW_EN)
 
+# --- More posts (P, 13 Dec 10:38 IST: "any marketing posts should go to Pooja via the daily plan on admin. You can add
+# more posts"). Same rules: every post teaches something; Hindi as a friend talks.
+
+# Launch and the first three spotlights also go to Facebook and the YouTube community tab.
+add(10, "launch", "youtube", "community", "hi", "Optionals launch · YouTube community", L_HI)
+for day, sub, en_name, hi_name in SPOT:
+  src_post = next(p for p in new if p["day"] == day and p["channel"] == "whatsapp")
+  add(day, sub, "facebook", "post", "hi", f"Optional spotlight: {en_name} · Facebook", src_post["body"], src_post["target"])
+  add(day, sub, "youtube", "community", "hi", f"Optional spotlight: {en_name} · YouTube community", src_post["body"], src_post["target"])
+
+# Spotlights for the growing three, with one recall question each.
+GROW = [(50, "anthropology", "Anthropology", "Anthropology (नृविज्ञान)", "ant-p1-01", 1),
+        (57, "history", "History", "History (इतिहास)", "hist-p1-01", 0),
+        (64, "public-administration", "Public Administration", "Public Administration (लोक प्रशासन)", "pa-p1-01", 1)]
+for day, sub, en_name, hi_name, nid, i in GROW:
+  qen, aen, qhi, ahi = recall(sub, nid, i)
+  tgt = f"https://aspiran.in/hi/optionals/{sub}/"
+  hb = (f"📚 Optional: {hi_name}\n\n{N[sub]} topics के notes आ चुके हैं, हिंदी और English में, और हर हफ़्ते बढ़ रहे हैं। "
+        f"अलग से optional course ख़रीदने से पहले एक बार देख लीजिए।\n\n❓ एक सवाल, notes से: {qhi}\n✅ जवाब (पहले ख़ुद सोचिए): {ahi}\n\nदेखिए: {{link}}")
+  eb = (f"Optional: {en_name}\n\n{N[sub]} topic notes in, Hindi and English, more every week. Look before you buy a separate optional course.\n\n"
+        f"One question from the notes: {qen}\nAnswer (think first): {aen}\n\nSee it: {{link}}")
+  for ch in ("whatsapp", "telegram", "facebook"):
+    add(day, sub, ch, "channel" if ch != "facebook" else "post", "hi", f"Optional spotlight: {en_name} · {ch.capitalize()}", hb, tgt)
+  add(day, sub, "x", "post", "en", f"Optional spotlight: {en_name} · X", eb, tgt)
+  add(day, sub, "instagram", "post", "hi", f"Optional spotlight: {en_name} · Instagram",
+      hb.replace("{link}", "बायो में लिंक") + "\n\n#UPSC #UPSCOptional", tgt,
+      notes="Picture: the question on one card, the answer on the next. The bio link counts these.")
+
+# Literature of the week (Wednesdays): one literature, its landmarks, from the website's literature pages.
+LITS = [(39, "hindi", "Hindi", "हिंदी", ["Adikal: Apabhramsha to early Hindi", "Bhaktikal: Kabir, Jayasi, Surdas, Tulsidas", "Ritikal", "Adhunik kal: Bharatendu and Dwivedi eras"]),
+        (46, "maithili", "Maithili", "मैथिली", ["Origin and development of Maithili", "Jyotirishwar's Varnaratnakara", "Vidyapati", "Medieval drama (Kirtaniya Natak)"]),
+        (53, "tamil", "Tamil", "तमिल", ["Tolkappiyam and Sangam literature", "Thirukkural and the post-Sangam age", "Silappatikaram and Manimekalai", "Bhakti: Alvars and Nayanmars; Kamban"]),
+        (60, "urdu", "Urdu", "उर्दू", ["Origin of Urdu and Dakhni", "Wali Dakhni, Mir and Sauda", "Ghalib", "Aligarh movement and prose"]),
+        (67, "sanskrit", "Sanskrit", "संस्कृत", ["Vedic literature", "Grammar: Panini and the Ashtadhyayi", "Epics: Ramayana and Mahabharata", "Classical poetry and drama: Kalidasa, Bhasa, Bhavabhuti"]),
+        (74, "bengali", "Bengali", "बांग्ला", ["Charyapada and early Bengali", "Mangalkavya and Vaishnava padavali", "Bankim Chandra and the Bengali novel", "Rabindranath Tagore"]),
+        (81, "telugu", "Telugu", "तेलुगु", ["Origin of Telugu", "Nannaya, Tikkana, Errana: the Andhra Mahabharatam", "Prabandha age and Srinatha", "Gurajada and Kandukuri: modern reform"]),
+        (88, "marathi", "Marathi", "मराठी", ["Origin of Marathi", "Mahanubhava and Varkari literature: Dnyaneshwar, Namdev, Tukaram", "Pandit and Shahiri poetry", "Modern Marathi: Phule, Agarkar, Keshavsut"])]
+for day, slug, en_l, hi_l, marks in LITS:
+  tgt = f"https://aspiran.in/optionals/{slug}-literature/"
+  ml = "\n".join(f"{k + 1}. {x}" for k, x in enumerate(marks))
+  hb = (f"📜 इस हफ़्ते का literature optional: {hi_l} साहित्य\n\nसाहित्य के मुख्य पड़ाव, क्रम से:\n{ml}\n\n"
+        f"ये क्रम याद हो गया तो Paper 1 का ढाँचा आपके दिमाग़ में है। दोनों papers, किताबें और सवाल, फ़्री: {{link}}\n\n"
+        f"(Aspiran पर सारे 23 literature optionals हैं।)")
+  eb = (f"Literature optional of the week: {en_l}\n\nThe landmarks, in order:\n{ml}\n\n"
+        f"Know this order and you have the frame of Paper 1. Both papers, books and questions, free: {{link}}\n\n(All 23 literature optionals are on Aspiran.)")
+  add(day, f"lit-{slug}", "whatsapp", "channel", "hi", f"Literature of the week: {en_l} · WhatsApp", hb, tgt)
+  add(day, f"lit-{slug}", "facebook", "post", "hi", f"Literature of the week: {en_l} · Facebook", hb, tgt)
+  add(day, f"lit-{slug}", "x", "post", "en", f"Literature of the week: {en_l} · X", eb, tgt)
+  add(day, f"lit-{slug}", "instagram", "post", "hi", f"Literature of the week: {en_l} · Instagram",
+      hb.replace("{link}", "बायो में लिंक") + f"\n\n#UPSC #{en_l}Literature #UPSCOptional", tgt,
+      notes="Picture: the four landmarks as a timeline. The bio link counts these.")
+
+# Optional facts: short posts between the big ones, each teaches one thing (X in English; WhatsApp status and an
+# Instagram story in Hindi).
+FACTS = [
+  (13, "marks", "Your optional is 2 papers × 250 = 500 marks. Each GS paper is 250. One subject you pick decides more marks than any single GS paper. Choose it with care, and don't pay for it twice.",
+   "आपका optional = 2 papers × 250 = 500 marks। हर GS paper 250 का है। यानी जो एक subject आप ख़ुद चुनते हैं, वो किसी भी एक GS paper से ज़्यादा marks तय करता है। सोचकर चुनिए, और उसके पैसे दो बार मत दीजिए।"),
+  (17, "48", "UPSC has 48 optionals: 25 subjects (Agriculture to Zoology) and 23 literatures (Assamese to Urdu, plus English). Aspiran has a page for every one of them.",
+   "UPSC में 48 optionals हैं: 25 subjects (Agriculture से Zoology तक) और 23 literature (Assamese से Urdu तक, और English)। Aspiran पर हर एक का page है।"),
+  (20, "pick", "3 checks before you pick an optional:\n1. Syllabus size (PSIR and Sociology are short, History is long)\n2. Overlap with GS (Geography helps GS1, GS3 and Prelims)\n3. Good material in your language\nCoaching comes last.",
+   "Optional चुनने से पहले 3 checks:\n1. Syllabus कितना बड़ा है (PSIR, Sociology छोटे; History लंबा)\n2. GS से overlap (Geography से GS1, GS3 और Prelims तीनों)\n3. आपकी भाषा में अच्छा material है या नहीं\nCoaching सबसे आख़िर में।"),
+  (24, "geo", "Geography optional, one fact: evidence for continental drift = jigsaw fit of coastlines, matching fossils like Glossopteris, and glacial deposits in now-tropical lands. All 75 Geography topics are written on Aspiran.",
+   "Geography optional का एक fact: महाद्वीपीय विस्थापन के सबूत = तटों का jigsaw जैसा मेल, Glossopteris जैसे मेल खाते fossils, और आज के गर्म इलाक़ों में glacier के निशान। Aspiran पर Geography के सारे 75 topics लिखे हैं।"),
+  (27, "psir", "PSIR, one line: political theory asks two questions, what is (empirical) and what ought to be (normative). All 110 PSIR topics are written on Aspiran, Hindi and English.",
+   "PSIR की एक line: political theory दो सवाल पूछती है, 'क्या है' (empirical) और 'क्या होना चाहिए' (normative)। Aspiran पर PSIR के सारे 110 topics लिखे हैं, हिंदी और English में।"),
+  (31, "soc", "Sociology, one word: anomie. Durkheim's term for weak or confused norms, when fast change leaves people without clear rules. All 74 Sociology topics are written on Aspiran.",
+   "Sociology का एक शब्द: anomie। Durkheim का शब्द, जब तेज़ बदलाव में समाज के नियम कमज़ोर या उलझे हो जाते हैं। Aspiran पर Sociology के सारे 74 topics लिखे हैं।"),
+  (34, "lit", "Literature optional answers are normally written in that language. Check the current UPSC notification for the script rules before you pick one.",
+   "Literature optional के answers आमतौर पर उसी भाषा में लिखे जाते हैं। चुनने से पहले UPSC notification में script के नियम ज़रूर देखिए।"),
+  (38, "price", "Coaching apps sell one optional for ₹7,500 to ₹21,000. On Aspiran, optional notes come with the free account. Not a Plus extra.",
+   "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर optional notes फ़्री account के साथ आते हैं। Plus वाली चीज़ नहीं।"),
+]
+for day, slot, en_t, hi_t in FACTS:
+  add(day, f"fact-{slot}", "x", "post", "en", f"Optional fact: {slot} · X", en_t + "\n\n{link}")
+  add(day, f"fact-{slot}", "whatsapp", "story", "hi", f"Optional fact: {slot} · WhatsApp status", hi_t + "\n\n{link}")
+  add(day, f"fact-{slot}", "instagram", "story", "hi", f"Optional fact: {slot} · Instagram story", hi_t,
+      notes="Story: the text on one card, with the link sticker (the post's short link).")
+
 CAMP = {"id": "optionals", "name": "All 48 optionals (say it loud)",
         "aim": "Make optionals a headline: all 48 (23 literatures too), Geography, PSIR and Sociology written in full in Hindi and English, in the free app. Launch burst, then a Saturday spotlight that teaches one real question.",
-        "target": SITE, "magnet": "optionals", "starts": due(10), "ends": due(43)}
+        "target": SITE, "magnet": "optionals", "starts": due(10), "ends": due(max(p["day"] for p in new))}
 camps_m = re.search(r"export const PLAN_CAMPAIGNS: PlanCampaign\[\] = (\[.*?\n\]);\n", src, re.S)
 camps = [c for c in json.loads(camps_m.group(1)) if c["id"] != "optionals"] + [CAMP]
 src = src[:camps_m.start(1)] + json.dumps(camps, ensure_ascii=False, indent=1) + src[camps_m.end(1):]
