@@ -1581,19 +1581,6 @@ const POSTS: PlanPost[] = [
   "notes": null
  },
  {
-  "id": "d010-opt-launch-youtube",
-  "day": 10,
-  "due": "2026-12-14",
-  "campaign": "optionals",
-  "channel": "youtube",
-  "format": "community",
-  "lang": "hi",
-  "title": "Optionals launch · YouTube community",
-  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
-  "target": "https://aspiran.in/hi/optionals/",
-  "notes": null
- },
- {
   "id": "d011-chai-instagram",
   "day": 11,
   "due": "2026-12-15",
@@ -2603,19 +2590,6 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: Geography · Facebook",
-  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
-  "target": "https://aspiran.in/hi/optionals/geography/",
-  "notes": null
- },
- {
-  "id": "d015-opt-geography-youtube",
-  "day": 15,
-  "due": "2026-12-19",
-  "campaign": "optionals",
-  "channel": "youtube",
-  "format": "community",
-  "lang": "hi",
-  "title": "Optional spotlight: Geography · YouTube community",
   "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/geography/",
   "notes": null
@@ -3999,19 +3973,6 @@ const POSTS: PlanPost[] = [
   "notes": null
  },
  {
-  "id": "d022-opt-psir-youtube",
-  "day": 22,
-  "due": "2026-12-26",
-  "campaign": "optionals",
-  "channel": "youtube",
-  "format": "community",
-  "lang": "hi",
-  "title": "Optional spotlight: PSIR · YouTube community",
-  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
-  "target": "https://aspiran.in/hi/optionals/psir/",
-  "notes": null
- },
- {
   "id": "d023-chai-instagram",
   "day": 23,
   "due": "2026-12-27",
@@ -5385,19 +5346,6 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: Sociology · Facebook",
-  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
-  "target": "https://aspiran.in/hi/optionals/sociology/",
-  "notes": null
- },
- {
-  "id": "d029-opt-sociology-youtube",
-  "day": 29,
-  "due": "2027-01-02",
-  "campaign": "optionals",
-  "channel": "youtube",
-  "format": "community",
-  "lang": "hi",
-  "title": "Optional spotlight: Sociology · YouTube community",
   "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/sociology/",
   "notes": null

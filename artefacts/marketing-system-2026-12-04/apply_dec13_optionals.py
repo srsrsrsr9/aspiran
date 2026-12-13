@@ -131,12 +131,10 @@ add(43, "grow", "x", "post", "en", "Optionals: the growing three · X", GROW_EN)
 # --- More posts (P, 13 Dec 10:38 IST: "any marketing posts should go to Pooja via the daily plan on admin. You can add
 # more posts"). Same rules: every post teaches something; Hindi as a friend talks.
 
-# Launch and the first three spotlights also go to Facebook and the YouTube community tab.
-add(10, "launch", "youtube", "community", "hi", "Optionals launch · YouTube community", L_HI)
+# The first three spotlights also go to Facebook. (No YouTube: Pooja, 9 Dec, YouTube gets videos only.)
 for day, sub, en_name, hi_name in SPOT:
   src_post = next(p for p in new if p["day"] == day and p["channel"] == "whatsapp")
   add(day, sub, "facebook", "post", "hi", f"Optional spotlight: {en_name} · Facebook", src_post["body"], src_post["target"])
-  add(day, sub, "youtube", "community", "hi", f"Optional spotlight: {en_name} · YouTube community", src_post["body"], src_post["target"])
 
 # Spotlights for the growing three, with one recall question each.
 GROW = [(50, "anthropology", "Anthropology", "Anthropology (नृविज्ञान)", "ant-p1-01", 1),
