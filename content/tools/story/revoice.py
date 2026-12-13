@@ -138,6 +138,16 @@ def best_take(maya, cache, text, lang, voice, gender):
     return max(ok, key=Q.liveliness)
 
 
+def right_take(maya, cache, text, lang, voice, gender):
+    """A narrator, tip or aside line: one take, and up to two more if it doesn't sound the cast's gender
+    (Maya now and then drifts on a line; Siddhant read as female on 13 lines in the first full run)."""
+    t = take(maya, cache, text, lang, voice)
+    for k in (1, 2):
+        if Q.take_gender(t) in (None, gender): break
+        t = take(maya, cache, text, lang, voice, k)
+    return t
+
+
 def cue_times(g, a, b):
     """Each cue's (start, end) inside a take whose speech runs a..b: shared by length, a pause after a sentence end."""
     w = [len(c["text"]) + (6 if c["text"].rstrip()[-1:] in ".?!।," else 1) for c in g["cues"]]
@@ -172,7 +182,8 @@ def _revoice_one(mp4, vtt, lang, maya, cache, dest_mp4, cast, tone, bed, tmp):
     sp = cast["speakers"]
     takes = [best_take(maya, cache, C.tagged(g["text"], g["speaker"], tone), lang, sp[g["speaker"]]["voice"], sp[g["speaker"]]["gender"])
              if g["speaker"] in C.CHARACTERS else
-             take(maya, cache, C.tagged(g["text"], g["speaker"], tone), lang, sp[g["speaker"]]["voice"]) for g in gs]
+             right_take(maya, cache, C.tagged(g["text"], g["speaker"], tone), lang, sp[g["speaker"]]["voice"], sp[g["speaker"]]["gender"])
+             for g in gs]
     total_old = duration(mp4)
     bounds = [0.0] + [g["start"] for g in gs[1:]] + [total_old]
     vf, segs, new_cues, stretch = [], [], [], []

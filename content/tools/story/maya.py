@@ -87,8 +87,7 @@ class Maya:
         lst.write_text("".join(f"file '{w}'\n" + (f"file '{gap}'\n" if k < len(wavs) - 1 else "") for k, w in enumerate(wavs)))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "24000", "-ac", "1",
                         *(["-codec:a", "libmp3lame", "-q:a", "2"] if out.suffix == ".mp3" else []), str(out)], check=True)
-        for f in tmp.iterdir(): f.unlink()
-        tmp.rmdir()
+        shutil.rmtree(tmp, ignore_errors=True)   # not file by file: on the exFAT drive macOS adds and removes ._ files itself
         return out
 
     def close(self):
