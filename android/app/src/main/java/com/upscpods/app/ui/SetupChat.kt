@@ -69,9 +69,9 @@ private fun setupQuestions(): List<SetupQ> {
         SetupQ("stage", "Where are you in the journey?", "आप सफ़र में कहाँ हैं?",
             listOf(Triple("starting", "Just starting", "अभी शुरुआत"), Triple("prelims", "Preparing for Prelims", "प्रीलिम्स की तैयारी"),
                 Triple("mains", "On Mains", "मेन्स पर"), Triple("interview", "Interview stage", "इंटरव्यू"), Triple("repeat", "Another attempt", "एक और प्रयास"))),
-        SetupQ("optional_subject", "Your Mains optional?", "मेन्स में आपका वैकल्पिक विषय?",
+        SetupQ("optional_subject", "Your Mains optional?", "Mains में आपका optional?",
             listOf(Triple("PSIR", "PSIR", "राजनीति विज्ञान (PSIR)"), Triple("Sociology", "Sociology", "समाजशास्त्र"), Triple("Geography", "Geography", "भूगोल"),
-                Triple("Anthropology", "Anthropology", "मानवशास्त्र"), Triple("History", "History", "इतिहास"), Triple("other", "Something else", "कोई और"), Triple("not yet", "Not picked yet", "अभी नहीं चुना"))),
+                Triple("Anthropology", "Anthropology", "मानवशास्त्र"), Triple("History", "History", "इतिहास"), Triple("Public Administration", "Public Administration", "लोक प्रशासन"), Triple("other", "Something else", "कोई और"), Triple("not yet", "Not picked yet", "अभी नहीं चुना"))),
         SetupQ("weak_paper", "Which paper worries you most?", "कौन-सा पेपर सबसे ज़्यादा चिंता देता है?",
             listOf(Triple("prelims", "Prelims GS", "प्रीलिम्स GS"), Triple("csat", "CSAT", "CSAT"), Triple("gs1", "GS1", "GS1"), Triple("gs2", "GS2", "GS2"),
                 Triple("gs3", "GS3", "GS3"), Triple("gs4", "GS4 Ethics", "GS4 नीतिशास्त्र"), Triple("essay", "Essay", "निबंध"), Triple("unsure", "Not sure", "पता नहीं"))),
@@ -85,6 +85,23 @@ fun startHere(depths: List<PaperDepth>, weak: String?, fromDemo: Boolean, pyqs: 
     val topics = paper.topics.filterNot { fromDemo && Regex("federal", RegexOption.IGNORE_CASE).containsMatchIn(it.name) }
     val topic = topics.maxByOrNull { pyqs[paper.id to it.name] ?: 0 } ?: return null
     return paper to topic
+}
+
+/**
+ * Chotu's answer to "Your Mains optional?" (13 Dec 2026, owner: say loudly that all 48 optionals are here). Geography, PSIR
+ * and Sociology are written in full (every syllabus topic, English and Hindi); the other three popular ones are growing.
+ */
+private fun optionalLine(v: String?, hindi: Boolean): String = when (v) {
+    "Geography", "PSIR", "Sociology" ->
+        if (hindi) "अच्छी ख़बर: $v का पूरा syllabus ऐप में लिखा हुआ है, हर topic, हिंदी और English में। Optional का अलग course ख़रीदने की ज़रूरत नहीं।"
+        else "Good news: the whole $v syllabus is written in the app, every topic, in Hindi and English. No separate optional course to buy."
+    "Anthropology", "History", "Public Administration" ->
+        if (hindi) "अच्छी ख़बर: $v के topic notes ऐप में हैं, हिंदी और English में, और हर हफ़्ते बढ़ते हैं। Optional का अलग course ख़रीदने की ज़रूरत नहीं।"
+        else "Good news: $v topic notes are in the app, in Hindi and English, with more every week. No separate optional course to buy."
+    null -> if (hindi) "जब चाहिए: सारे 48 optionals Practice में हैं।" else "Whenever you want it: all 48 optionals are in Practice."
+    "not yet" -> if (hindi) "कोई बात नहीं। जब चुनें, सारे 48 optionals यहीं हैं, 23 literature भी।" else "No problem. When you pick one, all 48 optionals are here, the 23 literatures too."
+    else -> if (hindi) "Aspiran में सारे 48 optionals हैं, 23 literature भी: दोनों papers, कहाँ से शुरू करें, किताबें और सवाल।"
+        else "All 48 optionals are in Aspiran, the 23 literatures too: both papers, where to start, books and questions."
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -144,6 +161,7 @@ fun SetupChat(
                     if (i < asked) {
                         val picked = answers[q.key]?.let { v -> q.opts.firstOrNull { it.first == v }?.let { if (hindi) it.third else it.second } }
                         MyBubble(picked ?: (if (hindi) "छोड़ दिया" else "Skipped"))
+                        if (q.key == "optional_subject") ChotuSays(optionalLine(answers[q.key], hindi), ChotuMood.HAPPY, size = 40.dp, puffKey = 100 + i)
                     }
                 }
                 if (done) Reveal(hindi, depthsFor(answers["optional_subject"]), pyqs, answers["weak_paper"], demoCards, onStartTopic, onChai)

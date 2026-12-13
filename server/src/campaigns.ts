@@ -273,9 +273,10 @@ export async function preparePlan(env: Env, s: Staff | null, from: number, to: n
 
 /**
  * Telegram: one post a day (Pooja, 8 Dec 2026: the free channel gets one story a day). When the plan has more than one
- * for a day, the one-off and weekly pieces win over the daily ones, so the week still has its variety.
+ * for a day, the one-off and weekly pieces win over the daily ones, so the week still has its variety. The optionals
+ * posts (13 Dec 2026, owner: say it loud) win on their few days.
  */
-const TELEGRAM_FIRST = ["launch-1-jan", "republic-day", "setup", "dispatch", "pyq-monday", "sunday-quiz", "hafte-ki-chai", "yaad-hai", "aaj-ki-chai"];
+const TELEGRAM_FIRST = ["launch-1-jan", "republic-day", "setup", "dispatch", "optionals", "pyq-monday", "sunday-quiz", "hafte-ki-chai", "yaad-hai", "aaj-ki-chai"];
 export function oneTelegramADay<T extends { campaign: string; channel: string; format: string }>(posts: T[]): T[] {
   const tg = posts.filter((p) => p.channel === "telegram");
   if (tg.length <= 1) return posts;
