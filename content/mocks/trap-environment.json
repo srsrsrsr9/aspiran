@@ -1,0 +1,2115 @@
+{
+ "schema": "upsc-pods/mock-source@1",
+ "id": "trap-environment",
+ "title": "Prelims traps: Environment",
+ "hi": {
+  "title": "प्रीलिम्स के जाल: पर्यावरण"
+ },
+ "paper": "prelims-gs1",
+ "section": "Trap set",
+ "minutes": 60,
+ "marking": {
+  "right": 2,
+  "wrong": -0.66,
+  "blank": 0
+ },
+ "note": "50 original environment questions built around the traps UPSC sets: swapped institutions, reversed causes, half-true statements, extreme words. Each answer explains every statement and names the trap.",
+ "sources": [
+  "NCERT textbooks (Classes VI to XII)",
+  "Constitution of India (legislative.gov.in)",
+  "PIB, PRS and ministry websites"
+ ],
+ "verify": "Check every answer. Facts as of December 2026; open items are in content/trap-bank/TO-CHECK.md.",
+ "questions": [
+  {
+   "topic": "Ecological pyramids",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. In any ecosystem, the pyramid of energy is always upright.",
+    "2. In an open-ocean ecosystem, the pyramid of biomass is usually inverted.",
+    "3. In an ecosystem based on a single large tree, the pyramid of numbers is always upright."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Energy is lost as heat at every transfer, so each higher level has less energy; the energy pyramid cannot be inverted.\n2. Phytoplankton have a small standing biomass at any moment but reproduce very fast, so they can support a larger biomass of consumers.\n3. One tree can feed thousands of insects, so the base is narrower than the next level; the pyramid of numbers is inverted or spindle-shaped.\nThe trap: Two statements use 'always'. The word is true for energy and false for numbers, so students who reject every 'always' lose the mark.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. किसी भी पारितंत्र में ऊर्जा का पिरामिड हमेशा सीधा होता है।",
+     "2. खुले महासागर के पारितंत्र में जैवभार का पिरामिड प्रायः उल्टा होता है।",
+     "3. एक ही बड़े पेड़ पर आधारित पारितंत्र में संख्या का पिरामिड हमेशा सीधा होता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. हर स्थानांतरण पर ऊर्जा का कुछ भाग ऊष्मा के रूप में नष्ट होता है, इसलिए ऊपरी स्तर पर ऊर्जा कम ही रहती है; ऊर्जा का पिरामिड उल्टा नहीं हो सकता।\n2. पादप-प्लवकों का किसी क्षण का जैवभार कम होता है, पर वे बहुत तेज़ी से बढ़ते हैं, इसलिए अपने से अधिक जैवभार वाले उपभोक्ताओं को सहारा दे पाते हैं।\n3. एक पेड़ हज़ारों कीटों का पेट भरता है, इसलिए आधार अगले स्तर से संकरा होता है; यहाँ संख्या का पिरामिड उल्टा या तकुए जैसा बनता है।\nजाल: दो कथनों में 'हमेशा' है। ऊर्जा के लिए यह शब्द सही है और संख्या के लिए ग़लत; जो छात्र हर 'हमेशा' को ग़लत मान लेते हैं, वे यहाँ अंक गँवाते हैं।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-environment-001"
+  },
+  {
+   "topic": "Ecological succession",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Primary succession starts in an area where no soil has formed, such as bare rock or fresh lava.",
+    "2. Secondary succession is generally slower than primary succession.",
+    "3. In a hydrosere, succession begins on dry land and ends in a water body."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 0,
+   "why": "1. With no soil, pioneers such as lichens must first build it, which is why primary succession starts from scratch.\n2. Secondary succession is faster, because soil, seeds and roots survive after a fire, flood or clearing.\n3. A hydrosere runs the other way: it begins in water, and the pond slowly fills up and turns into land.\nThe trap: Each false statement flips a direction (speed in 2, start and end points in 3), which reads plausibly when skimmed.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्राथमिक अनुक्रमण ऐसे क्षेत्र में शुरू होता है जहाँ मिट्टी बनी ही नहीं है, जैसे नंगी चट्टान या ताज़ा लावा।",
+     "2. द्वितीयक अनुक्रमण सामान्यतः प्राथमिक अनुक्रमण से धीमा होता है।",
+     "3. जलक्रमक (हाइड्रोसियर) में अनुक्रमण सूखी भूमि से शुरू होकर जलाशय पर समाप्त होता है।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. मिट्टी न होने पर लाइकेन जैसी अग्रणी प्रजातियों को पहले मिट्टी बनानी पड़ती है; इसीलिए प्राथमिक अनुक्रमण शून्य से शुरू होता है।\n2. द्वितीयक अनुक्रमण तेज़ होता है, क्योंकि आग, बाढ़ या कटाई के बाद भी मिट्टी, बीज और जड़ें बची रहती हैं।\n3. जलक्रमक उल्टी दिशा में चलता है: यह जल में शुरू होता है और तालाब धीरे-धीरे भरकर स्थल में बदल जाता है।\nजाल: हर ग़लत कथन किसी दिशा को उलट देता है (कथन 2 में गति, कथन 3 में आरंभ और अंत); जल्दी में पढ़ने पर दोनों ठीक लगते हैं।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-environment-002"
+  },
+  {
+   "topic": "Keystone, flagship and indicator species",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. A keystone species has an effect on its ecosystem far larger than its numbers would suggest.",
+    "2. A flagship species is chosen mainly because the ecosystem would collapse without it.",
+    "3. Lichens are used as indicators of sulphur dioxide pollution in air."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "2 only",
+    "1 only",
+    "1 and 2 only",
+    "2 and 3 only"
+   ],
+   "answerIndex": 0,
+   "why": "1. Removing a keystone species, such as a top predator or fig trees in a forest, sets off changes across the food web.\n2. A flagship species is chosen for public appeal, to draw support and funds; that describes its role in campaigns, not its ecological weight.\n3. Lichens are very sensitive to sulphur dioxide and do not thrive in polluted air, so their presence signals cleaner air.\nThe trap: Keystone, flagship and indicator sound alike in casual use. The question asks which is NOT correct, so a reader who marks the true ones picks the wrong option.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कीस्टोन प्रजाति का अपने पारितंत्र पर प्रभाव उसकी संख्या की तुलना में कहीं अधिक होता है।",
+     "2. फ़्लैगशिप प्रजाति को मुख्यतः इसलिए चुना जाता है कि उसके बिना पारितंत्र ढह जाएगा।",
+     "3. लाइकेन वायु में सल्फ़र डाइऑक्साइड प्रदूषण के सूचक के रूप में प्रयोग होते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 2",
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2 और 3"
+    ],
+    "why": "1. शीर्ष परभक्षी या वन में अंजीर जैसे वृक्ष जैसी कीस्टोन प्रजाति हटने पर पूरे खाद्य जाल में बदलाव शुरू हो जाते हैं।\n2. फ़्लैगशिप प्रजाति जनता के आकर्षण के आधार पर चुनी जाती है, ताकि समर्थन और धन जुटे; यह अभियान में उसकी भूमिका है, पारिस्थितिक महत्त्व नहीं।\n3. लाइकेन सल्फ़र डाइऑक्साइड के प्रति बहुत संवेदनशील होते हैं और प्रदूषित हवा में नहीं पनपते; उनकी उपस्थिति अपेक्षाकृत स्वच्छ वायु का संकेत है।\nजाल: कीस्टोन, फ़्लैगशिप और सूचक प्रजाति बोलचाल में एक जैसे लगते हैं। प्रश्न 'सही नहीं' पूछता है; जो सही कथन चुनने लगता है, वह ग़लत विकल्प पर पहुँचता है।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-environment-003"
+  },
+  {
+   "topic": "Biodiversity hotspots",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. To qualify as a biodiversity hotspot, a region must have at least 1,500 species of vascular plants found nowhere else.",
+    "2. A region qualifies as a hotspot only if it still retains at least 70 per cent of its original vegetation.",
+    "3. The Nicobar Islands form part of the Sundaland hotspot."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 1,
+   "why": "1. Endemism of at least 1,500 vascular plant species is the first of the two criteria used by Conservation International.\n2. It is the reverse: the region must have lost at least 70 per cent of its original habitat, which is what makes it an urgent priority.\n3. India's share of Sundaland is the Nicobar group; India's other hotspots are the Himalaya, Indo-Burma, and the Western Ghats and Sri Lanka.\nThe trap: Statement 2 keeps the right number, 70 per cent, but reverses what it measures. Students who remember only the figure fall for it.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. जैव विविधता हॉटस्पॉट बनने के लिए किसी क्षेत्र में कम से कम 1,500 ऐसी संवहनी पादप प्रजातियाँ होनी चाहिए जो कहीं और न मिलती हों।",
+     "2. कोई क्षेत्र तभी हॉटस्पॉट माना जाता है जब उसकी मूल वनस्पति का कम से कम 70 प्रतिशत अब भी बचा हो।",
+     "3. निकोबार द्वीपसमूह सुंडालैंड हॉटस्पॉट का भाग है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. कम से कम 1,500 स्थानिक संवहनी पादप प्रजातियाँ, कंज़र्वेशन इंटरनेशनल के दो मानदंडों में से पहला है।\n2. बात उल्टी है: क्षेत्र अपने मूल आवास का कम से कम 70 प्रतिशत खो चुका हो; यही उसे संरक्षण की तात्कालिक प्राथमिकता बनाता है।\n3. सुंडालैंड में भारत का हिस्सा निकोबार द्वीपसमूह है; भारत के अन्य हॉटस्पॉट हिमालय, इंडो-बर्मा तथा पश्चिमी घाट और श्रीलंका हैं।\nजाल: कथन 2 में संख्या सही है, 70 प्रतिशत, पर उसका अर्थ उलट दिया गया है। जो केवल संख्या याद रखते हैं, वे फँस जाते हैं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-004"
+  },
+  {
+   "topic": "IUCN Red List",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. A species listed as 'Extinct in the Wild' survives only in cultivation, in captivity or as a naturalised population well outside its past range.",
+    "2. The IUCN Red List is legally binding on Parties to the Convention on Biological Diversity.",
+    "3. 'Data Deficient' is a threat category ranked just below 'Vulnerable'."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "2 only",
+    "1 and 2 only",
+    "1 and 3 only",
+    "1 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. This is the IUCN definition; the species is gone from its natural range but not from the planet.\n2. IUCN is an international union of governments and NGOs, not a treaty body; the Red List is a scientific assessment with no legal force of its own.\n3. Data Deficient means there is too little information to assess risk; it is not a threat category. The threatened categories are Critically Endangered, Endangered and Vulnerable.\nThe trap: A correct definition is mixed with two scope errors: whom the Red List binds, and which categories count as 'threatened'.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. 'वन में विलुप्त' श्रेणी की प्रजाति केवल खेती में, बंदी अवस्था में या अपने पुराने क्षेत्र से बहुत दूर बसी आबादी के रूप में बची होती है।",
+     "2. IUCN रेड लिस्ट जैव विविधता अभिसमय (CBD) के पक्षकारों पर क़ानूनी रूप से बाध्यकारी है।",
+     "3. 'आँकड़े अपर्याप्त' (Data Deficient) एक संकट श्रेणी है, जो 'सुभेद्य' से ठीक नीचे आती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 2",
+     "केवल 1 और 2",
+     "केवल 1 और 3",
+     "केवल 1"
+    ],
+    "why": "1. यही IUCN की परिभाषा है; प्रजाति अपने प्राकृतिक क्षेत्र से तो लुप्त है, पर पृथ्वी से नहीं।\n2. IUCN सरकारों और गैर-सरकारी संगठनों का अंतरराष्ट्रीय संघ है, कोई संधि निकाय नहीं; रेड लिस्ट एक वैज्ञानिक आकलन है, उसका अपना कोई क़ानूनी बल नहीं।\n3. 'आँकड़े अपर्याप्त' का अर्थ है कि जोखिम आँकने लायक जानकारी नहीं है; यह संकट श्रेणी नहीं है। संकटग्रस्त श्रेणियाँ हैं: गंभीर रूप से संकटग्रस्त, संकटग्रस्त और सुभेद्य।\nजाल: एक सही परिभाषा के साथ दायरे की दो ग़लतियाँ मिलाई गई हैं: रेड लिस्ट किस पर लागू होती है, और कौन-सी श्रेणियाँ 'संकटग्रस्त' मानी जाती हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-005"
+  },
+  {
+   "topic": "Great Indian Bustard",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Great Indian Bustard is listed as Critically Endangered on the IUCN Red List.",
+    "2. Collision with overhead power lines is a major cause of death of the bird in Rajasthan.",
+    "3. The Great Indian Bustard is a wetland bird that breeds mainly in the Sundarbans."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. It has been in the Critically Endangered category since 2011; very few birds remain in the wild.\n2. The heavy bird has poor frontal vision and cannot swerve in time; this is why laying lines underground in its habitat reached the Supreme Court.\n3. It is a bird of dry grasslands and semi-arid plains, with its main stronghold in the Thar around Desert National Park.\nThe trap: Habitat questions catch students who know a species is endangered but not where it lives.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ग्रेट इंडियन बस्टर्ड (गोडावण) IUCN रेड लिस्ट में गंभीर रूप से संकटग्रस्त श्रेणी में है।",
+     "2. राजस्थान में ऊपर से गुज़रती बिजली की लाइनों से टकराना इस पक्षी की मौत का बड़ा कारण है।",
+     "3. ग्रेट इंडियन बस्टर्ड एक आर्द्रभूमि पक्षी है, जो मुख्यतः सुंदरबन में प्रजनन करता है।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. यह 2011 से गंभीर रूप से संकटग्रस्त श्रेणी में है; जंगल में इसकी संख्या बहुत कम बची है।\n2. यह भारी पक्षी सामने ठीक से नहीं देख पाता और समय पर मुड़ नहीं पाता; इसी कारण इसके आवास में लाइनें भूमिगत करने का मामला सर्वोच्च न्यायालय तक पहुँचा।\n3. यह शुष्क घास के मैदानों और अर्ध-शुष्क क्षेत्रों का पक्षी है; इसका मुख्य गढ़ थार में डेज़र्ट नेशनल पार्क के आसपास है।\nजाल: आवास वाले प्रश्न उन छात्रों को पकड़ते हैं जिन्हें प्रजाति का संकटग्रस्त होना तो याद है, पर उसका निवास नहीं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-006"
+  },
+  {
+   "topic": "Protected areas under the Wildlife (Protection) Act",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Grazing of livestock is not permitted inside a national park.",
+    "2. A wildlife sanctuary can be declared only by the Central Government.",
+    "3. Conservation reserves and community reserves were added to the Act by the Wild Life (Protection) Amendment Act, 2002."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 3 only",
+    "1 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. The Wildlife (Protection) Act bars grazing of livestock in a national park; in a sanctuary it can be regulated or allowed.\n2. State Governments declare most sanctuaries; the Centre can also declare one in certain cases, so 'only the Centre' is wrong.\n3. The 2002 amendment created these two categories to bring land outside sanctuaries and parks, including community land, under protection.\nThe trap: 'Only' plus a swapped authority: in practice States declare most sanctuaries, though the Centre also has the power.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय उद्यान के भीतर पशुओं की चराई की अनुमति नहीं है।",
+     "2. वन्यजीव अभयारण्य केवल केंद्र सरकार घोषित कर सकती है।",
+     "3. संरक्षण आरक्षित क्षेत्र और सामुदायिक आरक्षित क्षेत्र वन्यजीव (संरक्षण) संशोधन अधिनियम, 2002 द्वारा जोड़े गए।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 3",
+     "केवल 1",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. वन्यजीव (संरक्षण) अधिनियम राष्ट्रीय उद्यान में पशु-चराई पर रोक लगाता है; अभयारण्य में इसे नियंत्रित किया जा सकता है या अनुमति दी जा सकती है।\n2. अधिकांश अभयारण्य राज्य सरकारें घोषित करती हैं; कुछ स्थितियों में केंद्र भी कर सकता है, इसलिए 'केवल केंद्र' ग़लत है।\n3. 2002 के संशोधन ने ये दो श्रेणियाँ बनाईं, ताकि अभयारण्यों और उद्यानों से बाहर की भूमि, सामुदायिक भूमि सहित, संरक्षण में आ सके।\nजाल: 'केवल' शब्द और अधिकारी की अदला-बदली: व्यवहार में अधिकांश अभयारण्य राज्य घोषित करते हैं, यद्यपि केंद्र के पास भी शक्ति है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-007"
+  },
+  {
+   "topic": "Wildlife (Protection) Amendment Act, 2022",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The 2022 amendment reduced the number of schedules in the Wildlife (Protection) Act from six to four.",
+    "2. The 2022 amendment added a schedule for specimens listed in the CITES appendices.",
+    "3. After the 2022 amendment, vermin species are listed in a separate schedule of the Act."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 2,
+   "why": "1. The schedules were rationalised: two for animals by level of protection, one for plants and one for CITES specimens.\n2. This lets India implement CITES directly through domestic law.\n3. The separate vermin schedule was dropped; the Central Government can declare a species vermin by notification instead.\nThe trap: Older books still describe six schedules with a vermin schedule; statement 3 tests whether your notes are current.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. 2022 के संशोधन ने वन्यजीव (संरक्षण) अधिनियम की अनुसूचियाँ छह से घटाकर चार कर दीं।",
+     "2. 2022 के संशोधन ने CITES परिशिष्टों में सूचीबद्ध नमूनों के लिए एक अनुसूची जोड़ी।",
+     "3. 2022 के संशोधन के बाद पीड़क (वर्मिन) प्रजातियाँ अधिनियम की एक अलग अनुसूची में दर्ज हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "केवल 1 और 2",
+     "1, 2 और 3"
+    ],
+    "why": "1. अनुसूचियों को सरल किया गया: संरक्षण के स्तर के अनुसार पशुओं के लिए दो, पौधों के लिए एक और CITES नमूनों के लिए एक।\n2. इससे भारत CITES को सीधे घरेलू क़ानून के ज़रिए लागू कर पाता है।\n3. वर्मिन की अलग अनुसूची हटा दी गई; अब केंद्र सरकार अधिसूचना द्वारा किसी प्रजाति को वर्मिन घोषित कर सकती है।\nजाल: पुरानी किताबें अब भी छह अनुसूचियों और वर्मिन अनुसूची का वर्णन करती हैं; कथन 3 जाँचता है कि आपके नोट्स अद्यतन हैं या नहीं।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-environment-008"
+  },
+  {
+   "topic": "CITES",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. CITES regulates international trade in listed species but not their trade within a country.",
+    "2. Species in Appendix I are threatened with extinction, and commercial international trade in their wild-caught specimens is generally not allowed.",
+    "3. The CITES Secretariat is administered by UNEP.",
+    "4. CITES is not legally binding on the countries that join it."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. Domestic trade is left to national law; CITES deals with import, export and re-export.\n2. Appendix I is the strictest list; trade is allowed only in exceptional cases such as scientific research.\n3. The secretariat, based in Geneva, is administered by the United Nations Environment Programme.\n4. CITES binds its Parties; what it does not do is replace national law, so each Party must pass its own law to implement it.\nThe trap: Statement 4 twists a true idea (CITES needs national laws to work) into a false one (it is not binding).",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. CITES सूचीबद्ध प्रजातियों के अंतरराष्ट्रीय व्यापार को नियंत्रित करता है, देश के भीतर के व्यापार को नहीं।",
+     "2. परिशिष्ट I की प्रजातियाँ विलुप्ति के ख़तरे में हैं, और जंगल से पकड़े गए उनके नमूनों का वाणिज्यिक अंतरराष्ट्रीय व्यापार सामान्यतः अनुमत नहीं है।",
+     "3. CITES सचिवालय का प्रशासन UNEP करता है।",
+     "4. CITES उससे जुड़ने वाले देशों पर क़ानूनी रूप से बाध्यकारी नहीं है।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "सभी चार"
+    ],
+    "why": "1. देश के भीतर का व्यापार राष्ट्रीय क़ानून पर छोड़ा गया है; CITES आयात, निर्यात और पुनर्निर्यात से संबंधित है।\n2. परिशिष्ट I सबसे कड़ी सूची है; व्यापार केवल असाधारण मामलों में, जैसे वैज्ञानिक शोध के लिए, अनुमत है।\n3. जिनेवा स्थित सचिवालय का प्रशासन संयुक्त राष्ट्र पर्यावरण कार्यक्रम (UNEP) करता है।\n4. CITES अपने पक्षकारों पर बाध्यकारी है; वह राष्ट्रीय क़ानून की जगह नहीं लेता, इसलिए हर पक्षकार को इसे लागू करने के लिए अपना क़ानून बनाना पड़ता है।\nजाल: कथन 4 एक सही बात (CITES को लागू करने के लिए राष्ट्रीय क़ानून चाहिए) को ग़लत निष्कर्ष (वह बाध्यकारी नहीं) में बदल देता है।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-009"
+  },
+  {
+   "topic": "Ramsar Convention",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Ramsar Convention is one of the conventions administered by UNEP.",
+    "2. The Montreux Record lists Ramsar sites where adverse change in ecological character has occurred, is occurring or is likely to occur.",
+    "3. A wetland must already be a protected area under national law before it can be named a Ramsar site."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Ramsar stands outside the UN system; its secretariat is hosted by IUCN at Gland, Switzerland.\n2. It is a register of sites needing priority attention, kept as part of the Ramsar List.\n3. There is no such precondition; the Convention asks for 'wise use', and many Ramsar sites lie outside formal protected areas.\nThe trap: Most environment conventions sit with UNEP, so students assume Ramsar does too.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. रामसर अभिसमय उन अभिसमयों में से है जिनका प्रशासन UNEP करता है।",
+     "2. मॉन्ट्रो रिकॉर्ड उन रामसर स्थलों की सूची है जहाँ पारिस्थितिक स्वरूप में प्रतिकूल बदलाव हुआ है, हो रहा है या होने की आशंका है।",
+     "3. किसी आर्द्रभूमि को रामसर स्थल बनाने से पहले उसका राष्ट्रीय क़ानून के तहत संरक्षित क्षेत्र होना ज़रूरी है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2 और 3",
+     "केवल 2"
+    ],
+    "why": "1. रामसर संयुक्त राष्ट्र प्रणाली से बाहर है; इसका सचिवालय स्विट्ज़रलैंड के ग्लैंड में IUCN के यहाँ स्थित है।\n2. यह प्राथमिकता से ध्यान माँगने वाले स्थलों का रजिस्टर है, जो रामसर सूची के अंग के रूप में रखा जाता है।\n3. ऐसी कोई पूर्व-शर्त नहीं है; अभिसमय 'विवेकपूर्ण उपयोग' की बात करता है, और कई रामसर स्थल औपचारिक संरक्षित क्षेत्रों से बाहर हैं।\nजाल: अधिकांश पर्यावरण अभिसमय UNEP से जुड़े हैं, इसलिए छात्र मान लेते हैं कि रामसर भी।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-010"
+  },
+  {
+   "topic": "CBD and its protocols",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Cartagena Protocol deals with the safe transboundary movement of living modified organisms.",
+    "2. The Nagoya Protocol deals with access to genetic resources and fair sharing of the benefits arising from their use.",
+    "3. The Kunming-Montreal Global Biodiversity Framework was adopted at a Conference of the Parties to the UNFCCC."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answerIndex": 1,
+   "why": "1. It is the biosafety protocol under the CBD.\n2. The same access and benefit-sharing idea runs through India's Biological Diversity Act.\n3. It was adopted at the fifteenth COP of the CBD in December 2022; UNFCCC COPs deal with climate change.\nThe trap: Both the CBD and the UNFCCC hold 'COPs', so the swap in statement 3 slips past readers who match only the word COP.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. कार्टाजेना प्रोटोकॉल जीवित संशोधित जीवों (LMO) की सुरक्षित सीमा-पार आवाजाही से संबंधित है।",
+     "2. नागोया प्रोटोकॉल आनुवंशिक संसाधनों तक पहुँच और उनके उपयोग से होने वाले लाभों के न्यायसंगत बँटवारे से संबंधित है।",
+     "3. कुनमिंग-मॉन्ट्रियल वैश्विक जैव विविधता फ़्रेमवर्क UNFCCC के पक्षकार सम्मेलन में अपनाया गया।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 3",
+     "केवल 1 और 3",
+     "केवल 2 और 3"
+    ],
+    "why": "1. यह CBD के अंतर्गत जैव-सुरक्षा प्रोटोकॉल है।\n2. पहुँच और लाभ-साझेदारी का यही विचार भारत के जैव विविधता अधिनियम में भी दिखता है।\n3. इसे दिसंबर 2022 में CBD के पंद्रहवें पक्षकार सम्मेलन में अपनाया गया; UNFCCC के सम्मेलन जलवायु परिवर्तन से जुड़े हैं।\nजाल: CBD और UNFCCC दोनों के 'COP' होते हैं; जो केवल COP शब्द देखते हैं, उनसे कथन 3 की अदला-बदली छूट जाती है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-011"
+  },
+  {
+   "topic": "Biological Diversity Act, 2002",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The National Biodiversity Authority is a statutory body set up under the Biological Diversity Act, 2002.",
+    "2. Biodiversity Management Committees are constituted at the level of local bodies.",
+    "3. People's Biodiversity Registers are prepared by Biodiversity Management Committees in consultation with local people."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 2,
+   "why": "1. The Act creates three tiers: the NBA at the Centre, State Biodiversity Boards, and committees at the local level.\n2. Each panchayat or municipal body is to have a BMC.\n3. The register records local species and traditional knowledge, and preparing it is the BMC's main task.\nThe trap: When every statement sounds routine, students suspect one must be false and talk themselves out of 'All three'.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय जैव विविधता प्राधिकरण, जैव विविधता अधिनियम, 2002 के तहत गठित एक सांविधिक निकाय है।",
+     "2. जैव विविधता प्रबंधन समितियाँ (BMC) स्थानीय निकायों के स्तर पर गठित होती हैं।",
+     "3. जन जैव विविधता रजिस्टर, जैव विविधता प्रबंधन समितियाँ स्थानीय लोगों के परामर्श से तैयार करती हैं।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. अधिनियम त्रिस्तरीय ढाँचा बनाता है: केंद्र में NBA, राज्यों में राज्य जैव विविधता बोर्ड और स्थानीय स्तर पर समितियाँ।\n2. प्रत्येक पंचायत या नगरीय निकाय में एक BMC होनी चाहिए।\n3. रजिस्टर में स्थानीय प्रजातियाँ और पारंपरिक ज्ञान दर्ज होता है; इसे तैयार करना BMC का मुख्य काम है।\nजाल: जब हर कथन सामान्य लगे, तो छात्र मान लेते हैं कि कोई एक ग़लत होगा, और 'तीनों' से हट जाते हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-012"
+  },
+  {
+   "topic": "Montreal Protocol and Kigali Amendment",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: The Kigali Amendment brought hydrofluorocarbons (HFCs) under the Montreal Protocol for phase-down.",
+    "Statement-II: HFCs are powerful ozone-depleting substances."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 2,
+   "why": "1. The 2016 Kigali Amendment sets phase-down schedules for HFCs, with India in a later group.\n2. HFCs came in as substitutes for ozone-depleting gases and do little harm to ozone; they were targeted because they are potent greenhouse gases.\nThe trap: Because the Montreal Protocol is the ozone treaty, students assume anything it controls must harm ozone.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: किगाली संशोधन ने हाइड्रोफ़्लोरोकार्बन (HFC) को चरणबद्ध कटौती के लिए मॉन्ट्रियल प्रोटोकॉल के दायरे में ला दिया।",
+     "कथन-II: HFC ओज़ोन परत को तेज़ी से क्षीण करने वाले पदार्थ हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. 2016 का किगाली संशोधन HFC में कटौती की समय-सारिणी तय करता है; भारत बाद वाले समूह में है।\n2. HFC स्वयं ओज़ोन-क्षयकारी गैसों के विकल्प के रूप में आए थे और ओज़ोन को बहुत कम हानि पहुँचाते हैं; इन्हें इसलिए निशाना बनाया गया कि ये शक्तिशाली ग्रीनहाउस गैसें हैं।\nजाल: मॉन्ट्रियल प्रोटोकॉल ओज़ोन संधि है, इसलिए छात्र मान लेते हैं कि उसके दायरे की हर गैस ओज़ोन को नुक़सान पहुँचाती होगी।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-environment-013"
+  },
+  {
+   "topic": "Basel, Rotterdam and Stockholm conventions",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Basel Convention controls transboundary movements of hazardous wastes and their disposal.",
+    "2. The Stockholm Convention sets up the prior informed consent procedure for international trade in certain hazardous pesticides and chemicals.",
+    "3. The Basel, Rotterdam and Stockholm conventions are served by a joint secretariat."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 3 only",
+    "1 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. Its main aim is to stop hazardous waste being dumped on countries that cannot manage it.\n2. Prior informed consent belongs to the Rotterdam Convention; Stockholm deals with persistent organic pollutants.\n3. The three chemicals-and-waste conventions share the BRS Secretariat so that they work in a coordinated way.\nThe trap: Three conventions on chemicals are easy to mix up; statement 2 gives Rotterdam's job to Stockholm.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. बेसल अभिसमय ख़तरनाक अपशिष्टों की सीमा-पार आवाजाही और उनके निपटान को नियंत्रित करता है।",
+     "2. स्टॉकहोम अभिसमय कुछ ख़तरनाक कीटनाशकों और रसायनों के अंतरराष्ट्रीय व्यापार के लिए 'पूर्व सूचित सहमति' प्रक्रिया स्थापित करता है।",
+     "3. बेसल, रॉटरडैम और स्टॉकहोम अभिसमयों का एक संयुक्त सचिवालय है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 3",
+     "केवल 1",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. इसका मुख्य लक्ष्य ख़तरनाक कचरे को उन देशों पर डालने से रोकना है जो उसे सँभाल नहीं सकते।\n2. पूर्व सूचित सहमति रॉटरडैम अभिसमय की व्यवस्था है; स्टॉकहोम स्थायी कार्बनिक प्रदूषकों (POP) से संबंधित है।\n3. रसायन और अपशिष्ट से जुड़े ये तीनों अभिसमय समन्वय के लिए BRS सचिवालय साझा करते हैं।\nजाल: रसायनों से जुड़े तीन अभिसमय आसानी से गड्डमड्ड होते हैं; कथन 2 रॉटरडैम का काम स्टॉकहोम के नाम कर देता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-014"
+  },
+  {
+   "topic": "Minamata Convention",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Minamata Convention aims to protect human health and the environment from mercury.",
+    "2. The convention takes its name from a Japanese town where industrial discharge of methylmercury caused mass poisoning.",
+    "3. The Minamata Convention also controls lead and cadmium through separate annexes."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. It covers mercury mining, its use in products and processes, emissions, releases and waste.\n2. Minamata disease struck people who ate fish and shellfish from the contaminated bay.\n3. The convention is about mercury alone; lead and cadmium are not covered by it.\nThe trap: Heavy metals are often taught together, so a convention on one metal is assumed to cover the others. Note the NOT in the question.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. मिनामाटा अभिसमय का उद्देश्य मानव स्वास्थ्य और पर्यावरण को पारे से बचाना है।",
+     "2. अभिसमय का नाम जापान के उस नगर पर है जहाँ उद्योग से छोड़े गए मिथाइल-पारे से बड़े पैमाने पर विषाक्तता हुई।",
+     "3. मिनामाटा अभिसमय अलग परिशिष्टों के ज़रिए सीसे और कैडमियम को भी नियंत्रित करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 2 और 3",
+     "केवल 3"
+    ],
+    "why": "1. यह पारे के खनन, उत्पादों और प्रक्रियाओं में उसके उपयोग, उत्सर्जन, निस्सरण और अपशिष्ट को कवर करता है।\n2. मिनामाटा रोग उन लोगों को हुआ जिन्होंने दूषित खाड़ी की मछलियाँ और सीप खाए।\n3. यह अभिसमय केवल पारे से संबंधित है; सीसा और कैडमियम इसके दायरे में नहीं हैं।\nजाल: भारी धातुएँ प्रायः साथ पढ़ाई जाती हैं, इसलिए मान लिया जाता है कि एक धातु का अभिसमय बाक़ी को भी कवर करता होगा। प्रश्न में 'नहीं' पर ध्यान दें।"
+   },
+   "trapType": "except-clause",
+   "sourceId": "trap-environment-015"
+  },
+  {
+   "topic": "Convention on Migratory Species",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Convention on Migratory Species is also known as the Bern Convention.",
+    "2. India is not a Party to the Convention on Migratory Species.",
+    "3. The Convention on Migratory Species covers migratory birds only."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 3,
+   "why": "1. CMS is the Bonn Convention; the Bern Convention is a separate European treaty on wildlife and habitats.\n2. India is a Party and hosted the thirteenth CMS Conference of the Parties at Gandhinagar in 2020.\n3. It covers migratory animals broadly, including marine mammals, turtles, fish, bats and land mammals.\nThe trap: 'None' is rarely chosen, and Bonn and Bern sound alike; together they push students towards 'Only one'.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रवासी प्रजाति अभिसमय (CMS) को बर्न अभिसमय भी कहा जाता है।",
+     "2. भारत प्रवासी प्रजाति अभिसमय का पक्षकार नहीं है।",
+     "3. प्रवासी प्रजाति अभिसमय केवल प्रवासी पक्षियों पर लागू होता है।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. CMS को बॉन अभिसमय कहते हैं; बर्न अभिसमय वन्यजीवों और आवासों पर एक अलग यूरोपीय संधि है।\n2. भारत इसका पक्षकार है और उसने 2020 में गांधीनगर में CMS के तेरहवें पक्षकार सम्मेलन की मेज़बानी की।\n3. यह प्रवासी जीवों पर व्यापक रूप से लागू होता है, जिनमें समुद्री स्तनधारी, कछुए, मछलियाँ, चमगादड़ और स्थलीय स्तनधारी भी हैं।\nजाल: 'कोई नहीं' कम ही चुना जाता है, और बॉन तथा बर्न मिलते-जुलते लगते हैं; दोनों मिलकर छात्र को 'केवल एक' की ओर धकेलते हैं।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-environment-016"
+  },
+  {
+   "topic": "UNFCCC, Kyoto and Paris",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The UNFCCC was opened for signature at the Rio Earth Summit in 1992.",
+    "2. The Kyoto Protocol set binding emission-reduction targets for developed and developing countries alike.",
+    "3. Under the Paris Agreement, each country sets its own nationally determined contribution."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 1,
+   "why": "1. It came into force in 1994 and is the parent treaty of both the Kyoto Protocol and the Paris Agreement.\n2. Binding targets applied only to developed (Annex I) countries, in line with common but differentiated responsibilities.\n3. The Paris model is bottom-up: targets are set nationally and reviewed collectively.\nThe trap: Kyoto and Paris differ exactly on who carries targets; statement 2 gives Kyoto the universal scope of Paris.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. UNFCCC को 1992 के रियो पृथ्वी सम्मेलन में हस्ताक्षर के लिए खोला गया।",
+     "2. क्योटो प्रोटोकॉल ने विकसित और विकासशील, दोनों प्रकार के देशों के लिए बाध्यकारी उत्सर्जन-कटौती लक्ष्य तय किए।",
+     "3. पेरिस समझौते के तहत हर देश अपना राष्ट्रीय स्तर पर निर्धारित योगदान (NDC) स्वयं तय करता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. यह 1994 में लागू हुआ और क्योटो प्रोटोकॉल तथा पेरिस समझौते, दोनों की मूल संधि है।\n2. बाध्यकारी लक्ष्य केवल विकसित (अनुलग्नक I) देशों पर लागू थे, जो 'साझा किंतु विभेदित उत्तरदायित्व' के अनुरूप था।\n3. पेरिस का ढाँचा नीचे से ऊपर का है: लक्ष्य देश स्वयं तय करते हैं और उनकी सामूहिक समीक्षा होती है।\nजाल: क्योटो और पेरिस में अंतर यही है कि लक्ष्य किन पर हैं; कथन 2 क्योटो को पेरिस जैसी सार्वभौमिकता दे देता है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-017"
+  },
+  {
+   "topic": "Paris Agreement",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Under the Paris Agreement, a country is not legally bound to achieve the targets in its nationally determined contribution.",
+    "Statement-II: The Agreement binds Parties to prepare, communicate and maintain successive NDCs and to pursue domestic measures, but not to meet them."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. The targets themselves are not an obligation of result.\n2. These procedural duties are binding; because the duty is one of conduct and not of result, Statement-II explains Statement-I.\nThe trap: Many students conclude that the Paris Agreement is not binding at all. It is a binding treaty; only the NDC targets are not.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: पेरिस समझौते के तहत कोई देश अपने NDC में दिए लक्ष्यों को हासिल करने के लिए क़ानूनी रूप से बाध्य नहीं है।",
+     "कथन-II: समझौता पक्षकारों को क्रमिक NDC तैयार करने, सूचित करने और बनाए रखने तथा घरेलू उपाय करने के लिए बाध्य करता है, पर उन्हें पूरा करने के लिए नहीं।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. लक्ष्य स्वयं परिणाम का दायित्व नहीं हैं।\n2. ये प्रक्रियात्मक दायित्व बाध्यकारी हैं; चूँकि दायित्व आचरण का है, परिणाम का नहीं, इसलिए कथन-II, कथन-I की व्याख्या करता है।\nजाल: कई छात्र मान लेते हैं कि पेरिस समझौता बाध्यकारी ही नहीं। यह बाध्यकारी संधि है; केवल NDC के लक्ष्य बाध्यकारी नहीं हैं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-018"
+  },
+  {
+   "topic": "COP28 outcomes",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The fund for responding to loss and damage was operationalised at COP28 in Dubai.",
+    "2. The first global stocktake under the Paris Agreement concluded at COP28.",
+    "3. The global stocktake under the Paris Agreement is held every ten years."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 2,
+   "why": "1. COP27 agreed to set it up; COP28 adopted the decision that made it operational on its first day.\n2. Its outcome called for transitioning away from fossil fuels in energy systems.\n3. It is held every five years, so that each round can inform the next set of NDCs.\nThe trap: Changing a single number (ten for five) inside an otherwise familiar process is the oldest trick in the paper.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. हानि और क्षति से निपटने का कोष दुबई में COP28 में क्रियाशील किया गया।",
+     "2. पेरिस समझौते के तहत पहला वैश्विक स्टॉकटेक COP28 में पूरा हुआ।",
+     "3. पेरिस समझौते के तहत वैश्विक स्टॉकटेक हर दस वर्ष में होता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "केवल 1 और 2",
+     "1, 2 और 3"
+    ],
+    "why": "1. COP27 ने इसे बनाने पर सहमति दी थी; COP28 ने पहले ही दिन इसे क्रियाशील करने का निर्णय अपनाया।\n2. इसके परिणाम में ऊर्जा प्रणालियों में जीवाश्म ईंधन से दूर जाने का आह्वान किया गया।\n3. यह हर पाँच वर्ष में होता है, ताकि हर दौर अगले NDC को दिशा दे सके।\nजाल: जानी-पहचानी प्रक्रिया में केवल एक संख्या बदल देना (पाँच की जगह दस) प्रश्नपत्र की सबसे पुरानी चाल है।"
+   },
+   "trapType": "wrong-number-or-date",
+   "sourceId": "trap-environment-019"
+  },
+  {
+   "topic": "Carbon markets",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Article 6 of the Paris Agreement deals with voluntary cooperation between countries, including through carbon markets.",
+    "2. India's Carbon Credit Trading Scheme was notified under the Environment (Protection) Act, 1986.",
+    "3. The Bureau of Energy Efficiency acts as the administrator of India's carbon credit trading scheme."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "3 only",
+    "1, 2 and 3",
+    "1 and 3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Article 6 covers both bilateral transfers of mitigation outcomes and a UN-supervised crediting mechanism.\n2. It was notified in 2023 under the Energy Conservation Act, 2001, after that Act was amended in 2022.\n3. BEE administers the scheme, while the Grid Controller of India acts as its registry.\nThe trap: The EPA is the default 'umbrella' answer for environmental rules, but India's carbon market rests on energy law.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पेरिस समझौते का अनुच्छेद 6 देशों के बीच स्वैच्छिक सहयोग से संबंधित है, जिसमें कार्बन बाज़ार भी शामिल हैं।",
+     "2. भारत की कार्बन क्रेडिट ट्रेडिंग योजना पर्यावरण (संरक्षण) अधिनियम, 1986 के तहत अधिसूचित की गई।",
+     "3. ऊर्जा दक्षता ब्यूरो (BEE) भारत की कार्बन क्रेडिट ट्रेडिंग योजना का प्रशासक है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 3",
+     "1, 2 और 3",
+     "केवल 1 और 3"
+    ],
+    "why": "1. अनुच्छेद 6 में शमन परिणामों का द्विपक्षीय हस्तांतरण और संयुक्त राष्ट्र की निगरानी वाली क्रेडिट व्यवस्था, दोनों आते हैं।\n2. इसे 2023 में ऊर्जा संरक्षण अधिनियम, 2001 के तहत अधिसूचित किया गया, जिसमें 2022 में संशोधन हुआ था।\n3. BEE योजना का प्रशासन करता है, जबकि ग्रिड कंट्रोलर ऑफ़ इंडिया इसकी रजिस्ट्री है।\nजाल: पर्यावरण नियमों के लिए EPA स्वाभाविक उत्तर लगता है, पर भारत का कार्बन बाज़ार ऊर्जा क़ानून पर टिका है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-020"
+  },
+  {
+   "topic": "Greenhouse gases",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Over 100 years, methane traps more heat than carbon dioxide per unit mass.",
+    "2. Nitrous oxide is not a greenhouse gas; its only effect is on the ozone layer.",
+    "3. Water vapour is a greenhouse gas."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "2 only",
+    "1 only",
+    "1 and 2 only",
+    "2 and 3 only"
+   ],
+   "answerIndex": 0,
+   "why": "1. Methane's 100-year global warming potential is many times that of carbon dioxide, though it stays in the air for a much shorter time.\n2. Nitrous oxide is a long-lived, powerful greenhouse gas and also depletes ozone; it does both.\n3. It is the most abundant greenhouse gas; its amount rises as air warms, which amplifies warming.\nThe trap: Statement 2 keeps a true half (nitrous oxide harms ozone) and adds a false 'only'.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सौ वर्षों की अवधि में प्रति इकाई द्रव्यमान मीथेन, कार्बन डाइऑक्साइड से अधिक ऊष्मा रोकती है।",
+     "2. नाइट्रस ऑक्साइड ग्रीनहाउस गैस नहीं है; उसका प्रभाव केवल ओज़ोन परत पर पड़ता है।",
+     "3. जलवाष्प एक ग्रीनहाउस गैस है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 2",
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2 और 3"
+    ],
+    "why": "1. सौ वर्षों में मीथेन की वैश्विक तापन क्षमता कार्बन डाइऑक्साइड से कई गुना है, यद्यपि वह वायु में बहुत कम समय रहती है।\n2. नाइट्रस ऑक्साइड लंबे समय तक रहने वाली शक्तिशाली ग्रीनहाउस गैस है और ओज़ोन का क्षय भी करती है; यह दोनों काम करती है।\n3. यह सबसे प्रचुर ग्रीनहाउस गैस है; हवा गर्म होने पर इसकी मात्रा बढ़ती है, जिससे तापन और बढ़ता है।\nजाल: कथन 2 में आधी बात सही है (नाइट्रस ऑक्साइड ओज़ोन को हानि पहुँचाती है), पर 'केवल' जोड़कर उसे ग़लत बना दिया गया है।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-021"
+  },
+  {
+   "topic": "Ozone",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Ground-level ozone is emitted directly from vehicle exhausts.",
+    "2. The Antarctic ozone hole is deepest during the southern spring.",
+    "3. Polar stratospheric clouds help turn chlorine into forms that destroy ozone."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "2 only",
+    "1 only",
+    "1 and 2 only",
+    "1 and 3 only"
+   ],
+   "answerIndex": 1,
+   "why": "1. Ground-level ozone is a secondary pollutant, formed when nitrogen oxides and volatile organic compounds react in sunlight.\n2. Sunlight returning in September-October drives the chemistry that destroys ozone after the dark polar winter.\n3. Reactions on the cloud particles release active chlorine, which is why the hole is sharpest over the very cold Antarctic.\nThe trap: Ozone is a shield high up and a pollutant near the ground; students who know it as a pollutant assume it comes straight out of the exhaust.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. धरातल के पास की ओज़ोन सीधे वाहनों के धुएँ से निकलती है।",
+     "2. अंटार्कटिक ओज़ोन छिद्र दक्षिणी गोलार्ध के वसंत में सबसे गहरा होता है।",
+     "3. ध्रुवीय समतापमंडलीय बादल क्लोरीन को ओज़ोन नष्ट करने वाले रूपों में बदलने में मदद करते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 2",
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 1 और 3"
+    ],
+    "why": "1. धरातलीय ओज़ोन द्वितीयक प्रदूषक है; यह धूप में नाइट्रोजन ऑक्साइड और वाष्पशील कार्बनिक यौगिकों की अभिक्रिया से बनती है।\n2. अंधेरी ध्रुवीय सर्दी के बाद सितंबर-अक्टूबर में लौटती धूप वह रासायनिक क्रिया चलाती है जो ओज़ोन को नष्ट करती है।\n3. बादल-कणों पर होने वाली अभिक्रियाएँ सक्रिय क्लोरीन मुक्त करती हैं; इसीलिए बहुत ठंडे अंटार्कटिक के ऊपर छिद्र सबसे स्पष्ट होता है।\nजाल: ओज़ोन ऊपर ढाल है और नीचे प्रदूषक; जो इसे प्रदूषक के रूप में जानते हैं, वे मान लेते हैं कि यह सीधे वाहन के धुएँ से निकलती है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-environment-022"
+  },
+  {
+   "topic": "Air quality",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. India's National Air Quality Index takes ammonia into account.",
+    "2. Carbon dioxide is one of the pollutants used to calculate India's Air Quality Index.",
+    "3. The National Clean Air Programme was launched in 2019."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 2,
+   "why": "1. The index uses up to eight pollutants, including ammonia and lead along with particulate matter and gases.\n2. Carbon dioxide is a greenhouse gas but not one of the index pollutants; carbon monoxide is.\n3. NCAP set city-level action plans to cut particulate pollution in cities that did not meet the standards.\nThe trap: Carbon dioxide and carbon monoxide differ by one word; the swap tests whether you separate climate gases from health pollutants.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भारत का राष्ट्रीय वायु गुणवत्ता सूचकांक अमोनिया को भी ध्यान में रखता है।",
+     "2. कार्बन डाइऑक्साइड भारत के वायु गुणवत्ता सूचकांक की गणना में प्रयुक्त प्रदूषकों में से एक है।",
+     "3. राष्ट्रीय स्वच्छ वायु कार्यक्रम (NCAP) 2019 में शुरू किया गया।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 3",
+     "केवल 1 और 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. सूचकांक अधिकतम आठ प्रदूषकों का उपयोग करता है, जिनमें कणिका पदार्थ और गैसों के साथ अमोनिया और सीसा भी हैं।\n2. कार्बन डाइऑक्साइड ग्रीनहाउस गैस है, पर सूचकांक के प्रदूषकों में नहीं; उसमें कार्बन मोनोऑक्साइड है।\n3. NCAP ने उन शहरों के लिए कार्य-योजनाएँ तय कीं जो कणिका प्रदूषण के मानकों पर खरे नहीं उतरते थे।\nजाल: कार्बन डाइऑक्साइड और कार्बन मोनोऑक्साइड में एक शब्द का अंतर है; यह अदला-बदली जाँचती है कि आप जलवायु गैसों और स्वास्थ्य प्रदूषकों को अलग रखते हैं या नहीं।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-environment-023"
+  },
+  {
+   "topic": "Water pollution",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. A higher biochemical oxygen demand (BOD) indicates cleaner water.",
+    "2. Eutrophication of a lake is often set off by excess nitrates and phosphates.",
+    "3. Biomagnification means that the concentration of a persistent toxin increases at each higher level of a food chain."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "2 only",
+    "3 only",
+    "1, 2 and 3",
+    "2 and 3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. High BOD means microbes need a lot of oxygen to break down organic matter, which signals heavier organic pollution.\n2. Runoff from fertilised fields and sewage feeds algal blooms, which use up dissolved oxygen as they decay.\n3. Toxins that are neither broken down nor excreted build up as each predator eats many prey.\nThe trap: 'Higher demand' sounds like a good thing; statement 1 reverses what a high BOD reading tells you.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अधिक जैव-रासायनिक ऑक्सीजन माँग (BOD) अधिक स्वच्छ जल का संकेत है।",
+     "2. झील का सुपोषण (यूट्रोफ़िकेशन) प्रायः अतिरिक्त नाइट्रेट और फ़ॉस्फ़ेट से शुरू होता है।",
+     "3. जैव-आवर्धन का अर्थ है कि किसी स्थायी विष की सांद्रता खाद्य श्रृंखला के हर ऊँचे स्तर पर बढ़ती जाती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 2",
+     "केवल 3",
+     "1, 2 और 3",
+     "केवल 2 और 3"
+    ],
+    "why": "1. अधिक BOD का अर्थ है कि सूक्ष्मजीवों को कार्बनिक पदार्थ तोड़ने के लिए बहुत ऑक्सीजन चाहिए, जो अधिक कार्बनिक प्रदूषण का संकेत है।\n2. उर्वरक वाले खेतों और सीवेज का बहाव शैवाल को बढ़ाता है, जो सड़ते समय घुली ऑक्सीजन ख़त्म कर देते हैं।\n3. जो विष न टूटते हैं, न शरीर से निकलते हैं, वे हर परभक्षी द्वारा अनेक शिकार खाने से जमा होते जाते हैं।\nजाल: 'अधिक माँग' सुनने में अच्छी बात लगती है; कथन 1 उल्टा बताता है, जबकि अधिक BOD प्रदूषण का संकेत है।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-environment-024"
+  },
+  {
+   "topic": "Biomagnification",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Fish-eating birds can carry far higher concentrations of DDT than the lake water they feed from.",
+    "Statement-II: DDT is persistent and fat-soluble, so it is not easily broken down or excreted and builds up along the food chain."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 0,
+   "why": "1. This has been recorded in many water bodies and was linked to thin eggshells in birds of prey.\n2. This property is the reason for the high concentration in Statement-I, so Statement-II explains it.\nThe trap: Both statements are true and linked; students who expect a trick hunt for a false one and pick (b) or (c).",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: मछली खाने वाले पक्षियों में DDT की सांद्रता उस झील के पानी से कहीं अधिक हो सकती है जिससे वे भोजन लेते हैं।",
+     "कथन-II: DDT स्थायी और वसा में घुलनशील है, इसलिए यह आसानी से न टूटता है, न शरीर से निकलता है और खाद्य श्रृंखला में जमा होता जाता है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. ऐसा कई जलाशयों में दर्ज हुआ है और इसे शिकारी पक्षियों के अंडों के पतले छिलकों से जोड़ा गया।\n2. यही गुण कथन-I में बताई ऊँची सांद्रता का कारण है, इसलिए कथन-II उसकी व्याख्या करता है।\nजाल: दोनों कथन सही हैं और जुड़े हुए हैं; चाल की उम्मीद करने वाले छात्र ग़लती ढूँढते हैं और (b) या (c) चुन लेते हैं।"
+   },
+   "trapType": "reversed-cause",
+   "sourceId": "trap-environment-025"
+  },
+  {
+   "topic": "Plastic waste rules",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Extended Producer Responsibility makes producers responsible for managing their packaging once it becomes waste.",
+    "2. The ban on identified single-use plastic items in India took effect on 1 July 2022.",
+    "3. The Plastic Waste Management Rules are framed under the Wildlife (Protection) Act, 1972."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 2 only",
+    "1 only",
+    "2 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. EPR shifts end-of-life costs to producers, importers and brand owners.\n2. Items such as plastic cutlery and earbuds with plastic sticks were covered.\n3. Like most waste rules, they are made under the Environment (Protection) Act, 1986.\nThe trap: Plastic harms wildlife, which makes the wrong parent Act sound plausible.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. विस्तारित उत्पादक उत्तरदायित्व (EPR) उत्पादकों को उनकी पैकेजिंग के अपशिष्ट बनने के बाद उसके प्रबंधन के लिए ज़िम्मेदार बनाता है।",
+     "2. भारत में चिह्नित एकल-उपयोग प्लास्टिक वस्तुओं पर प्रतिबंध 1 जुलाई 2022 से लागू हुआ।",
+     "3. प्लास्टिक अपशिष्ट प्रबंधन नियम वन्यजीव (संरक्षण) अधिनियम, 1972 के तहत बनाए गए हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 2",
+     "केवल 1",
+     "केवल 2",
+     "1, 2 और 3"
+    ],
+    "why": "1. EPR जीवन-अंत की लागत उत्पादकों, आयातकों और ब्रांड-स्वामियों पर डालता है।\n2. प्लास्टिक कटलरी और प्लास्टिक डंडी वाले ईयरबड जैसी वस्तुएँ इसके दायरे में आईं।\n3. अधिकांश अपशिष्ट नियमों की तरह ये पर्यावरण (संरक्षण) अधिनियम, 1986 के तहत बने हैं।\nजाल: प्लास्टिक वन्यजीवों को हानि पहुँचाता है, इसलिए ग़लत मूल अधिनियम भी विश्वसनीय लगता है।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-026"
+  },
+  {
+   "topic": "Environment (Protection) Act, 1986",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Environment (Protection) Act, 1986 was enacted in the wake of the Bhopal gas tragedy.",
+    "2. The Act empowers the Central Government to set standards for emissions and discharges of pollutants.",
+    "3. Parliament enacted the Act under Article 253 of the Constitution."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 2,
+   "why": "1. The 1984 disaster exposed gaps in existing laws and led to a broad umbrella law.\n2. Section 3 gives the Centre wide powers, which is why many rules, from waste to coastal zones, are made under it.\n3. Article 253 lets Parliament make laws to implement international decisions, here those of the 1972 Stockholm Conference.\nThe trap: Statement 3 looks like an obscure constitutional detail, so students doubt it; the Act's preamble refers to the Stockholm Conference.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पर्यावरण (संरक्षण) अधिनियम, 1986 भोपाल गैस त्रासदी के बाद बनाया गया।",
+     "2. यह अधिनियम केंद्र सरकार को प्रदूषकों के उत्सर्जन और निस्सरण के मानक तय करने की शक्ति देता है।",
+     "3. संसद ने यह अधिनियम संविधान के अनुच्छेद 253 के तहत बनाया।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. 1984 की त्रासदी ने मौजूदा क़ानूनों की कमियाँ उजागर कीं और एक व्यापक छत्र-क़ानून का रास्ता खोला।\n2. धारा 3 केंद्र को व्यापक शक्तियाँ देती है; इसीलिए अपशिष्ट से लेकर तटीय क्षेत्र तक के कई नियम इसी के तहत बने हैं।\n3. अनुच्छेद 253 संसद को अंतरराष्ट्रीय निर्णयों को लागू करने के लिए क़ानून बनाने देता है; यहाँ 1972 के स्टॉकहोम सम्मेलन के निर्णय।\nजाल: कथन 3 असामान्य संवैधानिक बारीकी लगता है, इसलिए छात्र संदेह करते हैं; अधिनियम की प्रस्तावना स्टॉकहोम सम्मेलन का उल्लेख करती है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-027"
+  },
+  {
+   "topic": "National Green Tribunal",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. An appeal against an order of the National Green Tribunal lies to the Supreme Court.",
+    "2. The NGT can hear civil cases arising under the Wildlife (Protection) Act, 1972.",
+    "3. The NGT is required by law to apply the polluter pays principle when passing orders."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 1,
+   "why": "1. The NGT Act, 2010 provides for an appeal to the Supreme Court, generally within ninety days.\n2. The Wildlife (Protection) Act is not among the laws listed in Schedule I of the NGT Act, so cases under it fall outside the tribunal's jurisdiction.\n3. The Act directs it to apply sustainable development, the precautionary principle and polluter pays.\nThe trap: Students assume a 'green' tribunal covers every green law; the Wildlife Act and the Forest Rights Act are outside its list.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय हरित अधिकरण (NGT) के आदेश के विरुद्ध अपील सर्वोच्च न्यायालय में होती है।",
+     "2. NGT वन्यजीव (संरक्षण) अधिनियम, 1972 से उत्पन्न सिविल मामलों की सुनवाई कर सकता है।",
+     "3. आदेश पारित करते समय NGT को क़ानूनन 'प्रदूषक भुगतान करे' सिद्धांत लागू करना होता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. NGT अधिनियम, 2010 सर्वोच्च न्यायालय में अपील का प्रावधान करता है, सामान्यतः नब्बे दिनों के भीतर।\n2. वन्यजीव (संरक्षण) अधिनियम NGT अधिनियम की पहली अनुसूची में सूचीबद्ध क़ानूनों में नहीं है, इसलिए इसके मामले अधिकरण के क्षेत्राधिकार से बाहर हैं।\n3. अधिनियम इसे सतत विकास, एहतियाती सिद्धांत और 'प्रदूषक भुगतान करे' सिद्धांत लागू करने का निर्देश देता है।\nजाल: छात्र मान लेते हैं कि 'हरित' अधिकरण हर हरित क़ानून पर सुनवाई करता है; वन्यजीव अधिनियम और वन अधिकार अधिनियम उसकी सूची से बाहर हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-028"
+  },
+  {
+   "topic": "Forest Conservation Act amendment, 2023",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The 2023 amendment renamed the Forest (Conservation) Act, 1980 as the Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980.",
+    "2. The amendment exempts certain strategic linear projects within 100 km of India's international borders, the Line of Control or the Line of Actual Control from the Act.",
+    "3. The amendment ended the need for Central Government approval before forest land is used for non-forest purposes."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. The new name signals a stated focus on augmenting forests as well as conserving them.\n2. The exemption covers linear projects of national importance concerning national security.\n3. Prior approval of the Centre is still required to divert forest land; the amendment changed which land is covered and added exemptions.\nThe trap: Statement 3 overstates the change: exemptions for some land are stretched into the end of central control.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. 2023 के संशोधन ने वन (संरक्षण) अधिनियम, 1980 का नाम बदलकर वन (संरक्षण एवं संवर्धन) अधिनियम, 1980 कर दिया।",
+     "2. संशोधन भारत की अंतरराष्ट्रीय सीमा, नियंत्रण रेखा या वास्तविक नियंत्रण रेखा से 100 किमी के भीतर कुछ सामरिक रैखिक परियोजनाओं को अधिनियम से छूट देता है।",
+     "3. संशोधन ने वन भूमि के गैर-वन उपयोग से पहले केंद्र सरकार की स्वीकृति की आवश्यकता समाप्त कर दी।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. नया नाम वनों के संरक्षण के साथ उनके संवर्धन पर घोषित ज़ोर को दर्शाता है।\n2. यह छूट राष्ट्रीय सुरक्षा से जुड़ी राष्ट्रीय महत्त्व की रैखिक परियोजनाओं पर लागू है।\n3. वन भूमि के अपवर्तन के लिए केंद्र की पूर्व स्वीकृति अब भी आवश्यक है; संशोधन ने यह बदला कि कौन-सी भूमि दायरे में है और कुछ छूटें जोड़ीं।\nजाल: कथन 3 बदलाव को बढ़ा-चढ़ाकर बताता है: कुछ भूमि की छूट को केंद्र के नियंत्रण की समाप्ति बना दिया गया है।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-environment-029"
+  },
+  {
+   "topic": "Environmental impact assessment",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Under the EIA Notification, 2006, Category A projects are appraised at the central level.",
+    "2. Category B projects are appraised by State-level authorities.",
+    "3. Public consultation is mandatory for every project that needs environmental clearance, without exception.",
+    "4. At the screening stage, it is decided whether a Category B project needs a full EIA report."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answerIndex": 2,
+   "why": "1. They are examined by an Expert Appraisal Committee and cleared by the Union environment ministry.\n2. The State Environment Impact Assessment Authority, advised by a State Expert Appraisal Committee, handles them.\n3. The notification exempts several classes, such as Category B2 projects, from public consultation.\n4. Screening sorts Category B projects into B1, which need an EIA report, and B2, which do not.\nThe trap: 'Every' and 'without exception' make statement 3 false, while good-governance instincts make it sound right.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. EIA अधिसूचना, 2006 के तहत श्रेणी 'A' की परियोजनाओं का मूल्यांकन केंद्रीय स्तर पर होता है।",
+     "2. श्रेणी 'B' की परियोजनाओं का मूल्यांकन राज्य-स्तरीय प्राधिकरण करते हैं।",
+     "3. पर्यावरणीय स्वीकृति माँगने वाली हर परियोजना के लिए जन-परामर्श बिना किसी अपवाद के अनिवार्य है।",
+     "4. स्क्रीनिंग चरण में तय होता है कि श्रेणी 'B' की किसी परियोजना को पूरी EIA रिपोर्ट चाहिए या नहीं।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "केवल तीन",
+     "सभी चार"
+    ],
+    "why": "1. इनकी जाँच विशेषज्ञ मूल्यांकन समिति करती है और स्वीकृति केंद्रीय पर्यावरण मंत्रालय देता है।\n2. राज्य विशेषज्ञ मूल्यांकन समिति की सलाह पर राज्य पर्यावरण प्रभाव आकलन प्राधिकरण (SEIAA) इन्हें देखता है।\n3. अधिसूचना कई श्रेणियों, जैसे B2 परियोजनाओं, को जन-परामर्श से छूट देती है।\n4. स्क्रीनिंग श्रेणी 'B' की परियोजनाओं को B1 (EIA रिपोर्ट आवश्यक) और B2 (आवश्यक नहीं) में बाँटती है।\nजाल: 'हर' और 'बिना किसी अपवाद के' कथन 3 को ग़लत बनाते हैं, जबकि सुशासन वाली सोच उसे सही मान लेती है।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-environment-030"
+  },
+  {
+   "topic": "CAMPA",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Compensatory Afforestation Fund Act, 2016 keeps the funds in the public accounts of India and of the States.",
+    "2. Money in these funds comes mainly from agencies that divert forest land for non-forest use.",
+    "3. Under the Act, the national fund receives 90 per cent of the money collected and the States 10 per cent."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. Placing them in public accounts made the money non-lapsable and subject to oversight.\n2. User agencies pay for compensatory afforestation and for the net present value of the forest lost.\n3. The split is the other way round: 90 per cent goes to the State fund and 10 per cent to the national fund.\nThe trap: The right numbers sit in the wrong places; States carry out most afforestation, so they keep most of the money.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रतिपूरक वनीकरण कोष अधिनियम, 2016 के तहत कोष भारत और राज्यों के लोक लेखों में रखे जाते हैं।",
+     "2. इन कोषों में धन मुख्यतः उन एजेंसियों से आता है जो वन भूमि का गैर-वन उपयोग के लिए अपवर्तन करती हैं।",
+     "3. अधिनियम के तहत एकत्र धन का 90 प्रतिशत राष्ट्रीय कोष को और 10 प्रतिशत राज्यों को मिलता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. लोक लेखों में रखने से यह धन व्यपगत नहीं होता और निगरानी के दायरे में आता है।\n2. उपयोगकर्ता एजेंसियाँ प्रतिपूरक वनीकरण और नष्ट हुए वन के शुद्ध वर्तमान मूल्य का भुगतान करती हैं।\n3. बँटवारा उल्टा है: 90 प्रतिशत राज्य कोष को और 10 प्रतिशत राष्ट्रीय कोष को जाता है।\nजाल: सही संख्याएँ ग़लत जगह रख दी गई हैं; अधिकांश वनीकरण राज्य करते हैं, इसलिए अधिकांश धन उन्हीं के पास रहता है।"
+   },
+   "trapType": "wrong-number-or-date",
+   "sourceId": "trap-environment-031"
+  },
+  {
+   "topic": "India's climate targets",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. India has announced a target of reaching net-zero emissions by 2070.",
+    "2. India's updated NDC of 2022 commits to reducing the emissions intensity of its GDP by 45 per cent from the 2005 level by 2030.",
+    "3. India's NDC for 2031-35 commits to an absolute cut in total greenhouse gas emissions by 2035."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 1,
+   "why": "1. The target was announced at COP26 in Glasgow in 2021.\n2. It also aims for about half of installed power capacity to come from non-fossil sources by 2030. Its successor, the NDC for 2031-35 submitted in April 2026, raises the intensity cut to 47 per cent by 2035.\n3. The 2031-35 NDC keeps an intensity target (47 per cent below the 2005 level by 2035), that is emissions per unit of GDP, not an absolute cut; total emissions can still rise as the economy grows.\nThe trap: Intensity and absolute targets are often confused; a student who remembers only 'India will cut emissions' reads statement 3 as true.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. भारत ने 2070 तक शुद्ध-शून्य उत्सर्जन का लक्ष्य घोषित किया है।",
+     "2. भारत का 2022 का अद्यतन NDC 2030 तक GDP की उत्सर्जन तीव्रता को 2005 के स्तर से 45 प्रतिशत घटाने की प्रतिबद्धता करता है।",
+     "3. भारत का 2031-35 का NDC 2035 तक कुल ग्रीनहाउस गैस उत्सर्जन में निरपेक्ष कटौती की प्रतिबद्धता करता है।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. यह लक्ष्य 2021 में ग्लासगो में COP26 में घोषित हुआ।\n2. इसमें 2030 तक स्थापित विद्युत क्षमता का लगभग आधा भाग गैर-जीवाश्म स्रोतों से लाने का लक्ष्य भी है। अप्रैल 2026 में जमा किया गया अगला NDC (2031-35) तीव्रता में कटौती को 2035 तक 47 प्रतिशत कर देता है।\n3. 2031-35 का NDC भी तीव्रता पर आधारित है (2035 तक 2005 के स्तर से 47 प्रतिशत कम), यानी GDP की प्रति इकाई उत्सर्जन पर, निरपेक्ष कटौती पर नहीं; अर्थव्यवस्था बढ़ने पर कुल उत्सर्जन फिर भी बढ़ सकता है।\nजाल: तीव्रता और निरपेक्ष लक्ष्य अक्सर गड्डमड्ड होते हैं; जिसे केवल 'भारत उत्सर्जन घटाएगा' याद है, वह कथन 3 को सही मान लेता है।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-032"
+  },
+  {
+   "topic": "Green hydrogen",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Green hydrogen is produced by splitting water with electricity from renewable sources.",
+    "2. Grey hydrogen is made from natural gas with the carbon dioxide captured and stored.",
+    "3. The National Green Hydrogen Mission aims at a production capacity of at least 5 million tonnes a year by 2030."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 2 only",
+    "2 and 3 only"
+   ],
+   "answerIndex": 1,
+   "why": "1. Electrolysis powered by renewables gives hydrogen with very low emissions.\n2. With capture and storage it is called blue hydrogen; grey hydrogen releases the carbon dioxide.\n3. The mission was approved in January 2023.\nThe trap: Colour labels are easy to swap; capture and storage is what separates blue from grey.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. हरित हाइड्रोजन नवीकरणीय स्रोतों की बिजली से जल को विघटित करके बनाई जाती है।",
+     "2. धूसर (ग्रे) हाइड्रोजन प्राकृतिक गैस से बनाई जाती है और उसमें निकली कार्बन डाइऑक्साइड को पकड़कर भंडारित किया जाता है।",
+     "3. राष्ट्रीय हरित हाइड्रोजन मिशन 2030 तक कम से कम 50 लाख टन प्रति वर्ष उत्पादन क्षमता का लक्ष्य रखता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "केवल 1 और 2",
+     "केवल 2 और 3"
+    ],
+    "why": "1. नवीकरणीय बिजली से चलने वाला विद्युत-अपघटन बहुत कम उत्सर्जन वाली हाइड्रोजन देता है।\n2. पकड़ और भंडारण होने पर इसे नीली (ब्लू) हाइड्रोजन कहते हैं; धूसर हाइड्रोजन में कार्बन डाइऑक्साइड वायुमंडल में छोड़ दी जाती है।\n3. मिशन को जनवरी 2023 में स्वीकृति मिली।\nजाल: रंगों वाले नाम आसानी से बदल जाते हैं; पकड़ और भंडारण ही नीली को धूसर से अलग करता है।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-environment-033"
+  },
+  {
+   "topic": "International Solar Alliance",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The International Solar Alliance was launched by India and France at COP21 in Paris.",
+    "2. The headquarters of the International Solar Alliance is in Gurugram.",
+    "3. Membership of the alliance is open only to countries lying wholly or partly between the Tropics of Cancer and Capricorn."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 2 only",
+    "1 only",
+    "2 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. It was launched in 2015, alongside the talks that produced the Paris Agreement.\n2. It is the first treaty-based international intergovernmental organisation headquartered in India.\n3. That was the original rule; a later amendment opened membership to all UN member states.\nThe trap: The tropics rule is still printed in older notes; the question checks whether you know it was changed.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. अंतरराष्ट्रीय सौर गठबंधन (ISA) भारत और फ़्रांस ने पेरिस में COP21 के दौरान शुरू किया।",
+     "2. अंतरराष्ट्रीय सौर गठबंधन का मुख्यालय गुरुग्राम में है।",
+     "3. गठबंधन की सदस्यता केवल उन देशों के लिए खुली है जो पूर्णतः या अंशतः कर्क और मकर रेखाओं के बीच स्थित हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 2",
+     "केवल 1",
+     "केवल 2",
+     "1, 2 और 3"
+    ],
+    "why": "1. इसे 2015 में उन्हीं वार्ताओं के साथ शुरू किया गया जिनसे पेरिस समझौता बना।\n2. यह भारत में मुख्यालय वाला पहला संधि-आधारित अंतरराष्ट्रीय अंतर-सरकारी संगठन है।\n3. यह मूल नियम था; बाद के एक संशोधन ने सदस्यता संयुक्त राष्ट्र के सभी सदस्य देशों के लिए खोल दी।\nजाल: कर्क-मकर वाला नियम पुराने नोट्स में अब भी छपा है; प्रश्न जाँचता है कि आपको उसके बदलने की जानकारी है या नहीं।"
+   },
+   "trapType": "outdated-fact",
+   "sourceId": "trap-environment-034"
+  },
+  {
+   "topic": "Mangroves",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: In India, mangroves grow only along the east coast.",
+    "Statement-II: Many mangroves have pneumatophores, roots that grow upward to take in oxygen from the air in waterlogged soil."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 3,
+   "why": "1. Mangroves also grow on the west coast, notably in Gujarat's Kachchh region, and in the Andaman and Nicobar Islands.\n2. Mangrove mud is poor in oxygen, so these breathing roots are a key adaptation.\nThe trap: The Sundarbans dominate textbook pictures, so students assume mangroves are an east-coast feature only.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: भारत में मैंग्रोव केवल पूर्वी तट पर उगते हैं।",
+     "कथन-II: अनेक मैंग्रोव में श्वसन-मूल (न्यूमैटोफ़ोर) होते हैं, जो जलभराव वाली मिट्टी में हवा से ऑक्सीजन लेने के लिए ऊपर की ओर उगते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. मैंग्रोव पश्चिमी तट पर भी हैं, विशेषकर गुजरात के कच्छ क्षेत्र में, और अंडमान-निकोबार द्वीपसमूह में भी।\n2. मैंग्रोव की कीचड़ में ऑक्सीजन कम होती है, इसलिए ये श्वसन-मूल एक प्रमुख अनुकूलन हैं।\nजाल: पाठ्यपुस्तकों में सुंदरबन छाया रहता है, इसलिए छात्र मैंग्रोव को केवल पूर्वी तट की विशेषता मान लेते हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-035"
+  },
+  {
+   "topic": "Coral reefs",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Coral bleaching happens when stressed corals expel the algae living in their tissues.",
+    "2. Reef-building corals grow best in cold, deep and murky water.",
+    "3. Coral reefs are found in the Gulf of Kachchh."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "2 only",
+    "2 and 3 only"
+   ],
+   "answerIndex": 2,
+   "why": "1. The algae (zooxanthellae) give corals their colour and much of their food; prolonged high sea temperature is the main trigger.\n2. They need warm, shallow, clear and well-lit water, because their algae must photosynthesise.\n3. India's main reef areas are the Gulf of Kachchh, the Gulf of Mannar, Lakshadweep and the Andaman and Nicobar Islands.\nThe trap: Statement 3 sounds unlikely because Kachchh is linked with desert; a NOT question rewards checking every line.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रवाल विरंजन तब होता है जब तनावग्रस्त प्रवाल अपने ऊतकों में रहने वाले शैवालों को बाहर निकाल देते हैं।",
+     "2. भित्ति बनाने वाले प्रवाल ठंडे, गहरे और गंदले पानी में सबसे अच्छे बढ़ते हैं।",
+     "3. कच्छ की खाड़ी में प्रवाल भित्तियाँ पाई जाती हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2",
+     "केवल 2 और 3"
+    ],
+    "why": "1. ये शैवाल (ज़ूज़ैंथेली) प्रवालों को रंग और अधिकांश भोजन देते हैं; समुद्र का लंबे समय तक ऊँचा तापमान इसका मुख्य कारण है।\n2. उन्हें गर्म, उथला, साफ़ और प्रकाशयुक्त पानी चाहिए, क्योंकि उनके शैवालों को प्रकाश-संश्लेषण करना होता है।\n3. भारत के मुख्य प्रवाल क्षेत्र हैं: कच्छ की खाड़ी, मन्नार की खाड़ी, लक्षद्वीप और अंडमान-निकोबार द्वीपसमूह।\nजाल: कच्छ का नाम रेगिस्तान से जुड़ा है, इसलिए कथन 3 असंभव-सा लगता है; 'सही नहीं' वाला प्रश्न हर पंक्ति जाँचने वाले को ही अंक देता है।"
+   },
+   "trapType": "except-clause",
+   "sourceId": "trap-environment-036"
+  },
+  {
+   "topic": "National Tiger Conservation Authority",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The National Tiger Conservation Authority is a statutory body.",
+    "2. A tiger reserve is notified by the State Government on the recommendation of the NTCA.",
+    "3. The NTCA is chaired by the Prime Minister."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "3 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. It was set up under the Wildlife (Protection) Act through a 2006 amendment.\n2. The State issues the notification, and the area must have a core or critical tiger habitat and a buffer.\n3. It is chaired by the Union Minister in charge of environment and forests.\nThe trap: High-profile bodies are often assumed to be chaired by the Prime Minister; the National Board for Wildlife is, the NTCA is not.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. राष्ट्रीय बाघ संरक्षण प्राधिकरण (NTCA) एक सांविधिक निकाय है।",
+     "2. टाइगर रिज़र्व को राज्य सरकार NTCA की सिफ़ारिश पर अधिसूचित करती है।",
+     "3. NTCA की अध्यक्षता प्रधानमंत्री करते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 2 और 3",
+     "केवल 3"
+    ],
+    "why": "1. इसे 2006 के संशोधन द्वारा वन्यजीव (संरक्षण) अधिनियम के तहत स्थापित किया गया।\n2. अधिसूचना राज्य जारी करता है, और क्षेत्र में कोर अथवा क्रांतिक बाघ आवास तथा बफ़र होना चाहिए।\n3. इसकी अध्यक्षता केंद्रीय पर्यावरण एवं वन मंत्री करते हैं।\nजाल: महत्त्वपूर्ण निकायों के बारे में मान लिया जाता है कि अध्यक्ष प्रधानमंत्री होंगे; राष्ट्रीय वन्यजीव बोर्ड के अध्यक्ष वे हैं, NTCA के नहीं।"
+   },
+   "trapType": "swapped-institution",
+   "sourceId": "trap-environment-037"
+  },
+  {
+   "topic": "Project Cheetah",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The first cheetahs brought to India under Project Cheetah came from Namibia.",
+    "2. Kuno National Park, where the first cheetahs were released, is in Rajasthan.",
+    "3. The cheetah was declared extinct in India in the 1950s."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 1,
+   "why": "1. They arrived in September 2022; a later batch came from South Africa.\n2. Kuno is in Madhya Pradesh.\n3. It was declared extinct in 1952.\nThe trap: Kuno lies close to the Rajasthan border, so the wrong State is an easy slip.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. प्रोजेक्ट चीता के तहत भारत लाए गए पहले चीते नामीबिया से आए थे।",
+     "2. कूनो राष्ट्रीय उद्यान, जहाँ पहले चीते छोड़े गए, राजस्थान में है।",
+     "3. भारत में चीते को 1950 के दशक में विलुप्त घोषित किया गया था।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. वे सितंबर 2022 में आए; बाद का एक जत्था दक्षिण अफ़्रीका से आया।\n2. कूनो मध्य प्रदेश में है।\n3. इसे 1952 में विलुप्त घोषित किया गया था।\nजाल: कूनो राजस्थान की सीमा के पास है, इसलिए राज्य को लेकर चूक आसानी से हो जाती है।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-038"
+  },
+  {
+   "topic": "Biosphere reserves",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. A biosphere reserve has a core zone, a buffer zone and a transition zone.",
+    "2. Every biosphere reserve that India designates becomes part of UNESCO's World Network of Biosphere Reserves.",
+    "3. The Nilgiri Biosphere Reserve was the first Indian biosphere reserve to join UNESCO's World Network."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 3 only",
+    "1 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. Human activity is least in the core and greatest in the transition zone, where people live and work.\n2. Inclusion in the World Network needs a separate nomination and UNESCO's approval; several Indian reserves are not in it.\n3. It was included in 2000.\nThe trap: National designation and UNESCO listing are two separate steps; 'every' collapses them into one.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. जैवमंडल आरक्षित क्षेत्र में कोर क्षेत्र, बफ़र क्षेत्र और संक्रमण क्षेत्र होते हैं।",
+     "2. भारत द्वारा घोषित हर जैवमंडल आरक्षित क्षेत्र अपने-आप यूनेस्को के विश्व जैवमंडल आरक्षित नेटवर्क का भाग बन जाता है।",
+     "3. नीलगिरि जैवमंडल आरक्षित क्षेत्र यूनेस्को के विश्व नेटवर्क में शामिल होने वाला पहला भारतीय आरक्षित क्षेत्र था।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 3",
+     "केवल 1",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. मानव गतिविधि कोर में सबसे कम और संक्रमण क्षेत्र में सबसे अधिक होती है, जहाँ लोग रहते और काम करते हैं।\n2. विश्व नेटवर्क में शामिल होने के लिए अलग नामांकन और यूनेस्को की स्वीकृति चाहिए; भारत के कई आरक्षित क्षेत्र इसमें नहीं हैं।\n3. इसे 2000 में शामिल किया गया।\nजाल: राष्ट्रीय घोषणा और यूनेस्को सूची दो अलग चरण हैं; 'हर' शब्द दोनों को एक कर देता है।"
+   },
+   "trapType": "extreme-word",
+   "sourceId": "trap-environment-039"
+  },
+  {
+   "topic": "Eco-sensitive zones",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Eco-sensitive zones around protected areas are meant to act as shock absorbers for them.",
+    "Statement-II: Eco-sensitive zones are notified under the Environment (Protection) Act, 1986."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 1,
+   "why": "1. They regulate harmful activity at the edge so that the protected area is not hemmed in.\n2. This is true, but the law under which they are notified does not explain their purpose, so Statement-II does not explain Statement-I.\nThe trap: Two true statements on the same subject tempt students into (a); ask whether II gives the reason for I.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: संरक्षित क्षेत्रों के आसपास के पारि-संवेदी क्षेत्र (इको-सेंसिटिव ज़ोन) उनके लिए 'आघात-अवशोषक' का काम करने के लिए हैं।",
+     "कथन-II: पारि-संवेदी क्षेत्र पर्यावरण (संरक्षण) अधिनियम, 1986 के तहत अधिसूचित किए जाते हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. ये किनारे पर हानिकारक गतिविधियों को नियंत्रित करते हैं, ताकि संरक्षित क्षेत्र पर बाहरी दबाव कम रहे।\n2. यह सही है, पर जिस क़ानून के तहत वे अधिसूचित होते हैं, वह उनका उद्देश्य नहीं बताता; इसलिए कथन-II, कथन-I की व्याख्या नहीं करता।\nजाल: एक ही विषय पर दो सही कथन छात्र को (a) की ओर खींचते हैं; पूछें कि क्या II, I का कारण बताता है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-040"
+  },
+  {
+   "topic": "Invasive species",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Lantana camara has invaded large areas of Indian forests.",
+    "2. Water hyacinth is native to the wetlands of eastern India.",
+    "3. Prosopis juliflora has spread widely in arid and semi-arid parts of Gujarat and Rajasthan."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. This shrub, brought from the Americas, spreads fast and suppresses native plants.\n2. Water hyacinth comes from South America; in India it is an invasive weed that chokes ponds and rivers.\n3. It has taken over grasslands such as Banni in Kachchh.\nThe trap: A species that is everywhere feels native; how common a plant is says nothing about where it came from.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. लैंटाना कमारा ने भारतीय वनों के बड़े क्षेत्रों पर क़ब्ज़ा कर लिया है।",
+     "2. जलकुंभी पूर्वी भारत की आर्द्रभूमियों की देशी प्रजाति है।",
+     "3. प्रोसोपिस जूलीफ़्लोरा गुजरात और राजस्थान के शुष्क और अर्ध-शुष्क भागों में बड़े पैमाने पर फैल गया है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2 और 3",
+     "केवल 2"
+    ],
+    "why": "1. अमेरिका महाद्वीप से लाई गई यह झाड़ी तेज़ी से फैलती है और देशी पौधों को दबा देती है।\n2. जलकुंभी दक्षिण अमेरिका की है; भारत में यह आक्रामक खरपतवार है जो तालाबों और नदियों को पाट देती है।\n3. इसने कच्छ के बन्नी जैसे घास के मैदानों पर क़ब्ज़ा कर लिया है।\nजाल: जो प्रजाति हर जगह दिखे, वह देशी लगती है; किसी पौधे का आम होना उसकी उत्पत्ति के बारे में कुछ नहीं बताता।"
+   },
+   "trapType": "except-clause",
+   "sourceId": "trap-environment-041"
+  },
+  {
+   "topic": "In-situ and ex-situ conservation",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Sacred groves are an example of in-situ conservation.",
+    "2. Cryopreservation of seeds and gametes is a form of in-situ conservation.",
+    "3. Zoological parks are a form of ex-situ conservation."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 2,
+   "why": "1. Species are protected where they naturally occur, through community tradition.\n2. Storing material at very low temperature away from its habitat is ex-situ conservation.\n3. Animals are kept and bred outside their natural habitat.\nThe trap: In-situ and ex-situ differ by one prefix; the test is where the organism is kept, not how high-tech the method is.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. पवित्र उपवन (सेक्रेड ग्रोव) स्वस्थाने (इन-सीटू) संरक्षण का उदाहरण हैं।",
+     "2. बीजों और युग्मकों का क्रायो-संरक्षण स्वस्थाने संरक्षण का एक रूप है।",
+     "3. चिड़ियाघर बाह्यस्थाने संरक्षण का एक रूप हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 3",
+     "केवल 1 और 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. प्रजातियाँ अपने प्राकृतिक स्थान पर ही, सामुदायिक परंपरा के सहारे, सुरक्षित रहती हैं।\n2. आवास से दूर बहुत कम तापमान पर सामग्री रखना बाह्यस्थाने (एक्स-सीटू) संरक्षण है।\n3. जीवों को उनके प्राकृतिक आवास से बाहर रखा और उनका प्रजनन कराया जाता है।\nजाल: स्वस्थाने और बाह्यस्थाने में बस उपसर्ग का अंतर है; कसौटी यह है कि जीव कहाँ रखा गया है, यह नहीं कि तरीक़ा कितना उन्नत है।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-environment-042"
+  },
+  {
+   "topic": "IPCC",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The IPCC was set up by the World Meteorological Organization and UNEP.",
+    "2. The IPCC runs its own network of stations to take climate measurements.",
+    "3. IPCC assessment reports are prepared by working groups on the physical science basis, on impacts and adaptation, and on mitigation."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 and 3 only",
+    "1 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 0,
+   "why": "1. It was set up in 1988 to assess the science of climate change for governments.\n2. The IPCC does not do its own research or monitoring; it assesses published research.\n3. Their reports are then brought together in a synthesis report.\nThe trap: Students picture the IPCC as a research lab; it is an assessment body.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. IPCC की स्थापना विश्व मौसम विज्ञान संगठन (WMO) और UNEP ने की।",
+     "2. IPCC जलवायु मापन के लिए अपने स्टेशनों का नेटवर्क चलाता है।",
+     "3. IPCC की आकलन रिपोर्टें कार्य-समूह तैयार करते हैं: भौतिक विज्ञान आधार, प्रभाव और अनुकूलन, तथा शमन।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1 और 3",
+     "केवल 1",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. इसे 1988 में सरकारों के लिए जलवायु परिवर्तन के विज्ञान का आकलन करने हेतु बनाया गया।\n2. IPCC अपना शोध या निगरानी नहीं करता; वह प्रकाशित शोध का आकलन करता है।\n3. फिर इन रिपोर्टों को एक संश्लेषण रिपोर्ट में जोड़ा जाता है।\nजाल: छात्र IPCC को एक शोध प्रयोगशाला समझते हैं; वह एक आकलन निकाय है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-043"
+  },
+  {
+   "topic": "Blue carbon",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Seagrass meadows are counted among blue carbon ecosystems.",
+    "Statement-II: Seagrasses are a kind of seaweed, that is, marine algae."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 2,
+   "why": "1. Mangroves, salt marshes and seagrass meadows store large amounts of carbon in their sediments.\n2. Seagrasses are flowering plants with roots, stems and leaves; seaweeds are algae.\nThe trap: 'Seagrass' and 'seaweed' sound alike; the trap rests on the basic difference between a plant and an alga.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: समुद्री घास के मैदान (सीग्रास मीडो) 'ब्लू कार्बन' पारितंत्रों में गिने जाते हैं।",
+     "कथन-II: समुद्री घास एक प्रकार का समुद्री शैवाल है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. मैंग्रोव, लवणीय दलदल और समुद्री घास के मैदान अपनी तलछट में बड़ी मात्रा में कार्बन संचित करते हैं।\n2. समुद्री घास जड़, तना और पत्ती वाले पुष्पीय पौधे हैं; समुद्री शैवाल (सीवीड) शैवाल हैं।\nजाल: 'सीग्रास' और 'सीवीड' मिलते-जुलते लगते हैं; यह जाल पौधे और शैवाल के मूल अंतर पर टिका है।"
+   },
+   "trapType": "similar-name",
+   "sourceId": "trap-environment-044"
+  },
+  {
+   "topic": "Black carbon",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-i-ii",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "Statement-I: Black carbon settling on Himalayan snow and ice speeds up melting.",
+    "Statement-II: Black carbon is a greenhouse gas that stays in the atmosphere for centuries."
+   ],
+   "ask": "Which one of the following is correct in respect of the above statements?",
+   "options": [
+    "Both Statement-I and Statement-II are correct and Statement-II explains Statement-I",
+    "Both Statement-I and Statement-II are correct and Statement-II does not explain Statement-I",
+    "Statement-I is correct but Statement-II is incorrect",
+    "Statement-I is incorrect but Statement-II is correct"
+   ],
+   "answerIndex": 2,
+   "why": "1. Dark soot lowers the reflectivity (albedo) of snow, so it absorbs more sunlight.\n2. Black carbon is a particle (aerosol), not a gas, and it stays in the air only for days to weeks.\nThe trap: Because black carbon warms the climate, students lump it with long-lived greenhouse gases.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "कथन-I: हिमालय की बर्फ़ और हिम पर जमने वाला ब्लैक कार्बन पिघलने की गति बढ़ा देता है।",
+     "कथन-II: ब्लैक कार्बन एक ग्रीनहाउस गैस है जो सदियों तक वायुमंडल में रहती है।"
+    ],
+    "ask": "उपर्युक्त कथनों के संदर्भ में निम्नलिखित में से कौन-सा सही है?",
+    "options": [
+     "कथन-I और कथन-II दोनों सही हैं तथा कथन-II, कथन-I की व्याख्या करता है",
+     "कथन-I और कथन-II दोनों सही हैं, किंतु कथन-II, कथन-I की व्याख्या नहीं करता",
+     "कथन-I सही है, किंतु कथन-II ग़लत है",
+     "कथन-I ग़लत है, किंतु कथन-II सही है"
+    ],
+    "why": "1. काली कालिख बर्फ़ की परावर्तकता (एल्बिडो) घटाती है, जिससे वह अधिक धूप सोखती है।\n2. ब्लैक कार्बन गैस नहीं, कणिका (एयरोसॉल) है, और यह वायु में केवल कुछ दिनों से कुछ सप्ताह तक रहता है।\nजाल: ब्लैक कार्बन जलवायु को गर्म करता है, इसलिए छात्र इसे लंबे समय तक रहने वाली ग्रीनहाउस गैसों में गिन लेते हैं।"
+   },
+   "trapType": "partly-true",
+   "sourceId": "trap-environment-045"
+  },
+  {
+   "topic": "Pollution control boards",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Central Pollution Control Board was first constituted under the Water (Prevention and Control of Pollution) Act, 1974.",
+    "2. The Air (Prevention and Control of Pollution) Act was enacted in 1981.",
+    "3. The Central Pollution Control Board is a constitutional body."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 2 only",
+    "2 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 1,
+   "why": "1. It was later given functions under the Air Act as well.\n2. It came seven years after the Water Act and used the same pollution control boards.\n3. It is a statutory body, created by an Act of Parliament, not by the Constitution.\nThe trap: Statutory and constitutional are different things; most bodies in the news are statutory.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. केंद्रीय प्रदूषण नियंत्रण बोर्ड (CPCB) का गठन पहले जल (प्रदूषण निवारण और नियंत्रण) अधिनियम, 1974 के तहत हुआ।",
+     "2. वायु (प्रदूषण निवारण और नियंत्रण) अधिनियम 1981 में बनाया गया।",
+     "3. केंद्रीय प्रदूषण नियंत्रण बोर्ड एक संवैधानिक निकाय है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 2",
+     "केवल 2",
+     "1, 2 और 3"
+    ],
+    "why": "1. बाद में इसे वायु अधिनियम के तहत भी कार्य सौंपे गए।\n2. यह जल अधिनियम के सात वर्ष बाद आया और इसमें उन्हीं प्रदूषण नियंत्रण बोर्डों का उपयोग हुआ।\n3. यह संसद के अधिनियम से बना सांविधिक निकाय है, संविधान से नहीं।\nजाल: सांविधिक और संवैधानिक अलग हैं; समाचारों में आने वाले अधिकांश निकाय सांविधिक होते हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-046"
+  },
+  {
+   "topic": "Forest Rights Act, 2006",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Under the Forest Rights Act, 2006, the Gram Sabha is the authority to start the process of determining forest rights.",
+    "2. The Act recognises the rights of Scheduled Tribes only, and not of other traditional forest dwellers.",
+    "3. Community forest resource rights allow communities to protect and manage forests they have traditionally conserved."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "answerIndex": 1,
+   "why": "1. Claims start with the Gram Sabha and then go to sub-divisional and district committees.\n2. Other traditional forest dwellers are also covered, though they must show a longer period of residence.\n3. These rights make the community a manager of the forest, not only a user.\nThe trap: The Act's full name mentions Scheduled Tribes first, which leads students to think it covers them alone.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. वन अधिकार अधिनियम, 2006 के तहत वन अधिकार तय करने की प्रक्रिया शुरू करने का अधिकार ग्राम सभा को है।",
+     "2. अधिनियम केवल अनुसूचित जनजातियों के अधिकार मान्य करता है, अन्य परंपरागत वन निवासियों के नहीं।",
+     "3. सामुदायिक वन संसाधन अधिकार समुदायों को उन वनों की रक्षा और प्रबंधन का अधिकार देते हैं जिन्हें वे परंपरा से बचाते आए हैं।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 3",
+     "1, 2 और 3"
+    ],
+    "why": "1. दावे ग्राम सभा से शुरू होकर उप-मंडल और ज़िला स्तर की समितियों तक जाते हैं।\n2. अन्य परंपरागत वन निवासी भी इसके दायरे में हैं, यद्यपि उन्हें अधिक लंबी अवधि का निवास दिखाना होता है।\n3. ये अधिकार समुदाय को वन का केवल उपयोगकर्ता नहीं, प्रबंधक भी बनाते हैं।\nजाल: अधिनियम के पूरे नाम में अनुसूचित जनजातियों का उल्लेख पहले है, जिससे छात्र मान लेते हैं कि यह केवल उन्हीं के लिए है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-047"
+  },
+  {
+   "topic": "Olive Ridley turtles",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "how-many",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. Olive Ridley turtles nest in large numbers on Odisha beaches such as Gahirmatha.",
+    "2. Olive Ridley turtles are listed as Critically Endangered on the IUCN Red List.",
+    "3. The Olive Ridley is the largest of all living sea turtles."
+   ],
+   "ask": "How many of the above statements are correct?",
+   "options": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "answerIndex": 0,
+   "why": "1. This mass nesting is called arribada; Rushikulya is another major site.\n2. They are listed as Vulnerable; in India they are protected under Schedule I of the Wildlife (Protection) Act.\n3. It is among the smallest; the leatherback is the largest.\nThe trap: Strong legal protection in India makes students assume the highest IUCN category; Indian schedules and IUCN categories are separate systems.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. ऑलिव रिडले कछुए गहिरमाथा जैसे ओडिशा के समुद्र-तटों पर बड़ी संख्या में अंडे देते हैं।",
+     "2. ऑलिव रिडले कछुए IUCN रेड लिस्ट में गंभीर रूप से संकटग्रस्त श्रेणी में हैं।",
+     "3. ऑलिव रिडले सभी जीवित समुद्री कछुओं में सबसे बड़ा है।"
+    ],
+    "ask": "उपर्युक्त में से कितने कथन सही हैं?",
+    "options": [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "why": "1. इस सामूहिक घोंसला-निर्माण को 'अरिबाडा' कहते हैं; रुशिकुल्या दूसरा प्रमुख स्थल है।\n2. वे 'सुभेद्य' श्रेणी में हैं; भारत में वन्यजीव (संरक्षण) अधिनियम की अनुसूची I के तहत संरक्षित हैं।\n3. यह सबसे छोटे समुद्री कछुओं में से है; सबसे बड़ा लेदरबैक है।\nजाल: भारत में कड़ा क़ानूनी संरक्षण देखकर छात्र सबसे ऊँची IUCN श्रेणी मान लेते हैं; भारतीय अनुसूचियाँ और IUCN श्रेणियाँ अलग व्यवस्थाएँ हैं।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-048"
+  },
+  {
+   "topic": "River and lagoon dolphins",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The Gangetic river dolphin is India's national aquatic animal.",
+    "2. Irrawaddy dolphins are found in Chilika Lake.",
+    "3. The Gangetic river dolphin relies mainly on eyesight to hunt in muddy water."
+   ],
+   "ask": "Which of the statements given above is/are NOT correct?",
+   "options": [
+    "3 only",
+    "1 only",
+    "1 and 3 only",
+    "2 and 3 only"
+   ],
+   "answerIndex": 0,
+   "why": "1. It was given this status to draw attention to the health of rivers.\n2. Chilika, a brackish lagoon in Odisha, holds one of the main populations of this species.\n3. It is nearly blind and finds prey by echolocation, sending out clicks and reading the echoes.\nThe trap: Statement 2 sounds odd because dolphins are linked with seas and rivers, not lakes; but Chilika is a lagoon open to the sea.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. गंगा नदी डॉल्फ़िन भारत का राष्ट्रीय जलीय जीव है।",
+     "2. चिल्का झील में इरावदी डॉल्फ़िन पाई जाती हैं।",
+     "3. गंगा नदी डॉल्फ़िन गंदले पानी में शिकार के लिए मुख्यतः दृष्टि पर निर्भर रहती है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही नहीं है/हैं?",
+    "options": [
+     "केवल 3",
+     "केवल 1",
+     "केवल 1 और 3",
+     "केवल 2 और 3"
+    ],
+    "why": "1. नदियों के स्वास्थ्य की ओर ध्यान खींचने के लिए इसे यह दर्जा दिया गया।\n2. ओडिशा का खारे पानी का लैगून चिल्का इस प्रजाति की प्रमुख आबादियों में से एक का घर है।\n3. यह लगभग अंधी होती है और प्रतिध्वनि-निर्धारण (इकोलोकेशन) से शिकार खोजती है: ध्वनियाँ छोड़कर उनकी गूँज पढ़ती है।\nजाल: कथन 2 अटपटा लगता है, क्योंकि डॉल्फ़िन समुद्र और नदी से जुड़ी हैं, झील से नहीं; पर चिल्का समुद्र से जुड़ा लैगून है।"
+   },
+   "trapType": "except-clause",
+   "sourceId": "trap-environment-049"
+  },
+  {
+   "topic": "Western Ghats fauna",
+   "nodes": [
+    "pre-6",
+    "gs3-6"
+   ],
+   "format": "statement-code",
+   "difficulty": "medium",
+   "q": "Consider the following statements:",
+   "statements": [
+    "1. The lion-tailed macaque is endemic to the Western Ghats.",
+    "2. The Nilgiri tahr is found in the Western Ghats.",
+    "3. The hoolock gibbon is found in the Western Ghats."
+   ],
+   "ask": "Which of the statements given above is/are correct?",
+   "options": [
+    "1 only",
+    "2 only",
+    "1, 2 and 3",
+    "1 and 2 only"
+   ],
+   "answerIndex": 3,
+   "why": "1. It lives only in the rainforests of the Western Ghats.\n2. It lives on high grassy slopes, with Eravikulam National Park as a stronghold.\n3. India's only ape lives in the forests of the north-eastern States.\nThe trap: All three are well-known Indian mammals; the question tests region, not name recognition.",
+   "hi": {
+    "q": "निम्नलिखित कथनों पर विचार कीजिए:",
+    "statements": [
+     "1. सिंह-पुच्छी मकाक (लायन-टेल्ड मकाक) पश्चिमी घाट की स्थानिक प्रजाति है।",
+     "2. नीलगिरि तहर पश्चिमी घाट में पाया जाता है।",
+     "3. हूलॉक गिबन पश्चिमी घाट में पाया जाता है।"
+    ],
+    "ask": "उपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": [
+     "केवल 1",
+     "केवल 2",
+     "1, 2 और 3",
+     "केवल 1 और 2"
+    ],
+    "why": "1. यह केवल पश्चिमी घाट के वर्षावनों में रहता है।\n2. यह ऊँचे घास वाले ढलानों पर रहता है; एराविकुलम राष्ट्रीय उद्यान इसका प्रमुख ठिकाना है।\n3. भारत का एकमात्र कपि (एप) उत्तर-पूर्वी राज्यों के वनों में रहता है।\nजाल: तीनों भारत के जाने-माने स्तनधारी हैं; प्रश्न नाम पहचानने की नहीं, क्षेत्र की जाँच करता है।"
+   },
+   "trapType": "scope-confusion",
+   "sourceId": "trap-environment-050"
+  }
+ ]
+}

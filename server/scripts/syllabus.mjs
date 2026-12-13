@@ -109,7 +109,9 @@ function check() {
     if (ids.has(d.id)) errs.push(`${p}: id ${d.id} used twice`);
     ids.add(d.id);
     const full = d.paper === "prelims-csat" ? 80 : 100;
-    if (d.questions.length !== full) errs.push(`${p}: ${d.questions.length} questions; a full ${d.paper === "prelims-csat" ? "CSAT paper" : "GS Paper I"} has ${full}`);
+    // A trap set (content/trap-bank via content/tools/trapbank_to_mocks.py) is a shorter practice paper: 50 questions.
+    if (d.section === "Trap set") { if (d.questions.length !== 50) errs.push(`${p}: ${d.questions.length} questions; a trap set has 50`); }
+    else if (d.questions.length !== full) errs.push(`${p}: ${d.questions.length} questions; a full ${d.paper === "prelims-csat" ? "CSAT paper" : "GS Paper I"} has ${full}`);
     const passages = new Set((d.passages ?? []).map((x) => x.id));
     const topics = {};
     d.questions.forEach((q, k) => {
