@@ -30,7 +30,10 @@ export async function opsAlerts(env: Env, at = new Date()): Promise<string[]> {
   const lines: string[] = [];
   // The first run only notes where things stand, so old alerts don't go out again.
   if (old.care >= 0 && care > old.care) lines.push("CARE: someone's message looks like distress. Open the Safety queue now.");
-  if (old.report >= 0 && report > old.report) lines.push("A member has reported a message. Please look within 24 hours.");
+  // Only reports the auto-moderator left for a person (automod.ts) are worth a mail.
+  const waiting = old.report >= 0 && report > old.report
+    ? await max(`SELECT COUNT(*) AS n FROM reports WHERE kind != 'distress' AND status = 'open' AND id > ${Number(old.report)}`) : 0;
+  if (waiting) lines.push("A reported message needs a person (the auto-moderator wasn't sure, or it's serious). Please look within 24 hours.");
   if (errors - before >= ERRORS) lines.push(`The server had ${errors - before} unexpected errors in the last half hour.`);
   if ((calls >= cap.dailyCallCap || tokens >= cap.dailyTokenCap) && old.capMailed !== day) { lines.push("Today's limit on model calls is used up. Chotu and marking answer \"offline\" until midnight, or until you raise it in Admin."); next.capMailed = day; }
   else if ((calls >= cap.dailyCallCap * 0.8 || tokens >= cap.dailyTokenCap * 0.8) && old.capWarned !== day && old.capMailed !== day) {

@@ -41,6 +41,7 @@ import { PROFILE, profileRoute, profilesNightly, pruneChats } from "./profile";
 import { pruneGuard } from "./guard";
 import { reportAllowed } from "./safety";
 import { opsAlerts } from "./alerts";
+import { autoModerate } from "./automod";
 
 import { marketingNightly } from "./marketing";
 import { pruneWebChats, webRoute } from "./web";
@@ -342,7 +343,8 @@ export default {
     // rest, the run was cut short and left nothing (14 and 15 Nov 2026). The catch-up below covers a bad morning.
     // Marketing: yesterday's lead-magnet and sign-up counts, and new leads and sign-ups onto the people list (marketing.ts).
     // Mail to the owner when a care alert, a report or a run of errors is waiting (alerts.ts).
-    ctx.waitUntil(opsAlerts(env, at).then(log("alerts"), fail("alerts")));
+    // Member reports the auto-moderator hasn't read yet (automod.ts), before the alert mail counts what's left.
+    ctx.waitUntil(autoModerate(env).catch(() => []).then(log("automod")).then(() => opsAlerts(env, at)).then(log("alerts"), fail("alerts")));
     if (hm === "00:30") ctx.waitUntil(marketingNightly(env, at).then(log("marketing"), fail("marketing")));
     // Analytics roll-up: yesterday's events counted once into stat_daily, for Home's "How it's going" (stat.ts).
     if (hm === "01:00") ctx.waitUntil(statNightly(env, at).then(log("stats"), fail("stats")));
