@@ -352,7 +352,9 @@ def do_cast(pack, only=(), redo=False, log=print):
     man, lang, eps = episodes(pack, only); n = 0
     for ep, src in eps:
         if C.load(pack.name, ep["mp4"]) and not redo: continue
-        try: c = C.build(pack.name, src / ep["mp4"], src / ep["vtt"], lang, ep.get("format"), groups_of, parse_vtt)
+        story = pack / "stories" / Path(ep["mp4"]).stem / "story.json"     # a scripted two-host video: speakers from its script
+        try: c = (C.from_script(pack.name, src / ep["mp4"], src / ep["vtt"], lang, story, parse_vtt) if story.exists() else
+                  C.build(pack.name, src / ep["mp4"], src / ep["vtt"], lang, ep.get("format"), groups_of, parse_vtt))
         except Exception as e:      # that short is refused later (no cast); the others go on
             log(f"FAIL cast {pack.name}/{ep['mp4'][:3]}: {str(e)[-300:]}"); continue
         c["source"] = str((src / ep["mp4"]).relative_to(MOTION))

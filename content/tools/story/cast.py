@@ -121,6 +121,39 @@ def build(pack, src_mp4, vtt, lang, fmt, groups_of, parse_vtt, log=print):
             "cues": [{"t": r["t"], "speaker": r["speaker"], "f0": r["f0"], "text": r["text"]} for r in rows]}
 
 
+def from_script(pack, src_mp4, vtt, lang, story_path, parse_vtt):
+    """The cast of a scripted two-host video ("Syllabus in a minute"): each caption's speaker comes from the script
+    (story.json lines carry spk A/B, and its voice names each host's Kokoro voice, hf_* a woman, hm_* a man), walking
+    the script's words in order alongside the captions. Pitch can't tell these hosts apart reliably."""
+    story = json.loads(Path(story_path).read_text(encoding="utf8"))
+    g_of = {k: ("f" if v.startswith("hf") else "m") for k, v in story["voice"]["speakers"].items()}
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    words = [(norm(w), l["spk"]) for b in story["beats"] for l in (b.get("lines") or [{"spk": "A", "say": b["say"]}])
+             for w in l["say"].split() if norm(w)]
+    cues = parse_vtt(vtt); rows = []; i = 0
+    for c in cues:
+        got = []
+        for w in (norm(x) for x in c["text"].split()):
+            if not w: continue
+            j = next((k for k in range(i, min(i + 12, len(words))) if words[k][0] == w), None)
+            if j is None: continue
+            got.append(words[j][1]); i = j + 1
+        if not got: raise ValueError(f"caption not found in the script: {c['text']!r}")
+        spk = max(set(got), key=got.count)
+        rows.append({"t": round(c["start"], 2), "text": c["text"], "g": g_of[spk], "spk": spk})
+    dur = {"m": 0, "f": 0}
+    for r in rows: dur[r["g"]] += len(r["text"])
+    main_g = "m" if dur["m"] > dur["f"] else "f"
+    speakers = {}
+    for r in rows:
+        r["speaker"] = "narrator" if r["g"] == main_g else "aside"
+        sp = speakers.setdefault(r["speaker"], {"gender": r["g"], "cues": 0, "host": r["spk"]}); sp["cues"] += 1
+    for role, sp in speakers.items(): sp["voice"] = VOICES[role][sp["gender"]]; sp["character"] = False
+    return {"fmt": FMT, "pack": pack, "mp4": Path(src_mp4).name, "source": str(src_mp4), "lang": lang, "format": "two-host",
+            "made": time.strftime("%Y-%m-%d"), "checked": False, "from": "script", "speakers": speakers,
+            "cues": [{"t": r["t"], "speaker": r["speaker"], "f0": None, "text": r["text"]} for r in rows]}
+
+
 def load(pack, mp4):
     p = cast_path(pack, mp4)
     return json.loads(p.read_text(encoding="utf8")) if p.exists() else None
