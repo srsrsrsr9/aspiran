@@ -186,9 +186,16 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True); cache = OUT / "takes"; cache.mkdir(exist_ok=True)
     logf = open(OUT / f"run-{time.strftime('%Y-%m-%d')}.log", "a")
     def log(s): s = time.strftime("%H:%M:%S ") + s; print(s, flush=True); logf.write(s + "\n"); logf.flush()
-    done = set()
+    done = set()                                    # a video counts as done only if its record is whole and its files play
     if (OUT / "done.jsonl").exists():
-        done = {json.loads(l)["key"] for l in (OUT / "done.jsonl").read_text().splitlines() if l.strip()}
+        for l in (OUT / "done.jsonl").read_text(errors="replace").splitlines():
+            try: r = json.loads(l)
+            except ValueError: continue             # a line cut off when the drive went away
+            f = Path(r.get("file", ""))
+            if f.exists() and f.stat().st_size > 0 and f.with_suffix(".vtt").exists():
+                try:
+                    if R.duration(f) > 5: done.add(r["key"])
+                except Exception: pass
     weeks = sorted(p.name for p in SYL.glob("2000-*") if (p / "manifest.json").exists()) if a.weeks == "all" else a.weeks.split(",")
     only = {x.strip() for x in a.only.split(",") if x.strip()}
     holder = {}
@@ -204,9 +211,12 @@ def main():
                 if only and ep["id"] not in only and stem not in only: continue
                 if f"syllabus/{w}/{stem}" in done and not a.redo: continue
                 if a.limit and n >= a.limit: break
+                if not OUT.exists() or not ROOT.exists():   # the drive went away: stop cleanly, the watcher restarts us
+                    print("drive gone: stopping", flush=True); sys.exit(3)
                 n += 1
                 try: ok += one(w, ep, maya, cache, log, a.redo)
                 except Exception as e:
+                    if not OUT.exists(): print("drive gone: stopping", flush=True); sys.exit(3)
                     log(f"FAIL syllabus/{w}/{stem}: {str(e)[-400:]}")
                     with open(OUT / "failed.jsonl", "a") as fh:
                         fh.write(json.dumps({"key": f"syllabus/{w}/{stem}", "at": time.strftime("%Y-%m-%dT%H:%M:%S"),
