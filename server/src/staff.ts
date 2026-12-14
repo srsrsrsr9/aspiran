@@ -145,6 +145,7 @@ export const FLAG_INFO = {
   chai_auto: "The automatic Chai. At 7 in the morning, if no editor has approved enough cards, the best drafts that pass two automatic checks go out on their own, marked in the app as not yet checked by an editor. Tragic stories always wait for a person; serious ones go out with no joke. Off: nothing goes out without an editor.",
   daily_posts: "Daily posts: at 07:30 IST the day's three Chai cards (never a tragic one) and a past UPSC question go to the Telegram channel saved in Admin → Daily posts. Needs the TELEGRAM_BOT_TOKEN secret. Off: nothing is sent; Admin still shows the day's post to copy, and the WhatsApp text and image",
   institutes: "Aspiran for coaching centres: institutes, batches, invite codes, batch chat, doubts, study plans, their own content and analytics (/institute and Me → Coaching centre). Off: every /inst route says not found and nothing shows in the app",
+  auto_moderation: "Auto-moderator: a Groq model reads each member report in Moderation first. It closes reports that break no rule and hides messages that clearly do, with its reason in the report's notes. It never pauses anyone, and distress, threats, sexual content, harassment and anything it isn't sure of stay open for a person. Off: every report waits for a person",
   sign_in_required: "Member features need a signed-in, active account. Switch off only while older app versions (without sign-in) are being replaced: then calls without a sign-in work as before, and suspended accounts are still refused",
 } as const;
 export type Flag = keyof typeof FLAG_INFO;
@@ -162,7 +163,7 @@ export const AUTHOR_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"];
 export interface LlmControls {
   enabled: boolean;
   /** evaluate: Answer Studio's rubric feedback (answers.ts). */
-  purposes: { draft: boolean; guard: boolean; embed: boolean; author: boolean; chotu: boolean; evaluate: boolean; watch: boolean };
+  purposes: { draft: boolean; guard: boolean; embed: boolean; author: boolean; chotu: boolean; evaluate: boolean; watch: boolean; moderate: boolean };
   draftModel: string;
   /** Claude model for the desk's Author tab (needs ANTHROPIC_API_KEY). */
   authorModel: string;
@@ -173,7 +174,7 @@ export interface LlmControls {
 }
 export const DEFAULT_LLM: LlmControls = {
   enabled: true,
-  purposes: { draft: true, guard: true, embed: true, author: true, chotu: true, evaluate: true, watch: true },
+  purposes: { draft: true, guard: true, embed: true, author: true, chotu: true, evaluate: true, watch: true, moderate: true },
   draftModel: DRAFT_MODELS[0],
   authorModel: AUTHOR_MODELS[0],
   dailyCallCap: 300,

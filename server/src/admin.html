@@ -557,7 +557,7 @@ async function history(type, id) {
 views.moderation = async () => {
   const all = views.moderation.all;
   const d = await api("reports?kind=report" + (all ? "&status=all" : ""));
-  return [h("h2", {}, "Moderation"), h("p.lead", {}, "Messages members reported. Hide takes a message out of the pod for everyone."),
+  return [h("h2", {}, "Moderation"), h("p.lead", {}, "Messages members reported. Hide takes a message out of the pod for everyone. The auto-moderator (Groq) reads each report first: it closes ones that break no rule and hides clear breaks, with its reason in the notes below. What it leaves open needs you. Switch it off in Flags."),
     h("label.row", {}, h("input", { type: "checkbox", checked: all, onchange: (e) => { views.moderation.all = e.target.checked; show("moderation"); } }), "Show handled reports too"),
     d.reports.length ? d.reports.map((r) => h("div.card", {},
       h("div.row", {}, h("b", {}, r.author || "Member"), h("span.muted", {}, `in ${r.pod_id} · ${ago(r.created_at)}`), h("span.chip" + (r.status === "open" ? ".warn" : ""), {}, r.status)),

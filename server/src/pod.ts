@@ -4,6 +4,7 @@ import { anonymise } from "./anonymise";
 import { type Env, HELPLINES, distress, istDay, istNow, istWeek, newId } from "./shared";
 import { extraDistress } from "./langs";
 import { bump, flags } from "./staff";
+import { autoModerate } from "./automod";
 import { AiBlocked, callGroq } from "./ai";
 import { fillPrompt } from "./chotu";
 import { HOST_SCHEDULE } from "./community";
@@ -105,6 +106,9 @@ export class PodRoom extends DurableObject<Env> {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS messages (
       id TEXT PRIMARY KEY, member_id TEXT, name TEXT, text TEXT, ts INTEGER, kind TEXT, hidden INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`);
+    // A pod woken from hibernation by a websocket message never runs fetch(), so its id comes from storage here.
+    // Without this, reports and care alerts were filed with an empty pod and Hide had nothing to act on (14 Dec 2026).
+    this.podId = this.getMeta("pod") ?? "";
     // "Ask the lead privately": seen only by the member and the pod lead.
     this.sql.exec(`CREATE TABLE IF NOT EXISTS private (
       id TEXT PRIMARY KEY, from_id TEXT, from_name TEXT, to_id TEXT, text TEXT, ts INTEGER)`);
@@ -234,9 +238,9 @@ export class PodRoom extends DurableObject<Env> {
     }
     if (url.pathname.endsWith("/hide") && req.method === "POST") {
       const { id } = await req.json<{ id: string }>();
-      this.sql.exec("UPDATE messages SET hidden = 1 WHERE id = ?", id);
+      const hidden = this.sql.exec("UPDATE messages SET hidden = 1 WHERE id = ?", id).rowsWritten;
       this.broadcast({ type: "hidden", id });
-      return new Response("ok");
+      return Response.json({ hidden });
     }
     // --- Backups: the pod's whole history out, and back in on a restore.
     if (url.pathname.endsWith("/dump")) {
@@ -537,6 +541,8 @@ export class PodRoom extends DurableObject<Env> {
         ).bind(this.podId, String(msg.id), row.name, row.member_id, row.text, String(msg.reason ?? "").slice(0, 200), new Date().toISOString()).run();
         await bump(this.env, "reports");
         ws.send(JSON.stringify({ type: "reported", id: msg.id }));
+        // The auto-moderator reads it straight away (automod.ts); the half-hourly sweep catches anything missed.
+        this.ctx.waitUntil(autoModerate(this.env).catch(() => {}));
         return;
       }
       case "room_start": {

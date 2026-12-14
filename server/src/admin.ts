@@ -1,6 +1,7 @@
 import { voiceReady, voiceUsage, warmVoices } from "./voice";
 import { createBackup, listBackups, restoreBackup, safeBackupKey } from "./backups";
 import { factWatchApi } from "./factwatch";
+import { autoModerate, hideReported, reportPod } from "./automod";
 import { checkItem, prepareEdit, titleOf } from "./content";
 import { cachedCoverage, reviewApi } from "./content-review";
 import { POST_SLOTS, dailyPost, postImageSvg, postLog, postSettings, recordSend, sendTelegram, validChat } from "./posts";
@@ -343,7 +344,7 @@ route("POST", /^reports\/(\d+)$/, "moderate", async ({ env, s, body, m }) => {
   const next: Record<string, string> = { hide: "hidden", close: "closed", reopen: "open", reached_out: "reached_out", escalated: "escalated", resolved: "resolved", note: row.status };
   if (!(action in next)) return bad("action must be one of " + Object.keys(next).join(", "));
   if (action === "escalated" && !note) return bad("Say who it was escalated to (for example, a named counsellor or emergency services).");
-  if (action === "hide") await podCall(env, row.pod_id, "hide", undefined, { id: row.message_id });
+  if (action === "hide" && !(await hideReported(env, row))) return bad("Couldn't find that message in its pod, so it wasn't hidden. It may already be gone.", 409);
   if (note || action !== "note") notes.push({ at: new Date().toISOString(), by: label(s), action, note });
   await env.DB.prepare("UPDATE reports SET status = ?, notes = ?, handled_by = ?, updated_at = ? WHERE id = ?")
     .bind(next[action], JSON.stringify(notes), label(s), new Date().toISOString(), id).run();
@@ -353,7 +354,9 @@ route("POST", /^reports\/(\d+)\/care$/, "safety", async ({ env, s, body, m }) =>
   const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(Number(m[1])).first<any>();
   if (!row?.member_id) return bad("This alert has no member to write to (older alerts, or the member was erased).", 404);
   const text = String(body.text ?? "").trim() || `Hi, this is the Aspiran care team. We saw your message and we're here. If things feel heavy, please talk to someone you trust today. In an emergency, call 112.`;
-  const r = await podCall(env, row.pod_id, "care", row.member_id, { text, from: "Aspiran care team" }).then((x) => x.json<{ delivered: boolean }>());
+  const pod = await reportPod(env, row);
+  if (!pod) return bad("This member isn't in a pod any more, so a care note can't reach them there.", 404);
+  const r = await podCall(env, pod, "care", row.member_id, { text, from: "Aspiran care team" }).then((x) => x.json<{ delivered: boolean }>());
   const notes = JSON.parse(row.notes ?? "[]");
   notes.push({ at: new Date().toISOString(), by: label(s), action: "care note", note: r.delivered ? "Sent; they're online" : "Sent; they'll see it next time they open their pod" });
   await env.DB.prepare("UPDATE reports SET status = CASE WHEN status = 'open' THEN 'reached_out' ELSE status END, notes = ?, handled_by = ?, updated_at = ? WHERE id = ?")
@@ -475,7 +478,8 @@ route("POST", /^llm\/controls$/, "llm:control", async ({ env, s, body }) => {
   const next = {
     enabled: body.enabled ?? c.enabled,
     purposes: { draft: body.purposes?.draft ?? c.purposes.draft, guard: body.purposes?.guard ?? c.purposes.guard, embed: body.purposes?.embed ?? c.purposes.embed,
-      author: body.purposes?.author ?? c.purposes.author, chotu: body.purposes?.chotu ?? c.purposes.chotu, evaluate: body.purposes?.evaluate ?? c.purposes.evaluate, watch: body.purposes?.watch ?? c.purposes.watch ?? true },
+      author: body.purposes?.author ?? c.purposes.author, chotu: body.purposes?.chotu ?? c.purposes.chotu, evaluate: body.purposes?.evaluate ?? c.purposes.evaluate, watch: body.purposes?.watch ?? c.purposes.watch ?? true,
+      moderate: body.purposes?.moderate ?? c.purposes.moderate ?? true },
     draftModel: DRAFT_MODELS.includes(body.draftModel) ? body.draftModel : c.draftModel,
     authorModel: AUTHOR_MODELS.includes(body.authorModel) ? body.authorModel : c.authorModel,
     dailyCallCap: num(body.dailyCallCap, 0, 100_000, c.dailyCallCap),
@@ -484,7 +488,7 @@ route("POST", /^llm\/controls$/, "llm:control", async ({ env, s, body }) => {
     temperature: num(body.temperature, 0, 1, c.temperature),
   };
   for (const k of ["enabled"] as const) next[k] = !!next[k];
-  for (const k of ["draft", "guard", "embed", "author", "chotu", "evaluate", "watch"] as const) next.purposes[k] = !!next.purposes[k];
+  for (const k of ["draft", "guard", "embed", "author", "chotu", "evaluate", "watch", "moderate"] as const) next.purposes[k] = !!next.purposes[k];
   await setSetting(env, "llm", next, label(s));
   return json(next);
 });

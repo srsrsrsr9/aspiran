@@ -119,7 +119,9 @@ export function friendPosts(hm: string, weekday: number, level: FriendLevel, see
   // Light: a morning line, the daily question and its answer.
   if (hm === "07:00") say("arjun", pick(ARJUN_MORNING, seed));
   if (quiz && hm === "13:00") say("kabir", quizText(quiz), "friend_quiz");
-  if (quiz && hm === "18:00" && weekday !== 0) say("kabir", answerText(quiz));
+  // Every day the question goes up, including Sunday: the post promises the answer at 6 (a member reported one
+  // that never came, Dec 2026).
+  if (quiz && hm === "18:00") say("kabir", answerText(quiz));
   if (level === "light") return out;
   // Full: GS1 notes, a tip, the friends talking to each other, an evening answer hour on other days, a night close.
   if (hm === "10:30") say("ira", pick(IRA_NOTES, seed));
