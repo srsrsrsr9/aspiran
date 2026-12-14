@@ -15,7 +15,7 @@ explainers) and only those its done.jsonl lists. For each pack:
   4. (unless --no-repo) writes the same captions and manifest changes into this checkout's content/motion/shorts/<pack>/,
      and the explainer's audio/voice.json, for a commit.
 """
-import argparse, json, os, shutil, subprocess, sys, tempfile
+import argparse, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -23,10 +23,11 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 SHORTS = REPO / "content" / "motion" / "shorts"
 CA = REPO / "content" / "motion" / "ca"
+SYL = REPO / "content" / "motion" / "syllabus"
 EXPL = REPO / "content" / "motion" / "explainers"
 BUCKET = "upsc-pods-media"
 ACCOUNT = "aec6050bcd4fc95113accdbaae8d14d3"   # the account of server/wrangler.jsonc's production env
-CT = {".mp4": "video/mp4", ".vtt": "text/vtt; charset=utf-8", ".json": "application/json; charset=utf-8"}
+CT = {".mp4": "video/mp4", ".vtt": "text/vtt; charset=utf-8", ".json": "application/json; charset=utf-8", ".jpg": "image/jpeg"}
 
 
 def wr(*args, dry=False):
@@ -59,7 +60,9 @@ def dur(p):
 
 
 def src(pack):
-    return (CA if (CA / pack / "manifest.json").exists() else SHORTS) / pack
+    for base in (CA, SYL):
+        if (base / pack / "manifest.json").exists(): return base / pack
+    return SHORTS / pack
 
 
 def plan(pack, out, done):
@@ -67,6 +70,11 @@ def plan(pack, out, done):
     man = json.loads((src(pack) / "manifest.json").read_text(encoding="utf8")); lang = man.get("lang", "en")
     rows = []
     for e in man["episodes"]:
+        stem = Path(e["mp4"]).stem
+        if (rec := done.get(f"syllabus/{pack}/{stem}")):     # syllabus_maya.py: re-rendered, so poster and Hindi captions too
+            d = out / pack
+            files = {e[k]: d / e[k] for k in ("mp4", "vtt", "vttHi", "poster") if e.get(k)}
+            rows.append((e["id"], files, rec["seconds"], rec["voices"], None)); continue
         if str(e.get("format", "")).startswith("explainer"):
             folder = Path(e["mp4"]).stem                      # 201-monsoon-why
             rec = done.get(f"explainers/{folder}/{lang}/Siddhant")
@@ -126,13 +134,19 @@ def do_pack(pack, out, backup, done, dry, repo, log):
         for e in man["episodes"]:
             if e["id"] in by: e["durationSec"] = by[e["id"]][2]; e["voice"] = voice_of(by[e["id"]][3])
         man["voice"] = merged["voice"]
-        d = src(pack)
-        (d / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        d = src(pack); old = (d / "manifest.json").read_text(encoding="utf8")
+        ind = len(re.match(r"\{\n( *)", old).group(1)) if re.match(r"\{\n( *)", old) else 2   # keep the file's own indent
+        (d / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=ind) + "\n", encoding="utf8")
         for i, files, _, _, folder in rows:
             for n, f in files.items():
                 if n.endswith(".vtt") or (d / n).exists() and subprocess.run(["git", "ls-files", "--error-unmatch", str(d / n)],
                         cwd=REPO, capture_output=True).returncode == 0:
                     shutil.copy(f, d / n)                     # captions always; videos only where git already keeps them
+            st = out / pack / "stories"
+            for e in man["episodes"]:
+                if e["id"] == i and (st / Path(e["mp4"]).stem).is_dir():     # a re-rendered syllabus video's script and timing
+                    for j in ("story.json", "timing.json"):
+                        shutil.copy(st / Path(e["mp4"]).stem / j, d / "stories" / Path(e["mp4"]).stem / j)
             if folder:
                 a = out / "explainers" / folder / "audio"
                 for j in ("voice.json", "check.json"):
@@ -166,7 +180,8 @@ def main():
         if l.strip(): j = json.loads(l); done[j["key"]] = j        # the latest record of each wins
     packs = (sorted(p.parent.name for p in SHORTS.glob("*/manifest.json")
                     if json.loads(p.read_text()).get("series") == "illustrated-shorts")
-             + sorted(p.parent.name for p in CA.glob("*/manifest.json"))) if a.packs == "all" else a.packs.split(",")
+             + sorted(p.parent.name for p in CA.glob("*/manifest.json"))) if a.packs == "all" else \
+            sorted(p.parent.name for p in SYL.glob("*/manifest.json")) if a.packs == "syllabus" else a.packs.split(",")
     n = 0
     for p in packs: n += do_pack(p, out, backup, done, a.dry, not a.no_repo and not a.dry, log)
     log(f"{'Dry run: ' if a.dry else ''}{n} episodes {'would go' if a.dry else 'went'} live")
