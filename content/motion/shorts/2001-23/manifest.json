@@ -7,14 +7,16 @@
  "title": "Explainer 231",
  "titleHi": "समझिए, 231",
  "voice": {
-  "provider": "elevenlabs"
+  "provider": "aspiran-studio",
+  "engine": "maya2",
+  "note": "per episode: each line in its cast voice"
  },
  "episodes": [
   {
    "n": 231,
    "id": "fiscal-deficit",
    "title": "The Fiscal Deficit, Explained",
-   "durationSec": 76.7,
+   "durationSec": 76.4,
    "mp4": "231-fiscal-deficit.mp4",
    "vtt": "231-fiscal-deficit.vtt",
    "poster": "231-fiscal-deficit.jpg",
@@ -77,6 +79,13 @@
     "checkedBy": "Aspiran (owner publish)",
     "checkedOn": "2026-11-26",
     "note": "Facts were read against the Budget at a Glance definitions, the FRBM Act and its 2018 amendment, and the Budget Speech 2021-22. The bar example uses made-up numbers and says so. Moving facts: actual deficit figures change every budget; none are stated beyond the 2021 target."
+   },
+   "voice": {
+    "provider": "aspiran-studio",
+    "engine": "maya2",
+    "voices": {
+     "narrator": "Siddhant"
+    }
    }
   }
  ]
