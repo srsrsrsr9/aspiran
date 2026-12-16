@@ -73,6 +73,20 @@ def hosts(story):
     return {k: (C.VOICES["narrator" if k == main else "aside"][g[k]], g[k]) for k in g}
 
 
+SHORT = 24          # a line this short ("How many essays?") gets more tries: 5 of 228 failed QA on one such line each
+
+
+def host_take(maya, cache, text, voice, gender):
+    """R.right_take (one take, two re-takes if it doesn't sound the host's gender), then, for a short line only, up to six
+    more. A short line gives the pitch check little voice to go on and Maya drifts more on it (15 Dec 2026 run)."""
+    t = R.right_take(maya, cache, text, "en", voice, gender)
+    if len(text) > SHORT or Q.take_gender(t) in (None, gender): return t
+    for k in range(3, 9):
+        t = R.take(maya, cache, text, "en", voice, k)
+        if Q.take_gender(t) in (None, gender): break
+    return t
+
+
 def voice_story(d, story, maya, cache, log):
     """vo/NN.mp3 and timing.json for the story in d (the shape render-motion.cjs reads). Returns the takes' checks."""
     H = hosts(story); (d / "vo").mkdir(exist_ok=True); beats, checks = [], []
@@ -82,9 +96,9 @@ def voice_story(d, story, maya, cache, log):
         pieces, words, t, prev = [], [], 0.0, None
         for l in lines:
             voice, gender = H[l["spk"]]
-            f = R.right_take(maya, cache, l["say"], "en", voice, gender)
+            f = host_take(maya, cache, l["say"], voice, gender)
             got = Q.take_gender(f); checks.append({"beat": i + 1, "spk": l["spk"], "voice": voice, "want": gender, "got": got,
-                                                    "text": l["say"][:80]})
+                                                    "floor_hz": Q.take_floor(f), "text": l["say"][:80]})
             a = trim(pcm(f))
             if pieces:
                 gap = GAP_TURN if l["spk"] != prev else GAP_SENT
