@@ -1,0 +1,291 @@
+{
+  "id": "math-p2-10",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mathematics",
+  "paper": 2,
+  "why": {
+    "en": "Complex analysis in Paper 2 begins with analytic functions and the Cauchy-Riemann equations. Questions ask you to test differentiability, find a harmonic conjugate, or build an analytic function from its real part using Milne-Thomson's method. This note gives the definitions, the CR conditions in Cartesian and polar form, and the standard worked methods.",
+    "hi": "पेपर 2 में सम्मिश्र विश्लेषण विश्लेषिक फलनों और कोशी-रीमान समीकरणों से शुरू होता है। प्रश्न अवकलनीयता परखने, हरात्मक संयुग्मी निकालने, या मिल्ने-थॉमसन विधि से वास्तविक भाग से विश्लेषिक फलन बनाने को कहते हैं। यह नोट परिभाषाएँ, कार्तीय और ध्रुवीय रूप में CR शर्तें, और मानक हल की विधियाँ देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Show that u = x^3 − 3xy^2 is harmonic and find its harmonic conjugate and the analytic function f(z).",
+        "hi": "दिखाइए कि u = x^3 − 3xy^2 हरात्मक है और इसका हरात्मक संयुग्मी और विश्लेषिक फलन f(z) निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Prove that the Cauchy-Riemann equations are necessary for differentiability, and show by example that they are not sufficient.",
+        "hi": "सिद्ध कीजिए कि कोशी-रीमान समीकरण अवकलनीयता के लिए आवश्यक हैं, और उदाहरण से दिखाइए कि वे पर्याप्त नहीं।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Show that f(z) = |z|^2 is differentiable only at the origin and analytic nowhere.",
+        "hi": "दिखाइए कि f(z) = |z|^2 केवल मूलबिंदु पर अवकलनीय है और कहीं विश्लेषिक नहीं।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Limits and derivatives\nFor f defined near z0, f'(z0) is the limit of (f(z0 + h) − f(z0)) / h as the complex number h tends to 0. Unlike the real case, h may approach 0 from every direction in the plane, so the limit must be the same along all paths. This one demand makes complex differentiability far stronger than real differentiability. Polynomials, e^z, sin z and rational functions away from their poles are differentiable; conjugation z to z-bar is not differentiable anywhere.\nWhy does the limit have to agree along every direction?\n\n2. The Cauchy-Riemann equations\nWrite f = u + iv with z = x + iy. If f is differentiable at z0, taking h real and then purely imaginary gives f' = u_x + i v_x = v_y − i u_y. Equating parts gives u_x = v_y and u_y = −v_x at z0. These are necessary. They are sufficient when, in addition, the partial derivatives exist near z0 and are continuous at z0. In polar form they read u_r = (1/r) v_θ and v_r = −(1/r) u_θ.\nWhy do the CR equations alone not guarantee differentiability?\n\n3. Analytic functions\nf is analytic at z0 if it is differentiable at every point of some neighbourhood of z0; it is entire if analytic on the whole plane. The difference matters: |z|^2 satisfies the CR equations only at 0, so it is differentiable there but analytic nowhere. The standard counterexample to sufficiency is f(z) = sqrt(|xy|), which satisfies the CR equations at the origin but is not differentiable there.\nWhy is |z|^2 differentiable at the origin but not analytic there?\n\n4. Harmonic functions and conjugates\nIf f is analytic with continuous second partials, u and v satisfy Laplace's equation u_xx + u_yy = 0, so both are harmonic. v is called a harmonic conjugate of u. To find v from u, integrate v_y = u_x with respect to y, then fix the function of x using v_x = −u_y. For u = x^3 − 3xy^2 the conjugate is v = 3x^2y − y^3, giving f = z^3. The level curves of u and v cut at right angles.\nWhy do the families u = c and v = k meet orthogonally?\n\n5. Milne-Thomson's method\nTo build f directly from u, write f'(z) = u_x − i u_y, then replace x by z and y by 0 in that expression and integrate in z. This avoids finding v first. The same trick works from v using f'(z) = v_y + i v_x. Constants of integration appear as a purely imaginary constant when starting from u.\nWhat does the substitution x = z, y = 0 rely on?",
+    "hi": "1. सीमाएँ और अवकलज\nz0 के पास परिभाषित f के लिए f'(z0) वह सीमा है जो (f(z0 + h) − f(z0)) / h की होती है जब सम्मिश्र संख्या h शून्य की ओर जाती है। वास्तविक स्थिति से अलग, h समतल में हर दिशा से 0 तक पहुँच सकता है, इसलिए सीमा सभी पथों पर एक ही होनी चाहिए। यही एक माँग सम्मिश्र अवकलनीयता को वास्तविक अवकलनीयता से कहीं ज़्यादा मज़बूत बनाती है। बहुपद, e^z, sin z और अपने ध्रुवों से दूर परिमेय फलन अवकलनीय हैं; संयुग्मन z से z-bar कहीं भी अवकलनीय नहीं।\nसीमा का हर दिशा में एक होना क्यों ज़रूरी है?\n\n2. कोशी-रीमान समीकरण\nf = u + iv लिखें, z = x + iy के साथ। अगर f, z0 पर अवकलनीय है, तो h पहले वास्तविक और फिर शुद्ध काल्पनिक लेने से f' = u_x + i v_x = v_y − i u_y मिलता है। भागों को बराबर करने से z0 पर u_x = v_y और u_y = −v_x मिलते हैं। ये आवश्यक हैं। ये पर्याप्त तब होते हैं जब इसके अलावा आंशिक अवकलज z0 के पास मौजूद हों और z0 पर संतत हों। ध्रुवीय रूप में ये u_r = (1/r) v_θ और v_r = −(1/r) u_θ हैं।\nकेवल CR समीकरण अवकलनीयता की गारंटी क्यों नहीं देते?\n\n3. विश्लेषिक फलन\nf, z0 पर विश्लेषिक है अगर वह z0 के किसी प्रतिवेश के हर बिंदु पर अवकलनीय हो; पूरे समतल पर विश्लेषिक हो तो वह संपूर्ण फलन है। यह अंतर अहम है: |z|^2 केवल 0 पर CR समीकरण पूरे करता है, इसलिए वहाँ अवकलनीय है पर कहीं विश्लेषिक नहीं। पर्याप्तता का मानक प्रति-उदाहरण f(z) = sqrt(|xy|) है, जो मूलबिंदु पर CR समीकरण पूरे करता है पर वहाँ अवकलनीय नहीं।\n|z|^2 मूलबिंदु पर अवकलनीय पर विश्लेषिक क्यों नहीं?\n\n4. हरात्मक फलन और संयुग्मी\nअगर f विश्लेषिक है और उसके द्वितीय आंशिक अवकलज संतत हैं, तो u और v लाप्लास समीकरण u_xx + u_yy = 0 पूरा करते हैं, इसलिए दोनों हरात्मक हैं। v को u का हरात्मक संयुग्मी कहते हैं। u से v निकालने के लिए v_y = u_x को y के सापेक्ष समाकलित करें, फिर v_x = −u_y से x का फलन तय करें। u = x^3 − 3xy^2 के लिए संयुग्मी v = 3x^2y − y^3 है, जिससे f = z^3 मिलता है। u और v के स्तर वक्र समकोण पर काटते हैं।\nu = c और v = k के कुल लंबवत क्यों मिलते हैं?\n\n5. मिल्ने-थॉमसन विधि\nu से सीधे f बनाने के लिए f'(z) = u_x − i u_y लिखें, फिर उसमें x की जगह z और y की जगह 0 रखें और z में समाकलित करें। इससे पहले v निकालने की ज़रूरत नहीं पड़ती। यही तरीका v से भी चलता है, f'(z) = v_y + i v_x लेकर। u से शुरू करने पर समाकलन अचर शुद्ध काल्पनिक अचर के रूप में आता है।\nx = z, y = 0 रखना किस बात पर टिका है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Complex derivative: limit along all directions.",
+      "CR equations: necessary; sufficient with continuous partials; polar form.",
+      "Analytic vs differentiable: |z|^2 and sqrt(|xy|).",
+      "Harmonic conjugates; Milne-Thomson method."
+    ],
+    "hi": [
+      "सम्मिश्र अवकलज: सभी दिशाओं में सीमा।",
+      "CR समीकरण: आवश्यक; संतत आंशिक अवकलजों के साथ पर्याप्त; ध्रुवीय रूप।",
+      "विश्लेषिक बनाम अवकलनीय: |z|^2 और sqrt(|xy|)।",
+      "हरात्मक संयुग्मी; मिल्ने-थॉमसन विधि।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is an analytic function?",
+        "hi": "विश्लेषिक फलन क्या है?"
+      },
+      "a": {
+        "en": "A function differentiable at every point of a neighbourhood of the point in question.",
+        "hi": "ऐसा फलन जो संबंधित बिंदु के किसी प्रतिवेश के हर बिंदु पर अवकलनीय हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is an entire function?",
+        "hi": "संपूर्ण फलन क्या है?"
+      },
+      "a": {
+        "en": "A function analytic at every point of the complex plane, such as e^z or a polynomial.",
+        "hi": "ऐसा फलन जो सम्मिश्र समतल के हर बिंदु पर विश्लेषिक हो, जैसे e^z या बहुपद।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "State the Cauchy-Riemann equations.",
+        "hi": "कोशी-रीमान समीकरण बताएँ।"
+      },
+      "a": {
+        "en": "u_x = v_y and u_y = −v_x, where f = u + iv.",
+        "hi": "u_x = v_y और u_y = −v_x, जहाँ f = u + iv।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare real and complex differentiability.",
+        "hi": "वास्तविक और सम्मिश्र अवकलनीयता की तुलना करें।"
+      },
+      "a": {
+        "en": "Real needs the limit along one line; complex needs the same limit from every direction, which forces the CR equations.",
+        "hi": "वास्तविक में एक रेखा पर सीमा चाहिए; सम्मिश्र में हर दिशा से एक ही सीमा, जो CR समीकरण लागू करती है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare differentiable at a point and analytic at a point.",
+        "hi": "किसी बिंदु पर अवकलनीय और विश्लेषिक की तुलना करें।"
+      },
+      "a": {
+        "en": "Analytic needs differentiability on a whole neighbourhood; |z|^2 is differentiable at 0 only, so not analytic.",
+        "hi": "विश्लेषिक के लिए पूरे प्रतिवेश पर अवकलनीयता चाहिए; |z|^2 केवल 0 पर अवकलनीय है, इसलिए विश्लेषिक नहीं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a function that is nowhere differentiable.",
+        "hi": "कहीं भी अवकलनीय न होने वाला फलन बताएँ।"
+      },
+      "a": {
+        "en": "f(z) = z-bar: u_x = 1 but v_y = −1 everywhere.",
+        "hi": "f(z) = z-bar: हर जगह u_x = 1 पर v_y = −1।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give the harmonic conjugate of u = x^2 − y^2.",
+        "hi": "u = x^2 − y^2 का हरात्मक संयुग्मी बताएँ।"
+      },
+      "a": {
+        "en": "v = 2xy, so f = z^2.",
+        "hi": "v = 2xy, इसलिए f = z^2।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Is u = x^2 + y^2 harmonic?",
+        "hi": "क्या u = x^2 + y^2 हरात्मक है?"
+      },
+      "a": {
+        "en": "No; u_xx + u_yy = 4, not 0.",
+        "hi": "नहीं; u_xx + u_yy = 4 है, 0 नहीं।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Use Milne-Thomson for u = e^x cos y.",
+        "hi": "u = e^x cos y के लिए मिल्ने-थॉमसन लगाएँ।"
+      },
+      "a": {
+        "en": "f' = e^x cos y + i e^x sin y; put x = z, y = 0 to get e^z, so f = e^z + ic.",
+        "hi": "f' = e^x cos y + i e^x sin y; x = z, y = 0 रखने पर e^z, इसलिए f = e^z + ic।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Check if f = e^z satisfies CR.",
+        "hi": "क्या f = e^z CR पूरा करता है?"
+      },
+      "a": {
+        "en": "u = e^x cos y, v = e^x sin y; u_x = v_y = e^x cos y and u_y = −v_x, so yes.",
+        "hi": "u = e^x cos y, v = e^x sin y; u_x = v_y = e^x cos y और u_y = −v_x, इसलिए हाँ।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Laplace check, then integrate CR.",
+        "hi": "लाप्लास जाँच, फिर CR समाकलन।"
+      },
+      "headings": [
+        {
+          "en": "Compute u_xx + u_yy.",
+          "hi": "u_xx + u_yy निकालें।"
+        },
+        {
+          "en": "Find v from v_y = u_x.",
+          "hi": "v_y = u_x से v निकालें।"
+        },
+        {
+          "en": "Fix function of x.",
+          "hi": "x का फलन तय करें।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: f = z^3 + ic.",
+        "hi": "निष्कर्ष: f = z^3 + ic।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Two paths give two expressions for f'.",
+        "hi": "दो पथ f' के दो व्यंजक देते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Limit along real axis.",
+          "hi": "वास्तविक अक्ष पर सीमा।"
+        },
+        {
+          "en": "Limit along imaginary axis.",
+          "hi": "काल्पनिक अक्ष पर सीमा।"
+        },
+        {
+          "en": "Equate parts.",
+          "hi": "भागों को बराबर करें।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: sqrt(|xy|) counterexample.",
+        "hi": "निष्कर्ष: sqrt(|xy|) प्रति-उदाहरण।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "CR holds only where x = y = 0.",
+        "hi": "CR केवल x = y = 0 पर लागू।"
+      },
+      "headings": [
+        {
+          "en": "Write u and v.",
+          "hi": "u और v लिखें।"
+        },
+        {
+          "en": "Apply CR.",
+          "hi": "CR लगाएँ।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: no neighbourhood, not analytic.",
+        "hi": "निष्कर्ष: कोई प्रतिवेश नहीं, विश्लेषिक नहीं।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Conformal mapping built on analytic functions let Zhukovsky model airflow round an aerofoil in the early 1900s.",
+      "hi": "विश्लेषिक फलनों पर आधारित अनुकोण प्रतिचित्रण से ज़ुकोव्स्की ने 1900 के दशक की शुरुआत में वायुपर्ण के चारों ओर वायु प्रवाह का मॉडल बनाया।",
+      "source": "Joukowsky transform, aerodynamics texts"
+    },
+    {
+      "en": "In 2D electrostatics the potential and the field lines are the real and imaginary parts of one analytic function.",
+      "hi": "द्वि-विमीय स्थिरवैद्युतिकी में विभव और क्षेत्र रेखाएँ एक ही विश्लेषिक फलन के वास्तविक और काल्पनिक भाग हैं।",
+      "source": "Standard electromagnetism texts"
+    },
+    {
+      "en": "Riemann's 1851 doctoral thesis set out the equations now named after Cauchy and him as the basis of function theory.",
+      "hi": "रीमान के 1851 के शोध प्रबंध ने उन समीकरणों को फलन सिद्धांत का आधार बनाया जो अब कोशी और उनके नाम पर हैं।",
+      "source": "Riemann, Göttingen dissertation, 1851"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Bernhard Riemann",
+      "idea": {
+        "en": "Complex functions are best seen as maps of surfaces, with the CR equations at their core.",
+        "hi": "सम्मिश्र फलनों को सतहों के प्रतिचित्रण की तरह देखना सबसे अच्छा है, जिनके केंद्र में CR समीकरण हैं।"
+      }
+    },
+    {
+      "name": "Augustin-Louis Cauchy",
+      "idea": {
+        "en": "Complex integration and differentiability rest on rigorous limits.",
+        "hi": "सम्मिश्र समाकलन और अवकलनीयता कठोर सीमाओं पर टिके हैं।"
+      }
+    }
+  ],
+  "links": [
+    "mathematics/math-p2-11",
+    "mathematics/math-p2-12",
+    "mathematics/math-p2-07"
+  ],
+  "diagram": {
+    "en": "A z-plane with a point z0 and arrows approaching it from several directions, mapped by an arrow labelled f to a w-plane; below, a grid of curves u = c and v = k crossing at right angles.",
+    "hi": "एक z-समतल में बिंदु z0 और कई दिशाओं से उस तक आते तीर, f लिखे तीर से w-समतल पर प्रतिचित्रित; नीचे u = c और v = k वक्रों का जाल जो समकोण पर कटते हैं।"
+  },
+  "factsToCheck": [
+    "Riemann thesis year 1851 and Zhukovsky transform date"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,505 @@
+{
+  "id": "opt-electrical-engineering-syllabus",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "electrical-engineering",
+  "papers": [
+    {
+      "paper": 1,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Circuit theory",
+            "hi": "1. परिपथ सिद्धांत"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "elec-p1-01",
+              "title": {
+                "en": "Circuit components, network graphs, KCL, KVL, nodal and mesh analysis, network theorems",
+                "hi": "परिपथ घटक, नेटवर्क ग्राफ़, KCL, KVL, नोडल और मेश विश्लेषण, नेटवर्क प्रमेय"
+              }
+            },
+            {
+              "n": 2,
+              "id": "elec-p1-02",
+              "title": {
+                "en": "Transients in RL, RC and RLC circuits; sinusoidal steady state; resonance; coupled circuits",
+                "hi": "RL, RC और RLC परिपथों में क्षणिक; ज्यावक्रीय स्थायी अवस्था; अनुनाद; युग्मित परिपथ"
+              }
+            },
+            {
+              "n": 3,
+              "id": "elec-p1-03",
+              "title": {
+                "en": "Balanced three-phase circuits and two-port networks",
+                "hi": "संतुलित त्रि-कला परिपथ और द्वि-द्वार नेटवर्क"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Signals and systems",
+            "hi": "2. संकेत और तंत्र"
+          },
+          "nodes": [
+            {
+              "n": 4,
+              "id": "elec-p1-04",
+              "title": {
+                "en": "Continuous and discrete signals and systems; LTI systems, convolution and impulse response",
+                "hi": "संतत और असतत संकेत और तंत्र; LTI तंत्र, संवलन और आवेग अनुक्रिया"
+              }
+            },
+            {
+              "n": 5,
+              "id": "elec-p1-05",
+              "title": {
+                "en": "Fourier, Laplace and Z-transforms; transfer function",
+                "hi": "फ़ूरियर, लाप्लास और Z-रूपांतर; अंतरण फलन"
+              }
+            },
+            {
+              "n": 6,
+              "id": "elec-p1-06",
+              "title": {
+                "en": "Sampling and recovery; DFT and FFT; processing analog signals in discrete time",
+                "hi": "प्रतिचयन और पुनर्प्राप्ति; DFT और FFT; असतत काल में अनुरूप संकेतों का प्रसंस्करण"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Electromagnetic theory",
+            "hi": "3. विद्युतचुंबकीय सिद्धांत"
+          },
+          "nodes": [
+            {
+              "n": 7,
+              "id": "elec-p1-07",
+              "title": {
+                "en": "Maxwell's equations, wave propagation, boundary conditions, reflection and refraction of plane waves",
+                "hi": "मैक्सवेल समीकरण, तरंग संचरण, परिसीमा प्रतिबंध, समतल तरंगों का परावर्तन और अपवर्तन"
+              }
+            },
+            {
+              "n": 8,
+              "id": "elec-p1-08",
+              "title": {
+                "en": "Transmission lines: travelling and standing waves, impedance matching and the Smith chart",
+                "hi": "संचरण लाइनें: प्रगामी और अप्रगामी तरंगें, प्रतिबाधा मिलान और स्मिथ चार्ट"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Analog electronics",
+            "hi": "4. अनुरूप इलेक्ट्रॉनिकी"
+          },
+          "nodes": [
+            {
+              "n": 9,
+              "id": "elec-p1-09",
+              "title": {
+                "en": "Diode, BJT, JFET and MOSFET: characteristics and equivalent circuits; diode circuits; biasing",
+                "hi": "डायोड, BJT, JFET और MOSFET: अभिलक्षण और तुल्य परिपथ; डायोड परिपथ; अभिनति"
+              }
+            },
+            {
+              "n": 10,
+              "id": "elec-p1-10",
+              "title": {
+                "en": "Amplifiers: single and multi-stage, differential, feedback and power; frequency response; current mirror",
+                "hi": "प्रवर्धक: एकल और बहु-चरणी, अवकल, पुनर्निवेश और शक्ति; आवृत्ति अनुक्रिया; धारा दर्पण"
+              }
+            },
+            {
+              "n": 11,
+              "id": "elec-p1-11",
+              "title": {
+                "en": "Op-amp circuits, filters, oscillators, wave-shaping, and linear and switching power supplies",
+                "hi": "ऑप-ऐम्प परिपथ, फ़िल्टर, दोलित्र, तरंग-आकारण, और रैखिक तथा स्विचन शक्ति आपूर्ति"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "5. Digital electronics",
+            "hi": "5. अंकीय इलेक्ट्रॉनिकी"
+          },
+          "nodes": [
+            {
+              "n": 12,
+              "id": "elec-p1-12",
+              "title": {
+                "en": "Boolean algebra, minimisation, logic gates and IC families",
+                "hi": "बूलीय बीजगणित, न्यूनीकरण, तर्क द्वार और IC परिवार"
+              }
+            },
+            {
+              "n": 13,
+              "id": "elec-p1-13",
+              "title": {
+                "en": "Combinational and sequential circuits: arithmetic circuits, multiplexers, flip-flops, counters and registers",
+                "hi": "संयोजी और अनुक्रमिक परिपथ: अंकगणितीय परिपथ, बहुसंकेतक, फ़्लिप-फ़्लॉप, गणित्र और रजिस्टर"
+              }
+            },
+            {
+              "n": 14,
+              "id": "elec-p1-14",
+              "title": {
+                "en": "Timers, multivibrators, sample-and-hold, ADCs and DACs, memories and programmable logic",
+                "hi": "टाइमर, बहुकंपित्र, प्रतिदर्श-धारण, ADC और DAC, स्मृतियाँ और प्रोग्रामनीय तर्क"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "6. Energy conversion",
+            "hi": "6. ऊर्जा रूपांतरण"
+          },
+          "nodes": [
+            {
+              "n": 15,
+              "id": "elec-p1-15",
+              "title": {
+                "en": "Electromechanical energy conversion; DC machines: characteristics, starting and speed control",
+                "hi": "विद्युतयांत्रिक ऊर्जा रूपांतरण; DC मशीनें: अभिलक्षण, प्रवर्तन और गति नियंत्रण"
+              }
+            },
+            {
+              "n": 16,
+              "id": "elec-p1-16",
+              "title": {
+                "en": "Transformers: operation, regulation, efficiency and three-phase transformers",
+                "hi": "ट्रांसफ़ॉर्मर: कार्य, नियमन, दक्षता और त्रि-कला ट्रांसफ़ॉर्मर"
+              }
+            },
+            {
+              "n": 17,
+              "id": "elec-p1-17",
+              "title": {
+                "en": "Three-phase induction machines: performance and speed control",
+                "hi": "त्रि-कला प्रेरण मशीनें: निष्पादन और गति नियंत्रण"
+              }
+            },
+            {
+              "n": 18,
+              "id": "elec-p1-18",
+              "title": {
+                "en": "Synchronous machines: characteristics and performance",
+                "hi": "तुल्यकाली मशीनें: अभिलक्षण और निष्पादन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "7. Power electronics and drives",
+            "hi": "7. शक्ति इलेक्ट्रॉनिकी और चालन"
+          },
+          "nodes": [
+            {
+              "n": 19,
+              "id": "elec-p1-19",
+              "title": {
+                "en": "Power semiconductor devices and triggering circuits",
+                "hi": "शक्ति अर्धचालक युक्तियाँ और ट्रिगरिंग परिपथ"
+              }
+            },
+            {
+              "n": 20,
+              "id": "elec-p1-20",
+              "title": {
+                "en": "Phase-controlled rectifiers and bridge converters",
+                "hi": "कला-नियंत्रित दिष्टकारी और सेतु परिवर्तक"
+              }
+            },
+            {
+              "n": 21,
+              "id": "elec-p1-21",
+              "title": {
+                "en": "Choppers, inverters, DC-DC converters and switch-mode inverters",
+                "hi": "चॉपर, इन्वर्टर, DC-DC परिवर्तक और स्विच-मोड इन्वर्टर"
+              }
+            },
+            {
+              "n": 22,
+              "id": "elec-p1-22",
+              "title": {
+                "en": "Speed control of DC and AC drives; variable-speed drives",
+                "hi": "DC और AC चालनों का गति नियंत्रण; परिवर्ती-गति चालन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "8. Analog communication",
+            "hi": "8. अनुरूप संचार"
+          },
+          "nodes": [
+            {
+              "n": 23,
+              "id": "elec-p1-23",
+              "title": {
+                "en": "Random variables, probability models, noise and signal-to-noise ratio",
+                "hi": "यादृच्छिक चर, प्रायिकता मॉडल, रव और संकेत-रव अनुपात"
+              }
+            },
+            {
+              "n": 24,
+              "id": "elec-p1-24",
+              "title": {
+                "en": "Amplitude modulation: DSB, DSB-SC and SSB; modulators and demodulators",
+                "hi": "आयाम मॉडुलन: DSB, DSB-SC और SSB; मॉडुलक और विमॉडुलक"
+              }
+            },
+            {
+              "n": 25,
+              "id": "elec-p1-25",
+              "title": {
+                "en": "Angle modulation: FM and PM, narrow-band FM, pre-emphasis and de-emphasis",
+                "hi": "कोण मॉडुलन: FM और PM, संकीर्ण-बैंड FM, पूर्व-प्रबलन और विप्रबलन"
+              }
+            },
+            {
+              "n": 26,
+              "id": "elec-p1-26",
+              "title": {
+                "en": "Receivers: superheterodyne, AM, FM and SSB receivers, PLL and SNR of AM and FM",
+                "hi": "अभिग्राही: सुपरहेटरोडाइन, AM, FM और SSB अभिग्राही, PLL और AM तथा FM का SNR"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paper": 2,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Control systems",
+            "hi": "1. नियंत्रण तंत्र"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "elec-p2-01",
+              "title": {
+                "en": "Control system elements, block diagrams, open and closed loop, feedback",
+                "hi": "नियंत्रण तंत्र के तत्त्व, ब्लॉक आरेख, विवृत और संवृत पाश, पुनर्निवेश"
+              }
+            },
+            {
+              "n": 2,
+              "id": "elec-p2-02",
+              "title": {
+                "en": "Time-domain and transform-domain analysis of LTI systems",
+                "hi": "LTI तंत्रों का काल-प्रांत और रूपांतर-प्रांत विश्लेषण"
+              }
+            },
+            {
+              "n": 3,
+              "id": "elec-p2-03",
+              "title": {
+                "en": "Stability: Routh-Hurwitz, root locus, Bode, polar and Nyquist",
+                "hi": "स्थायित्व: राउथ-हर्विट्ज़, मूल बिंदुपथ, बोडे, ध्रुवीय और नाइक्विस्ट"
+              }
+            },
+            {
+              "n": 4,
+              "id": "elec-p2-04",
+              "title": {
+                "en": "Compensators and controllers: lead-lag, P, PI and PID; state-variable analysis",
+                "hi": "प्रतिकारक और नियंत्रक: अग्र-पश्च, P, PI और PID; अवस्था-चर विश्लेषण"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Microprocessors and microcomputers",
+            "hi": "2. माइक्रोप्रोसेसर और माइक्रोकंप्यूटर"
+          },
+          "nodes": [
+            {
+              "n": 5,
+              "id": "elec-p2-05",
+              "title": {
+                "en": "PC organisation; CPU, instruction set, registers, timing and programming",
+                "hi": "PC संगठन; CPU, निर्देश समुच्चय, रजिस्टर, समय और प्रोग्रामन"
+              }
+            },
+            {
+              "n": 6,
+              "id": "elec-p2-06",
+              "title": {
+                "en": "Interrupts, memory and I/O interfacing, programmable peripherals",
+                "hi": "व्यवधान, स्मृति और I/O अंतरापृष्ठन, प्रोग्रामनीय परिधीय"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Measurement and instrumentation",
+            "hi": "3. मापन और यंत्रीकरण"
+          },
+          "nodes": [
+            {
+              "n": 7,
+              "id": "elec-p2-07",
+              "title": {
+                "en": "Error analysis; measurement of electrical quantities; bridges",
+                "hi": "त्रुटि विश्लेषण; विद्युत राशियों का मापन; सेतु"
+              }
+            },
+            {
+              "n": 8,
+              "id": "elec-p2-08",
+              "title": {
+                "en": "Signal conditioning and electronic instruments: multimeter, CRO, DVM, counters, Q-meter, analysers",
+                "hi": "संकेत अनुकूलन और इलेक्ट्रॉनिक यंत्र: मल्टीमीटर, CRO, DVM, गणित्र, Q-मीटर, विश्लेषक"
+              }
+            },
+            {
+              "n": 9,
+              "id": "elec-p2-09",
+              "title": {
+                "en": "Transducers: thermocouple, thermistor, LVDT, strain gauge, piezoelectric crystal",
+                "hi": "ट्रांसड्यूसर: तापयुग्म, थर्मिस्टर, LVDT, विकृति गेज, दाबविद्युत क्रिस्टल"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Power systems: analysis and control",
+            "hi": "4. शक्ति तंत्र: विश्लेषण और नियंत्रण"
+          },
+          "nodes": [
+            {
+              "n": 10,
+              "id": "elec-p2-10",
+              "title": {
+                "en": "Transmission lines and cables; active and reactive power transfer; per-unit system",
+                "hi": "संचरण लाइनें और केबल; सक्रिय और प्रतिघाती शक्ति अंतरण; प्रति-इकाई पद्धति"
+              }
+            },
+            {
+              "n": 11,
+              "id": "elec-p2-11",
+              "title": {
+                "en": "Bus admittance and impedance matrices; load flow",
+                "hi": "बस प्रवेश्यता और प्रतिबाधा आव्यूह; भार प्रवाह"
+              }
+            },
+            {
+              "n": 12,
+              "id": "elec-p2-12",
+              "title": {
+                "en": "Voltage control, power-factor correction and economic operation",
+                "hi": "वोल्टता नियंत्रण, शक्ति-गुणांक सुधार और आर्थिक संचालन"
+              }
+            },
+            {
+              "n": 13,
+              "id": "elec-p2-13",
+              "title": {
+                "en": "Symmetrical components and fault analysis",
+                "hi": "सममित घटक और दोष विश्लेषण"
+              }
+            },
+            {
+              "n": 14,
+              "id": "elec-p2-14",
+              "title": {
+                "en": "Stability: swing curves and equal-area criterion; static VAR systems; HVDC basics",
+                "hi": "स्थायित्व: दोलन वक्र और सम-क्षेत्र मानदंड; स्थैतिक VAR तंत्र; HVDC की मूल बातें"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "5. Power system protection",
+            "hi": "5. शक्ति तंत्र संरक्षण"
+          },
+          "nodes": [
+            {
+              "n": 15,
+              "id": "elec-p2-15",
+              "title": {
+                "en": "Overcurrent, differential and distance protection; solid-state relays; circuit breakers",
+                "hi": "अतिधारा, अवकल और दूरी संरक्षण; ठोस-अवस्था रिले; परिपथ वियोजक"
+              }
+            },
+            {
+              "n": 16,
+              "id": "elec-p2-16",
+              "title": {
+                "en": "Computer-aided and numeric protection of lines, buses, generators and transformers",
+                "hi": "लाइनों, बसों, जनित्रों और ट्रांसफ़ॉर्मरों का कंप्यूटर-सहायित और संख्यात्मक संरक्षण"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "6. Digital communication",
+            "hi": "6. अंकीय संचार"
+          },
+          "nodes": [
+            {
+              "n": 17,
+              "id": "elec-p2-17",
+              "title": {
+                "en": "PCM, DPCM and delta modulation",
+                "hi": "PCM, DPCM और डेल्टा मॉडुलन"
+              }
+            },
+            {
+              "n": 18,
+              "id": "elec-p2-18",
+              "title": {
+                "en": "Digital modulation: ASK, PSK and FSK",
+                "hi": "अंकीय मॉडुलन: ASK, PSK और FSK"
+              }
+            },
+            {
+              "n": 19,
+              "id": "elec-p2-19",
+              "title": {
+                "en": "Error control coding: block and convolutional codes; information measure and source coding",
+                "hi": "त्रुटि नियंत्रण कूटन: ब्लॉक और संवलन कूट; सूचना माप और स्रोत कूटन"
+              }
+            },
+            {
+              "n": 20,
+              "id": "elec-p2-20",
+              "title": {
+                "en": "Data networks and the seven-layer architecture",
+                "hi": "डेटा नेटवर्क और सात-परत संरचना"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "factsToCheck": [
+    "Syllabus text taken from UPSC Examination Notice No. 05/2026-CSE dated 04.02.2026 (Civil Services Examination 2026, Appendix I Section III, optional subjects), opened 2026-12-14 as a PDF copy of the notice, because the redesigned upsc.gov.in did not list the notice that day; check the wording against the copy on upsc.gov.in",
+    "Long UPSC syllabus items were split, and very short ones grouped, to make study-sized nodes; the split is an editorial choice, not UPSC's. Hindi titles are our own wording; check them against UPSC's Hindi notification"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "id": "opt-civil-engineering-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "civil-engineering",
+  "scope": {
+    "en": "The 25 Civil Engineering nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "सिविल इंजीनियरी के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "civ-p1-04",
+      "paper": 1,
+      "title": {
+        "en": "Theory of simple bending, shear stress distribution, beams of uniform strength",
+        "hi": "सरल बंकन सिद्धांत, अपरूपण प्रतिबल वितरण, एकसमान सामर्थ्य की धरन"
+      },
+      "why": {
+        "en": "Bending and shear stress are the base of Paper 1.",
+        "hi": "बंकन और अपरूपण प्रतिबल पेपर 1 का आधार हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "civ-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Deflection of beams: Macaulay, moment area, conjugate beam and unit load methods",
+        "hi": "धरनों का विक्षेप: मैकाले, आघूर्ण क्षेत्र, संयुग्मी धरन और इकाई भार विधियाँ"
+      },
+      "why": {
+        "en": "Beam deflection methods are asked every year.",
+        "hi": "धरन विक्षेप विधियाँ हर साल पूछी जाती हैं।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "civ-p1-15",
+      "paper": 1,
+      "title": {
+        "en": "Concrete mix design; working stress and limit state methods; slabs, staircases and beams",
+        "hi": "कंक्रीट मिश्रण अभिकल्प; कार्यकारी प्रतिबल और सीमा अवस्था विधियाँ; पटियाएँ, सीढ़ियाँ और धरनें"
+      },
+      "why": {
+        "en": "Limit state design of RC members is a core design question.",
+        "hi": "प्रबलित कंक्रीट अवयवों का सीमा अवस्था अभिकल्प मुख्य अभिकल्प सवाल है।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "civ-p1-22",
+      "paper": 1,
+      "title": {
+        "en": "Open channel flow: specific energy, critical depth, hydraulic jump, gradually varied flow",
+        "hi": "खुली वाहिका प्रवाह: विशिष्ट ऊर्जा, क्रांतिक गहराई, द्रवचालित उछाल, क्रमशः परिवर्ती प्रवाह"
+      },
+      "why": {
+        "en": "Hydraulic jump and specific energy recur.",
+        "hi": "द्रवचालित उछाल और विशिष्ट ऊर्जा बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "civ-p1-27",
+      "paper": 1,
+      "title": {
+        "en": "Compressibility and consolidation; settlement analysis",
+        "hi": "संपीड्यता और संघनन; निषदन विश्लेषण"
+      },
+      "why": {
+        "en": "Consolidation theory is a standard geotechnical question.",
+        "hi": "संघनन सिद्धांत मानक भू-तकनीकी सवाल है।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "civ-p1-08",
+      "paper": 1,
+      "title": {
+        "en": "Slope-deflection and moment distribution",
+        "hi": "ढाल-विक्षेप और आघूर्ण वितरण"
+      },
+      "why": {
+        "en": "Indeterminate analysis is frequent.",
+        "hi": "अनिर्धार्य विश्लेषण आम सवाल है।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "civ-p2-07",
+      "paper": 2,
+      "title": {
+        "en": "CPM and PERT: monitoring, cost optimisation and resource allocation",
+        "hi": "CPM और PERT: निगरानी, लागत इष्टतमीकरण और संसाधन आवंटन"
+      },
+      "why": {
+        "en": "Network analysis is reliable marks in Paper 2.",
+        "hi": "नेटवर्क विश्लेषण पेपर 2 में भरोसेमंद अंक है।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "civ-p2-13",
+      "paper": 2,
+      "title": {
+        "en": "Pavement design: flexible and rigid pavements",
+        "hi": "कुट्टिम अभिकल्प: नम्य और दृढ़ कुट्टिम"
+      },
+      "why": {
+        "en": "Flexible and rigid pavement design are asked often.",
+        "hi": "नम्य और दृढ़ कुट्टिम अभिकल्प अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "civ-p2-26",
+      "paper": 2,
+      "title": {
+        "en": "Sewage treatment: sedimentation, trickling filters, oxidation ponds, activated sludge, septic tanks, sludge and reuse",
+        "hi": "मल-जल उपचार: अवसादन, टपकन फ़िल्टर, ऑक्सीकरण तालाब, सक्रियित आपंक, सेप्टिक टैंक, आपंक और पुनः उपयोग"
+      },
+      "why": {
+        "en": "Activated sludge and treatment units are standard.",
+        "hi": "सक्रियित आपंक और उपचार इकाइयाँ मानक हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "civ-p2-24",
+      "paper": 2,
+      "title": {
+        "en": "Water treatment: coagulation, flocculation, sedimentation, filtration, chlorination, softening",
+        "hi": "जल उपचार: स्कंदन, ऊर्णन, अवसादन, निस्यंदन, क्लोरीनीकरण, मृदुकरण"
+      },
+      "why": {
+        "en": "Water treatment processes are frequent.",
+        "hi": "जल उपचार प्रक्रियाएँ आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "civ-p1-29",
+      "paper": 1,
+      "title": {
+        "en": "Bearing capacity, settlement and slope stability",
+        "hi": "धारण क्षमता, निषदन और ढाल स्थायित्व"
+      },
+      "why": {
+        "en": "Bearing capacity problems recur.",
+        "hi": "धारण क्षमता समस्याएँ बार-बार आती हैं।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "civ-p2-16",
+      "paper": 2,
+      "title": {
+        "en": "Hydrology: hydrological cycle, precipitation, losses, hydrographs, flood frequency and routing",
+        "hi": "जल विज्ञान: जल चक्र, वर्षण, हानियाँ, जलारेख, बाढ़ आवृत्ति और अनुशीलन"
+      },
+      "why": {
+        "en": "Hydrographs and flood routing are standard.",
+        "hi": "जलारेख और बाढ़ अनुशीलन मानक हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "civ-p2-20",
+      "paper": 2,
+      "title": {
+        "en": "Canals: distribution, design, lined canals, regime theory; waterlogging and salinity",
+        "hi": "नहरें: वितरण, अभिकल्प, पक्की नहरें, शासन सिद्धांत; जलभराव और लवणता"
+      },
+      "why": {
+        "en": "Canal design and regime theory are frequent irrigation questions.",
+        "hi": "नहर अभिकल्प और शासन सिद्धांत आम सिंचाई सवाल हैं।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "civ-p1-13",
+      "paper": 1,
+      "title": {
+        "en": "Steel design: safety and load factors; riveted, bolted and welded connections; tension and compression members",
+        "hi": "इस्पात अभिकल्प: सुरक्षा और भार गुणांक; रिवेटित, बोल्टित और वेल्डित जोड़; तनाव और संपीडन अवयव"
+      },
+      "why": {
+        "en": "Steel connections and members are asked often.",
+        "hi": "इस्पात जोड़ और अवयव अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "civ-p1-06",
+      "paper": 1,
+      "title": {
+        "en": "Torsion of shafts; stability of columns: Euler, Rankine and secant formulae",
+        "hi": "शाफ़्टों का ऐंठन; स्तंभों का स्थायित्व: ऑयलर, रैंकिन और सेकेंट सूत्र"
+      },
+      "why": {
+        "en": "Column buckling formulae are quick marks.",
+        "hi": "स्तंभ आकुंचन सूत्र जल्दी अंक देते हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "civ-p1-25",
+      "paper": 1,
+      "title": {
+        "en": "Water in soil: effective stress, permeability, seepage and quicksand",
+        "hi": "मृदा में जल: प्रभावी प्रतिबल, पारगम्यता, रिसाव और चोर बालू"
+      },
+      "why": {
+        "en": "Effective stress and seepage are core soil mechanics.",
+        "hi": "प्रभावी प्रतिबल और रिसाव मृदा यांत्रिकी का केंद्र हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "civ-p1-19",
+      "paper": 1,
+      "title": {
+        "en": "Kinematics and dynamics of flow: continuity, momentum and energy equations, Euler and Navier-Stokes; pipe flow, gates and weirs",
+        "hi": "प्रवाह की शुद्धगतिकी और गतिकी: सांतत्य, संवेग और ऊर्जा समीकरण, ऑयलर और नेवियर-स्टोक्स; पाइप प्रवाह, फाटक और मेड़"
+      },
+      "why": {
+        "en": "Flow equations underlie fluid mechanics questions.",
+        "hi": "प्रवाह समीकरण तरल यांत्रिकी सवालों का आधार हैं।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "civ-p2-12",
+      "paper": 2,
+      "title": {
+        "en": "Highway alignment, classification and geometric design",
+        "hi": "राजमार्ग संरेखण, वर्गीकरण और ज्यामितीय अभिकल्प"
+      },
+      "why": {
+        "en": "Geometric design of highways is frequent.",
+        "hi": "राजमार्गों का ज्यामितीय अभिकल्प आम सवाल है।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "civ-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Rolling loads and influence lines for beams and trusses",
+        "hi": "चल भार और धरनों तथा कैंचियों की प्रभाव रेखाएँ"
+      },
+      "why": {
+        "en": "Influence lines are a regular analysis question.",
+        "hi": "प्रभाव रेखाएँ नियमित विश्लेषण सवाल हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "civ-p1-28",
+      "paper": 1,
+      "title": {
+        "en": "Earth pressure on retaining walls, sheet piles and braced excavations",
+        "hi": "प्रतिधारक दीवारों, चादर ढेरों और आलंबित उत्खनन पर मृदा दाब"
+      },
+      "why": {
+        "en": "Rankine and Coulomb theories are asked often.",
+        "hi": "रैंकिन और कूलॉम सिद्धांत अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "civ-p2-22",
+      "paper": 2,
+      "title": {
+        "en": "Dams, spillways and river training",
+        "hi": "बाँध, उत्प्लव मार्ग और नदी प्रशिक्षण"
+      },
+      "why": {
+        "en": "Gravity dam stability is a classic question.",
+        "hi": "गुरुत्व बाँध स्थायित्व प्रसिद्ध सवाल है।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "civ-p1-23",
+      "paper": 1,
+      "title": {
+        "en": "Hydraulic turbines and hydropower development",
+        "hi": "द्रवचालित टरबाइन और जलविद्युत विकास"
+      },
+      "why": {
+        "en": "Turbine selection and specific speed recur.",
+        "hi": "टरबाइन चयन और विशिष्ट चाल बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "civ-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Traffic engineering: surveys, intersections, rotaries, signals, signs and markings",
+        "hi": "यातायात इंजीनियरी: सर्वेक्षण, चौराहे, गोलचक्कर, संकेत, चिह्न और अंकन"
+      },
+      "why": {
+        "en": "Signal design and traffic surveys are frequent.",
+        "hi": "संकेत अभिकल्प और यातायात सर्वेक्षण आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "civ-p2-28",
+      "paper": 2,
+      "title": {
+        "en": "Environmental pollution: sustainable development, radioactive waste, EIA, air pollution and pollution laws",
+        "hi": "पर्यावरण प्रदूषण: संधारणीय विकास, रेडियोधर्मी अपशिष्ट, पर्यावरण प्रभाव आकलन, वायु प्रदूषण और प्रदूषण क़ानून"
+      },
+      "why": {
+        "en": "EIA and pollution laws link to current affairs.",
+        "hi": "पर्यावरण प्रभाव आकलन और प्रदूषण क़ानून समसामयिकी से जुड़ते हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "civ-p1-17",
+      "paper": 1,
+      "title": {
+        "en": "Prestressed concrete; design of brick masonry",
+        "hi": "पूर्वप्रतिबलित कंक्रीट; ईंट चिनाई का अभिकल्प"
+      },
+      "why": {
+        "en": "Prestress losses are a frequent short question.",
+        "hi": "पूर्वप्रतिबल हानियाँ आम छोटा सवाल हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

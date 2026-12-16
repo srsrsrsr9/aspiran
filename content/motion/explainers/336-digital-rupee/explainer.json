@@ -1,0 +1,168 @@
+{
+ "n": 336,
+ "id": "digital-rupee",
+ "title": "The Digital Rupee: Cash on Your Phone",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "auto",
+ "endcard": {
+  "from": 1,
+  "line": "Paintings and diagrams: Aspiran"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "cards",
+    "title": "A promise on your phone",
+    "items": [
+     "A note is the RBI's promise",
+     "Now in your phone too",
+     "The e-rupee"
+    ]
+   },
+   "say": "The hundred-rupee note in your pocket is a Reserve Bank promise. Now that promise can sit in your phone: the digital rupee, or e-rupee.",
+   "art": "A phone lying on a wooden table beside a few coins and a folded paper note, soft morning light, close shot, no readable screen"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "What a CBDC is",
+    "items": [
+     "Central bank digital currency",
+     "Direct liability of the RBI",
+     "Legal tender, equal to a note"
+    ]
+   },
+   "say": "The digital rupee is a central bank digital currency. It is a liability of the Reserve Bank itself, not of any bank, and is legal tender like a paper note.",
+   "art": "A grand classical bank building with tall columns at night, softly lit, empty steps in front, wide shot, no signs"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "The start",
+    "items": [
+     "Announced in Budget 2022-23",
+     "Finance Act 2022: RBI Act amended",
+     "1 Nov 2022: wholesale pilot",
+     "1 Dec 2022: retail pilot"
+    ]
+   },
+   "say": "Announced in the twenty twenty-two Budget, it began with wholesale pilots on the first of November, twenty twenty-two, and retail ones on the first of December.",
+   "art": "A calendar page on an office wall beside a window, a cup of tea on the sill, soft winter light, close shot, no readable text"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "UPI versus digital rupee",
+    "left": {
+     "title": "UPI",
+     "items": [
+      "Moves bank deposits between accounts",
+      "Money is the bank's liability"
+     ]
+    },
+    "right": {
+     "title": "Digital rupee",
+     "items": [
+      "Is money itself, in a wallet",
+      "Money is the RBI's liability"
+     ]
+    }
+   },
+   "say": "Unlike UPI, which moves bank deposits between accounts, the digital rupee is money itself, held like cash in a wallet that a bank provides.",
+   "art": "A cloth coin purse lying open beside a closed bank passbook on a table, warm lamp light, close still-life shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "Not crypto",
+    "items": [
+     "Issuer: only the RBI",
+     "Stable value: one e-rupee = one rupee",
+     "No interest"
+    ]
+   },
+   "say": "It is not a crypto asset like bitcoin. Only the RBI issues it, one digital rupee is always worth one rupee, and like cash it earns no interest.",
+   "art": "A row of identical new coins standing on edge on a dark wooden surface, a single beam of light across them, close shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "New features",
+    "items": [
+     "Offline payments",
+     "Programmable money",
+     "Why use it if UPI exists?"
+    ]
+   },
+   "say": "Pilots added offline payments and programmable money, spendable only for set purposes. The challenge: why switch when UPI already works?",
+   "art": "A shopkeeper's hands holding a basic mobile phone at a rural shop counter, sacks of grain behind, warm afternoon light, close shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "For your answer",
+    "items": [
+     "Define CBDC",
+     "Wholesale and retail",
+     "UPI and crypto compared",
+     "Privacy, bank deposits"
+    ]
+   },
+   "say": "For GS Three: define CBDC, its wholesale and retail forms, how it differs from UPI and crypto, and concerns about privacy and bank deposits.",
+   "art": "A quiet bank branch at dusk with its shutter half down and a single light inside, seen from across the street, wide shot"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "RBI, Concept Note on Central Bank Digital Currency, October 2022: e-rupee as a digital form of currency, a liability of RBI, legal tender, no interest; wholesale (e₹-W) and retail (e₹-R) variants",
+  "Finance Act, 2022: amendment to Section 2 of the RBI Act, 1934 to include currency in digital form in the definition of bank note; Union Budget 2022-23 announcement",
+  "RBI press releases: e₹-W pilot from 1 November 2022; e₹-R pilot from 1 December 2022",
+  "RBI, Statement on Developmental and Regulatory Policies (2024): offline functionality and programmability in the retail CBDC pilot"
+ ],
+ "quiz": [
+  {
+   "q": "Whose liability is the digital rupee?",
+   "options": [
+    "A commercial bank's",
+    "The RBI's",
+    "NPCI's",
+    "SEBI's"
+   ],
+   "answerIndex": 1,
+   "why": "Like a note, it is a direct liability of the Reserve Bank."
+  },
+  {
+   "q": "When did the retail digital rupee pilot begin?",
+   "options": [
+    "1 November 2022",
+    "1 July 2017",
+    "1 December 2022",
+    "1 April 2023"
+   ],
+   "answerIndex": 2,
+   "why": "The wholesale pilot began on 1 November and the retail pilot on 1 December 2022."
+  },
+  {
+   "q": "Which statement about the digital rupee is correct?",
+   "options": [
+    "It is legal tender and earns no interest",
+    "Its value is set by the market",
+    "Private companies issue it",
+    "It is another name for UPI"
+   ],
+   "answerIndex": 0,
+   "why": "RBI concept note: legal tender, non-interest-bearing."
+  }
+ ],
+ "reviewNote": "English written fresh from the Hindi draft, December 2026. Check the RBI Act amendment through the Finance Act 2022, pilot dates (wholesale 1 November 2022, retail 1 December 2022) and the RBI concept note. Moving facts: offline and programmable features, uptake.",
+ "status": "draft"
+}

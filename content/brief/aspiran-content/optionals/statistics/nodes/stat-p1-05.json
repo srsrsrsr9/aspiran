@@ -1,0 +1,293 @@
+{
+  "id": "stat-p1-05",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "statistics",
+  "paper": 1,
+  "why": {
+    "en": "Generating functions and the central limit theorem are tools you use across Statistics Paper 1. Questions ask you to derive moments from MGFs, use the uniqueness and inversion theorems for characteristic functions, and state and prove the Lindeberg-Lévy CLT or apply it. This note gives the definitions, key properties and the proof outline.",
+    "hi": "जनक फलन और केंद्रीय सीमा प्रमेय सांख्यिकी पेपर 1 भर में इस्तेमाल होने वाले औज़ार हैं। सवाल MGF से आघूर्ण निकालने, अभिलक्षण फलनों के लिए अद्वितीयता और प्रतिलोमन प्रमेय इस्तेमाल करने, और लिंडबर्ग-लेवी CLT बताने और सिद्ध करने या लागू करने को कहते हैं। यह नोट परिभाषाएँ, मुख्य गुण और प्रमाण की रूपरेखा देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Define the moment generating function and characteristic function. Why is the characteristic function always defined?",
+        "hi": "आघूर्ण जनक फलन और अभिलक्षण फलन को परिभाषित कीजिए। अभिलक्षण फलन हमेशा परिभाषित क्यों होता है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "State and prove the Lindeberg-Lévy central limit theorem.",
+        "hi": "लिंडबर्ग-लेवी केंद्रीय सीमा प्रमेय बताइए और सिद्ध कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 20,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Using the MGF, show that the sum of independent Poisson variables is Poisson.",
+        "hi": "MGF से दिखाइए कि स्वतंत्र प्वासों चरों का योग प्वासों होता है।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Probability and moment generating functions\nFor a non-negative integer variable, the probability generating function is P(s) = E(s^X); its derivatives at s = 0 give probabilities and at s = 1 give factorial moments. The moment generating function is M(t) = E(e^(tX)), when it exists near t = 0. The r-th derivative at zero gives the r-th raw moment. The cumulant generating function K(t) = log M(t) gives cumulants: the first is the mean, the second the variance.\nWhy is the cumulant generating function convenient for sums?\n\n2. Properties used in practice\nFor independent X and Y, M_(X+Y)(t) = M_X(t) M_Y(t). For a linear change, M_(aX+b)(t) = e^(bt) M_X(at). If two MGFs agree near zero, the distributions are the same. So the sum of independent Poisson(lambda1) and Poisson(lambda2) has MGF exp[(lambda1 + lambda2)(e^t − 1)], which is Poisson(lambda1 + lambda2). The MGF may fail to exist, as for the Cauchy or lognormal distribution.\nWhy does the Cauchy distribution have no MGF?\n\n3. Characteristic function and inversion\nThe characteristic function phi(t) = E(e^(itX)) always exists, because |e^(itX)| = 1. It satisfies phi(0) = 1, |phi(t)| at most 1, and uniform continuity. Moments, when they exist, come from derivatives: E(X^r) = phi^(r)(0) / i^r. The inversion theorem recovers the distribution from phi: for continuity points a and b, F(b) − F(a) equals the limit of (1/2 pi) times the integral of [(e^(−ita) − e^(−itb)) / it] phi(t) dt. Hence phi determines the distribution uniquely. Lévy's continuity theorem says that convergence of characteristic functions to a function continuous at zero implies convergence in distribution.\nWhy is Lévy's continuity theorem the key to proving limit theorems?\n\n4. Lindeberg-Lévy central limit theorem\nLet X1, X2, ... be independent and identically distributed with mean mu and finite variance sigma squared. Then Z_n = (sum X_i − n mu) / (sigma sqrt(n)) converges in distribution to N(0, 1). Proof outline: let Y_i = (X_i − mu) / sigma, with characteristic function phi(t) = 1 − t^2/2 + o(t^2). The characteristic function of Z_n is [phi(t / sqrt(n))]^n = [1 − t^2 / (2n) + o(1/n)]^n, which tends to e^(−t^2/2), the N(0,1) characteristic function. By Lévy's continuity theorem the result follows.\nWhich assumption in the proof would fail for the Cauchy distribution?\n\n5. Extensions and uses\nLindeberg's condition and Lyapunov's condition extend the CLT to independent but non-identical variables. The De Moivre-Laplace theorem is the binomial special case. The CLT justifies normal approximations for sample means and proportions, large-sample tests and confidence intervals, and the use of the normal distribution for measurement errors.\nWhy can large-sample tests use the normal distribution even when data are not normal?",
+    "hi": "1. प्रायिकता और आघूर्ण जनक फलन\nऋणेतर पूर्णांक चर के लिए प्रायिकता जनक फलन P(s) = E(s^X) है; s = 0 पर इसके अवकलज प्रायिकताएँ और s = 1 पर क्रमगुणित आघूर्ण देते हैं। आघूर्ण जनक फलन M(t) = E(e^(tX)) है, जब यह t = 0 के पास मौजूद हो। शून्य पर r-वाँ अवकलज r-वाँ कच्चा आघूर्ण देता है। संचयी जनक फलन K(t) = log M(t) संचयी देता है: पहला माध्य, दूसरा प्रसरण।\nयोगों के लिए संचयी जनक फलन सुविधाजनक क्यों है?\n\n2. व्यवहार में इस्तेमाल होने वाले गुण\nस्वतंत्र X और Y के लिए M_(X+Y)(t) = M_X(t) M_Y(t)। रैखिक बदलाव पर M_(aX+b)(t) = e^(bt) M_X(at)। अगर दो MGF शून्य के पास मेल खाएँ, तो बंटन एक ही हैं। इसलिए स्वतंत्र प्वासों(lambda1) और प्वासों(lambda2) के योग का MGF exp[(lambda1 + lambda2)(e^t − 1)] है, जो प्वासों(lambda1 + lambda2) है। MGF मौजूद न भी हो, जैसे कॉशी या लॉग-प्रसामान्य बंटन के लिए।\nकॉशी बंटन का MGF क्यों नहीं होता?\n\n3. अभिलक्षण फलन और प्रतिलोमन\nअभिलक्षण फलन phi(t) = E(e^(itX)) हमेशा मौजूद होता है, क्योंकि |e^(itX)| = 1। इसमें phi(0) = 1, |phi(t)| अधिकतम 1, और एकसमान सांतत्य है। आघूर्ण, जब मौजूद हों, अवकलजों से मिलते हैं: E(X^r) = phi^(r)(0) / i^r। प्रतिलोमन प्रमेय phi से बंटन वापस देता है: सांतत्य बिंदुओं a और b के लिए F(b) − F(a), (1/2 pi) गुणा [(e^(−ita) − e^(−itb)) / it] phi(t) dt के समाकल की सीमा के बराबर है। इसलिए phi बंटन को अद्वितीय रूप से तय करता है। लेवी का सांतत्य प्रमेय कहता है कि अगर अभिलक्षण फलन शून्य पर संतत किसी फलन की ओर अभिसरित हों, तो बंटन में अभिसरण होता है।\nसीमा प्रमेय सिद्ध करने की कुंजी लेवी का सांतत्य प्रमेय क्यों है?\n\n4. लिंडबर्ग-लेवी केंद्रीय सीमा प्रमेय\nमान लें X1, X2, ... स्वतंत्र और समान बंटित हैं, माध्य mu और परिमित प्रसरण sigma वर्ग के साथ। तब Z_n = (sum X_i − n mu) / (sigma sqrt(n)) बंटन में N(0, 1) की ओर अभिसरित होता है। प्रमाण की रूपरेखा: Y_i = (X_i − mu) / sigma लें, जिसका अभिलक्षण फलन phi(t) = 1 − t^2/2 + o(t^2) है। Z_n का अभिलक्षण फलन [phi(t / sqrt(n))]^n = [1 − t^2 / (2n) + o(1/n)]^n है, जो e^(−t^2/2) की ओर जाता है, यानी N(0,1) का अभिलक्षण फलन। लेवी के सांतत्य प्रमेय से नतीजा निकलता है।\nकॉशी बंटन के लिए प्रमाण की कौन-सी मान्यता विफल होगी?\n\n5. विस्तार और उपयोग\nलिंडबर्ग की शर्त और ल्यापुनोव की शर्त CLT को स्वतंत्र पर असमान चरों तक बढ़ाती हैं। डी-मुआवर-लाप्लास प्रमेय इसकी द्विपद विशेष स्थिति है। CLT प्रतिदर्श माध्यों और अनुपातों के लिए प्रसामान्य सन्निकटन, बड़े-प्रतिदर्श परीक्षणों और विश्वास्यता अंतरालों, और माप की त्रुटियों के लिए प्रसामान्य बंटन के उपयोग को सही ठहराता है।\nआँकड़े प्रसामान्य न हों तब भी बड़े-प्रतिदर्श परीक्षण प्रसामान्य बंटन क्यों इस्तेमाल कर सकते हैं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "PGF, MGF, CGF: definitions and what derivatives give.",
+      "MGF of sums; uniqueness; Poisson additivity; Cauchy has no MGF.",
+      "Characteristic function always exists; inversion; Lévy continuity.",
+      "Lindeberg-Lévy CLT proof; Lindeberg, Lyapunov; uses."
+    ],
+    "hi": [
+      "PGF, MGF, CGF: परिभाषाएँ और अवकलज क्या देते हैं।",
+      "योगों का MGF; अद्वितीयता; प्वासों योगात्मकता; कॉशी का MGF नहीं।",
+      "अभिलक्षण फलन हमेशा मौजूद; प्रतिलोमन; लेवी सांतत्य।",
+      "लिंडबर्ग-लेवी CLT प्रमाण; लिंडबर्ग, ल्यापुनोव; उपयोग।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is a moment generating function?",
+        "hi": "आघूर्ण जनक फलन क्या है?"
+      },
+      "a": {
+        "en": "M(t) = E(e^(tX)), whose derivatives at zero give the raw moments.",
+        "hi": "M(t) = E(e^(tX)), जिसके शून्य पर अवकलज कच्चे आघूर्ण देते हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a characteristic function?",
+        "hi": "अभिलक्षण फलन क्या है?"
+      },
+      "a": {
+        "en": "phi(t) = E(e^(itX)), which exists for every distribution and determines it uniquely.",
+        "hi": "phi(t) = E(e^(itX)), जो हर बंटन के लिए मौजूद है और उसे अद्वितीय रूप से तय करता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What does convergence in distribution mean?",
+        "hi": "बंटन में अभिसरण का क्या अर्थ है?"
+      },
+      "a": {
+        "en": "F_n(x) tends to F(x) at every continuity point of F.",
+        "hi": "F के हर सांतत्य बिंदु पर F_n(x), F(x) की ओर जाता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare MGF and characteristic function.",
+        "hi": "MGF और अभिलक्षण फलन की तुलना करें।"
+      },
+      "a": {
+        "en": "The MGF may not exist; the characteristic function always exists and is bounded.",
+        "hi": "MGF मौजूद न भी हो; अभिलक्षण फलन हमेशा मौजूद और परिबद्ध होता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare Lindeberg-Lévy and Lyapunov CLTs.",
+        "hi": "लिंडबर्ग-लेवी और ल्यापुनोव CLT की तुलना करें।"
+      },
+      "a": {
+        "en": "Lindeberg-Lévy needs iid variables with finite variance; Lyapunov allows non-identical variables with a moment condition.",
+        "hi": "लिंडबर्ग-लेवी को परिमित प्रसरण वाले स्वतंत्र समान बंटित चर चाहिए; ल्यापुनोव आघूर्ण शर्त के साथ असमान चर मानता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give the MGF of N(mu, sigma squared).",
+        "hi": "N(mu, sigma वर्ग) का MGF बताएँ।"
+      },
+      "a": {
+        "en": "exp(mu t + sigma^2 t^2 / 2).",
+        "hi": "exp(mu t + sigma^2 t^2 / 2)।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give the characteristic function of the standard Cauchy.",
+        "hi": "मानक कॉशी का अभिलक्षण फलन बताएँ।"
+      },
+      "a": {
+        "en": "exp(−|t|), which is not differentiable at zero, so no mean exists.",
+        "hi": "exp(−|t|), जो शून्य पर अवकलनीय नहीं, इसलिए कोई माध्य नहीं।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "A fair die is rolled 420 times. Approximate P(sum > 1,500).",
+        "hi": "एक निष्पक्ष पासा 420 बार फेंका गया। P(योग > 1,500) का सन्निकटन करें।"
+      },
+      "a": {
+        "en": "Mean 1,470, variance 420 x 35/12 = 1,225, SD 35; P(Z > 0.857) is about 0.20.",
+        "hi": "माध्य 1,470, प्रसरण 420 x 35/12 = 1,225, मानक विचलन 35; P(Z > 0.857) लगभग 0.20।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Is the mean of Cauchy samples approximately normal for large n?",
+        "hi": "क्या बड़े n पर कॉशी प्रतिदर्शों का माध्य लगभग प्रसामान्य है?"
+      },
+      "a": {
+        "en": "No; it is Cauchy for every n, since the variance is not finite.",
+        "hi": "नहीं; हर n के लिए यह कॉशी ही है, क्योंकि प्रसरण परिमित नहीं।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "How does the CLT justify a large-sample test for a proportion?",
+        "hi": "CLT अनुपात के बड़े-प्रतिदर्श परीक्षण को कैसे सही ठहराता है?"
+      },
+      "a": {
+        "en": "The sample proportion is a mean of Bernoulli variables, so it is approximately normal.",
+        "hi": "प्रतिदर्श अनुपात बर्नूली चरों का माध्य है, इसलिए लगभग प्रसामान्य है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Generating functions turn distributions into functions that are easy to handle.",
+        "hi": "जनक फलन बंटनों को संभालने में आसान फलनों में बदलते हैं।"
+      },
+      "headings": [
+        {
+          "en": "MGF definition and moments.",
+          "hi": "MGF की परिभाषा और आघूर्ण।"
+        },
+        {
+          "en": "Characteristic function definition.",
+          "hi": "अभिलक्षण फलन की परिभाषा।"
+        },
+        {
+          "en": "Why phi always exists.",
+          "hi": "phi हमेशा क्यों मौजूद है।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: uniqueness.",
+        "hi": "निष्कर्ष: अद्वितीयता।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "The CLT explains why the normal law appears so often.",
+        "hi": "CLT समझाता है कि प्रसामान्य नियम इतना आम क्यों है।"
+      },
+      "headings": [
+        {
+          "en": "Statement.",
+          "hi": "कथन।"
+        },
+        {
+          "en": "Expansion of phi.",
+          "hi": "phi का प्रसार।"
+        },
+        {
+          "en": "Limit and Lévy's theorem.",
+          "hi": "सीमा और लेवी का प्रमेय।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: conditions and extensions.",
+        "hi": "निष्कर्ष: शर्तें और विस्तार।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "MGFs show additivity of Poisson variables directly.",
+        "hi": "MGF प्वासों चरों की योगात्मकता सीधे दिखाते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Poisson MGF.",
+          "hi": "प्वासों MGF।"
+        },
+        {
+          "en": "Product for independent sums.",
+          "hi": "स्वतंत्र योगों के लिए गुणनफल।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: uniqueness gives the result.",
+        "hi": "निष्कर्ष: अद्वितीयता से नतीजा।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Lyapunov proved a general CLT under a moment condition in 1901.",
+      "hi": "ल्यापुनोव ने 1901 में आघूर्ण शर्त के तहत सामान्य CLT सिद्ध किया।",
+      "source": "Lyapunov, 1901"
+    },
+    {
+      "en": "Lindeberg gave his sufficient condition for the CLT in 1922.",
+      "hi": "लिंडबर्ग ने 1922 में CLT की अपनी पर्याप्त शर्त दी।",
+      "source": "Mathematische Zeitschrift, 1922"
+    },
+    {
+      "en": "De Moivre approximated the binomial with the normal curve in 1733.",
+      "hi": "डी-मुआवर ने 1733 में द्विपद का प्रसामान्य वक्र से सन्निकटन किया।",
+      "source": "De Moivre, The Doctrine of Chances, 1738 edition"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Paul Lévy",
+      "idea": {
+        "en": "Convergence of characteristic functions gives convergence of distributions.",
+        "hi": "अभिलक्षण फलनों का अभिसरण बंटनों का अभिसरण देता है।"
+      }
+    },
+    {
+      "name": "Pierre-Simon Laplace",
+      "idea": {
+        "en": "Sums of many small independent errors follow the normal law.",
+        "hi": "कई छोटी स्वतंत्र त्रुटियों के योग प्रसामान्य नियम का पालन करते हैं।"
+      }
+    }
+  ],
+  "links": [
+    "statistics/stat-p1-03",
+    "statistics/stat-p1-04",
+    "statistics/stat-p1-06",
+    "statistics/stat-p1-02"
+  ],
+  "diagram": {
+    "en": "Four small histograms of the standardised mean of die rolls for n = 1, 2, 5 and 30, moving from flat to bell-shaped, with a standard normal curve drawn over the n = 30 panel.",
+    "hi": "पासे की फेंकों के मानकीकृत माध्य के चार छोटे आयतचित्र, n = 1, 2, 5 और 30 के लिए, सपाट से घंटी के आकार की ओर जाते हुए, n = 30 वाले पर मानक प्रसामान्य वक्र बना हुआ।"
+  },
+  "factsToCheck": [
+    "Lyapunov 1901; Lindeberg 1922; De Moivre 1733 (published in Doctrine of Chances, 2nd ed. 1738)",
+    "Dice example: P(Z > 0.857) = 0.196"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

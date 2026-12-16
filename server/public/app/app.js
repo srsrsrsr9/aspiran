@@ -1773,8 +1773,10 @@ const OPTIONAL_NAMES = {"geography": "Geography", "sociology": "Sociology", "ant
 /** The optional's page on aspiran.in: both papers, where to start, books and questions. */
 const optionalSite = (k) => `https://aspiran.in/optionals/${k.startsWith("lit-") ? k.slice(4) + "-literature" : k}/?from=app`;
 const optName = (k) => OPTIONAL_NAMES[k] ?? k.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+/** Content packs name literatures "<language>-literature"; the app's keys are "lit-<language>". */
+const optKey = (k) => (/-literature$/.test(k ?? "") ? "lit-" + k.replace(/-literature$/, "") : k);
 function viewOptional(arg) {
-  const all = libraryOf("optional-node").map((i) => i.data).filter((d) => d.optional);
+  const all = libraryOf("optional-node").map((i) => i.data).filter((d) => d.optional).map((d) => ({ ...d, optional: optKey(d.optional) }));
   const [subject, nodeId] = String(arg ?? "").split("/");
   const withNotes = [...new Set(all.map((d) => d.optional))].sort();
   const others = Object.keys(OPTIONAL_NAMES).filter((k) => !withNotes.includes(k)).sort((a, b) => optName(a).localeCompare(optName(b)));

@@ -1,0 +1,343 @@
+{
+  "id": "opt-botany-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "botany",
+  "scope": {
+    "en": "The 25 Botany nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "वनस्पति विज्ञान के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "bot-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Photosynthesis: light reactions, photophosphorylation, C3, C4 and CAM; phloem transport",
+        "hi": "प्रकाश संश्लेषण: प्रकाश अभिक्रियाएँ, प्रकाश फ़ॉस्फ़ोरिलीकरण, C3, C4 और CAM; फ़्लोएम परिवहन"
+      },
+      "why": {
+        "en": "Photosynthesis and C4 pathways are asked every year.",
+        "hi": "प्रकाश संश्लेषण और C4 मार्ग हर साल पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "bot-p1-22",
+      "paper": 1,
+      "title": {
+        "en": "Plant tissue culture: cell, tissue, organ and protoplast culture; somatic hybrids and cybrids; micropropagation",
+        "hi": "पादप ऊतक संवर्धन: कोशिका, ऊतक, अंग और जीवद्रव्यक संवर्धन; कायिक संकर और साइब्रिड; सूक्ष्मप्रवर्धन"
+      },
+      "why": {
+        "en": "Tissue culture and micropropagation are core applied topics.",
+        "hi": "ऊतक संवर्धन और सूक्ष्मप्रवर्धन मुख्य अनुप्रयुक्त विषय हैं।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "bot-p1-16",
+      "paper": 1,
+      "title": {
+        "en": "Embryology: gametophytes, pollination, fertilisation, endosperm, embryo development, polyembryony and apomixis",
+        "hi": "भ्रूण विज्ञान: युग्मकोद्भिद, परागण, निषेचन, भ्रूणपोष, भ्रूण विकास, बहुभ्रूणता और असंगजनन"
+      },
+      "why": {
+        "en": "Embryology and endosperm recur often.",
+        "hi": "भ्रूण विज्ञान और भ्रूणपोष बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "bot-p1-03",
+      "paper": 1,
+      "title": {
+        "en": "Crop diseases caused by viruses, bacteria, mycoplasma, fungi and nematodes; infection and spread",
+        "hi": "विषाणु, जीवाणु, माइकोप्लाज़्मा, कवक और सूत्रकृमि से फ़सल रोग; संक्रमण और प्रसार"
+      },
+      "why": {
+        "en": "Important crop diseases are standard pathology questions.",
+        "hi": "प्रमुख फ़सल रोग पादप रोग विज्ञान के मानक सवाल हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "bot-p2-11",
+      "paper": 2,
+      "title": {
+        "en": "Genetic engineering: gene transfer, transgenic crops and biosafety",
+        "hi": "आनुवंशिक इंजीनियरी: जीन स्थानांतरण, पारजीनी फ़सलें और जैव सुरक्षा"
+      },
+      "why": {
+        "en": "Transgenic crops and biosafety are current topics.",
+        "hi": "पारजीनी फ़सलें और जैव सुरक्षा समसामयिक विषय हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "bot-p1-13",
+      "paper": 1,
+      "title": {
+        "en": "Angiosperm families: Magnoliaceae to Asclepiadaceae",
+        "hi": "आवृतबीजी कुल: मैग्नोलिएसी से ऐस्क्लेपियाडेसी तक"
+      },
+      "why": {
+        "en": "Family descriptions are reliable marks.",
+        "hi": "कुलों का वर्णन भरोसेमंद अंक देता है।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "bot-p2-24",
+      "paper": 2,
+      "title": {
+        "en": "Endangered plants, endemism, IUCN categories and Red Data Books; biodiversity and protected areas",
+        "hi": "संकटग्रस्त पौधे, स्थानिकता, IUCN श्रेणियाँ और रेड डेटा बुक; जैव विविधता और संरक्षित क्षेत्र"
+      },
+      "why": {
+        "en": "Biodiversity and IUCN categories are asked often.",
+        "hi": "जैव विविधता और IUCN श्रेणियाँ अक्सर पूछी जाती हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "bot-p2-08",
+      "paper": 2,
+      "title": {
+        "en": "Nucleic acids and proteins: structure and synthesis; genetic code; regulation of gene expression; gene silencing; multigene families",
+        "hi": "न्यूक्लिक अम्ल और प्रोटीन: संरचना और संश्लेषण; आनुवंशिक कूट; जीन अभिव्यक्ति का नियमन; जीन शमन; बहुजीन कुल"
+      },
+      "why": {
+        "en": "Gene expression and its regulation are core molecular biology.",
+        "hi": "जीन अभिव्यक्ति और उसका नियमन आणविक जीवविज्ञान का केंद्र हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "bot-p2-10",
+      "paper": 2,
+      "title": {
+        "en": "Plant breeding methods: introduction, selection, hybridisation; mutation, polyploidy, male sterility, heterosis, apomixis",
+        "hi": "पादप प्रजनन विधियाँ: प्रवेशन, चयन, संकरण; उत्परिवर्तन, बहुगुणिता, नर बंध्यता, संकर ओज, असंगजनन"
+      },
+      "why": {
+        "en": "Breeding methods and male sterility are frequent.",
+        "hi": "प्रजनन विधियाँ और नर बंध्यता आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "bot-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Gymnosperms: progymnosperms, classification, Cycadales, Ginkgoales, Coniferales, Gnetales",
+        "hi": "अनावृतबीजी: पूर्व-अनावृतबीजी, वर्गीकरण, साइकैडेल्स, गिंकगोएल्स, कोनिफ़रेल्स, नीटेल्स"
+      },
+      "why": {
+        "en": "Gymnosperm orders are a regular question.",
+        "hi": "अनावृतबीजी गण नियमित सवाल हैं।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "bot-p1-07",
+      "paper": 1,
+      "title": {
+        "en": "Bryophytes: structure, reproduction and evolution",
+        "hi": "ब्रायोफ़ाइट: संरचना, जनन और विकास"
+      },
+      "why": {
+        "en": "Bryophyte life cycles and evolution recur.",
+        "hi": "ब्रायोफ़ाइट जीवन चक्र और विकास बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "bot-p1-08",
+      "paper": 1,
+      "title": {
+        "en": "Pteridophytes: structure, reproduction and evolution; cryptogams in India and their importance",
+        "hi": "टेरिडोफ़ाइट: संरचना, जनन और विकास; भारत में अपुष्पोद्भिद और उनका महत्त्व"
+      },
+      "why": {
+        "en": "Pteridophytes and stelar evolution are asked often.",
+        "hi": "टेरिडोफ़ाइट और रंभ विकास अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "bot-p1-18",
+      "paper": 1,
+      "title": {
+        "en": "Domestication and introduction of plants; origin of cultivated plants; Vavilov's centres",
+        "hi": "पौधों का घरेलूकरण और प्रवेशन; कृष्य पौधों की उत्पत्ति; वाविलोव केंद्र"
+      },
+      "why": {
+        "en": "Vavilov's centres are a short, scoring question.",
+        "hi": "वाविलोव केंद्र छोटा, अंक देने वाला सवाल है।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "bot-p1-19",
+      "paper": 1,
+      "title": {
+        "en": "Plants as sources of food, fibre, spices, oils, drugs, timber, gums, resins, dyes and other products",
+        "hi": "भोजन, रेशे, मसाले, तेल, औषधि, इमारती लकड़ी, गोंद, राल, रंजक और दूसरे उत्पादों के स्रोत के रूप में पौधे"
+      },
+      "why": {
+        "en": "Economic botany links to Indian resources.",
+        "hi": "आर्थिक वनस्पति विज्ञान भारतीय संसाधनों से जुड़ता है।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "bot-p2-19",
+      "paper": 2,
+      "title": {
+        "en": "Growth substances and their uses; growth indices; stress physiology",
+        "hi": "वृद्धि पदार्थ और उनके उपयोग; वृद्धि सूचकांक; प्रतिबल शरीरक्रिया"
+      },
+      "why": {
+        "en": "Plant hormones and their uses are frequent.",
+        "hi": "पादप हॉर्मोन और उनके उपयोग आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "bot-p2-04",
+      "paper": 2,
+      "title": {
+        "en": "Mitosis, meiosis and the cell cycle; chromosome variations; polytene and B chromosomes",
+        "hi": "समसूत्री, अर्धसूत्री विभाजन और कोशिका चक्र; गुणसूत्र विभिन्नताएँ; पॉलीटीन और B गुणसूत्र"
+      },
+      "why": {
+        "en": "Cell cycle and chromosome variation are standard.",
+        "hi": "कोशिका चक्र और गुणसूत्र विभिन्नता मानक हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "bot-p2-23",
+      "paper": 2,
+      "title": {
+        "en": "Forest types of India; afforestation, deforestation and social forestry",
+        "hi": "भारत के वन प्रकार; वनरोपण, वनोन्मूलन और सामाजिक वानिकी"
+      },
+      "why": {
+        "en": "Forest types and social forestry are frequent ecology questions.",
+        "hi": "वन प्रकार और सामाजिक वानिकी आम पारिस्थितिकी सवाल हैं।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "bot-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Algae: structure, reproduction and evolution",
+        "hi": "शैवाल: संरचना, जनन और विकास"
+      },
+      "why": {
+        "en": "Algal life cycles and economic uses are asked often.",
+        "hi": "शैवाल जीवन चक्र और आर्थिक उपयोग अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "bot-p2-12",
+      "paper": 2,
+      "title": {
+        "en": "Molecular tools: DNA sequencing, markers, probes, Southern blotting, fingerprinting, PCR and FISH",
+        "hi": "आणविक साधन: DNA अनुक्रमण, चिह्नक, प्रोब, सदर्न ब्लॉटिंग, फ़िंगरप्रिंटिंग, PCR और FISH"
+      },
+      "why": {
+        "en": "PCR and markers are rising topics.",
+        "hi": "PCR और चिह्नक बढ़ते विषय हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "bot-p2-17",
+      "paper": 2,
+      "title": {
+        "en": "Nitrogen fixation and metabolism; enzymes and coenzymes; secondary metabolites",
+        "hi": "नाइट्रोजन स्थिरीकरण और उपापचय; एंज़ाइम और सहएंज़ाइम; द्वितीयक उपापचयज"
+      },
+      "why": {
+        "en": "Nitrogen fixation is a classic physiology question.",
+        "hi": "नाइट्रोजन स्थिरीकरण प्रसिद्ध शरीरक्रिया सवाल है।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "bot-p2-18",
+      "paper": 2,
+      "title": {
+        "en": "Photoreceptors and phytochrome; plant movements; photoperiodism, flowering, vernalisation, senescence",
+        "hi": "प्रकाशग्राही और फ़ाइटोक्रोम; पादप गतियाँ; दीप्तिकालिता, पुष्पन, बसंतीकरण, जीर्णता"
+      },
+      "why": {
+        "en": "Phytochrome and photoperiodism recur.",
+        "hi": "फ़ाइटोक्रोम और दीप्तिकालिता बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "bot-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "Ethnobotany in India; energy plantations; botanical gardens and herbaria",
+        "hi": "भारत में नृवनस्पति विज्ञान; ऊर्जा रोपण; वनस्पति उद्यान और पादपालय"
+      },
+      "why": {
+        "en": "Ethnobotany in India is a frequent short question.",
+        "hi": "भारत में नृवनस्पति विज्ञान आम छोटा सवाल है।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "bot-p1-15",
+      "paper": 1,
+      "title": {
+        "en": "Plant anatomy: stomata, trichomes, unusual secondary growth, C3 and C4 anatomy, xylem and phloem, wood anatomy",
+        "hi": "पादप शारीरिकी: रंध्र, रोम, असामान्य द्वितीयक वृद्धि, C3 और C4 शारीरिकी, जाइलम और फ़्लोएम, काष्ठ शारीरिकी"
+      },
+      "why": {
+        "en": "Anomalous secondary growth and Kranz anatomy are standard.",
+        "hi": "असामान्य द्वितीयक वृद्धि और क्रांज़ शारीरिकी मानक हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "bot-p2-26",
+      "paper": 2,
+      "title": {
+        "en": "Biogeochemical cycles, global warming, invasive species and EIA; phytogeographical regions of India",
+        "hi": "जैव-भू-रासायनिक चक्र, वैश्विक तापन, आक्रामक प्रजातियाँ और पर्यावरण प्रभाव आकलन; भारत के पादप-भौगोलिक प्रदेश"
+      },
+      "why": {
+        "en": "Climate change and invasive species are current topics.",
+        "hi": "जलवायु परिवर्तन और आक्रामक प्रजातियाँ समसामयिक विषय हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "bot-p2-06",
+      "paper": 2,
+      "title": {
+        "en": "Linkage, crossing over and gene mapping; sex chromosomes and sex determination",
+        "hi": "सहलग्नता, जीन-विनिमय और जीन मानचित्रण; लिंग गुणसूत्र और लिंग निर्धारण"
+      },
+      "why": {
+        "en": "Linkage and mapping are regular genetics questions.",
+        "hi": "सहलग्नता और मानचित्रण नियमित आनुवंशिकी सवाल हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "id": "civ-p1-05",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "civil-engineering",
+  "paper": 1,
+  "why": {
+    "en": "Beam deflection is a numerical favourite in Civil Engineering Paper 1. Questions ask you to find slope and deflection by Macaulay's method, moment-area theorems, the conjugate beam method or unit load, often for overhanging or partly loaded beams. This note gives each method, when to use it, and the standard results to check answers.",
+    "hi": "धरन विक्षेप सिविल इंजीनियरिंग पेपर 1 में संख्यात्मक प्रश्नों का पसंदीदा विषय है। प्रश्न मैकॉले विधि, आघूर्ण-क्षेत्रफल प्रमेयों, संयुग्मी धरन विधि या इकाई भार से ढाल और विक्षेप निकालने को कहते हैं, अक्सर बाहर निकली या आंशिक रूप से लदी धरनों के लिए। यह नोट हर विधि, उसे कब उपयोग करें, और उत्तर जाँचने के लिए मानक परिणाम देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Using Macaulay's method, find the maximum deflection of a simply supported beam of span L with a point load W at distance a from the left support.",
+        "hi": "मैकॉले विधि से, L विस्तार की सरल आलंबित धरन पर बाएँ आलंब से a दूरी पर बिंदु भार W के लिए अधिकतम विक्षेप निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "State the moment-area theorems and use them to find the deflection at the free end of a cantilever with uniformly distributed load.",
+        "hi": "आघूर्ण-क्षेत्रफल प्रमेय बताइए और उनसे समान वितरित भार वाले कैंटीलीवर के मुक्त सिरे पर विक्षेप निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Explain the conjugate beam method and the support conditions of the conjugate beam.",
+        "hi": "संयुग्मी धरन विधि और संयुग्मी धरन की आलंब शर्तें समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Basic equation\nFor small deflections, the elastic curve satisfies EI d²y/dx² = M, where y is deflection, EI flexural rigidity and M the bending moment. Integrating once gives slope; integrating again gives deflection. Constants come from boundary conditions: zero deflection at simple supports; zero slope and deflection at a fixed end. Sign conventions must be held consistently; a sagging moment is usually positive.\nWhy do the boundary conditions differ for a simple support and a fixed end?\n\n2. Macaulay's method\nWhen loads change along the span, writing a separate moment equation for each segment creates many constants. Macaulay's method writes one equation for the whole beam using brackets ⟨x − a⟩ that count only when x > a and are integrated as a whole. Only two constants remain. For a simply supported beam with central load W, the maximum deflection is WL³/(48EI); for uniform load w, it is 5wL⁴/(384EI).\nWhy does Macaulay's bracket reduce the number of constants?\n\n3. Moment-area theorems\nMohr's first theorem: the change in slope between two points equals the area of the M/EI diagram between them. The second theorem: the deviation of one point from the tangent at another equals the first moment of that area about the first point. For a cantilever, the tangent at the fixed end is horizontal, so the free-end deflection is the moment of the M/EI area about the free end: wL⁴/(8EI) for uniform load and WL³/(3EI) for an end load.\nWhy is the moment-area method especially easy for cantilevers?\n\n4. Conjugate beam method\nThe conjugate beam has the same span, loaded by the M/EI diagram. Shear in the conjugate beam gives slope in the real beam, and moment gives deflection. Supports change: a fixed end becomes free, a free end becomes fixed, a simple end stays simple, and an interior hinge becomes an interior support. The method is useful for beams with varying EI, such as stepped shafts or haunched girders, where the M/EI diagram is simply drawn in steps.\nWhy does a fixed end become a free end in the conjugate beam?\n\n5. Unit load method and limits\nBy virtual work, deflection at a point is ∫(Mm/EI)dx, where m is the moment from a unit load at that point in the direction wanted. It extends naturally to frames and trusses. Codes limit deflection to protect finishes and comfort; IS 456 sets span/250 for total deflection in reinforced concrete.\nWhy do codes limit deflection even when stresses are safe?",
+    "hi": "1. मूल समीकरण\nछोटे विक्षेपों के लिए प्रत्यास्थ वक्र EI d²y/dx² = M मानता है, जहाँ y विक्षेप, EI आनमनी दृढ़ता और M बंकन आघूर्ण है। एक बार समाकलन से ढाल मिलती है; दोबारा समाकलन से विक्षेप। अचर सीमा शर्तों से आते हैं: सरल आलंबों पर शून्य विक्षेप; जड़ित सिरे पर शून्य ढाल और विक्षेप। चिह्न परिपाटी लगातार एक रखनी चाहिए; झोल वाला आघूर्ण आमतौर पर धनात्मक माना जाता है।\nसरल आलंब और जड़ित सिरे की सीमा शर्तें अलग क्यों हैं?\n\n2. मैकॉले विधि\nजब भार विस्तार के साथ बदलते हैं, तो हर खंड के लिए अलग आघूर्ण समीकरण लिखने से कई अचर बनते हैं। मैकॉले विधि पूरी धरन के लिए एक समीकरण लिखती है, ⟨x − a⟩ कोष्ठकों के साथ जो केवल x > a पर गिने जाते हैं और पूरे के पूरे समाकलित होते हैं। केवल दो अचर बचते हैं। केंद्रीय भार W वाली सरल आलंबित धरन के लिए अधिकतम विक्षेप WL³/(48EI) है; समान भार w के लिए 5wL⁴/(384EI)।\nमैकॉले कोष्ठक अचरों की संख्या क्यों घटाता है?\n\n3. आघूर्ण-क्षेत्रफल प्रमेय\nमोर का पहला प्रमेय: दो बिंदुओं के बीच ढाल का बदलाव उनके बीच M/EI आरेख के क्षेत्रफल के बराबर है। दूसरा प्रमेय: एक बिंदु का दूसरे बिंदु पर स्पर्श रेखा से विचलन उस क्षेत्रफल के पहले बिंदु के सापेक्ष प्रथम आघूर्ण के बराबर है। कैंटीलीवर में जड़ित सिरे की स्पर्श रेखा क्षैतिज है, इसलिए मुक्त सिरे का विक्षेप मुक्त सिरे के सापेक्ष M/EI क्षेत्रफल का आघूर्ण है: समान भार के लिए wL⁴/(8EI) और सिरे के भार के लिए WL³/(3EI)।\nकैंटीलीवर के लिए आघूर्ण-क्षेत्रफल विधि ख़ास तौर पर आसान क्यों है?\n\n4. संयुग्मी धरन विधि\nसंयुग्मी धरन का विस्तार वही होता है, और उस पर M/EI आरेख का भार होता है। संयुग्मी धरन में अपरूपण असली धरन में ढाल देता है, और आघूर्ण विक्षेप देता है। आलंब बदलते हैं: जड़ित सिरा मुक्त बनता है, मुक्त सिरा जड़ित, सरल सिरा सरल रहता है, और आंतरिक कब्ज़ा आंतरिक आलंब बनता है। यह विधि बदलते EI वाली धरनों के लिए उपयोगी है, जैसे सीढ़ीदार शाफ़्ट या मोटे सिरों वाली गर्डर, जहाँ M/EI आरेख बस सीढ़ियों में बनाया जाता है।\nसंयुग्मी धरन में जड़ित सिरा मुक्त सिरा क्यों बनता है?\n\n5. इकाई भार विधि और सीमाएँ\nआभासी कार्य से किसी बिंदु पर विक्षेप ∫(Mm/EI)dx है, जहाँ m उस बिंदु पर चाही गई दिशा में इकाई भार से आघूर्ण है। यह फ़्रेमों और कैंचियों तक सहज रूप से फैलती है। संहिताएँ फ़िनिश और आराम बचाने के लिए विक्षेप सीमित करती हैं; IS 456 प्रबलित कंक्रीट में कुल विक्षेप के लिए विस्तार/250 तय करती है।\nप्रतिबल सुरक्षित होने पर भी संहिताएँ विक्षेप क्यों सीमित करती हैं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "EI y'' = M; boundary conditions.",
+      "Macaulay brackets; WL³/48EI; 5wL⁴/384EI.",
+      "Moment-area theorems; cantilever wL⁴/8EI, WL³/3EI.",
+      "Conjugate beam supports; unit load; IS 456 span/250."
+    ],
+    "hi": [
+      "EI y'' = M; सीमा शर्तें।",
+      "मैकॉले कोष्ठक; WL³/48EI; 5wL⁴/384EI।",
+      "आघूर्ण-क्षेत्रफल प्रमेय; कैंटीलीवर wL⁴/8EI, WL³/3EI।",
+      "संयुग्मी धरन आलंब; इकाई भार; IS 456 विस्तार/250।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is flexural rigidity?",
+        "hi": "आनमनी दृढ़ता क्या है?"
+      },
+      "a": {
+        "en": "EI, the product of Young's modulus and moment of inertia, resisting bending.",
+        "hi": "EI, यंग मापांक और जड़त्व आघूर्ण का गुणनफल, जो बंकन का विरोध करता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a conjugate beam?",
+        "hi": "संयुग्मी धरन क्या है?"
+      },
+      "a": {
+        "en": "An imaginary beam loaded with M/EI whose shear and moment give slope and deflection of the real beam.",
+        "hi": "M/EI से लदी काल्पनिक धरन जिसका अपरूपण और आघूर्ण असली धरन की ढाल और विक्षेप देते हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "State Mohr's first moment-area theorem.",
+        "hi": "मोर का पहला आघूर्ण-क्षेत्रफल प्रमेय बताएँ।"
+      },
+      "a": {
+        "en": "Change of slope between two points equals the M/EI area between them.",
+        "hi": "दो बिंदुओं के बीच ढाल का बदलाव उनके बीच M/EI क्षेत्रफल के बराबर है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare Macaulay and moment-area methods.",
+        "hi": "मैकॉले और आघूर्ण-क्षेत्रफल विधियों की तुलना करें।"
+      },
+      "a": {
+        "en": "Macaulay gives the full elastic curve; moment-area is quicker for slope or deflection at chosen points.",
+        "hi": "मैकॉले पूरा प्रत्यास्थ वक्र देता है; आघूर्ण-क्षेत्रफल चुने बिंदुओं पर ढाल या विक्षेप के लिए जल्दी है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare deflection of a cantilever and a simply supported beam under the same UDL and span.",
+        "hi": "समान UDL और विस्तार पर कैंटीलीवर और सरल आलंबित धरन के विक्षेप की तुलना करें।"
+      },
+      "a": {
+        "en": "Cantilever wL⁴/8EI is 9.6 times the simply supported 5wL⁴/384EI.",
+        "hi": "कैंटीलीवर wL⁴/8EI, सरल आलंबित 5wL⁴/384EI का 9.6 गुना है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a structure where deflection governs design.",
+        "hi": "ऐसी संरचना बताएँ जहाँ विक्षेप डिज़ाइन तय करता है।"
+      },
+      "a": {
+        "en": "Long-span floor slabs supporting brittle partitions.",
+        "hi": "भंगुर दीवारों को सहारा देने वाली लंबे विस्तार की फ़र्श पट्टियाँ।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give the code deflection limit for RC beams.",
+        "hi": "RC धरनों के लिए संहिता विक्षेप सीमा बताएँ।"
+      },
+      "a": {
+        "en": "Span/250 for total deflection under IS 456.",
+        "hi": "IS 456 के तहत कुल विक्षेप के लिए विस्तार/250।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "If span doubles under central point load, deflection changes by?",
+        "hi": "केंद्रीय बिंदु भार पर विस्तार दोगुना हो तो विक्षेप कितना बदलेगा?"
+      },
+      "a": {
+        "en": "Eight times, since δ ∝ L³.",
+        "hi": "आठ गुना, क्योंकि δ ∝ L³।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A beam's EI varies along its length. Which method suits?",
+        "hi": "धरन का EI लंबाई के साथ बदलता है। कौन-सी विधि ठीक है?"
+      },
+      "a": {
+        "en": "Conjugate beam or moment-area with the M/EI diagram.",
+        "hi": "M/EI आरेख के साथ संयुग्मी धरन या आघूर्ण-क्षेत्रफल।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Deflection at a truss joint is needed. Which method?",
+        "hi": "कैंची के जोड़ पर विक्षेप चाहिए। कौन-सी विधि?"
+      },
+      "a": {
+        "en": "Unit load method: Σ(Fu L/AE).",
+        "hi": "इकाई भार विधि: Σ(Fu L/AE)।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "One equation, two constants.",
+        "hi": "एक समीकरण, दो अचर।"
+      },
+      "headings": [
+        {
+          "en": "Reactions and moment equation.",
+          "hi": "प्रतिक्रियाएँ और आघूर्ण समीकरण।"
+        },
+        {
+          "en": "Integrate with brackets.",
+          "hi": "कोष्ठकों के साथ समाकलन।"
+        },
+        {
+          "en": "Constants from supports.",
+          "hi": "आलंबों से अचर।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: locate zero slope.",
+        "hi": "निष्कर्ष: शून्य ढाल का स्थान।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Area gives slope, moment gives deflection.",
+        "hi": "क्षेत्रफल ढाल देता है, आघूर्ण विक्षेप।"
+      },
+      "headings": [
+        {
+          "en": "Theorems.",
+          "hi": "प्रमेय।"
+        },
+        {
+          "en": "M/EI diagram.",
+          "hi": "M/EI आरेख।"
+        },
+        {
+          "en": "Moment about free end.",
+          "hi": "मुक्त सिरे के सापेक्ष आघूर्ण।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: wL⁴/8EI.",
+        "hi": "निष्कर्ष: wL⁴/8EI।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Swap supports, load with M/EI.",
+        "hi": "आलंब बदलें, M/EI से लादें।"
+      },
+      "headings": [
+        {
+          "en": "Principle.",
+          "hi": "सिद्धांत।"
+        },
+        {
+          "en": "Support table.",
+          "hi": "आलंब सारणी।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: example.",
+        "hi": "निष्कर्ष: उदाहरण।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "IS 456:2000 limits final deflection of RC flexural members to span/250, and to span/350 or 20 mm after partitions are built.",
+      "hi": "IS 456:2000 RC आनमनी सदस्यों का अंतिम विक्षेप विस्तार/250 तक, और दीवारें बनने के बाद विस्तार/350 या 20 mm तक सीमित करती है।",
+      "source": "IS 456:2000, clause 23.2"
+    },
+    {
+      "en": "Long-span footbridges are checked for deflection and vibration, as London's Millennium Bridge showed when it swayed on opening in 2000.",
+      "hi": "लंबे विस्तार के पैदल पुलों में विक्षेप और कंपन जाँचे जाते हैं, जैसा लंदन के मिलेनियम ब्रिज ने 2000 में खुलने पर हिलकर दिखाया।",
+      "source": "Arup, Millennium Bridge reports"
+    },
+    {
+      "en": "W. H. Macaulay published his bracket method in the Messenger of Mathematics in 1919.",
+      "hi": "डब्ल्यू. एच. मैकॉले ने अपनी कोष्ठक विधि 1919 में Messenger of Mathematics में प्रकाशित की।",
+      "source": "Macaulay, 1919"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Otto Mohr",
+      "idea": {
+        "en": "Slopes and deflections follow from the area and moment of the M/EI diagram.",
+        "hi": "ढाल और विक्षेप M/EI आरेख के क्षेत्रफल और आघूर्ण से निकलते हैं।"
+      }
+    },
+    {
+      "name": "Alberto Castigliano",
+      "idea": {
+        "en": "Deflections can be found from derivatives of strain energy.",
+        "hi": "विक्षेप विकृति ऊर्जा के अवकलजों से निकाले जा सकते हैं।"
+      }
+    }
+  ],
+  "links": [
+    "civil-engineering/civ-p1-04",
+    "civil-engineering/civ-p1-07",
+    "civil-engineering/civ-p1-15",
+    "civil-engineering/civ-p1-08"
+  ],
+  "diagram": {
+    "en": "A simply supported beam with a point load, its sagging elastic curve drawn dashed below, then under it the bending moment diagram as a triangle and the M/EI diagram, with arrows showing area giving slope and moment giving deflection.",
+    "hi": "बिंदु भार वाली सरल आलंबित धरन, नीचे बिंदुदार झोलता प्रत्यास्थ वक्र, उसके नीचे त्रिभुज के रूप में बंकन आघूर्ण आरेख और M/EI आरेख, तीर दिखाते कि क्षेत्रफल ढाल और आघूर्ण विक्षेप देता है।"
+  },
+  "factsToCheck": [
+    "IS 456 clause 23.2 limits (span/250; span/350 or 20 mm)"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

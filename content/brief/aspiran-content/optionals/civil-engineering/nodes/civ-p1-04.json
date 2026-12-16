@@ -1,0 +1,292 @@
+{
+  "id": "civ-p1-04",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "civil-engineering",
+  "paper": 1,
+  "why": {
+    "en": "The theory of simple bending is the base of beam design and appears every year in Civil Engineering Paper 1, usually as a numerical on bending stress, section modulus or shear stress distribution. This note states the assumptions, derives the flexure formula, gives shear stress in common sections and explains beams of uniform strength.",
+    "hi": "सरल बंकन का सिद्धांत धरन डिज़ाइन का आधार है और सिविल इंजीनियरिंग पेपर 1 में हर साल आता है, आमतौर पर बंकन प्रतिबल, परिच्छेद मापांक या अपरूपण प्रतिबल वितरण पर संख्यात्मक के रूप में। यह नोट मान्यताएँ बताता है, आनमन सूत्र निकालता है, आम परिच्छेदों में अपरूपण प्रतिबल देता है और समान सामर्थ्य की धरनें समझाता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "State the assumptions of the theory of simple bending and derive M/I = σ/y = E/R.",
+        "hi": "सरल बंकन सिद्धांत की मान्यताएँ बताइए और M/I = σ/y = E/R निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Derive the shear stress distribution in a rectangular section and show that the maximum is 1.5 times the average.",
+        "hi": "आयताकार परिच्छेद में अपरूपण प्रतिबल वितरण निकालिए और दिखाइए कि अधिकतम मान औसत का 1.5 गुना है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What is a beam of uniform strength? How is it achieved for a cantilever with a point load at the free end?",
+        "hi": "समान सामर्थ्य की धरन क्या है? मुक्त सिरे पर बिंदु भार वाले कैंटीलीवर में इसे कैसे पाया जाता है?"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Assumptions\nSimple bending, also called pure bending, means a beam segment carries a constant bending moment with no shear force. The theory assumes: the material is homogeneous, isotropic and linearly elastic; Young's modulus is the same in tension and compression; plane sections remain plane after bending; the radius of curvature is large compared with the depth; and each layer expands or contracts freely. These assumptions, attributed to Euler and Bernoulli, give accurate results for slender beams.\nWhy must the radius of curvature be large compared with depth?\n\n2. The flexure formula\nIn a bent beam, fibres on the concave side shorten and those on the convex side lengthen. Between them lies the neutral surface, where strain is zero. A fibre at distance y from it has strain y/R, so stress σ = Ey/R. For equilibrium, the total axial force must be zero, which places the neutral axis through the centroid. The moment of the stresses equals M, giving M = (E/R)∫y²dA = EI/R. Together: M/I = σ/y = E/R.\nWhy must the neutral axis pass through the centroid?\n\n3. Section modulus\nMaximum stress occurs at the extreme fibre, σ_max = M/Z, where Z = I/y_max is the section modulus. For a rectangle of width b and depth d, Z = bd²/6, so depth matters more than width. This is why joists are placed with the deeper side vertical and why I-sections, which put most material far from the neutral axis, are efficient. For a circular section, Z = πd³/32.\nWhy are I-sections more efficient than rectangles of the same area?\n\n4. Shear stress distribution\nWhen shear force V acts, the shear stress at a level is τ = VAȳ/(Ib), where Aȳ is the first moment of the area beyond that level and b the width there. In a rectangle the distribution is parabolic, zero at top and bottom and maximum at the neutral axis, equal to 1.5 times the average V/(bd). In a circle the maximum is 4/3 of the average. In an I-section the web carries most of the shear, with a jump at the flange-web junction.\nWhy does shear stress jump at the flange-web junction?\n\n5. Beams of uniform strength\nA beam of uniform strength has the same maximum bending stress at every section, saving material. Since σ = M/Z, the section must vary so that Z follows M. For a cantilever with end load W, M = Wx; keeping depth constant, width must grow linearly from the free end; keeping width constant, depth must vary as the square root of x. Leaf springs and tapered girders apply this idea.\nWhy are leaf springs built as stacked plates?",
+    "hi": "1. मान्यताएँ\nसरल बंकन, जिसे शुद्ध बंकन भी कहते हैं, का अर्थ है कि धरन का खंड बिना अपरूपण बल के स्थिर बंकन आघूर्ण सहता है। सिद्धांत मानता है: पदार्थ समांगी, समदैशिक और रैखिक प्रत्यास्थ है; यंग मापांक तनाव और संपीडन में एक है; बंकन के बाद समतल परिच्छेद समतल रहते हैं; वक्रता त्रिज्या गहराई की तुलना में बड़ी है; और हर परत आज़ादी से फैलती या सिकुड़ती है। ऑयलर और बर्नूली से जुड़ी ये मान्यताएँ पतली धरनों के लिए सटीक नतीजे देती हैं।\nवक्रता त्रिज्या का गहराई की तुलना में बड़ा होना क्यों ज़रूरी है?\n\n2. आनमन सूत्र\nमुड़ी धरन में अवतल ओर के तंतु छोटे होते हैं और उत्तल ओर के लंबे। उनके बीच उदासीन सतह होती है, जहाँ विकृति शून्य है। उससे y दूरी पर तंतु की विकृति y/R है, इसलिए प्रतिबल σ = Ey/R। संतुलन के लिए कुल अक्षीय बल शून्य होना चाहिए, जिससे उदासीन अक्ष केंद्रक से गुज़रता है। प्रतिबलों का आघूर्ण M के बराबर है, जिससे M = (E/R)∫y²dA = EI/R मिलता है। मिलाकर: M/I = σ/y = E/R।\nउदासीन अक्ष का केंद्रक से गुज़रना क्यों ज़रूरी है?\n\n3. परिच्छेद मापांक\nअधिकतम प्रतिबल सबसे बाहरी तंतु पर होता है, σ_max = M/Z, जहाँ Z = I/y_max परिच्छेद मापांक है। चौड़ाई b और गहराई d के आयत के लिए Z = bd²/6, इसलिए चौड़ाई से ज़्यादा गहराई मायने रखती है। इसीलिए कड़ियाँ गहरी ओर ऊर्ध्वाधर रखकर लगाई जाती हैं और I-परिच्छेद, जो ज़्यादातर पदार्थ उदासीन अक्ष से दूर रखते हैं, कुशल हैं। वृत्ताकार परिच्छेद के लिए Z = πd³/32।\nसमान क्षेत्रफल के आयत से I-परिच्छेद ज़्यादा कुशल क्यों हैं?\n\n4. अपरूपण प्रतिबल वितरण\nअपरूपण बल V लगने पर किसी स्तर पर अपरूपण प्रतिबल τ = VAȳ/(Ib) है, जहाँ Aȳ उस स्तर से आगे के क्षेत्रफल का प्रथम आघूर्ण और b वहाँ की चौड़ाई है। आयत में वितरण परवलयिक है, ऊपर और नीचे शून्य और उदासीन अक्ष पर अधिकतम, जो औसत V/(bd) का 1.5 गुना है। वृत्त में अधिकतम औसत का 4/3 है। I-परिच्छेद में ज़्यादातर अपरूपण जाल सहता है, और फ़्लैंज-जाल जोड़ पर उछाल होता है।\nफ़्लैंज-जाल जोड़ पर अपरूपण प्रतिबल में उछाल क्यों होता है?\n\n5. समान सामर्थ्य की धरनें\nसमान सामर्थ्य की धरन में हर परिच्छेद पर अधिकतम बंकन प्रतिबल एक ही होता है, जिससे पदार्थ बचता है। चूँकि σ = M/Z, परिच्छेद ऐसे बदलना चाहिए कि Z, M के साथ चले। सिरे पर भार W वाले कैंटीलीवर के लिए M = Wx; गहराई स्थिर रखें तो चौड़ाई मुक्त सिरे से रैखिक रूप से बढ़नी चाहिए; चौड़ाई स्थिर रखें तो गहराई x के वर्गमूल की तरह बदलनी चाहिए। पत्ती कमानियाँ और पतली होती गर्डरें यही विचार अपनाती हैं।\nपत्ती कमानियाँ परत-दर-परत प्लेटों से क्यों बनाई जाती हैं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Assumptions of Euler-Bernoulli bending.",
+      "M/I = σ/y = E/R; neutral axis at centroid.",
+      "Z = I/y_max; rectangle bd²/6; circle πd³/32; I-sections.",
+      "τ = VAȳ/(Ib); 1.5 and 4/3 factors; uniform strength."
+    ],
+    "hi": [
+      "ऑयलर-बर्नूली बंकन की मान्यताएँ।",
+      "M/I = σ/y = E/R; उदासीन अक्ष केंद्रक पर।",
+      "Z = I/y_max; आयत bd²/6; वृत्त πd³/32; I-परिच्छेद।",
+      "τ = VAȳ/(Ib); 1.5 और 4/3 गुणक; समान सामर्थ्य।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is the neutral axis?",
+        "hi": "उदासीन अक्ष क्या है?"
+      },
+      "a": {
+        "en": "The line in a cross-section where bending stress and strain are zero.",
+        "hi": "परिच्छेद की वह रेखा जहाँ बंकन प्रतिबल और विकृति शून्य हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is section modulus?",
+        "hi": "परिच्छेद मापांक क्या है?"
+      },
+      "a": {
+        "en": "Z = I/y_max, the ratio of moment of inertia to distance of the extreme fibre.",
+        "hi": "Z = I/y_max, जड़त्व आघूर्ण और सबसे बाहरी तंतु की दूरी का अनुपात।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is pure bending?",
+        "hi": "शुद्ध बंकन क्या है?"
+      },
+      "a": {
+        "en": "Bending under constant moment with zero shear force.",
+        "hi": "शून्य अपरूपण बल के साथ स्थिर आघूर्ण के तहत बंकन।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare maximum shear stress in rectangular and circular sections.",
+        "hi": "आयताकार और वृत्ताकार परिच्छेदों में अधिकतम अपरूपण प्रतिबल की तुलना करें।"
+      },
+      "a": {
+        "en": "Rectangle: 1.5 × average; circle: 4/3 × average.",
+        "hi": "आयत: 1.5 × औसत; वृत्त: 4/3 × औसत।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare increasing width and depth of a rectangular beam.",
+        "hi": "आयताकार धरन की चौड़ाई और गहराई बढ़ाने की तुलना करें।"
+      },
+      "a": {
+        "en": "Z grows linearly with width but with the square of depth.",
+        "hi": "Z चौड़ाई के साथ रैखिक पर गहराई के वर्ग के साथ बढ़ता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a practical beam of uniform strength.",
+        "hi": "समान सामर्थ्य की एक व्यावहारिक धरन बताएँ।"
+      },
+      "a": {
+        "en": "The leaf spring of a truck.",
+        "hi": "ट्रक की पत्ती कमानी।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a section that is efficient in bending.",
+        "hi": "बंकन में कुशल परिच्छेद बताएँ।"
+      },
+      "a": {
+        "en": "The rolled steel I-section.",
+        "hi": "बेल्लित इस्पात I-परिच्छेद।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "A 200 × 400 mm beam carries M = 80 kN·m. Find σ_max.",
+        "hi": "200 × 400 mm धरन पर M = 80 kN·m है। σ_max निकालें।"
+      },
+      "a": {
+        "en": "Z = 200×400²/6 = 5.33×10⁶ mm³; σ = 15 N/mm².",
+        "hi": "Z = 200×400²/6 = 5.33×10⁶ mm³; σ = 15 N/mm²।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Doubling depth of a rectangular beam changes bending capacity by?",
+        "hi": "आयताकार धरन की गहराई दोगुनी करने से बंकन क्षमता कितनी बदलती है?"
+      },
+      "a": {
+        "en": "Four times, since Z ∝ d².",
+        "hi": "चार गुना, क्योंकि Z ∝ d²।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Shear force 60 kN on 200 × 300 mm. Maximum shear stress?",
+        "hi": "200 × 300 mm पर अपरूपण बल 60 kN। अधिकतम अपरूपण प्रतिबल?"
+      },
+      "a": {
+        "en": "Average 1.0 N/mm²; maximum 1.5 N/mm².",
+        "hi": "औसत 1.0 N/mm²; अधिकतम 1.5 N/mm²।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Plane sections give linear strain.",
+        "hi": "समतल परिच्छेद रैखिक विकृति देते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Assumptions.",
+          "hi": "मान्यताएँ।"
+        },
+        {
+          "en": "Strain and stress.",
+          "hi": "विकृति और प्रतिबल।"
+        },
+        {
+          "en": "Force and moment equilibrium.",
+          "hi": "बल और आघूर्ण संतुलन।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: the formula.",
+        "hi": "निष्कर्ष: सूत्र।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "First moment drives shear.",
+        "hi": "प्रथम आघूर्ण अपरूपण चलाता है।"
+      },
+      "headings": [
+        {
+          "en": "General formula.",
+          "hi": "सामान्य सूत्र।"
+        },
+        {
+          "en": "Rectangle.",
+          "hi": "आयत।"
+        },
+        {
+          "en": "Parabola and 1.5 factor.",
+          "hi": "परवलय और 1.5 गुणक।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: other sections.",
+        "hi": "निष्कर्ष: अन्य परिच्छेद।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Let Z follow M.",
+        "hi": "Z को M के साथ चलने दें।"
+      },
+      "headings": [
+        {
+          "en": "Principle.",
+          "hi": "सिद्धांत।"
+        },
+        {
+          "en": "Constant depth.",
+          "hi": "स्थिर गहराई।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: constant width.",
+        "hi": "निष्कर्ष: स्थिर चौड़ाई।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "IS 800:2007 is India's code for general construction in steel, using limit state design of beams.",
+      "hi": "IS 800:2007 इस्पात में सामान्य निर्माण के लिए भारत की संहिता है, जो धरनों का सीमा अवस्था डिज़ाइन अपनाती है।",
+      "source": "Bureau of Indian Standards, IS 800:2007"
+    },
+    {
+      "en": "Galileo's 1638 Two New Sciences analysed the strength of a cantilever, an early step toward bending theory.",
+      "hi": "गैलीलियो की 1638 की Two New Sciences ने कैंटीलीवर की सामर्थ्य का विश्लेषण किया, जो बंकन सिद्धांत की ओर शुरुआती कदम था।",
+      "source": "Galileo, Discorsi, 1638"
+    },
+    {
+      "en": "Indian Railways bridge girders use I- and box-sections to place steel far from the neutral axis.",
+      "hi": "भारतीय रेल के पुल गर्डर इस्पात को उदासीन अक्ष से दूर रखने के लिए I- और बॉक्स-परिच्छेद उपयोग करते हैं।",
+      "source": "Indian Railways bridge standards (RDSO)"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Leonhard Euler",
+      "idea": {
+        "en": "Elastic beams obey a curvature-moment relation that can be solved for deflection and buckling.",
+        "hi": "प्रत्यास्थ धरनें वक्रता-आघूर्ण संबंध मानती हैं जिसे विक्षेप और कुंचन के लिए हल किया जा सकता है।"
+      }
+    },
+    {
+      "name": "D. J. Jourawski",
+      "idea": {
+        "en": "Shear stress in a beam can be found from the change of bending stress along its length.",
+        "hi": "धरन में अपरूपण प्रतिबल उसकी लंबाई के साथ बंकन प्रतिबल के बदलाव से निकाला जा सकता है।"
+      }
+    }
+  ],
+  "links": [
+    "civil-engineering/civ-p1-03",
+    "civil-engineering/civ-p1-05",
+    "civil-engineering/civ-p1-12",
+    "civil-engineering/civ-p1-14"
+  ],
+  "diagram": {
+    "en": "A beam segment bent into an arc with the top fibres shortened and bottom lengthened; beside it a rectangular cross-section with a straight-line bending stress diagram and a parabolic shear stress diagram peaking at the neutral axis.",
+    "hi": "चाप में मुड़ा धरन खंड, ऊपरी तंतु छोटे और निचले लंबे; बगल में आयताकार परिच्छेद, सीधी रेखा वाला बंकन प्रतिबल आरेख और उदासीन अक्ष पर शिखर वाला परवलयिक अपरूपण प्रतिबल आरेख।"
+  },
+  "factsToCheck": [
+    "IS 800 current edition (2007) as of December 2026"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

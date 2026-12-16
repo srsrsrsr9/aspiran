@@ -1,0 +1,297 @@
+{
+  "id": "stat-p1-11",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "statistics",
+  "paper": 1,
+  "why": {
+    "en": "Testing of hypotheses carries heavy weight in Statistics Paper 1. Questions ask you to state and prove the Neyman-Pearson lemma, construct most powerful and uniformly most powerful tests, use monotone likelihood ratio, and explain UMP unbiased tests. This note sets out the logic from error types to UMPU tests with standard examples.",
+    "hi": "परिकल्पना परीक्षण सांख्यिकी पेपर 1 में भारी वज़न रखता है। सवाल नेमन-पियर्सन प्रमेयिका बताने और सिद्ध करने, सबसे शक्तिशाली और एकसमान सबसे शक्तिशाली परीक्षण बनाने, एकदिष्ट संभाविता अनुपात इस्तेमाल करने, और UMP अनभिनत परीक्षण समझाने को कहते हैं। यह नोट त्रुटि के प्रकारों से UMPU परीक्षणों तक का तर्क मानक उदाहरणों के साथ रखता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "State and prove the Neyman-Pearson lemma.",
+        "hi": "नेमन-पियर्सन प्रमेयिका बताइए और सिद्ध कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 20,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Obtain the most powerful test for H0: mu = mu0 against H1: mu = mu1 (mu1 > mu0) for a normal mean with known variance. Is it UMP for H1: mu > mu0?",
+        "hi": "ज्ञात प्रसरण वाले प्रसामान्य माध्य के लिए H0: mu = mu0 के विरुद्ध H1: mu = mu1 (mu1 > mu0) का सबसे शक्तिशाली परीक्षण प्राप्त कीजिए। क्या यह H1: mu > mu0 के लिए UMP है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Define the monotone likelihood ratio property and explain its role in constructing UMP tests.",
+        "hi": "एकदिष्ट संभाविता अनुपात गुण को परिभाषित कीजिए और UMP परीक्षण बनाने में उसकी भूमिका समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    }
+  ],
+  "note": {
+    "en": "1. Basic ideas\nA statistical hypothesis is a statement about a population distribution. The null H0 is tested against an alternative H1. A test is a rule, often a critical region C, for rejecting H0. A type I error rejects a true H0; its probability, the size, is alpha. A type II error accepts a false H0, with probability beta; the power is 1 − beta. Since both errors cannot be minimised together for fixed n, Neyman and Pearson fixed alpha and sought the test of greatest power.\nWhy can both error probabilities not be reduced at once for a fixed sample size?\n\n2. The Neyman-Pearson lemma\nFor simple H0: theta = theta0 against simple H1: theta = theta1, the most powerful test of size alpha rejects H0 when the likelihood ratio L(theta1) / L(theta0) exceeds a constant k chosen so that the size is alpha. Proof idea: for any other test of size at most alpha, compare the integrals of (phi − phi*)(f1 − k f0) over the sample space; the integrand is never negative, so the NP test has power at least as large. For discrete data, randomisation may be needed to reach size alpha exactly.\nWhy is randomisation sometimes needed in discrete problems?\n\n3. From MP to UMP tests\nA test is uniformly most powerful (UMP) if it is most powerful for every alternative in a composite H1. For a normal mean with known variance, the NP test rejects when the sample mean exceeds mu0 + z_alpha sigma / sqrt(n); the critical region does not depend on mu1, so the same test is UMP for mu > mu0. No UMP test exists for the two-sided H1: mu not equal to mu0, since the best region differs on each side.\nWhy does no UMP test exist for a two-sided alternative here?\n\n4. Monotone likelihood ratio\nA family has a monotone likelihood ratio (MLR) in a statistic T if, for theta1 > theta0, L(theta1) / L(theta0) is a non-decreasing function of T. Karlin and Rubin showed that with MLR, the test rejecting H0: theta at most theta0 when T exceeds c is UMP for one-sided alternatives. The one-parameter exponential family with increasing c(theta) has MLR in T, so binomial, Poisson, normal and exponential one-sided tests are UMP.\nHow does MLR turn the NP lemma into a one-sided UMP test?\n\n5. UMP unbiased tests\nA test is unbiased if its power is never below alpha under H1. When no UMP test exists, we look for the uniformly most powerful among unbiased tests (UMPU). For the two-sided normal mean test, the usual equal-tails test rejecting when |sample mean − mu0| exceeds z_(alpha/2) sigma / sqrt(n) is UMPU. For exponential families, UMPU tests come from generalised NP conditions on size and the derivative of power, and similar tests handle nuisance parameters, as in the t-test.\nWhy is unbiasedness a reasonable restriction for two-sided tests?",
+    "hi": "1. मूल विचार\nसांख्यिकीय परिकल्पना समष्टि बंटन के बारे में एक कथन है। शून्य परिकल्पना H0 को वैकल्पिक H1 के विरुद्ध परखा जाता है। परीक्षण H0 को अस्वीकार करने का नियम है, अक्सर एक क्रांतिक क्षेत्र C। प्रकार I त्रुटि सही H0 को अस्वीकार करती है; इसकी प्रायिकता, यानी आकार, alpha है। प्रकार II त्रुटि गलत H0 को स्वीकार करती है, प्रायिकता beta; शक्ति 1 − beta है। निश्चित n पर दोनों त्रुटियाँ एक साथ कम नहीं की जा सकतीं, इसलिए नेमन और पियर्सन ने alpha तय करके सबसे ज़्यादा शक्ति वाला परीक्षण खोजा।\nनिश्चित प्रतिदर्श आकार पर दोनों त्रुटि प्रायिकताएँ एक साथ क्यों नहीं घटाई जा सकतीं?\n\n2. नेमन-पियर्सन प्रमेयिका\nसरल H0: theta = theta0 के विरुद्ध सरल H1: theta = theta1 के लिए alpha आकार का सबसे शक्तिशाली परीक्षण H0 को तब अस्वीकार करता है जब संभाविता अनुपात L(theta1) / L(theta0) किसी स्थिरांक k से ज़्यादा हो, जिसे इस तरह चुना जाए कि आकार alpha हो। प्रमाण का विचार: alpha तक के आकार वाले किसी दूसरे परीक्षण के लिए प्रतिदर्श समष्टि पर (phi − phi*)(f1 − k f0) के समाकल की तुलना करें; समाकल्य कभी ऋणात्मक नहीं होता, इसलिए NP परीक्षण की शक्ति कम से कम उतनी ही है। असतत आँकड़ों में ठीक alpha आकार पाने के लिए यादृच्छिकीकरण ज़रूरी हो सकता है।\nअसतत समस्याओं में कभी-कभी यादृच्छिकीकरण क्यों चाहिए?\n\n3. MP से UMP परीक्षण तक\nकोई परीक्षण एकसमान सबसे शक्तिशाली (UMP) है अगर वह संयुक्त H1 के हर विकल्प के लिए सबसे शक्तिशाली हो। ज्ञात प्रसरण वाले प्रसामान्य माध्य के लिए NP परीक्षण तब अस्वीकार करता है जब प्रतिदर्श माध्य mu0 + z_alpha sigma / sqrt(n) से ज़्यादा हो; क्रांतिक क्षेत्र mu1 पर निर्भर नहीं, इसलिए वही परीक्षण mu > mu0 के लिए UMP है। दो-तरफ़ा H1: mu, mu0 के बराबर नहीं, के लिए कोई UMP परीक्षण नहीं, क्योंकि हर तरफ़ सबसे अच्छा क्षेत्र अलग है।\nयहाँ दो-तरफ़ा विकल्प के लिए UMP परीक्षण क्यों नहीं है?\n\n4. एकदिष्ट संभाविता अनुपात\nकिसी परिवार में प्रतिदर्शज T में एकदिष्ट संभाविता अनुपात (MLR) है अगर theta1 > theta0 के लिए L(theta1) / L(theta0) T का अह्रासमान फलन हो। कार्लिन और रुबिन ने दिखाया कि MLR होने पर, T के c से ज़्यादा होने पर H0: theta अधिकतम theta0 को अस्वीकार करने वाला परीक्षण एक-तरफ़ा विकल्पों के लिए UMP है। बढ़ते c(theta) वाले एक-प्राचल घातांकी परिवार में T में MLR होता है, इसलिए द्विपद, प्वासों, प्रसामान्य और घातांकी एक-तरफ़ा परीक्षण UMP हैं।\nMLR NP प्रमेयिका को एक-तरफ़ा UMP परीक्षण में कैसे बदलता है?\n\n5. UMP अनभिनत परीक्षण\nकोई परीक्षण अनभिनत है अगर H1 के तहत उसकी शक्ति कभी alpha से कम न हो। जब UMP परीक्षण न हो, तो हम अनभिनत परीक्षणों में एकसमान सबसे शक्तिशाली (UMPU) खोजते हैं। दो-तरफ़ा प्रसामान्य माध्य परीक्षण के लिए सामान्य बराबर-पुच्छ परीक्षण, जो |प्रतिदर्श माध्य − mu0| के z_(alpha/2) sigma / sqrt(n) से ज़्यादा होने पर अस्वीकार करता है, UMPU है। घातांकी परिवारों के लिए UMPU परीक्षण आकार और शक्ति के अवकलज पर सामान्यीकृत NP शर्तों से मिलते हैं, और समरूप परीक्षण उपद्रवी प्राचलों को संभालते हैं, जैसे t-परीक्षण में।\nदो-तरफ़ा परीक्षणों के लिए अनभिनतता उचित प्रतिबंध क्यों है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Errors, size, power; fix alpha, maximise power.",
+      "NP lemma: likelihood ratio > k; randomisation.",
+      "UMP one-sided; none two-sided; MLR, Karlin-Rubin.",
+      "UMPU: unbiased tests; equal-tails normal test; t-test."
+    ],
+    "hi": [
+      "त्रुटियाँ, आकार, शक्ति; alpha तय, शक्ति अधिकतम।",
+      "NP प्रमेयिका: संभाविता अनुपात > k; यादृच्छिकीकरण।",
+      "एक-तरफ़ा UMP; दो-तरफ़ा नहीं; MLR, कार्लिन-रुबिन।",
+      "UMPU: अनभिनत परीक्षण; बराबर-पुच्छ प्रसामान्य परीक्षण; t-परीक्षण।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is the power of a test?",
+        "hi": "परीक्षण की शक्ति क्या है?"
+      },
+      "a": {
+        "en": "The probability of rejecting H0 when H1 is true, 1 − beta.",
+        "hi": "H1 सही होने पर H0 को अस्वीकार करने की प्रायिकता, 1 − beta।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a UMP test?",
+        "hi": "UMP परीक्षण क्या है?"
+      },
+      "a": {
+        "en": "A test of size alpha with the greatest power at every alternative in H1.",
+        "hi": "alpha आकार का ऐसा परीक्षण जिसकी H1 के हर विकल्प पर सबसे ज़्यादा शक्ति हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is an unbiased test?",
+        "hi": "अनभिनत परीक्षण क्या है?"
+      },
+      "a": {
+        "en": "A test whose power under H1 is never less than its size.",
+        "hi": "ऐसा परीक्षण जिसकी H1 के तहत शक्ति कभी उसके आकार से कम न हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare type I and type II errors.",
+        "hi": "प्रकार I और प्रकार II त्रुटियों की तुलना करें।"
+      },
+      "a": {
+        "en": "Type I rejects a true null; type II accepts a false null.",
+        "hi": "प्रकार I सही शून्य परिकल्पना को अस्वीकार करती है; प्रकार II गलत को स्वीकार करती है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare MP and UMP tests.",
+        "hi": "MP और UMP परीक्षणों की तुलना करें।"
+      },
+      "a": {
+        "en": "MP is best against one simple alternative; UMP is best against all alternatives in a composite H1.",
+        "hi": "MP एक सरल विकल्प के विरुद्ध सबसे अच्छा है; UMP संयुक्त H1 के सभी विकल्पों के विरुद्ध।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a family with monotone likelihood ratio.",
+        "hi": "एकदिष्ट संभाविता अनुपात वाला परिवार बताएँ।"
+      },
+      "a": {
+        "en": "Poisson(lambda), with MLR in the sum of observations.",
+        "hi": "प्वासों(lambda), प्रेक्षणों के योग में MLR के साथ।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a case needing randomisation.",
+        "hi": "यादृच्छिकीकरण की ज़रूरत वाला उदाहरण दें।"
+      },
+      "a": {
+        "en": "Testing a binomial p at exactly 5 percent size when no cut-off gives that size.",
+        "hi": "द्विपद p का ठीक 5 प्रतिशत आकार पर परीक्षण, जब कोई सीमा वह आकार न दे।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "For X ~ N(mu, 1), n = 25, alpha = 0.05, H0: mu = 0 vs mu > 0, what is the rule?",
+        "hi": "X ~ N(mu, 1), n = 25, alpha = 0.05, H0: mu = 0 बनाम mu > 0 के लिए नियम क्या है?"
+      },
+      "a": {
+        "en": "Reject if the sample mean exceeds 1.645 / 5 = 0.329.",
+        "hi": "अस्वीकार करें अगर प्रतिदर्श माध्य 1.645 / 5 = 0.329 से ज़्यादा हो।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "What is the power of that test at mu = 0.5?",
+        "hi": "उस परीक्षण की mu = 0.5 पर शक्ति क्या है?"
+      },
+      "a": {
+        "en": "P(Z > (0.329 − 0.5) x 5) = P(Z > −0.855), about 0.80.",
+        "hi": "P(Z > (0.329 − 0.5) x 5) = P(Z > −0.855), लगभग 0.80।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Why is the two-sample t-test called a similar test?",
+        "hi": "दो-प्रतिदर्श t-परीक्षण को समरूप परीक्षण क्यों कहते हैं?"
+      },
+      "a": {
+        "en": "Its size stays alpha for every value of the unknown common variance, a nuisance parameter.",
+        "hi": "अज्ञात साझा प्रसरण, जो उपद्रवी प्राचल है, के हर मान पर इसका आकार alpha रहता है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "The NP lemma gives the best test between two simple hypotheses.",
+        "hi": "NP प्रमेयिका दो सरल परिकल्पनाओं के बीच सबसे अच्छा परीक्षण देती है।"
+      },
+      "headings": [
+        {
+          "en": "Statement.",
+          "hi": "कथन।"
+        },
+        {
+          "en": "Proof.",
+          "hi": "प्रमाण।"
+        },
+        {
+          "en": "Randomisation for discrete data.",
+          "hi": "असतत आँकड़ों के लिए यादृच्छिकीकरण।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: basis for UMP tests.",
+        "hi": "निष्कर्ष: UMP परीक्षणों का आधार।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "The normal mean test is MP and then UMP one-sided.",
+        "hi": "प्रसामान्य माध्य परीक्षण MP और फिर एक-तरफ़ा UMP है।"
+      },
+      "headings": [
+        {
+          "en": "Likelihood ratio.",
+          "hi": "संभाविता अनुपात।"
+        },
+        {
+          "en": "Critical region.",
+          "hi": "क्रांतिक क्षेत्र।"
+        },
+        {
+          "en": "Independence from mu1.",
+          "hi": "mu1 से स्वतंत्रता।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: no UMP two-sided.",
+        "hi": "निष्कर्ष: दो-तरफ़ा UMP नहीं।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "MLR extends NP results to composite one-sided hypotheses.",
+        "hi": "MLR NP नतीजों को संयुक्त एक-तरफ़ा परिकल्पनाओं तक बढ़ाता है।"
+      },
+      "headings": [
+        {
+          "en": "Definition.",
+          "hi": "परिभाषा।"
+        },
+        {
+          "en": "Karlin-Rubin theorem.",
+          "hi": "कार्लिन-रुबिन प्रमेय।"
+        },
+        {
+          "en": "Exponential family examples.",
+          "hi": "घातांकी परिवार के उदाहरण।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: limits.",
+        "hi": "निष्कर्ष: सीमाएँ।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Neyman and Pearson published their lemma in 'On the problem of the most efficient tests of statistical hypotheses' in 1933.",
+      "hi": "नेमन और पियर्सन ने 1933 में 'On the problem of the most efficient tests of statistical hypotheses' में अपनी प्रमेयिका प्रकाशित की।",
+      "source": "Philosophical Transactions of the Royal Society A, 1933"
+    },
+    {
+      "en": "Karlin and Rubin published the monotone likelihood ratio theorem in 1956.",
+      "hi": "कार्लिन और रुबिन ने 1956 में एकदिष्ट संभाविता अनुपात प्रमेय प्रकाशित किया।",
+      "source": "Annals of Mathematical Statistics, 1956"
+    },
+    {
+      "en": "E. L. Lehmann's 'Testing Statistical Hypotheses' (1959) set out UMP unbiased tests systematically.",
+      "hi": "ई. एल. लेहमान की 'Testing Statistical Hypotheses' (1959) ने UMP अनभिनत परीक्षणों को व्यवस्थित रूप से रखा।",
+      "source": "Wiley, 1959"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Jerzy Neyman",
+      "idea": {
+        "en": "Fix the probability of wrongly rejecting the null, then choose the test with the greatest power.",
+        "hi": "शून्य परिकल्पना को गलत अस्वीकार करने की प्रायिकता तय करें, फिर सबसे ज़्यादा शक्ति वाला परीक्षण चुनें।"
+      }
+    },
+    {
+      "name": "E. L. Lehmann",
+      "idea": {
+        "en": "When no uniformly best test exists, restrict to unbiased or invariant tests and find the best among them.",
+        "hi": "जब एकसमान सबसे अच्छा परीक्षण न हो, तो अनभिनत या अपरिवर्ती परीक्षणों तक सीमित होकर उनमें सबसे अच्छा खोजें।"
+      }
+    }
+  ],
+  "links": [
+    "statistics/stat-p1-12",
+    "statistics/stat-p1-07",
+    "statistics/stat-p1-13",
+    "statistics/stat-p1-14"
+  ],
+  "diagram": {
+    "en": "Two overlapping normal curves centred at mu0 and mu1 on a horizontal axis, with a vertical cut-off c; the area of the mu0 curve right of c shaded as alpha, the area of the mu1 curve left of c shaded as beta, and the remaining mu1 area labelled power.",
+    "hi": "क्षैतिज अक्ष पर mu0 और mu1 पर केंद्रित दो एक-दूसरे पर चढ़ते प्रसामान्य वक्र, एक लंबवत सीमा c के साथ; c के दाईं ओर mu0 वक्र का क्षेत्र alpha के रूप में छायांकित, c के बाईं ओर mu1 वक्र का क्षेत्र beta के रूप में, और mu1 का बाकी क्षेत्र 'शक्ति' लिखा।"
+  },
+  "factsToCheck": [
+    "Neyman-Pearson 1933; Karlin-Rubin 1956; Lehmann 1959",
+    "Worked power value about 0.80 at mu = 0.5 (Phi(0.855) = 0.804)"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "id": "civ-p1-15",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "civil-engineering",
+  "paper": 1,
+  "why": {
+    "en": "Reinforced concrete design carries heavy marks in Civil Engineering Paper 1: mix design, working stress versus limit state methods, and design of slabs, beams and staircases under IS 456. Questions are long numericals. This note gives the design philosophy, the key code values, and the steps for singly reinforced beams and one-way slabs.",
+    "hi": "प्रबलित कंक्रीट डिज़ाइन सिविल इंजीनियरिंग पेपर 1 में भारी अंक लाता है: मिश्रण डिज़ाइन, कार्यकारी प्रतिबल बनाम सीमा अवस्था विधियाँ, और IS 456 के तहत पट्टियों, धरनों और सीढ़ियों का डिज़ाइन। प्रश्न लंबे संख्यात्मक होते हैं। यह नोट डिज़ाइन दर्शन, मुख्य संहिता मान, और एकल प्रबलित धरनों और एक-दिशा पट्टियों के चरण देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Design a singly reinforced rectangular beam by the limit state method for a given factored moment, using M25 concrete and Fe415 steel.",
+        "hi": "दिए गए गुणित आघूर्ण के लिए M25 कंक्रीट और Fe415 इस्पात से सीमा अवस्था विधि से एकल प्रबलित आयताकार धरन डिज़ाइन कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 20,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Compare the working stress method and the limit state method of design.",
+        "hi": "डिज़ाइन की कार्यकारी प्रतिबल विधि और सीमा अवस्था विधि की तुलना कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Outline the steps of concrete mix design according to IS 10262.",
+        "hi": "IS 10262 के अनुसार कंक्रीट मिश्रण डिज़ाइन के चरण बताइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    }
+  ],
+  "note": {
+    "en": "1. Mix design\nConcrete mix design selects proportions of cement, water, fine and coarse aggregate and admixtures to reach a required strength and workability at least cost. Under IS 10262:2019, the target mean strength is fck + 1.65s, where s is the standard deviation, so that only 5 percent of results fall below the characteristic strength. Steps are: find target strength; choose the water-cement ratio from strength curves and durability limits; choose water content for the required slump; compute cement; find aggregate proportions; then make trial mixes and adjust.\nWhy is target strength set higher than characteristic strength?\n\n2. Working stress and limit state\nThe working stress method keeps stresses under service loads within permissible values, using modular ratio and elastic theory; it gives no clear margin against collapse. The limit state method, adopted by IS 456:2000, checks two kinds of limits. Limit states of collapse cover flexure, shear, compression and torsion, using factored loads (usually 1.5 times dead plus live) and partial safety factors on materials: 1.5 for concrete and 1.15 for steel. Limit states of serviceability cover deflection and cracking.\nWhy does limit state design use separate factors for loads and materials?\n\n3. Flexure in beams\nIS 456 assumes plane sections remain plane, ignores concrete in tension, and uses a parabolic-rectangular stress block with maximum stress 0.446 fck. The depth of neutral axis is xu = 0.87 fy Ast / (0.36 fck b). Its limiting value xu,max/d is 0.48 for Fe415, ensuring steel yields before concrete crushes, a ductile failure. The limiting moment is Mu,lim = 0.138 fck b d² for Fe415. If Mu exceeds this, a doubly reinforced section is needed.\nWhy does the code prefer under-reinforced sections?\n\n4. Shear, bond and detailing\nNominal shear stress τv = Vu/(bd) is compared with the design shear strength τc from the code table, based on percentage of steel and grade. Where τv exceeds τc, stirrups are designed; τv must never exceed τc,max. Minimum steel, maximum spacing, clear cover and development length Ld = φσs/(4τbd) ensure that bars do not pull out and that cracking stays controlled.\nWhy is a minimum amount of shear reinforcement provided?\n\n5. Slabs and staircases\nA slab is one-way if the long span to short span ratio exceeds 2; it is designed as a beam strip of 1 m width. Two-way slabs use moment coefficients from IS 456 Annex D. Deflection is controlled by span/effective depth ratios, such as 20 for simply supported members, with modification for steel stress. Staircases are designed as inclined slabs spanning between landings or along their length.\nHow does a span-depth ratio control deflection?",
+    "hi": "1. मिश्रण डिज़ाइन\nकंक्रीट मिश्रण डिज़ाइन सीमेंट, पानी, महीन और मोटे समुच्चय और मिश्रकों के अनुपात चुनता है ताकि कम से कम लागत पर ज़रूरी सामर्थ्य और कार्यशीलता मिले। IS 10262:2019 के तहत लक्ष्य औसत सामर्थ्य fck + 1.65s है, जहाँ s मानक विचलन है, ताकि केवल 5 प्रतिशत नतीजे अभिलक्षणिक सामर्थ्य से नीचे आएँ। चरण हैं: लक्ष्य सामर्थ्य निकालें; सामर्थ्य वक्रों और टिकाऊपन सीमाओं से जल-सीमेंट अनुपात चुनें; ज़रूरी स्लंप के लिए पानी की मात्रा चुनें; सीमेंट निकालें; समुच्चय अनुपात निकालें; फिर परीक्षण मिश्रण बनाकर सुधार करें।\nलक्ष्य सामर्थ्य अभिलक्षणिक सामर्थ्य से ऊँची क्यों रखी जाती है?\n\n2. कार्यकारी प्रतिबल और सीमा अवस्था\nकार्यकारी प्रतिबल विधि सेवा भारों के तहत प्रतिबलों को अनुमेय मानों में रखती है, मापांक अनुपात और प्रत्यास्थ सिद्धांत से; यह ढहने के विरुद्ध कोई साफ़ अंतर नहीं देती। IS 456:2000 की अपनाई सीमा अवस्था विधि दो तरह की सीमाएँ जाँचती है। ढहने की सीमा अवस्थाएँ आनमन, अपरूपण, संपीडन और ऐंठन को देखती हैं, गुणित भारों (आमतौर पर स्थिर और चल भार का 1.5 गुना) और पदार्थों पर आंशिक सुरक्षा गुणकों के साथ: कंक्रीट के लिए 1.5 और इस्पात के लिए 1.15। सेवा योग्यता की सीमा अवस्थाएँ विक्षेप और दरार को देखती हैं।\nसीमा अवस्था डिज़ाइन भारों और पदार्थों के लिए अलग गुणक क्यों रखता है?\n\n3. धरनों में आनमन\nIS 456 मानती है कि समतल परिच्छेद समतल रहते हैं, तनाव में कंक्रीट को अनदेखा करती है, और 0.446 fck अधिकतम प्रतिबल वाले परवलयिक-आयताकार प्रतिबल खंड का उपयोग करती है। उदासीन अक्ष की गहराई xu = 0.87 fy Ast / (0.36 fck b) है। Fe415 के लिए इसका सीमांत मान xu,max/d 0.48 है, जिससे कंक्रीट के कुचलने से पहले इस्पात पराभवित होता है, यानी तन्य विफलता। Fe415 के लिए सीमांत आघूर्ण Mu,lim = 0.138 fck b d² है। Mu इससे ज़्यादा हो तो दोहरा प्रबलित परिच्छेद चाहिए।\nसंहिता अल्प-प्रबलित परिच्छेदों को क्यों पसंद करती है?\n\n4. अपरूपण, आबंध और विवरण\nनाममात्र अपरूपण प्रतिबल τv = Vu/(bd) की तुलना संहिता सारणी से डिज़ाइन अपरूपण सामर्थ्य τc से की जाती है, जो इस्पात प्रतिशत और श्रेणी पर आधारित है। जहाँ τv, τc से ज़्यादा हो, वहाँ रकाब डिज़ाइन होते हैं; τv कभी τc,max से ज़्यादा नहीं होना चाहिए। न्यूनतम इस्पात, अधिकतम अंतराल, स्पष्ट आवरण और विकास लंबाई Ld = φσs/(4τbd) सुनिश्चित करते हैं कि छड़ें बाहर न खिंचें और दरारें नियंत्रित रहें।\nअपरूपण प्रबलन की न्यूनतम मात्रा क्यों दी जाती है?\n\n5. पट्टियाँ और सीढ़ियाँ\nलंबे और छोटे विस्तार का अनुपात 2 से ज़्यादा हो तो पट्टी एक-दिशा है; इसे 1 m चौड़ी धरन पट्टी की तरह डिज़ाइन किया जाता है। दो-दिशा पट्टियाँ IS 456 अनुबंध D के आघूर्ण गुणांकों का उपयोग करती हैं। विक्षेप विस्तार/प्रभावी गहराई अनुपातों से नियंत्रित होता है, जैसे सरल आलंबित सदस्यों के लिए 20, इस्पात प्रतिबल के लिए सुधार के साथ। सीढ़ियाँ झुकी पट्टियों की तरह डिज़ाइन होती हैं जो पड़ावों के बीच या अपनी लंबाई के साथ फैली होती हैं।\nविस्तार-गहराई अनुपात विक्षेप को कैसे नियंत्रित करता है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "IS 10262 steps; target mean strength fck + 1.65s.",
+      "WSM vs LSM; γf 1.5; γm 1.5 and 1.15.",
+      "xu formula; xu,max/d 0.48; Mu,lim 0.138 fck bd².",
+      "τv vs τc; stirrups; Ld; slabs; span/depth 20."
+    ],
+    "hi": [
+      "IS 10262 चरण; लक्ष्य औसत सामर्थ्य fck + 1.65s।",
+      "WSM बनाम LSM; γf 1.5; γm 1.5 और 1.15।",
+      "xu सूत्र; xu,max/d 0.48; Mu,lim 0.138 fck bd²।",
+      "τv बनाम τc; रकाब; Ld; पट्टियाँ; विस्तार/गहराई 20।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is characteristic strength?",
+        "hi": "अभिलक्षणिक सामर्थ्य क्या है?"
+      },
+      "a": {
+        "en": "The strength below which not more than 5% of test results are expected to fall.",
+        "hi": "वह सामर्थ्य जिससे नीचे 5% से ज़्यादा परीक्षण नतीजे गिरने की अपेक्षा न हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a limit state?",
+        "hi": "सीमा अवस्था क्या है?"
+      },
+      "a": {
+        "en": "A state beyond which a structure no longer meets a design requirement, of safety or serviceability.",
+        "hi": "वह अवस्था जिसके बाद संरचना सुरक्षा या सेवा योग्यता की डिज़ाइन आवश्यकता पूरी नहीं करती।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is development length?",
+        "hi": "विकास लंबाई क्या है?"
+      },
+      "a": {
+        "en": "The embedded length a bar needs to develop its design stress through bond.",
+        "hi": "वह अंतःस्थापित लंबाई जो छड़ को आबंध से अपना डिज़ाइन प्रतिबल विकसित करने के लिए चाहिए।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare under-reinforced and over-reinforced sections.",
+        "hi": "अल्प-प्रबलित और अति-प्रबलित परिच्छेदों की तुलना करें।"
+      },
+      "a": {
+        "en": "Under-reinforced: steel yields first, ductile warning; over-reinforced: concrete crushes suddenly.",
+        "hi": "अल्प-प्रबलित: इस्पात पहले पराभवित, तन्य चेतावनी; अति-प्रबलित: कंक्रीट अचानक कुचलता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare one-way and two-way slabs.",
+        "hi": "एक-दिशा और दो-दिशा पट्टियों की तुलना करें।"
+      },
+      "a": {
+        "en": "One-way: ly/lx > 2, bends mainly in short span; two-way: ly/lx ≤ 2, bends both ways.",
+        "hi": "एक-दिशा: ly/lx > 2, मुख्यतः छोटे विस्तार में मुड़ती; दो-दिशा: ly/lx ≤ 2, दोनों दिशाओं में।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give partial safety factors for materials in IS 456.",
+        "hi": "IS 456 में पदार्थों के आंशिक सुरक्षा गुणक बताएँ।"
+      },
+      "a": {
+        "en": "1.5 for concrete and 1.15 for steel.",
+        "hi": "कंक्रीट के लिए 1.5 और इस्पात के लिए 1.15।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give xu,max/d for Fe500.",
+        "hi": "Fe500 के लिए xu,max/d बताएँ।"
+      },
+      "a": {
+        "en": "0.46.",
+        "hi": "0.46।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "M25, Fe415, b = 300 mm, d = 500 mm. Find Mu,lim.",
+        "hi": "M25, Fe415, b = 300 mm, d = 500 mm। Mu,lim निकालें।"
+      },
+      "a": {
+        "en": "0.138 × 25 × 300 × 500² ≈ 259 kN·m.",
+        "hi": "0.138 × 25 × 300 × 500² ≈ 259 kN·m।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Standard deviation 5 MPa for M30. Target mean strength?",
+        "hi": "M30 के लिए मानक विचलन 5 MPa। लक्ष्य औसत सामर्थ्य?"
+      },
+      "a": {
+        "en": "30 + 1.65 × 5 = 38.25 MPa.",
+        "hi": "30 + 1.65 × 5 = 38.25 MPa।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A slab is 6 m × 2.5 m. One-way or two-way?",
+        "hi": "पट्टी 6 m × 2.5 m है। एक-दिशा या दो-दिशा?"
+      },
+      "a": {
+        "en": "Ratio 2.4 > 2, so one-way.",
+        "hi": "अनुपात 2.4 > 2, इसलिए एक-दिशा।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Check, size, steel, shear, detail.",
+        "hi": "जाँच, आकार, इस्पात, अपरूपण, विवरण।"
+      },
+      "headings": [
+        {
+          "en": "Factored moment and Mu,lim.",
+          "hi": "गुणित आघूर्ण और Mu,lim।"
+        },
+        {
+          "en": "Effective depth.",
+          "hi": "प्रभावी गहराई।"
+        },
+        {
+          "en": "Ast.",
+          "hi": "Ast।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: shear and deflection checks.",
+        "hi": "निष्कर्ष: अपरूपण और विक्षेप जाँच।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Elastic service versus factored collapse.",
+        "hi": "प्रत्यास्थ सेवा बनाम गुणित ढहना।"
+      },
+      "headings": [
+        {
+          "en": "WSM.",
+          "hi": "WSM।"
+        },
+        {
+          "en": "LSM.",
+          "hi": "LSM।"
+        },
+        {
+          "en": "Safety factors.",
+          "hi": "सुरक्षा गुणक।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: why LSM is preferred.",
+        "hi": "निष्कर्ष: LSM क्यों बेहतर।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Strength, water, cement, aggregate, trials.",
+        "hi": "सामर्थ्य, पानी, सीमेंट, समुच्चय, परीक्षण।"
+      },
+      "headings": [
+        {
+          "en": "Target strength.",
+          "hi": "लक्ष्य सामर्थ्य।"
+        },
+        {
+          "en": "w/c ratio and water.",
+          "hi": "w/c अनुपात और पानी।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: trial mixes.",
+        "hi": "निष्कर्ष: परीक्षण मिश्रण।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "IS 456:2000, the Indian code for plain and reinforced concrete, made limit state design the main method.",
+      "hi": "सादे और प्रबलित कंक्रीट के लिए भारतीय संहिता IS 456:2000 ने सीमा अवस्था डिज़ाइन को मुख्य विधि बनाया।",
+      "source": "Bureau of Indian Standards"
+    },
+    {
+      "en": "IS 10262 was revised in 2019 to cover high-strength and self-compacting concrete in mix design.",
+      "hi": "IS 10262 को 2019 में संशोधित किया गया ताकि मिश्रण डिज़ाइन में उच्च सामर्थ्य और स्व-संहनन कंक्रीट शामिल हों।",
+      "source": "IS 10262:2019, Bureau of Indian Standards"
+    },
+    {
+      "en": "The Chenab rail bridge used high-performance concrete in its foundations and piers along with a steel arch.",
+      "hi": "चिनाब रेल पुल ने स्टील चाप के साथ अपनी नींव और स्तंभों में उच्च-प्रदर्शन कंक्रीट का उपयोग किया।",
+      "source": "Konkan Railway Corporation, USBRL project"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Joseph Monier",
+      "idea": {
+        "en": "Iron reinforcement can let concrete carry tension.",
+        "hi": "लोहे का प्रबलन कंक्रीट को तनाव सहने दे सकता है।"
+      }
+    },
+    {
+      "name": "Duff Abrams",
+      "idea": {
+        "en": "Concrete strength depends mainly on the water-cement ratio.",
+        "hi": "कंक्रीट की सामर्थ्य मुख्य रूप से जल-सीमेंट अनुपात पर निर्भर है।"
+      }
+    }
+  ],
+  "links": [
+    "civil-engineering/civ-p1-16",
+    "civil-engineering/civ-p1-17",
+    "civil-engineering/civ-p1-04",
+    "civil-engineering/civ-p1-05"
+  ],
+  "diagram": {
+    "en": "A rectangular beam section with bars at the bottom; beside it a strain diagram with 0.0035 at top and a stress block with a parabolic-rectangular compression zone, the neutral axis at depth xu, and tension force arrow at the steel.",
+    "hi": "नीचे छड़ों वाला आयताकार धरन परिच्छेद; बगल में ऊपर 0.0035 वाला विकृति आरेख और परवलयिक-आयताकार संपीडन क्षेत्र वाला प्रतिबल खंड, xu गहराई पर उदासीन अक्ष, और इस्पात पर तनाव बल तीर।"
+  },
+  "factsToCheck": [
+    "IS 456 revision status (a new edition was under preparation) as of December 2026"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

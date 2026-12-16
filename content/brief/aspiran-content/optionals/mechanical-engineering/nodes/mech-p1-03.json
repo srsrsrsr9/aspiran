@@ -1,0 +1,291 @@
+{
+  "id": "mech-p1-03",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mechanical-engineering",
+  "paper": 1,
+  "why": {
+    "en": "Principal stresses and Mohr's circle are among the most frequent numericals in Mechanical Engineering Paper 1, often combined with bending and torsion in shafts. Examiners expect the transformation equations, a correct Mohr's circle, and the link to failure theories. This note gives the method step by step with sign conventions and a standard worked case.",
+    "hi": "मुख्य प्रतिबल और मोर वृत्त मैकेनिकल इंजीनियरिंग पेपर 1 के सबसे आम संख्यात्मक विषयों में हैं, अक्सर शाफ़्टों में बंकन और ऐंठन के साथ। परीक्षक रूपांतरण समीकरण, सही मोर वृत्त, और विफलता सिद्धांतों से संबंध चाहते हैं। यह नोट चिह्न परिपाटी के साथ विधि चरण-दर-चरण और एक मानक हल किया उदाहरण देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "At a point, σx = 80 MPa, σy = −40 MPa and τxy = 30 MPa. Find the principal stresses, their planes and the maximum shear stress using Mohr's circle.",
+        "hi": "किसी बिंदु पर σx = 80 MPa, σy = −40 MPa और τxy = 30 MPa है। मोर वृत्त से मुख्य प्रतिबल, उनके तल और अधिकतम अपरूपण प्रतिबल निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "A shaft carries bending moment M and torque T. Derive the equivalent bending moment and equivalent torque.",
+        "hi": "एक शाफ़्ट बंकन आघूर्ण M और बल-आघूर्ण T सहता है। तुल्य बंकन आघूर्ण और तुल्य बल-आघूर्ण निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Show that the planes of maximum shear stress are at 45 degrees to the principal planes.",
+        "hi": "दिखाइए कि अधिकतम अपरूपण प्रतिबल के तल मुख्य तलों से 45 डिग्री पर होते हैं।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Stress at a point\nIn plane stress, the state at a point is described by normal stresses σx and σy and shear stress τxy. On a plane inclined at θ, the normal stress is σθ = (σx + σy)/2 + ((σx − σy)/2) cos 2θ + τxy sin 2θ, and the shear stress is τθ = −((σx − σy)/2) sin 2θ + τxy cos 2θ. These come from force equilibrium of a small wedge. The sum σx + σy is the same on any pair of perpendicular planes.\nWhy is σx + σy invariant?\n\n2. Principal stresses\nPrincipal planes are those with zero shear stress, found from tan 2θp = 2τxy/(σx − σy). The principal stresses are σ1,2 = (σx + σy)/2 ± sqrt(((σx − σy)/2)² + τxy²). They are the largest and smallest normal stresses at the point. The maximum in-plane shear stress is half their difference, acting on planes at 45 degrees to the principal planes, where the normal stress equals the average (σx + σy)/2.\nWhy do principal planes carry no shear?\n\n3. Mohr's circle\nMohr in 1882 showed that the transformation equations trace a circle in σ-τ space. Plot point X at (σx, τxy) and Y at (σy, −τxy); the line between them is a diameter. The centre is at ((σx + σy)/2, 0) and the radius is sqrt(((σx − σy)/2)² + τxy²). The ends of the horizontal diameter give σ1 and σ2; the top and bottom give the maximum shear. An angle 2θ on the circle corresponds to θ on the element. For the example σx = 80, σy = −40, τxy = 30 MPa: centre 20, radius about 67.1, so σ1 ≈ 87.1 MPa, σ2 ≈ −47.1 MPa, τmax ≈ 67.1 MPa.\nWhy does the circle use double angles?\n\n4. Combined bending and torsion\nIn a solid shaft of diameter d, bending gives σ = 32M/(πd³) and torsion gives τ = 16T/(πd³). The maximum principal stress equals that from an equivalent bending moment Me = (M + sqrt(M² + T²))/2, and the maximum shear equals that from an equivalent torque Te = sqrt(M² + T²). These lead directly to shaft sizing.\nWhen does Te govern shaft design?\n\n5. Link to failure theories\nBrittle materials are checked by maximum principal stress (Rankine). Ductile materials use maximum shear stress (Tresca) or distortion energy (von Mises), both based on principal stresses. Strain gauge rosettes measure strains on a surface, from which principal stresses are found the same way.\nWhy do ductile materials fail by shear rather than normal stress?",
+    "hi": "1. किसी बिंदु पर प्रतिबल\nसमतल प्रतिबल में किसी बिंदु की अवस्था अभिलंब प्रतिबल σx और σy और अपरूपण प्रतिबल τxy से बताई जाती है। θ पर झुके तल पर अभिलंब प्रतिबल σθ = (σx + σy)/2 + ((σx − σy)/2) cos 2θ + τxy sin 2θ है, और अपरूपण प्रतिबल τθ = −((σx − σy)/2) sin 2θ + τxy cos 2θ है। ये एक छोटी फन्नी के बल संतुलन से आते हैं। लंबवत तलों के किसी भी जोड़े पर योग σx + σy एक ही रहता है।\nσx + σy अपरिवर्ती क्यों है?\n\n2. मुख्य प्रतिबल\nमुख्य तल वे हैं जिन पर अपरूपण प्रतिबल शून्य है, जो tan 2θp = 2τxy/(σx − σy) से मिलते हैं। मुख्य प्रतिबल σ1,2 = (σx + σy)/2 ± sqrt(((σx − σy)/2)² + τxy²) हैं। ये उस बिंदु पर सबसे बड़े और सबसे छोटे अभिलंब प्रतिबल हैं। अधिकतम समतलीय अपरूपण प्रतिबल उनके अंतर का आधा है, जो मुख्य तलों से 45 डिग्री पर तलों पर लगता है, जहाँ अभिलंब प्रतिबल औसत (σx + σy)/2 के बराबर है।\nमुख्य तलों पर अपरूपण क्यों नहीं होता?\n\n3. मोर वृत्त\nमोर ने 1882 में दिखाया कि रूपांतरण समीकरण σ-τ तल में एक वृत्त बनाते हैं। बिंदु X को (σx, τxy) पर और Y को (σy, −τxy) पर रखें; उनके बीच की रेखा व्यास है। केंद्र ((σx + σy)/2, 0) पर है और त्रिज्या sqrt(((σx − σy)/2)² + τxy²) है। क्षैतिज व्यास के सिरे σ1 और σ2 देते हैं; ऊपर और नीचे के बिंदु अधिकतम अपरूपण देते हैं। वृत्त पर कोण 2θ अवयव पर θ के बराबर है। उदाहरण σx = 80, σy = −40, τxy = 30 MPa के लिए: केंद्र 20, त्रिज्या लगभग 67.1, इसलिए σ1 ≈ 87.1 MPa, σ2 ≈ −47.1 MPa, τmax ≈ 67.1 MPa।\nवृत्त में दोगुने कोण क्यों उपयोग होते हैं?\n\n4. संयुक्त बंकन और ऐंठन\nd व्यास के ठोस शाफ़्ट में बंकन से σ = 32M/(πd³) और ऐंठन से τ = 16T/(πd³) मिलता है। अधिकतम मुख्य प्रतिबल तुल्य बंकन आघूर्ण Me = (M + sqrt(M² + T²))/2 से मिलने वाले प्रतिबल के बराबर है, और अधिकतम अपरूपण तुल्य बल-आघूर्ण Te = sqrt(M² + T²) से मिलने वाले के बराबर। इनसे सीधे शाफ़्ट का आकार तय होता है।\nशाफ़्ट डिज़ाइन में Te कब निर्णायक होता है?\n\n5. विफलता सिद्धांतों से संबंध\nभंगुर पदार्थ अधिकतम मुख्य प्रतिबल (रैंकिन) से जाँचे जाते हैं। तन्य पदार्थ अधिकतम अपरूपण प्रतिबल (ट्रेस्का) या विरूपण ऊर्जा (फ़ॉन मिज़ेस) से जाँचे जाते हैं, जो दोनों मुख्य प्रतिबलों पर आधारित हैं। विकृति गेज रोज़ेट सतह पर विकृतियाँ मापते हैं, जिनसे इसी तरह मुख्य प्रतिबल निकाले जाते हैं।\nतन्य पदार्थ अभिलंब प्रतिबल की जगह अपरूपण से क्यों विफल होते हैं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Transformation equations; invariant sum.",
+      "Principal stresses and planes; τmax at 45°.",
+      "Mohr's circle construction; worked case.",
+      "Me and Te for shafts; Rankine, Tresca, von Mises; rosettes."
+    ],
+    "hi": [
+      "रूपांतरण समीकरण; अपरिवर्ती योग।",
+      "मुख्य प्रतिबल और तल; 45° पर τmax।",
+      "मोर वृत्त रचना; हल किया उदाहरण।",
+      "शाफ़्टों के लिए Me और Te; रैंकिन, ट्रेस्का, फ़ॉन मिज़ेस; रोज़ेट।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What are principal planes?",
+        "hi": "मुख्य तल क्या हैं?"
+      },
+      "a": {
+        "en": "Planes on which shear stress is zero and normal stress is extreme.",
+        "hi": "वे तल जिन पर अपरूपण प्रतिबल शून्य और अभिलंब प्रतिबल चरम होता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is equivalent torque?",
+        "hi": "तुल्य बल-आघूर्ण क्या है?"
+      },
+      "a": {
+        "en": "Te = sqrt(M² + T²), the torque alone that gives the same maximum shear as combined M and T.",
+        "hi": "Te = sqrt(M² + T²), वह अकेला बल-आघूर्ण जो संयुक्त M और T जितना अधिकतम अपरूपण दे।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a strain rosette?",
+        "hi": "विकृति रोज़ेट क्या है?"
+      },
+      "a": {
+        "en": "A set of three strain gauges at fixed angles used to find principal strains.",
+        "hi": "निश्चित कोणों पर तीन विकृति गेजों का समूह जिससे मुख्य विकृतियाँ निकाली जाती हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare Tresca and von Mises criteria.",
+        "hi": "ट्रेस्का और फ़ॉन मिज़ेस मानदंडों की तुलना करें।"
+      },
+      "a": {
+        "en": "Tresca uses maximum shear and is more conservative; von Mises uses distortion energy and fits ductile test data better.",
+        "hi": "ट्रेस्का अधिकतम अपरूपण लेता है और ज़्यादा सतर्क है; फ़ॉन मिज़ेस विरूपण ऊर्जा लेता है और तन्य परीक्षण आँकड़ों से बेहतर मेल खाता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare principal planes and planes of maximum shear.",
+        "hi": "मुख्य तलों और अधिकतम अपरूपण तलों की तुलना करें।"
+      },
+      "a": {
+        "en": "Principal planes have zero shear; maximum shear planes are at 45° and carry average normal stress.",
+        "hi": "मुख्य तलों पर अपरूपण शून्य; अधिकतम अपरूपण तल 45° पर और उन पर औसत अभिलंब प्रतिबल।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a component under combined bending and torsion.",
+        "hi": "संयुक्त बंकन और ऐंठन वाला पुर्ज़ा बताएँ।"
+      },
+      "a": {
+        "en": "A line shaft carrying pulleys or gears.",
+        "hi": "घिरनियाँ या गियर ले जाने वाला लाइन शाफ़्ट।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a state of pure shear on Mohr's circle.",
+        "hi": "मोर वृत्त पर शुद्ध अपरूपण की अवस्था बताएँ।"
+      },
+      "a": {
+        "en": "Centre at origin; σ1 = τ, σ2 = −τ, principal planes at 45°.",
+        "hi": "केंद्र मूलबिंदु पर; σ1 = τ, σ2 = −τ, मुख्य तल 45° पर।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "σx = 100, σy = 0, τ = 0. Find τmax.",
+        "hi": "σx = 100, σy = 0, τ = 0। τmax निकालें।"
+      },
+      "a": {
+        "en": "50 MPa on planes at 45°.",
+        "hi": "45° तलों पर 50 MPa।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "M = 3 kN·m, T = 4 kN·m. Find Te and Me.",
+        "hi": "M = 3 kN·m, T = 4 kN·m। Te और Me निकालें।"
+      },
+      "a": {
+        "en": "Te = 5 kN·m; Me = 4 kN·m.",
+        "hi": "Te = 5 kN·m; Me = 4 kN·m।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A cast iron shaft is under torsion. Where does it crack?",
+        "hi": "ढलवाँ लोहे का शाफ़्ट ऐंठन में है। दरार कहाँ पड़ेगी?"
+      },
+      "a": {
+        "en": "Along a 45° helix, normal to maximum tensile principal stress.",
+        "hi": "45° सर्पिल के साथ, अधिकतम तनन मुख्य प्रतिबल के लंबवत।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Centre, radius, read off.",
+        "hi": "केंद्र, त्रिज्या, पढ़ें।"
+      },
+      "headings": [
+        {
+          "en": "Plot X and Y.",
+          "hi": "X और Y रखें।"
+        },
+        {
+          "en": "Centre and radius.",
+          "hi": "केंद्र और त्रिज्या।"
+        },
+        {
+          "en": "σ1, σ2, τmax.",
+          "hi": "σ1, σ2, τmax।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: plane angles.",
+        "hi": "निष्कर्ष: तल कोण।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Combine σ and τ at the surface.",
+        "hi": "सतह पर σ और τ जोड़ें।"
+      },
+      "headings": [
+        {
+          "en": "Stresses from M and T.",
+          "hi": "M और T से प्रतिबल।"
+        },
+        {
+          "en": "Principal stress.",
+          "hi": "मुख्य प्रतिबल।"
+        },
+        {
+          "en": "Me and Te.",
+          "hi": "Me और Te।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: which governs.",
+        "hi": "निष्कर्ष: कौन निर्णायक।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Differentiate τθ.",
+        "hi": "τθ का अवकलन।"
+      },
+      "headings": [
+        {
+          "en": "Condition for τmax.",
+          "hi": "τmax की शर्त।"
+        },
+        {
+          "en": "Compare with tan 2θp.",
+          "hi": "tan 2θp से तुलना।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: 45° result.",
+        "hi": "निष्कर्ष: 45° नतीजा।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Otto Mohr presented his graphical stress circle in 1882, and it remains the standard tool for stress transformation.",
+      "hi": "ओटो मोर ने 1882 में अपना ग्राफ़ीय प्रतिबल वृत्त प्रस्तुत किया, और यह प्रतिबल रूपांतरण का मानक औज़ार बना हुआ है।",
+      "source": "Mohr, Civilingenieur, 1882"
+    },
+    {
+      "en": "Chalk twisted by hand breaks along a 45° helix, a quick demonstration of brittle failure under principal tension.",
+      "hi": "हाथ से मरोड़ी चॉक 45° सर्पिल के साथ टूटती है, जो मुख्य तनाव में भंगुर विफलता का त्वरित प्रदर्शन है।",
+      "source": "Standard strength of materials demonstration"
+    },
+    {
+      "en": "The ASME code for transmission shafting sizes shafts using equivalent torque with shock and fatigue factors.",
+      "hi": "संचरण शाफ़्टों का आकार तुल्य बल-आघूर्ण से झटका और थकान गुणकों के साथ तय करने वाली ASME शाफ़्ट संहिता मशीन डिज़ाइन में मानक है।",
+      "source": "ASME code for transmission shafting"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Otto Mohr",
+      "idea": {
+        "en": "A point's stress state can be drawn as a circle in normal-shear space.",
+        "hi": "किसी बिंदु की प्रतिबल अवस्था अभिलंब-अपरूपण तल में वृत्त की तरह बनाई जा सकती है।"
+      }
+    },
+    {
+      "name": "Richard von Mises",
+      "idea": {
+        "en": "Ductile yielding begins when distortion energy reaches a critical value.",
+        "hi": "तन्य पराभव तब शुरू होता है जब विरूपण ऊर्जा एक क्रांतिक मान तक पहुँचती है।"
+      }
+    }
+  ],
+  "links": [
+    "mechanical-engineering/mech-p1-02",
+    "mechanical-engineering/mech-p1-04",
+    "mechanical-engineering/mech-p1-01"
+  ],
+  "diagram": {
+    "en": "A σ-τ axis with a circle centred at 20 on the σ axis, points X(80, 30) and Y(−40, −30) joined by a diameter, σ1 and σ2 marked where the circle meets the axis, τmax at the top, and angle 2θp shown.",
+    "hi": "σ-τ अक्ष, σ अक्ष पर 20 केंद्र वाला वृत्त, X(80, 30) और Y(−40, −30) बिंदु व्यास से जुड़े, जहाँ वृत्त अक्ष से मिलता वहाँ σ1 और σ2, ऊपर τmax, और कोण 2θp दिखाया।"
+  },
+  "factsToCheck": [
+    "Worked numbers: radius sqrt(60²+30²)=67.08"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

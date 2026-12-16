@@ -1,0 +1,292 @@
+{
+  "id": "elec-p1-16",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "electrical-engineering",
+  "paper": 1,
+  "why": {
+    "en": "Transformers are a steady source of numericals in Electrical Engineering Paper 1: equivalent circuits, open and short circuit tests, regulation, efficiency and all-day efficiency, and three-phase connections. This note gives the working principle, the tests and formulas, and the practical points about three-phase banks and parallel operation that examiners expect.",
+    "hi": "ट्रांसफ़ॉर्मर इलेक्ट्रिकल इंजीनियरिंग पेपर 1 में संख्यात्मक प्रश्नों का लगातार स्रोत हैं: तुल्य परिपथ, खुला और लघु परिपथ परीक्षण, नियमन, दक्षता और पूरे दिन की दक्षता, और त्रि-कला संयोजन। यह नोट कार्य सिद्धांत, परीक्षण और सूत्र, और त्रि-कला बैंकों और समांतर संचालन के व्यावहारिक बिंदु देता है जो परीक्षक चाहते हैं।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Describe open-circuit and short-circuit tests on a single-phase transformer and show how the equivalent circuit parameters, regulation and efficiency are obtained.",
+        "hi": "एकल-कला ट्रांसफ़ॉर्मर पर खुला परिपथ और लघु परिपथ परीक्षण बताइए और दिखाइए कि तुल्य परिपथ प्राचल, नियमन और दक्षता कैसे मिलते हैं।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Derive the condition for maximum efficiency of a transformer. What is all-day efficiency?",
+        "hi": "ट्रांसफ़ॉर्मर की अधिकतम दक्षता की शर्त निकालिए। पूरे दिन की दक्षता क्या है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What conditions must be met for parallel operation of two transformers?",
+        "hi": "दो ट्रांसफ़ॉर्मरों के समांतर संचालन के लिए कौन-सी शर्तें पूरी होनी चाहिए?"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Principle and ideal transformer\nA transformer transfers AC power between circuits by mutual induction through a shared magnetic core. An alternating primary voltage sets up an alternating flux, which induces an EMF E = 4.44 f N Φm in each winding. In the ideal case, V1/V2 = N1/N2 = I2/I1, and impedance seen from the primary is the secondary impedance times (N1/N2)². Laminated silicon steel or amorphous metal cores reduce eddy current and hysteresis losses.\nWhy are transformer cores laminated?\n\n2. Practical transformer and equivalent circuit\nA real transformer has winding resistances, leakage reactances, and a magnetising branch drawing a small no-load current. The no-load current has a magnetising part in quadrature and a core-loss part in phase. Referring all quantities to one side gives the approximate equivalent circuit: a shunt branch (Rc, Xm) and a series impedance (Req, Xeq).\nWhy is no-load current small and mostly lagging?\n\n3. Tests\nThe open-circuit test applies rated voltage to the low-voltage side with the other side open. It gives core loss and the shunt branch. The short-circuit test applies a low voltage to the high-voltage side with the other side shorted until rated current flows; it gives full-load copper loss and Req, Xeq. These tests need little power yet give all the data for regulation and efficiency.\nWhy does the short-circuit test show almost no core loss?\n\n4. Regulation and efficiency\nVoltage regulation is the change in secondary voltage from no load to full load, as a fraction of full-load voltage; approximately (I Req cos φ ± I Xeq sin φ)/V2, plus for lagging and minus for leading power factor. Efficiency is output divided by output plus losses. Core loss is constant; copper loss varies as load squared. Maximum efficiency occurs when copper loss equals core loss, at a load fraction of sqrt(Pi/Pcu,fl). Distribution transformers energised all day are designed for low core loss and judged by all-day efficiency, the ratio of energy output to input over 24 hours.\nWhy can regulation be negative at leading power factor?\n\n5. Three-phase transformers and parallel operation\nThree-phase transformers use star-star, delta-delta, star-delta or delta-star connections. Delta-star is common at distribution, giving a neutral for single-phase loads and a delta path for third harmonics. Parallel operation needs the same voltage ratio, polarity and phase sequence, the same vector group, and per-unit impedances that are nearly equal so load shares in proportion to ratings.\nWhy must vector groups match for parallel operation?",
+    "hi": "1. सिद्धांत और आदर्श ट्रांसफ़ॉर्मर\nट्रांसफ़ॉर्मर साझा चुंबकीय क्रोड के ज़रिए अन्योन्य प्रेरण से परिपथों के बीच AC शक्ति पहुँचाता है। प्रत्यावर्ती प्राथमिक वोल्टता प्रत्यावर्ती फ़्लक्स बनाती है, जो हर कुंडली में EMF E = 4.44 f N Φm प्रेरित करता है। आदर्श स्थिति में V1/V2 = N1/N2 = I2/I1, और प्राथमिक से दिखने वाली प्रतिबाधा द्वितीयक प्रतिबाधा गुणा (N1/N2)² है। पटलित सिलिकॉन इस्पात या अक्रिस्टलीय धातु के क्रोड भँवर धारा और शैथिल्य हानि घटाते हैं।\nट्रांसफ़ॉर्मर क्रोड पटलित क्यों होते हैं?\n\n2. व्यावहारिक ट्रांसफ़ॉर्मर और तुल्य परिपथ\nवास्तविक ट्रांसफ़ॉर्मर में कुंडली प्रतिरोध, क्षरण प्रतिघात, और एक चुंबकन शाखा होती है जो छोटी शून्य-भार धारा लेती है। शून्य-भार धारा का एक चुंबकन भाग समकोण पर और एक क्रोड-हानि भाग समान कला में होता है। सभी राशियों को एक ओर संदर्भित करने से अनुमानित तुल्य परिपथ मिलता है: एक पार्श्व शाखा (Rc, Xm) और एक श्रेणी प्रतिबाधा (Req, Xeq)।\nशून्य-भार धारा छोटी और ज़्यादातर पश्चगामी क्यों होती है?\n\n3. परीक्षण\nखुला परिपथ परीक्षण निम्न-वोल्टता ओर पर निर्धारित वोल्टता लगाता है, दूसरी ओर खुली रखकर। इससे क्रोड हानि और पार्श्व शाखा मिलती है। लघु परिपथ परीक्षण उच्च-वोल्टता ओर पर कम वोल्टता लगाता है, दूसरी ओर लघुपथित रखकर, जब तक निर्धारित धारा न बहे; इससे पूर्ण-भार ताम्र हानि और Req, Xeq मिलते हैं। ये परीक्षण कम शक्ति लेते हैं पर नियमन और दक्षता के सारे आँकड़े दे देते हैं।\nलघु परिपथ परीक्षण में क्रोड हानि लगभग क्यों नहीं दिखती?\n\n4. नियमन और दक्षता\nवोल्टता नियमन शून्य भार से पूर्ण भार तक द्वितीयक वोल्टता का बदलाव है, पूर्ण-भार वोल्टता के अंश के रूप में; लगभग (I Req cos φ ± I Xeq sin φ)/V2, पश्चगामी शक्ति गुणक के लिए धन और अग्रगामी के लिए ऋण। दक्षता निर्गम बटा निर्गम और हानियों का योग है। क्रोड हानि स्थिर है; ताम्र हानि भार के वर्ग के साथ बदलती है। अधिकतम दक्षता तब होती है जब ताम्र हानि क्रोड हानि के बराबर हो, sqrt(Pi/Pcu,fl) भार अंश पर। दिन भर चालू वितरण ट्रांसफ़ॉर्मर कम क्रोड हानि के लिए डिज़ाइन होते हैं और पूरे दिन की दक्षता से आँके जाते हैं, यानी 24 घंटे में ऊर्जा निर्गम और निवेश का अनुपात।\nअग्रगामी शक्ति गुणक पर नियमन ऋणात्मक क्यों हो सकता है?\n\n5. त्रि-कला ट्रांसफ़ॉर्मर और समांतर संचालन\nत्रि-कला ट्रांसफ़ॉर्मर स्टार-स्टार, डेल्टा-डेल्टा, स्टार-डेल्टा या डेल्टा-स्टार संयोजन लेते हैं। वितरण में डेल्टा-स्टार आम है, जो एकल-कला भारों के लिए उदासीन देता है और तीसरे हार्मोनिक के लिए डेल्टा पथ। समांतर संचालन के लिए एक जैसा वोल्टता अनुपात, ध्रुवता और कला क्रम, एक जैसा सदिश समूह, और लगभग बराबर प्रति-इकाई प्रतिबाधाएँ चाहिए ताकि भार रेटिंग के अनुपात में बँटे।\nसमांतर संचालन के लिए सदिश समूह मेल खाना क्यों ज़रूरी है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "EMF equation; ideal ratios; laminated cores.",
+      "Equivalent circuit; no-load current components.",
+      "OC and SC tests.",
+      "Regulation; ηmax at Pcu = Pi; all-day efficiency; 3-phase groups; parallel operation."
+    ],
+    "hi": [
+      "EMF समीकरण; आदर्श अनुपात; पटलित क्रोड।",
+      "तुल्य परिपथ; शून्य-भार धारा के घटक।",
+      "OC और SC परीक्षण।",
+      "नियमन; Pcu = Pi पर ηmax; पूरे दिन की दक्षता; 3-कला समूह; समांतर संचालन।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is voltage regulation?",
+        "hi": "वोल्टता नियमन क्या है?"
+      },
+      "a": {
+        "en": "The change in secondary terminal voltage from no load to full load, as a fraction of full-load voltage.",
+        "hi": "शून्य भार से पूर्ण भार तक द्वितीयक टर्मिनल वोल्टता का बदलाव, पूर्ण-भार वोल्टता के अंश के रूप में।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is all-day efficiency?",
+        "hi": "पूरे दिन की दक्षता क्या है?"
+      },
+      "a": {
+        "en": "Energy output divided by energy input over 24 hours.",
+        "hi": "24 घंटे में ऊर्जा निर्गम बटा ऊर्जा निवेश।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a vector group?",
+        "hi": "सदिश समूह क्या है?"
+      },
+      "a": {
+        "en": "A code such as Dyn11 giving winding connections and phase shift between primary and secondary.",
+        "hi": "Dyn11 जैसा कोड जो कुंडली संयोजन और प्राथमिक-द्वितीयक के बीच कला विस्थापन बताता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare OC and SC tests.",
+        "hi": "OC और SC परीक्षणों की तुलना करें।"
+      },
+      "a": {
+        "en": "OC: rated voltage, LV side, gives core loss; SC: rated current, HV side, gives copper loss.",
+        "hi": "OC: निर्धारित वोल्टता, LV ओर, क्रोड हानि देता है; SC: निर्धारित धारा, HV ओर, ताम्र हानि देता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare power and distribution transformers.",
+        "hi": "शक्ति और वितरण ट्रांसफ़ॉर्मरों की तुलना करें।"
+      },
+      "a": {
+        "en": "Power units run near full load and aim at peak efficiency at high load; distribution units stay energised and aim at low core loss.",
+        "hi": "शक्ति इकाइयाँ लगभग पूर्ण भार पर चलती हैं और ऊँचे भार पर शिखर दक्षता चाहती हैं; वितरण इकाइयाँ हमेशा चालू रहती हैं और कम क्रोड हानि चाहती हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a core material that cuts no-load loss.",
+        "hi": "शून्य-भार हानि घटाने वाला क्रोड पदार्थ बताएँ।"
+      },
+      "a": {
+        "en": "Amorphous metal alloy.",
+        "hi": "अक्रिस्टलीय धातु मिश्रधातु।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a common distribution vector group.",
+        "hi": "आम वितरण सदिश समूह बताएँ।"
+      },
+      "a": {
+        "en": "Dyn11.",
+        "hi": "Dyn11।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Core loss 400 W, full-load copper loss 900 W. Load for maximum efficiency?",
+        "hi": "क्रोड हानि 400 W, पूर्ण-भार ताम्र हानि 900 W। अधिकतम दक्षता के लिए भार?"
+      },
+      "a": {
+        "en": "sqrt(400/900) = 2/3 of full load.",
+        "hi": "sqrt(400/900) = पूर्ण भार का 2/3।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Two transformers with unequal per-unit impedance run in parallel. Effect?",
+        "hi": "असमान प्रति-इकाई प्रतिबाधा वाले दो ट्रांसफ़ॉर्मर समांतर में। असर?"
+      },
+      "a": {
+        "en": "The one with lower impedance takes more than its share and may overload.",
+        "hi": "कम प्रतिबाधा वाला अपने हिस्से से ज़्यादा भार लेता है और अतिभारित हो सकता है।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "1000/250 V transformer; load impedance 5 Ω on LV. Seen from HV?",
+        "hi": "1000/250 V ट्रांसफ़ॉर्मर; LV पर भार प्रतिबाधा 5 Ω। HV से कितनी दिखेगी?"
+      },
+      "a": {
+        "en": "5 × 16 = 80 Ω.",
+        "hi": "5 × 16 = 80 Ω।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Two cheap tests give everything.",
+        "hi": "दो सस्ते परीक्षण सब कुछ देते हैं।"
+      },
+      "headings": [
+        {
+          "en": "OC test.",
+          "hi": "OC परीक्षण।"
+        },
+        {
+          "en": "SC test.",
+          "hi": "SC परीक्षण।"
+        },
+        {
+          "en": "Parameters.",
+          "hi": "प्राचल।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: regulation and efficiency.",
+        "hi": "निष्कर्ष: नियमन और दक्षता।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Variable loss equals fixed loss.",
+        "hi": "परिवर्ती हानि स्थिर हानि के बराबर।"
+      },
+      "headings": [
+        {
+          "en": "Efficiency expression.",
+          "hi": "दक्षता व्यंजक।"
+        },
+        {
+          "en": "Differentiate.",
+          "hi": "अवकलन।"
+        },
+        {
+          "en": "Condition.",
+          "hi": "शर्त।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: all-day efficiency.",
+        "hi": "निष्कर्ष: पूरे दिन की दक्षता।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Match ratio, polarity, group, impedance.",
+        "hi": "अनुपात, ध्रुवता, समूह, प्रतिबाधा मिलाएँ।"
+      },
+      "headings": [
+        {
+          "en": "Ratio and polarity.",
+          "hi": "अनुपात और ध्रुवता।"
+        },
+        {
+          "en": "Vector group.",
+          "hi": "सदिश समूह।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: load sharing.",
+        "hi": "निष्कर्ष: भार बँटवारा।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "The Bureau of Energy Efficiency star-labels distribution transformers in India based on total losses at 50% and 100% load.",
+      "hi": "ऊर्जा दक्षता ब्यूरो भारत में वितरण ट्रांसफ़ॉर्मरों को 50% और 100% भार पर कुल हानियों के आधार पर स्टार लेबल देता है।",
+      "source": "Bureau of Energy Efficiency, Standards and Labelling"
+    },
+    {
+      "en": "In 1885 Zipernowsky, Bláthy and Déri at Ganz in Budapest built the first closed-core transformers for power distribution.",
+      "hi": "1885 में बुडापेस्ट के गांज़ में ज़िपरनोव्स्की, ब्लाथी और डेरी ने बिजली वितरण के लिए पहले बंद-क्रोड ट्रांसफ़ॉर्मर बनाए।",
+      "source": "History of the ZBD transformer, Ganz Works"
+    },
+    {
+      "en": "India's 765 kV transmission network uses large single-phase transformer banks built by Indian manufacturers.",
+      "hi": "भारत का 765 kV पारेषण नेटवर्क भारतीय निर्माताओं के बनाए बड़े एकल-कला ट्रांसफ़ॉर्मर बैंक उपयोग करता है।",
+      "source": "POWERGRID annual reports"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Michael Faraday",
+      "idea": {
+        "en": "A changing magnetic flux induces an EMF in a nearby circuit.",
+        "hi": "बदलता चुंबकीय फ़्लक्स पास के परिपथ में EMF प्रेरित करता है।"
+      }
+    },
+    {
+      "name": "Charles Steinmetz",
+      "idea": {
+        "en": "AC machines and losses can be analysed with phasors and empirical hysteresis laws.",
+        "hi": "AC मशीनों और हानियों का विश्लेषण फ़ेज़रों और अनुभवजन्य शैथिल्य नियमों से किया जा सकता है।"
+      }
+    }
+  ],
+  "links": [
+    "electrical-engineering/elec-p1-15",
+    "electrical-engineering/elec-p1-17",
+    "electrical-engineering/elec-p1-18",
+    "electrical-engineering/elec-p1-03"
+  ],
+  "diagram": {
+    "en": "An approximate equivalent circuit: a shunt branch of Rc and Xm across the input, then a series Req and Xeq leading to the load; beside it an efficiency-versus-load curve peaking where a rising copper-loss parabola meets a flat core-loss line.",
+    "hi": "अनुमानित तुल्य परिपथ: निवेश के आर-पार Rc और Xm की पार्श्व शाखा, फिर भार तक श्रेणी Req और Xeq; बगल में दक्षता-भार वक्र जो वहाँ शिखर पर है जहाँ बढ़ता ताम्र-हानि परवलय सपाट क्रोड-हानि रेखा से मिलता है।"
+  },
+  "factsToCheck": [
+    "BEE star labelling basis for distribution transformers as of December 2026"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

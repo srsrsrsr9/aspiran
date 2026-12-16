@@ -1,0 +1,343 @@
+{
+  "id": "opt-mechanical-engineering-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mechanical-engineering",
+  "scope": {
+    "en": "The 25 Mechanical Engineering nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "यांत्रिक इंजीनियरी के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "mech-p1-03",
+      "paper": 1,
+      "title": {
+        "en": "Bending and shear stresses in beams; principal stresses and Mohr's circle; combined stresses",
+        "hi": "धरनों में बंकन और अपरूपण प्रतिबल; मुख्य प्रतिबल और मोर वृत्त; संयुक्त प्रतिबल"
+      },
+      "why": {
+        "en": "Principal stresses and Mohr's circle are asked every year.",
+        "hi": "मुख्य प्रतिबल और मोर वृत्त हर साल पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "mech-p2-01",
+      "paper": 2,
+      "title": {
+        "en": "First and second laws; entropy, reversibility, availability and irreversibility",
+        "hi": "प्रथम और द्वितीय नियम; एन्ट्रॉपी, उत्क्रमणीयता, उपलब्धता और अनुत्क्रमणीयता"
+      },
+      "why": {
+        "en": "Entropy and availability are core thermodynamics.",
+        "hi": "एन्ट्रॉपी और उपलब्धता ऊष्मागतिकी का केंद्र हैं।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "mech-p2-05",
+      "paper": 2,
+      "title": {
+        "en": "Convection: free and forced, boundary layers, Nusselt and Prandtl numbers, analogies, flow in tubes and over plates",
+        "hi": "संवहन: मुक्त और प्रणोदित, सीमा परतें, नुसेल्ट और प्रांटल संख्याएँ, सादृश्य, नलियों में और प्लेटों पर प्रवाह"
+      },
+      "why": {
+        "en": "Convection and boundary layers are standard heat transfer questions.",
+        "hi": "संवहन और सीमा परतें मानक ऊष्मा अंतरण सवाल हैं।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "mech-p1-08",
+      "paper": 1,
+      "title": {
+        "en": "Gears and epicyclic gear trains; flywheels and governors",
+        "hi": "गियर और अधिचक्रीय गियर शृंखलाएँ; गतिपालक चक्र और नियंत्रक"
+      },
+      "why": {
+        "en": "Gear trains and governors recur.",
+        "hi": "गियर शृंखलाएँ और नियंत्रक बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "mech-p1-11",
+      "paper": 1,
+      "title": {
+        "en": "Machining: Merchant's force analysis, Taylor's tool life, conventional, NC and CNC machining; jigs and fixtures",
+        "hi": "मशीनन: मर्चेंट बल विश्लेषण, टेलर औज़ार आयु, पारंपरिक, NC और CNC मशीनन; जिग और फ़िक्स्चर"
+      },
+      "why": {
+        "en": "Merchant's analysis and tool life are frequent.",
+        "hi": "मर्चेंट विश्लेषण और औज़ार आयु आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "mech-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Vapour compression and absorption refrigeration; refrigerants and system components",
+        "hi": "वाष्प संपीडन और अवशोषण प्रशीतन; प्रशीतक और तंत्र घटक"
+      },
+      "why": {
+        "en": "Refrigeration cycles are reliable marks.",
+        "hi": "प्रशीतन चक्र भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "mech-p2-07",
+      "paper": 2,
+      "title": {
+        "en": "IC engines: cycles, power and efficiency, heat balance, performance of petrol, gas and diesel engines",
+        "hi": "अंतर्दहन इंजन: चक्र, शक्ति और दक्षता, ऊष्मा संतुलन, पेट्रोल, गैस और डीज़ल इंजनों का निष्पादन"
+      },
+      "why": {
+        "en": "Engine performance is a regular question.",
+        "hi": "इंजन निष्पादन नियमित सवाल है।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "mech-p2-13",
+      "paper": 2,
+      "title": {
+        "en": "Rankine cycle with irreversibility; reheat and regeneration; governing; back-pressure and pass-out turbines",
+        "hi": "अनुत्क्रमणीयता सहित रैंकिन चक्र; पुनर्तापन और पुनर्जनन; नियंत्रण; पश्च-दाब और निकास टरबाइन"
+      },
+      "why": {
+        "en": "Rankine cycle with reheat and regeneration is standard.",
+        "hi": "पुनर्तापन और पुनर्जनन सहित रैंकिन चक्र मानक है।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "mech-p1-10",
+      "paper": 1,
+      "title": {
+        "en": "Vibrations of single-degree systems; critical speeds and whirling of shafts",
+        "hi": "एकल स्वातंत्र्य कोटि निकायों के कंपन; शाफ़्टों की क्रांतिक चाल और घूर्णन"
+      },
+      "why": {
+        "en": "Single-degree vibration and whirling are asked often.",
+        "hi": "एकल कोटि कंपन और शाफ़्ट घूर्णन अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "mech-p2-04",
+      "paper": 2,
+      "title": {
+        "en": "Conduction: general equation, Fourier's law, walls, cylinders and spheres",
+        "hi": "चालन: सामान्य समीकरण, फ़ूरियर नियम, दीवारें, बेलन और गोले"
+      },
+      "why": {
+        "en": "Conduction through walls and cylinders is a common problem.",
+        "hi": "दीवारों और बेलनों से चालन आम समस्या है।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "mech-p1-04",
+      "paper": 1,
+      "title": {
+        "en": "Thin pressure vessels; design of shafts for bending and torsion; beam deflection; theories of failure",
+        "hi": "पतले दाब पात्र; बंकन और ऐंठन के लिए शाफ़्ट अभिकल्प; धरन विक्षेप; विफलता के सिद्धांत"
+      },
+      "why": {
+        "en": "Failure theories and shaft design recur.",
+        "hi": "विफलता सिद्धांत और शाफ़्ट अभिकल्प बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "mech-p2-02",
+      "paper": 2,
+      "title": {
+        "en": "Compressible flow: Mach number, isentropic flow, normal and oblique shocks, duct flow with friction and heat transfer",
+        "hi": "संपीड्य प्रवाह: मैक संख्या, समएन्ट्रॉपी प्रवाह, अभिलंब और तिर्यक प्रघात, घर्षण और ऊष्मा अंतरण सहित वाहिनी प्रवाह"
+      },
+      "why": {
+        "en": "Shocks and isentropic flow are frequent.",
+        "hi": "प्रघात और समएन्ट्रॉपी प्रवाह आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "mech-p2-16",
+      "paper": 2,
+      "title": {
+        "en": "Psychrometry, air-conditioning processes, load calculation and duct design",
+        "hi": "आर्द्रतामिति, वातानुकूलन प्रक्रम, भार गणना और वाहिनी अभिकल्प"
+      },
+      "why": {
+        "en": "Psychrometric processes are reliable marks.",
+        "hi": "आर्द्रतामितीय प्रक्रम भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "mech-p2-12",
+      "paper": 2,
+      "title": {
+        "en": "Steam nozzles: critical pressure, back pressure, supersaturated flow and the Wilson line",
+        "hi": "भाप नोज़ल: क्रांतिक दाब, पश्च दाब, अतिसंतृप्त प्रवाह और विल्सन रेखा"
+      },
+      "why": {
+        "en": "Nozzle flow is a classic steam question.",
+        "hi": "नोज़ल प्रवाह प्रसिद्ध भाप सवाल है।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "mech-p1-17",
+      "paper": 1,
+      "title": {
+        "en": "Operations control: job-shop scheduling, statistical quality control, control charts, quality costs, project risk",
+        "hi": "संक्रिया नियंत्रण: जॉब-शॉप अनुसूचीकरण, सांख्यिकीय गुणता नियंत्रण, नियंत्रण चार्ट, गुणता लागत, परियोजना जोखिम"
+      },
+      "why": {
+        "en": "Control charts and scheduling are frequent management questions.",
+        "hi": "नियंत्रण चार्ट और अनुसूचीकरण आम प्रबंधन सवाल हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "mech-p2-08",
+      "paper": 2,
+      "title": {
+        "en": "Combustion in SI and CI engines: knocking, chambers, fuel rating, additives and emissions",
+        "hi": "SI और CI इंजनों में दहन: अपस्फोटन, कक्ष, ईंधन श्रेणीकरण, योज्य और उत्सर्जन"
+      },
+      "why": {
+        "en": "Knocking and emissions are asked often.",
+        "hi": "अपस्फोटन और उत्सर्जन अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "mech-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Balancing of rotors and engines",
+        "hi": "घूर्णकों और इंजनों का संतुलन"
+      },
+      "why": {
+        "en": "Balancing of engines is a standard dynamics question.",
+        "hi": "इंजनों का संतुलन मानक गतिकी सवाल है।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "mech-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Structure of solids; ferrous and non-ferrous materials; heat treatment of steels",
+        "hi": "ठोसों की संरचना; लौह और अलौह सामग्री; इस्पात का ऊष्मा उपचार"
+      },
+      "why": {
+        "en": "Heat treatment of steels is a frequent materials question.",
+        "hi": "इस्पात का ऊष्मा उपचार आम सामग्री सवाल है।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "mech-p2-03",
+      "paper": 2,
+      "title": {
+        "en": "Fans, blowers and compressors; cascades; gas turbine cycles with reheat and regeneration",
+        "hi": "पंखे, धौंकनी और संपीडक; कैस्केड; पुनर्तापन और पुनर्जनन सहित गैस टरबाइन चक्र"
+      },
+      "why": {
+        "en": "Gas turbine cycles are asked often.",
+        "hi": "गैस टरबाइन चक्र अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "mech-p1-16",
+      "paper": 1,
+      "title": {
+        "en": "System planning: forecasting, assembly line balancing, inventory models, JIT, sourcing and logistics",
+        "hi": "प्रणाली नियोजन: पूर्वानुमान, असेंबली लाइन संतुलन, स्टॉक मॉडल, JIT, स्रोत और संभारतंत्र"
+      },
+      "why": {
+        "en": "Inventory models and line balancing recur.",
+        "hi": "स्टॉक मॉडल और लाइन संतुलन बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "mech-p1-12",
+      "paper": 1,
+      "title": {
+        "en": "Non-conventional machining: EDM, ECM, ultrasonic, water-jet, laser and plasma",
+        "hi": "अपारंपरिक मशीनन: EDM, ECM, पराश्रव्य, जल-धार, लेज़र और प्लाज़्मा"
+      },
+      "why": {
+        "en": "EDM and ECM are frequent short questions.",
+        "hi": "EDM और ECM आम छोटे सवाल हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "mech-p2-06",
+      "paper": 2,
+      "title": {
+        "en": "Radiation laws and heat exchangers",
+        "hi": "विकिरण नियम और ऊष्मा विनिमयित्र"
+      },
+      "why": {
+        "en": "Heat exchanger analysis is a regular problem.",
+        "hi": "ऊष्मा विनिमयित्र विश्लेषण नियमित समस्या है।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "mech-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "Steam power plants: combined cycle, HRSG and co-generation",
+        "hi": "भाप विद्युत संयंत्र: संयुक्त चक्र, HRSG और सह-उत्पादन"
+      },
+      "why": {
+        "en": "Combined cycle and co-generation link to India's energy sector.",
+        "hi": "संयुक्त चक्र और सह-उत्पादन भारत के ऊर्जा क्षेत्र से जुड़ते हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "mech-p1-14",
+      "paper": 1,
+      "title": {
+        "en": "Metrology: fits and tolerances, gauges, comparators, inspection and surface finish",
+        "hi": "मापिकी: अनुरूपता और सह्यता, गेज, तुलनित्र, निरीक्षण और पृष्ठ परिसज्जा"
+      },
+      "why": {
+        "en": "Fits and tolerances are short, scoring questions.",
+        "hi": "अनुरूपता और सह्यता छोटे, अंक देने वाले सवाल हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "mech-p1-07",
+      "paper": 1,
+      "title": {
+        "en": "Kinematic and dynamic analysis of plane mechanisms; cams",
+        "hi": "समतल यांत्रिकत्वों का शुद्धगतिक और गतिक विश्लेषण; कैम"
+      },
+      "why": {
+        "en": "Velocity and acceleration analysis of mechanisms recur.",
+        "hi": "यांत्रिकत्वों का वेग और त्वरण विश्लेषण बार-बार आता है।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

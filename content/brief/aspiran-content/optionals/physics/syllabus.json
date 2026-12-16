@@ -1,0 +1,433 @@
+{
+  "id": "opt-physics-syllabus",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "physics",
+  "papers": [
+    {
+      "paper": 1,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Mechanics",
+            "hi": "1. यांत्रिकी"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "phy-p1-01",
+              "title": {
+                "en": "Mechanics of particles: laws of motion, conservation laws, rotating frames, centripetal and Coriolis accelerations",
+                "hi": "कणों की यांत्रिकी: गति के नियम, संरक्षण नियम, घूर्णी निर्देश तंत्र, अभिकेंद्र और कोरियोलिस त्वरण"
+              }
+            },
+            {
+              "n": 2,
+              "id": "phy-p1-02",
+              "title": {
+                "en": "Central forces, angular momentum and Kepler's laws; gravitational fields and potentials; Gauss and Poisson equations",
+                "hi": "केंद्रीय बल, कोणीय संवेग और केप्लर नियम; गुरुत्वीय क्षेत्र और विभव; गाउस और प्वासों समीकरण"
+              }
+            },
+            {
+              "n": 3,
+              "id": "phy-p1-03",
+              "title": {
+                "en": "Two-body problem, reduced mass, Rutherford scattering; centre-of-mass and laboratory frames",
+                "hi": "द्वि-पिंड समस्या, समानीत द्रव्यमान, रदरफ़ोर्ड प्रकीर्णन; द्रव्यमान-केंद्र और प्रयोगशाला निर्देश तंत्र"
+              }
+            },
+            {
+              "n": 4,
+              "id": "phy-p1-04",
+              "title": {
+                "en": "Systems of particles: conservation theorems; elastic and inelastic collisions",
+                "hi": "कणों के निकाय: संरक्षण प्रमेय; प्रत्यास्थ और अप्रत्यास्थ संघट्ट"
+              }
+            },
+            {
+              "n": 5,
+              "id": "phy-p1-05",
+              "title": {
+                "en": "Rigid bodies: degrees of freedom, Euler's theorem, moments of inertia, rotation, molecular rotations, precession, top and gyroscope",
+                "hi": "दृढ़ पिंड: स्वातंत्र्य कोटि, ऑयलर प्रमेय, जड़त्व आघूर्ण, घूर्णन, आणविक घूर्णन, पुरस्सरण, लट्टू और घूर्णाक्षस्थापी"
+              }
+            },
+            {
+              "n": 6,
+              "id": "phy-p1-06",
+              "title": {
+                "en": "Continuous media: elasticity and elastic constants; laminar flow, viscosity, Poiseuille, Bernoulli and Stokes",
+                "hi": "सतत माध्यम: प्रत्यास्थता और प्रत्यास्थ नियतांक; स्तरीय प्रवाह, श्यानता, प्वाज़ुई, बर्नूली और स्टोक्स"
+              }
+            },
+            {
+              "n": 7,
+              "id": "phy-p1-07",
+              "title": {
+                "en": "Special relativity: Michelson-Morley, Lorentz transformations, length contraction, time dilation, velocity addition",
+                "hi": "विशिष्ट आपेक्षिकता: माइकलसन-मॉर्ले, लोरेंत्ज़ रूपांतरण, लंबाई संकुचन, काल वृद्धि, वेग योग"
+              }
+            },
+            {
+              "n": 8,
+              "id": "phy-p1-08",
+              "title": {
+                "en": "Relativistic Doppler effect, aberration, mass-energy relation, four-momentum and covariance",
+                "hi": "आपेक्षिकीय डॉप्लर प्रभाव, विपथन, द्रव्यमान-ऊर्जा संबंध, चतुर्-संवेग और सहपरिवर्तिता"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Waves and optics",
+            "hi": "2. तरंगें और प्रकाशिकी"
+          },
+          "nodes": [
+            {
+              "n": 9,
+              "id": "phy-p1-09",
+              "title": {
+                "en": "Waves: SHM, damped and forced oscillations, resonance, beats, stationary waves, wave packets, phase and group velocity",
+                "hi": "तरंगें: सरल आवर्त गति, अवमंदित और प्रणोदित दोलन, अनुनाद, विस्पंद, अप्रगामी तरंगें, तरंग पैकेट, कला और समूह वेग"
+              }
+            },
+            {
+              "n": 10,
+              "id": "phy-p1-10",
+              "title": {
+                "en": "Geometrical optics: Fermat's principle, matrix method, thin lenses, aberrations",
+                "hi": "ज्यामितीय प्रकाशिकी: फ़र्मा सिद्धांत, आव्यूह विधि, पतले लेंस, विपथन"
+              }
+            },
+            {
+              "n": 11,
+              "id": "phy-p1-11",
+              "title": {
+                "en": "Interference: Young's experiment, Newton's rings, thin films, Michelson and Fabry-Perot interferometers",
+                "hi": "व्यतिकरण: यंग प्रयोग, न्यूटन वलय, पतली फ़िल्में, माइकलसन और फ़ैब्री-पेरो व्यतिकरणमापी"
+              }
+            },
+            {
+              "n": 12,
+              "id": "phy-p1-12",
+              "title": {
+                "en": "Diffraction: Fraunhofer and Fresnel diffraction, gratings, resolving power, Airy pattern, zone plates",
+                "hi": "विवर्तन: फ़्रॉनहॉफ़र और फ़्रेनेल विवर्तन, ग्रेटिंग, विभेदन क्षमता, एयरी प्रतिरूप, ज़ोन प्लेट"
+              }
+            },
+            {
+              "n": 13,
+              "id": "phy-p1-13",
+              "title": {
+                "en": "Polarisation: linear and circular polarisation, double refraction, quarter-wave plate, optical activity",
+                "hi": "ध्रुवण: रैखिक और वृत्तीय ध्रुवण, द्विअपवर्तन, चतुर्थांश तरंग प्लेट, ध्रुवण घूर्णकता"
+              }
+            },
+            {
+              "n": 14,
+              "id": "phy-p1-14",
+              "title": {
+                "en": "Fibre optics: attenuation, pulse and material dispersion, single-mode fibres",
+                "hi": "प्रकाशीय तंतु: क्षीणन, स्पंद और पदार्थ परिक्षेपण, एकल-मोड तंतु"
+              }
+            },
+            {
+              "n": 15,
+              "id": "phy-p1-15",
+              "title": {
+                "en": "Lasers: Einstein coefficients, ruby and He-Ne lasers, coherence, three-level scheme; holography",
+                "hi": "लेज़र: आइंस्टाइन गुणांक, रूबी और He-Ne लेज़र, कलासंबद्धता, त्रि-स्तर योजना; होलोग्राफ़ी"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Electricity and magnetism",
+            "hi": "3. विद्युत और चुंबकत्व"
+          },
+          "nodes": [
+            {
+              "n": 16,
+              "id": "phy-p1-16",
+              "title": {
+                "en": "Electrostatics: Laplace and Poisson equations, multipole expansion, method of images, dipoles",
+                "hi": "स्थिरवैद्युतिकी: लाप्लास और प्वासों समीकरण, बहुध्रुव प्रसार, प्रतिबिंब विधि, द्विध्रुव"
+              }
+            },
+            {
+              "n": 17,
+              "id": "phy-p1-17",
+              "title": {
+                "en": "Dielectrics and boundary-value problems; magnetostatics and ferromagnetism, hysteresis",
+                "hi": "परावैद्युत और परिसीमा-मान समस्याएँ; स्थिरचुंबकिकी और लौहचुंबकत्व, शैथिल्य"
+              }
+            },
+            {
+              "n": 18,
+              "id": "phy-p1-18",
+              "title": {
+                "en": "Current electricity: Kirchhoff, Biot-Savart, Ampere, Faraday and Lenz; inductance",
+                "hi": "धारा विद्युत: किरचॉफ़, बायो-सावर्ट, ऐम्पियर, फ़ैराडे और लेंज़; प्रेरकत्व"
+              }
+            },
+            {
+              "n": 19,
+              "id": "phy-p1-19",
+              "title": {
+                "en": "AC circuits: RMS values, RLC circuits, series and parallel resonance, quality factor, transformer",
+                "hi": "प्रत्यावर्ती परिपथ: वर्ग-माध्य-मूल मान, RLC परिपथ, श्रेणी और समांतर अनुनाद, गुणता गुणांक, ट्रांसफ़ॉर्मर"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Electromagnetic waves and blackbody radiation",
+            "hi": "4. विद्युतचुंबकीय तरंगें और कृष्णिका विकिरण"
+          },
+          "nodes": [
+            {
+              "n": 20,
+              "id": "phy-p1-20",
+              "title": {
+                "en": "Maxwell's equations, displacement current, wave equation, Poynting theorem, potentials and covariance",
+                "hi": "मैक्सवेल समीकरण, विस्थापन धारा, तरंग समीकरण, पॉइंटिंग प्रमेय, विभव और सहपरिवर्तिता"
+              }
+            },
+            {
+              "n": 21,
+              "id": "phy-p1-21",
+              "title": {
+                "en": "EM waves in dielectrics: reflection, refraction, Fresnel relations, total internal reflection, dispersion, Rayleigh scattering",
+                "hi": "परावैद्युत में विद्युतचुंबकीय तरंगें: परावर्तन, अपवर्तन, फ़्रेनेल संबंध, पूर्ण आंतरिक परावर्तन, परिक्षेपण, रैले प्रकीर्णन"
+              }
+            },
+            {
+              "n": 22,
+              "id": "phy-p1-22",
+              "title": {
+                "en": "Blackbody radiation: Planck's law, Stefan-Boltzmann, Wien and Rayleigh-Jeans laws",
+                "hi": "कृष्णिका विकिरण: प्लांक नियम, स्टीफ़न-बोल्ट्ज़मान, वीन और रैले-जीन्स नियम"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "5. Thermal and statistical physics",
+            "hi": "5. ऊष्मीय और सांख्यिकीय भौतिकी"
+          },
+          "nodes": [
+            {
+              "n": 23,
+              "id": "phy-p1-23",
+              "title": {
+                "en": "Laws of thermodynamics, entropy and thermodynamic processes; Otto and Diesel engines",
+                "hi": "ऊष्मागतिकी के नियम, एन्ट्रॉपी और ऊष्मागतिक प्रक्रम; ऑटो और डीज़ल इंजन"
+              }
+            },
+            {
+              "n": 24,
+              "id": "phy-p1-24",
+              "title": {
+                "en": "Phase rule, chemical potential, van der Waals gas, Maxwell relations, Clausius-Clapeyron, Joule-Kelvin effect, adiabatic demagnetisation",
+                "hi": "प्रावस्था नियम, रासायनिक विभव, वान्डर वाल्स गैस, मैक्सवेल संबंध, क्लॉसियस-क्लैपेरॉन, जूल-केल्विन प्रभाव, रुद्धोष्म विचुंबकन"
+              }
+            },
+            {
+              "n": 25,
+              "id": "phy-p1-25",
+              "title": {
+                "en": "Kinetic theory: Maxwell-Boltzmann velocities, transport phenomena, equipartition and virial theorems; specific heat of solids",
+                "hi": "अणुगति सिद्धांत: मैक्सवेल-बोल्ट्ज़मान वेग, परिवहन परिघटनाएँ, ऊर्जा समविभाजन और वीरियल प्रमेय; ठोसों की विशिष्ट ऊष्मा"
+              }
+            },
+            {
+              "n": 26,
+              "id": "phy-p1-26",
+              "title": {
+                "en": "Statistical physics: microstates, Maxwell-Boltzmann, Bose-Einstein and Fermi-Dirac statistics; negative temperature",
+                "hi": "सांख्यिकीय भौतिकी: सूक्ष्म अवस्थाएँ, मैक्सवेल-बोल्ट्ज़मान, बोस-आइंस्टाइन और फ़र्मी-डिरैक सांख्यिकी; ऋणात्मक ताप"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paper": 2,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Quantum mechanics",
+            "hi": "1. क्वांटम यांत्रिकी"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "phy-p2-01",
+              "title": {
+                "en": "Wave-particle duality, Schrodinger equation, expectation values and the uncertainty principle",
+                "hi": "तरंग-कण द्वैत, श्रोडिंगर समीकरण, प्रत्याशा मान और अनिश्चितता सिद्धांत"
+              }
+            },
+            {
+              "n": 2,
+              "id": "phy-p2-02",
+              "title": {
+                "en": "One-dimensional problems: free particle, box, finite well, harmonic oscillator, step and barrier",
+                "hi": "एकविमीय समस्याएँ: मुक्त कण, बॉक्स, परिमित कूप, आवर्ती दोलित्र, सोपान और प्राचीर"
+              }
+            },
+            {
+              "n": 3,
+              "id": "phy-p2-03",
+              "title": {
+                "en": "Three-dimensional box, density of states, free electron theory of metals",
+                "hi": "त्रिविमीय बॉक्स, अवस्था घनत्व, धातुओं का मुक्त इलेक्ट्रॉन सिद्धांत"
+              }
+            },
+            {
+              "n": 4,
+              "id": "phy-p2-04",
+              "title": {
+                "en": "Angular momentum, the hydrogen atom, spin-half particles and Pauli matrices",
+                "hi": "कोणीय संवेग, हाइड्रोजन परमाणु, अर्ध-चक्रण कण और पाउली आव्यूह"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Atomic and molecular physics",
+            "hi": "2. परमाणु और आणविक भौतिकी"
+          },
+          "nodes": [
+            {
+              "n": 5,
+              "id": "phy-p2-05",
+              "title": {
+                "en": "Stern-Gerlach, electron spin, fine structure, L-S and j-j coupling, spectroscopic notation, Zeeman effect",
+                "hi": "स्टर्न-गेर्लाख, इलेक्ट्रॉन चक्रण, सूक्ष्म संरचना, L-S और j-j युग्मन, स्पेक्ट्रमी संकेतन, ज़ेमान प्रभाव"
+              }
+            },
+            {
+              "n": 6,
+              "id": "phy-p2-06",
+              "title": {
+                "en": "Molecular spectra: rotational, vibrational and electronic; Franck-Condon principle; Raman effect",
+                "hi": "आणविक स्पेक्ट्रम: घूर्णी, कंपनिक और इलेक्ट्रॉनिक; फ़्रैंक-कॉन्डन सिद्धांत; रामन प्रभाव"
+              }
+            },
+            {
+              "n": 7,
+              "id": "phy-p2-07",
+              "title": {
+                "en": "Hydrogen in astronomy; fluorescence and phosphorescence; NMR and EPR; Lamb shift",
+                "hi": "खगोलिकी में हाइड्रोजन; प्रतिदीप्ति और स्फुरदीप्ति; NMR और EPR; लैम्ब विस्थापन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Nuclear and particle physics",
+            "hi": "3. नाभिकीय और कण भौतिकी"
+          },
+          "nodes": [
+            {
+              "n": 8,
+              "id": "phy-p2-08",
+              "title": {
+                "en": "Nuclear properties, semi-empirical mass formula, mass parabolas, the deuteron and nuclear forces",
+                "hi": "नाभिकीय गुण, अर्ध-आनुभविक द्रव्यमान सूत्र, द्रव्यमान परवलय, ड्यूटेरॉन और नाभिकीय बल"
+              }
+            },
+            {
+              "n": 9,
+              "id": "phy-p2-09",
+              "title": {
+                "en": "Shell model; parity violation in beta decay; gamma decay; Mossbauer spectroscopy",
+                "hi": "कोश मॉडल; बीटा क्षय में समता उल्लंघन; गामा क्षय; मॉसबावर स्पेक्ट्रोस्कोपी"
+              }
+            },
+            {
+              "n": 10,
+              "id": "phy-p2-10",
+              "title": {
+                "en": "Nuclear reactions: Q-value, fission, fusion, energy in stars, reactors",
+                "hi": "नाभिकीय अभिक्रियाएँ: Q-मान, विखंडन, संलयन, तारों में ऊर्जा, रिएक्टर"
+              }
+            },
+            {
+              "n": 11,
+              "id": "phy-p2-11",
+              "title": {
+                "en": "Elementary particles: classification, conservation laws, quarks, field quanta, unification, neutrinos",
+                "hi": "मूल कण: वर्गीकरण, संरक्षण नियम, क्वार्क, क्षेत्र क्वांटा, एकीकरण, न्यूट्रिनो"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Solid state physics, devices and electronics",
+            "hi": "4. ठोस अवस्था भौतिकी, युक्तियाँ और इलेक्ट्रॉनिकी"
+          },
+          "nodes": [
+            {
+              "n": 12,
+              "id": "phy-p2-12",
+              "title": {
+                "en": "Crystal structure: crystal systems, space groups, X-ray diffraction and electron microscopy",
+                "hi": "क्रिस्टल संरचना: क्रिस्टल निकाय, समष्टि समूह, एक्स-किरण विवर्तन और इलेक्ट्रॉन सूक्ष्मदर्शिकी"
+              }
+            },
+            {
+              "n": 13,
+              "id": "phy-p2-13",
+              "title": {
+                "en": "Band theory; thermal properties and Debye theory; dia-, para- and ferromagnetism",
+                "hi": "बैंड सिद्धांत; ऊष्मीय गुण और डिबाय सिद्धांत; प्रति-, अनु- और लौहचुंबकत्व"
+              }
+            },
+            {
+              "n": 14,
+              "id": "phy-p2-14",
+              "title": {
+                "en": "Superconductivity: Meissner effect, Josephson junctions, high-temperature superconductors",
+                "hi": "अतिचालकता: माइस्नर प्रभाव, जोसेफ़सन संधि, उच्च-ताप अतिचालक"
+              }
+            },
+            {
+              "n": 15,
+              "id": "phy-p2-15",
+              "title": {
+                "en": "Semiconductor devices: intrinsic and extrinsic semiconductors, transistors, FET, JFET, MOSFET, thermistors, solar cells",
+                "hi": "अर्धचालक युक्तियाँ: नैज और बाह्य अर्धचालक, ट्रांज़िस्टर, FET, JFET, MOSFET, थर्मिस्टर, सौर सेल"
+              }
+            },
+            {
+              "n": 16,
+              "id": "phy-p2-16",
+              "title": {
+                "en": "Analogue and digital electronics: amplifiers, oscillators, op-amps, logic gates, Boolean algebra, microprocessors",
+                "hi": "अनुरूप और अंकीय इलेक्ट्रॉनिकी: प्रवर्धक, दोलित्र, ऑप-ऐम्प, तर्क द्वार, बूलीय बीजगणित, माइक्रोप्रोसेसर"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "factsToCheck": [
+    "Syllabus text taken from UPSC Examination Notice No. 05/2026-CSE dated 04.02.2026 (Civil Services Examination 2026, Appendix I Section III, optional subjects), opened 2026-12-14 as a PDF copy of the notice, because the redesigned upsc.gov.in did not list the notice that day; check the wording against the copy on upsc.gov.in",
+    "Long UPSC syllabus items were split, and very short ones grouped, to make study-sized nodes; the split is an editorial choice, not UPSC's. Hindi titles are our own wording; check them against UPSC's Hindi notification"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

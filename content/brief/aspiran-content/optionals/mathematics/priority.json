@@ -1,0 +1,343 @@
+{
+  "id": "opt-mathematics-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mathematics",
+  "scope": {
+    "en": "The 25 Mathematics nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "गणित के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "math-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Eigenvalues and eigenvectors, characteristic polynomial, Cayley-Hamilton theorem",
+        "hi": "आइगेन मान और आइगेन सदिश, अभिलक्षणिक बहुपद, कैली-हैमिल्टन प्रमेय"
+      },
+      "why": {
+        "en": "Eigenvalues and Cayley-Hamilton appear in nearly every Paper 1.",
+        "hi": "आइगेन मान और कैली-हैमिल्टन लगभग हर पेपर 1 में आते हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "math-p2-01",
+      "paper": 2,
+      "title": {
+        "en": "Groups, subgroups, cyclic groups, cosets and Lagrange's theorem",
+        "hi": "समूह, उपसमूह, चक्रीय समूह, सहसमुच्चय और लग्रांज प्रमेय"
+      },
+      "why": {
+        "en": "Group theory opens Paper 2 and is asked every year.",
+        "hi": "समूह सिद्धांत पेपर 2 की शुरुआत है और हर साल पूछा जाता है।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "math-p2-10",
+      "paper": 2,
+      "title": {
+        "en": "Analytic functions and the Cauchy-Riemann equations",
+        "hi": "विश्लेषिक फलन और कॉशी-रीमान समीकरण"
+      },
+      "why": {
+        "en": "Cauchy-Riemann equations are the base of complex analysis.",
+        "hi": "कॉशी-रीमान समीकरण सम्मिश्र विश्लेषण का आधार हैं।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "math-p1-18",
+      "paper": 1,
+      "title": {
+        "en": "Higher-order linear equations with constant coefficients",
+        "hi": "अचर गुणांकों वाले उच्च कोटि रैखिक समीकरण"
+      },
+      "why": {
+        "en": "Linear ODEs with constant coefficients are standard problems.",
+        "hi": "अचर गुणांक वाले रैखिक ODE मानक समस्याएँ हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "math-p2-12",
+      "paper": 2,
+      "title": {
+        "en": "Singularities, Laurent series, residue theorem and contour integration",
+        "hi": "विचित्रताएँ, लोराँ श्रेणी, अवशेष प्रमेय और कंटूर समाकलन"
+      },
+      "why": {
+        "en": "Residues and contour integrals are asked often.",
+        "hi": "अवशेष और कंटूर समाकल अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "math-p2-13",
+      "paper": 2,
+      "title": {
+        "en": "LP problems: basic, feasible and optimal solutions; graphical and simplex methods",
+        "hi": "LP समस्याएँ: आधारी, सुसंगत और इष्टतम हल; आलेखी और सिम्प्लेक्स विधियाँ"
+      },
+      "why": {
+        "en": "Simplex problems are reliable marks.",
+        "hi": "सिम्प्लेक्स समस्याएँ भरोसेमंद अंक देती हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "math-p1-26",
+      "paper": 1,
+      "title": {
+        "en": "Gauss and Stokes theorems; Green's identities",
+        "hi": "गाउस और स्टोक्स प्रमेय; ग्रीन सर्वसमिकाएँ"
+      },
+      "why": {
+        "en": "Gauss and Stokes theorems are regular vector questions.",
+        "hi": "गाउस और स्टोक्स प्रमेय नियमित सदिश सवाल हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "math-p1-14",
+      "paper": 1,
+      "title": {
+        "en": "Sphere, cone and cylinder",
+        "hi": "गोला, शंकु और बेलन"
+      },
+      "why": {
+        "en": "Sphere, cone and cylinder problems recur.",
+        "hi": "गोला, शंकु और बेलन की समस्याएँ बार-बार आती हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "math-p2-23",
+      "paper": 2,
+      "title": {
+        "en": "Generalised coordinates, D'Alembert's principle, Lagrange's and Hamilton's equations",
+        "hi": "व्यापकीकृत निर्देशांक, डालांबेर सिद्धांत, लग्रांज और हैमिल्टन समीकरण"
+      },
+      "why": {
+        "en": "Lagrange's equations are a standard mechanics question.",
+        "hi": "लग्रांज समीकरण यांत्रिकी का मानक सवाल है।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "math-p2-03",
+      "paper": 2,
+      "title": {
+        "en": "Rings, subrings, ideals and ring homomorphisms",
+        "hi": "वलय, उपवलय, गुणजावली और वलय समाकारिता"
+      },
+      "why": {
+        "en": "Rings and ideals follow groups in most papers.",
+        "hi": "वलय और गुणजावली ज़्यादातर पेपरों में समूहों के बाद आते हैं।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "math-p2-06",
+      "paper": 2,
+      "title": {
+        "en": "Series: convergence, absolute and conditional convergence, rearrangement",
+        "hi": "श्रेणी: अभिसरण, निरपेक्ष और सप्रतिबंध अभिसरण, पुनर्विन्यास"
+      },
+      "why": {
+        "en": "Convergence tests are frequent analysis questions.",
+        "hi": "अभिसरण परीक्षण विश्लेषण के आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "math-p2-17",
+      "paper": 2,
+      "title": {
+        "en": "Vibrating string, heat equation and Laplace equation",
+        "hi": "कंपित डोरी, ऊष्मा समीकरण और लाप्लास समीकरण"
+      },
+      "why": {
+        "en": "Wave, heat and Laplace equations are asked regularly.",
+        "hi": "तरंग, ऊष्मा और लाप्लास समीकरण नियमित पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "math-p2-18",
+      "paper": 2,
+      "title": {
+        "en": "Roots of equations: bisection, regula falsi, Newton-Raphson",
+        "hi": "समीकरणों के मूल: द्विविभाजन, रेगुला फ़ाल्सी, न्यूटन-रैफ़सन"
+      },
+      "why": {
+        "en": "Newton-Raphson and bisection are short numerical questions.",
+        "hi": "न्यूटन-रैफ़सन और द्विविभाजन छोटे संख्यात्मक सवाल हैं।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "math-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Functions of two or three variables: limits, continuity, partial derivatives, extrema, Lagrange multipliers, Jacobian",
+        "hi": "दो या तीन चरों के फलन: सीमा, सांतत्य, आंशिक अवकलज, चरम मान, लग्रांज गुणक, जैकोबियन"
+      },
+      "why": {
+        "en": "Lagrange multipliers are a common calculus problem.",
+        "hi": "लग्रांज गुणक कलन की आम समस्या है।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "math-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "Laplace and inverse Laplace transforms and initial value problems",
+        "hi": "लाप्लास और प्रतिलोम लाप्लास रूपांतर और प्रारंभिक मान समस्याएँ"
+      },
+      "why": {
+        "en": "Laplace transforms for IVPs are standard.",
+        "hi": "प्रारंभिक मान समस्याओं के लिए लाप्लास रूपांतर मानक हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "math-p2-09",
+      "paper": 2,
+      "title": {
+        "en": "Uniform convergence of sequences and series of functions; functions of several variables",
+        "hi": "फलनों के अनुक्रमों और श्रेणियों का एकसमान अभिसरण; अनेक चरों के फलन"
+      },
+      "why": {
+        "en": "Uniform convergence is a frequent theory question.",
+        "hi": "एकसमान अभिसरण आम सैद्धांतिक सवाल है।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "math-p1-02",
+      "paper": 1,
+      "title": {
+        "en": "Linear transformations: rank, nullity and the matrix of a linear transformation",
+        "hi": "रैखिक रूपांतरण: जाति, शून्यता और रैखिक रूपांतरण का आव्यूह"
+      },
+      "why": {
+        "en": "Rank-nullity questions recur.",
+        "hi": "जाति-शून्यता सवाल बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "math-p1-22",
+      "paper": 1,
+      "title": {
+        "en": "Work and energy; Kepler's laws and orbits under central forces",
+        "hi": "कार्य और ऊर्जा; केप्लर के नियम और केंद्रीय बलों के अधीन कक्षाएँ"
+      },
+      "why": {
+        "en": "Central orbits and Kepler's laws are regular dynamics problems.",
+        "hi": "केंद्रीय कक्षाएँ और केप्लर नियम नियमित गतिकी समस्याएँ हैं।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "math-p1-11",
+      "paper": 1,
+      "title": {
+        "en": "Double and triple integrals; areas, surfaces and volumes",
+        "hi": "द्वि और त्रि समाकल; क्षेत्रफल, पृष्ठ और आयतन"
+      },
+      "why": {
+        "en": "Multiple integrals for areas and volumes are standard.",
+        "hi": "क्षेत्रफल और आयतन के बहु-समाकल मानक हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "math-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Formulation of PDEs; first-order quasilinear equations; Cauchy's method of characteristics",
+        "hi": "आंशिक अवकल समीकरणों का निरूपण; प्रथम कोटि अर्ध-रैखिक समीकरण; कॉशी की अभिलक्षण विधि"
+      },
+      "why": {
+        "en": "Charpit and characteristics methods are asked often.",
+        "hi": "अभिलक्षण विधियाँ अक्सर पूछी जाती हैं।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "math-p2-21",
+      "paper": 2,
+      "title": {
+        "en": "Number systems: binary, octal, hexadecimal, conversions and representation of integers and reals",
+        "hi": "संख्या पद्धतियाँ: द्विआधारी, अष्टआधारी, षोडशआधारी, रूपांतरण और पूर्णांकों तथा वास्तविक संख्याओं का निरूपण"
+      },
+      "why": {
+        "en": "Binary conversions are quick scoring questions.",
+        "hi": "द्विआधारी रूपांतरण जल्दी अंक देने वाले सवाल हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "math-p2-25",
+      "paper": 2,
+      "title": {
+        "en": "Equation of continuity, Euler's equation, streamlines and potential flow",
+        "hi": "सांतत्य समीकरण, ऑयलर समीकरण, धारा रेखाएँ और विभव प्रवाह"
+      },
+      "why": {
+        "en": "Euler's equation and potential flow recur in fluid dynamics.",
+        "hi": "ऑयलर समीकरण और विभव प्रवाह तरल गतिकी में बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "math-p1-25",
+      "paper": 1,
+      "title": {
+        "en": "Curves in space: curvature, torsion and the Serret-Frenet formulae",
+        "hi": "आकाशीय वक्र: वक्रता, ऐंठन और सेरे-फ़्रेने सूत्र"
+      },
+      "why": {
+        "en": "Serret-Frenet formulae are a regular short question.",
+        "hi": "सेरे-फ़्रेने सूत्र नियमित छोटा सवाल है।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "math-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "Duality; transportation and assignment problems",
+        "hi": "द्वैतता; परिवहन और नियतन समस्याएँ"
+      },
+      "why": {
+        "en": "Transportation and assignment problems are reliable marks.",
+        "hi": "परिवहन और नियतन समस्याएँ भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "math-p1-23",
+      "paper": 1,
+      "title": {
+        "en": "Equilibrium of particles; friction; common catenary; virtual work; stability; forces in three dimensions",
+        "hi": "कणों का संतुलन; घर्षण; साधारण कैटिनरी; कल्पित कार्य; स्थायित्व; त्रिविमीय बल"
+      },
+      "why": {
+        "en": "Virtual work and catenary are standard statics problems.",
+        "hi": "कल्पित कार्य और कैटिनरी स्थैतिकी की मानक समस्याएँ हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

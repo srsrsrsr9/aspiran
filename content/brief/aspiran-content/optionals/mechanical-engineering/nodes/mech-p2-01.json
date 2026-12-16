@@ -1,0 +1,296 @@
+{
+  "id": "mech-p2-01",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mechanical-engineering",
+  "paper": 2,
+  "why": {
+    "en": "The laws of thermodynamics, entropy and availability open Mechanical Engineering Paper 2 and underlie every cycle that follows. Questions test statements of the second law, the Clausius inequality, entropy change calculations, and exergy or irreversibility of real processes. This note sets out each idea with the equations and numericals examiners expect.",
+    "hi": "ऊष्मागतिकी के नियम, एंट्रॉपी और उपलब्धता मैकेनिकल इंजीनियरिंग पेपर 2 की शुरुआत हैं और आगे आने वाले हर चक्र का आधार हैं। प्रश्न दूसरे नियम के कथन, क्लॉज़ियस असमता, एंट्रॉपी परिवर्तन की गणना, और वास्तविक प्रक्रियाओं की एक्सर्जी या अनुत्क्रमणीयता परखते हैं। यह नोट हर विचार को समीकरणों और अपेक्षित संख्यात्मक के साथ देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "State the Kelvin-Planck and Clausius statements of the second law and prove their equivalence.",
+        "hi": "दूसरे नियम के केल्विन-प्लांक और क्लॉज़ियस कथन बताइए और उनकी तुल्यता सिद्ध कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Derive the Clausius inequality and show that entropy is a property.",
+        "hi": "क्लॉज़ियस असमता निकालिए और दिखाइए कि एंट्रॉपी एक गुणधर्म है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Define availability and irreversibility. Find the irreversibility when 1 kg of water at 90°C mixes with 1 kg at 10°C in an insulated vessel, with surroundings at 300 K.",
+        "hi": "उपलब्धता और अनुत्क्रमणीयता की परिभाषा दीजिए। 300 K परिवेश के साथ, ऊष्मारोधी पात्र में 90°C के 1 kg पानी के 10°C के 1 kg पानी से मिलने पर अनुत्क्रमणीयता निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    }
+  ],
+  "note": {
+    "en": "1. First law\nFor a closed system undergoing a cycle, net heat equals net work. For a process, Q − W = ΔE, which defines internal energy as a property. For steady flow devices such as turbines, nozzles and compressors, the steady flow energy equation balances heat, work, enthalpy, kinetic and potential energy. The first law forbids a perpetual motion machine of the first kind but says nothing about direction.\nWhy does the first law not tell us which way a process goes?\n\n2. The second law\nKelvin-Planck: no cyclic device can produce work while exchanging heat with only one reservoir. Clausius: no cyclic device can transfer heat from a colder to a hotter body without work input. The two are equivalent: violating one lets you build a device that violates the other. The Carnot cycle, of two isothermal and two adiabatic reversible processes, gives the highest efficiency between two temperatures: 1 − TL/TH. This defines the thermodynamic temperature scale.\nWhy can no engine beat the Carnot efficiency?\n\n3. Entropy\nFor any cycle, the Clausius inequality says ∮δQ/T ≤ 0, with equality for reversible cycles. So ∫δQ/T along any reversible path between two states is the same, which defines entropy, dS = δQrev/T. For an irreversible process, dS > δQ/T. For an isolated system, entropy never decreases: ΔSisolated ≥ 0, the principle of entropy increase. For an ideal gas, ΔS = cp ln(T2/T1) − R ln(p2/p1); for a liquid, ΔS = c ln(T2/T1).\nWhy must entropy of an isolated system never fall?\n\n4. Availability and irreversibility\nAvailability, or exergy, is the maximum useful work obtainable as a system comes to equilibrium with the surroundings at T0. For a closed system, it is (U − U0) + p0(V − V0) − T0(S − S0). Irreversibility is the lost work, I = T0 × Sgen, by the Gouy-Stodola theorem. In the mixing example, the final temperature is 50°C; Sgen = 4.18[ln(323/363) + ln(323/283)] ≈ 0.064 kJ/K, so I ≈ 19 kJ.\nWhy is heat at high temperature more valuable than at low temperature?\n\n5. Second law efficiency\nFirst-law efficiency compares output with energy input; second-law efficiency compares actual useful work with the maximum possible. Sources of irreversibility include friction, heat transfer across finite temperature differences, unrestrained expansion and mixing. Exergy analysis shows that in a coal plant the largest loss is in the boiler, where combustion and heat transfer across large temperature gaps destroy exergy, not in the condenser, where much energy but little exergy leaves.\nWhy does the condenser lose much energy but little exergy?",
+    "hi": "1. पहला नियम\nचक्र से गुज़रते बंद निकाय के लिए कुल ऊष्मा कुल कार्य के बराबर है। किसी प्रक्रिया के लिए Q − W = ΔE, जो आंतरिक ऊर्जा को गुणधर्म के रूप में परिभाषित करता है। टर्बाइन, नोज़ल और संपीडक जैसे स्थायी प्रवाह उपकरणों के लिए स्थायी प्रवाह ऊर्जा समीकरण ऊष्मा, कार्य, एन्थैल्पी, गतिज और स्थितिज ऊर्जा का संतुलन करता है। पहला नियम पहली तरह की सतत गति मशीन को मना करता है, पर दिशा के बारे में कुछ नहीं कहता।\nपहला नियम यह क्यों नहीं बताता कि प्रक्रिया किस ओर जाएगी?\n\n2. दूसरा नियम\nकेल्विन-प्लांक: कोई चक्रीय उपकरण केवल एक भंडार से ऊष्मा का लेन-देन करके कार्य नहीं दे सकता। क्लॉज़ियस: कोई चक्रीय उपकरण बिना कार्य दिए ठंडे से गर्म पिंड तक ऊष्मा नहीं पहुँचा सकता। दोनों तुल्य हैं: एक को तोड़ने से ऐसा उपकरण बन सकता है जो दूसरे को तोड़े। कार्नो चक्र, जिसमें दो समतापी और दो रुद्धोष्म उत्क्रमणीय प्रक्रियाएँ हैं, दो तापमानों के बीच सबसे ज़्यादा दक्षता देता है: 1 − TL/TH। यह ऊष्मागतिक ताप पैमाने को परिभाषित करता है।\nकोई इंजन कार्नो दक्षता से आगे क्यों नहीं जा सकता?\n\n3. एंट्रॉपी\nकिसी भी चक्र के लिए क्लॉज़ियस असमता कहती है ∮δQ/T ≤ 0, उत्क्रमणीय चक्रों के लिए बराबर। इसलिए दो अवस्थाओं के बीच किसी भी उत्क्रमणीय पथ पर ∫δQ/T एक ही है, जो एंट्रॉपी dS = δQrev/T को परिभाषित करता है। अनुत्क्रमणीय प्रक्रिया के लिए dS > δQ/T। विलगित निकाय की एंट्रॉपी कभी नहीं घटती: ΔSविलगित ≥ 0, यानी एंट्रॉपी वृद्धि का सिद्धांत। आदर्श गैस के लिए ΔS = cp ln(T2/T1) − R ln(p2/p1); द्रव के लिए ΔS = c ln(T2/T1)।\nविलगित निकाय की एंट्रॉपी कभी क्यों नहीं घटनी चाहिए?\n\n4. उपलब्धता और अनुत्क्रमणीयता\nउपलब्धता, या एक्सर्जी, वह अधिकतम उपयोगी कार्य है जो निकाय के T0 पर परिवेश से संतुलन में आते समय मिल सकता है। बंद निकाय के लिए यह (U − U0) + p0(V − V0) − T0(S − S0) है। अनुत्क्रमणीयता खोया हुआ कार्य है, गूई-स्टोडोला प्रमेय से I = T0 × Sgen। मिश्रण उदाहरण में अंतिम तापमान 50°C है; Sgen = 4.18[ln(323/363) + ln(323/283)] ≈ 0.064 kJ/K, इसलिए I ≈ 19 kJ।\nऊँचे तापमान की ऊष्मा कम तापमान की ऊष्मा से ज़्यादा मूल्यवान क्यों है?\n\n5. दूसरे नियम की दक्षता\nपहले नियम की दक्षता उत्पादन की तुलना ऊर्जा निवेश से करती है; दूसरे नियम की दक्षता वास्तविक उपयोगी कार्य की तुलना अधिकतम संभव से करती है। अनुत्क्रमणीयता के स्रोतों में घर्षण, परिमित तापमान अंतर पर ऊष्मा अंतरण, अनियंत्रित प्रसार और मिश्रण शामिल हैं। एक्सर्जी विश्लेषण दिखाता है कि कोयला संयंत्र में सबसे बड़ा नुकसान बॉयलर में है, जहाँ दहन और बड़े तापमान अंतर पर ऊष्मा अंतरण एक्सर्जी नष्ट करते हैं, संघनित्र में नहीं, जहाँ ऊर्जा बहुत पर एक्सर्जी कम निकलती है।\nसंघनित्र में ऊर्जा बहुत पर एक्सर्जी कम क्यों खोती है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "First law; SFEE; PMM1.",
+      "Kelvin-Planck, Clausius; equivalence; Carnot 1 − TL/TH.",
+      "Clausius inequality; entropy; ideal gas and liquid ΔS.",
+      "Exergy; I = T0 Sgen; second-law efficiency; boiler vs condenser."
+    ],
+    "hi": [
+      "पहला नियम; SFEE; PMM1।",
+      "केल्विन-प्लांक, क्लॉज़ियस; तुल्यता; कार्नो 1 − TL/TH।",
+      "क्लॉज़ियस असमता; एंट्रॉपी; आदर्श गैस और द्रव ΔS।",
+      "एक्सर्जी; I = T0 Sgen; दूसरे नियम की दक्षता; बॉयलर बनाम संघनित्र।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is entropy?",
+        "hi": "एंट्रॉपी क्या है?"
+      },
+      "a": {
+        "en": "A property defined by dS = δQrev/T, measuring energy dispersal and irreversibility.",
+        "hi": "dS = δQrev/T से परिभाषित गुणधर्म, जो ऊर्जा बिखराव और अनुत्क्रमणीयता मापता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is exergy?",
+        "hi": "एक्सर्जी क्या है?"
+      },
+      "a": {
+        "en": "The maximum useful work obtainable as a system reaches equilibrium with its surroundings.",
+        "hi": "वह अधिकतम उपयोगी कार्य जो निकाय के परिवेश से संतुलन में आते समय मिल सकता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "State the Gouy-Stodola theorem.",
+        "hi": "गूई-स्टोडोला प्रमेय बताएँ।"
+      },
+      "a": {
+        "en": "Lost work equals ambient temperature times entropy generated: I = T0 Sgen.",
+        "hi": "खोया कार्य परिवेश तापमान गुणा उत्पन्न एंट्रॉपी के बराबर है: I = T0 Sgen।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare first-law and second-law efficiency.",
+        "hi": "पहले नियम और दूसरे नियम की दक्षता की तुलना करें।"
+      },
+      "a": {
+        "en": "First-law compares output with energy input; second-law compares output with the maximum possible work.",
+        "hi": "पहले नियम की दक्षता उत्पादन की तुलना ऊर्जा निवेश से करती है; दूसरे नियम की अधिकतम संभव कार्य से।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare reversible and irreversible processes.",
+        "hi": "उत्क्रमणीय और अनुत्क्रमणीय प्रक्रियाओं की तुलना करें।"
+      },
+      "a": {
+        "en": "Reversible processes generate no entropy and can be undone; irreversible ones generate entropy.",
+        "hi": "उत्क्रमणीय प्रक्रियाएँ एंट्रॉपी नहीं बनातीं और उलटी जा सकती हैं; अनुत्क्रमणीय एंट्रॉपी बनाती हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a common source of irreversibility.",
+        "hi": "अनुत्क्रमणीयता का आम स्रोत बताएँ।"
+      },
+      "a": {
+        "en": "Heat transfer across a finite temperature difference, as in a boiler.",
+        "hi": "परिमित तापमान अंतर पर ऊष्मा अंतरण, जैसे बॉयलर में।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a process with entropy increase but no heat transfer.",
+        "hi": "बिना ऊष्मा अंतरण के एंट्रॉपी वृद्धि वाली प्रक्रिया बताएँ।"
+      },
+      "a": {
+        "en": "Free expansion of a gas into vacuum.",
+        "hi": "निर्वात में गैस का मुक्त प्रसार।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Carnot efficiency between 800 K and 300 K?",
+        "hi": "800 K और 300 K के बीच कार्नो दक्षता?"
+      },
+      "a": {
+        "en": "1 − 300/800 = 62.5%.",
+        "hi": "1 − 300/800 = 62.5%।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "1 kg water heated from 300 K to 373 K. Entropy change?",
+        "hi": "1 kg पानी 300 K से 373 K तक गर्म। एंट्रॉपी परिवर्तन?"
+      },
+      "a": {
+        "en": "4.18 ln(373/300) ≈ 0.91 kJ/K.",
+        "hi": "4.18 ln(373/300) ≈ 0.91 kJ/K।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "An inventor claims 70% efficiency between 600 K and 300 K. Possible?",
+        "hi": "एक आविष्कारक 600 K और 300 K के बीच 70% दक्षता का दावा करता है। संभव?"
+      },
+      "a": {
+        "en": "No; Carnot limit is 50%.",
+        "hi": "नहीं; कार्नो सीमा 50% है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Two statements, one law.",
+        "hi": "दो कथन, एक नियम।"
+      },
+      "headings": [
+        {
+          "en": "Kelvin-Planck.",
+          "hi": "केल्विन-प्लांक।"
+        },
+        {
+          "en": "Clausius.",
+          "hi": "क्लॉज़ियस।"
+        },
+        {
+          "en": "Violate one, violate both.",
+          "hi": "एक तोड़ो, दोनों टूटें।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: Carnot limit.",
+        "hi": "निष्कर्ष: कार्नो सीमा।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Cycle integral leads to a property.",
+        "hi": "चक्र समाकल एक गुणधर्म तक ले जाता है।"
+      },
+      "headings": [
+        {
+          "en": "Carnot sub-cycles.",
+          "hi": "कार्नो उप-चक्र।"
+        },
+        {
+          "en": "Inequality.",
+          "hi": "असमता।"
+        },
+        {
+          "en": "Path independence.",
+          "hi": "पथ स्वतंत्रता।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: entropy increase.",
+        "hi": "निष्कर्ष: एंट्रॉपी वृद्धि।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Mixing destroys work potential.",
+        "hi": "मिश्रण कार्य क्षमता नष्ट करता है।"
+      },
+      "headings": [
+        {
+          "en": "Definitions.",
+          "hi": "परिभाषाएँ।"
+        },
+        {
+          "en": "Final temperature.",
+          "hi": "अंतिम तापमान।"
+        },
+        {
+          "en": "Sgen.",
+          "hi": "Sgen।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: I = T0 Sgen.",
+        "hi": "निष्कर्ष: I = T0 Sgen।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Sadi Carnot's 1824 Reflections on the Motive Power of Fire set the maximum efficiency of heat engines before the first law was known.",
+      "hi": "सादी कार्नो की 1824 की Reflections on the Motive Power of Fire ने पहला नियम ज्ञात होने से पहले ऊष्मा इंजनों की अधिकतम दक्षता तय की।",
+      "source": "Carnot, Réflexions, 1824"
+    },
+    {
+      "en": "Indian supercritical units such as those at NTPC Sipat raise steam temperature to cut boiler exergy loss and coal use per unit.",
+      "hi": "NTPC सीपत जैसी भारतीय अतिक्रांतिक इकाइयाँ बॉयलर एक्सर्जी नुकसान और प्रति इकाई कोयला उपयोग घटाने के लिए भाप तापमान बढ़ाती हैं।",
+      "source": "NTPC Sipat Super Thermal Power Station"
+    },
+    {
+      "en": "Clausius introduced the word entropy in 1865 from the Greek for transformation.",
+      "hi": "क्लॉज़ियस ने 1865 में परिवर्तन के यूनानी शब्द से एंट्रॉपी शब्द गढ़ा।",
+      "source": "Clausius, Annalen der Physik, 1865"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Sadi Carnot",
+      "idea": {
+        "en": "Engine efficiency depends only on the temperatures of the hot and cold reservoirs.",
+        "hi": "इंजन दक्षता केवल गर्म और ठंडे भंडारों के तापमानों पर निर्भर है।"
+      }
+    },
+    {
+      "name": "Rudolf Clausius",
+      "idea": {
+        "en": "The entropy of the universe tends to a maximum.",
+        "hi": "ब्रह्मांड की एंट्रॉपी अधिकतम की ओर जाती है।"
+      }
+    }
+  ],
+  "links": [
+    "mechanical-engineering/mech-p2-13",
+    "mechanical-engineering/mech-p2-07",
+    "mechanical-engineering/mech-p2-15",
+    "mechanical-engineering/mech-p2-10"
+  ],
+  "diagram": {
+    "en": "A T-s diagram with a rectangle for the Carnot cycle between TH and TL, the area inside shaded as work and the area under TL shaded as rejected heat; beside it a box labelled isolated system with an arrow showing S rising.",
+    "hi": "T-s आरेख, TH और TL के बीच कार्नो चक्र के लिए आयत, अंदर का क्षेत्र कार्य के रूप में और TL के नीचे का क्षेत्र त्यागी ऊष्मा के रूप में छायांकित; बगल में विलगित निकाय लिखा डिब्बा, S बढ़ने का तीर।"
+  },
+  "factsToCheck": [
+    "Mixing numerics: ln(323/363)=−0.1168, ln(323/283)=0.1322, sum 0.0154 × 4.18 = 0.0644 kJ/K; I = 19.3 kJ"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

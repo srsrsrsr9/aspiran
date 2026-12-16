@@ -1,0 +1,8 @@
+# Indian Society workbook: changes from the fact check of 15 December 2026
+
+One line per change (English and Hindi both changed). Every other open item was confirmed with no text change; see TO-CHECK.md.
+
+- ch02 fill1 (after gap 12): added "(A further amendment, the Constitution (132nd Amendment) Bill, 2026, got the President's assent on 12 December 2026; it ties the start to the first such exercise held under that new law.)"; gap answer "delimitation" unchanged (Business Today/PTI, 12 Dec 2026, https://www.businesstoday.in/india/story/delimitation-bill-2026-president-droupadi-murmu-gives-assent-to-amendment-linked-to-womens-reservation-572864-2026-12-12)
+- ch02 usual mistake: "starts after the post-Census delimitation" -> "starts only after delimitation (since the December 2026 amendment, the first delimitation under that law)" (same source)
+- ch03 q13 explanation: "a further amendment bill ... awaits ratification by the states" -> "passed in December 2026, ratified by more than half the states, President's assent 12 December 2026; reports say it freezes state seat shares until 2051 while raising the House's maximum size" (same source; Chronicle India, 4 Dec 2026, https://www.chronicleindia.in/current-affairs/18746-delimitation-and-132nd-constitutional-amendment-bill-passed-by-parliament)
+- ch06 sources, s4: "NCERT, Indian Constitution at Work (Class XI, chapter on secularism)" -> "NCERT, Political Theory (Class XI, chapter 8, Secularism)" (NCERT Political Theory ch. 8, https://sathee.iitk.ac.in/ncert-books/class-11/political-science/political-theory/chapter-08-secularism)

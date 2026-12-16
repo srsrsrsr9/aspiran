@@ -1,0 +1,4234 @@
+{
+ "schema": "aspiran/workbook@1",
+ "id": "wb-environment",
+ "batch": "E1",
+ "version": 1,
+ "asOf": "December 2026",
+ "review": {
+  "status": "draft"
+ },
+ "chapters": [
+  {
+   "id": "wb-environment-ch01",
+   "book": "environment",
+   "n": 1,
+   "title": {
+    "en": "Ecology basics: how an ecosystem works",
+    "hi": "पारिस्थितिकी की बुनियाद: पारितंत्र कैसे काम करता है"
+   },
+   "nodes": [
+    "gs3-env",
+    "pre-env"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-environment-ch01}}",
+   "readFirst": {
+    "en": "Read your main Environment book's chapter on this topic first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य पर्यावरण की किताब में इस विषय का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch01-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Ecology basics",
+      "youWillBeAbleTo": [
+       "Name the parts of an ecosystem and say what each does.",
+       "Trace energy through a food chain and use the ten per cent rule.",
+       "Draw the three ecological pyramids and say when one turns upside down.",
+       "Explain the carbon and nitrogen cycles in a few steps.",
+       "Describe ecological succession from bare rock to a climax community."
+      ],
+      "writeWhatYouKnow": "Write down every living and non-living thing you can think of in a village pond. Then draw arrows for who eats whom.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "पारिस्थितिकी की बुनियाद",
+      "youWillBeAbleTo": [
+       "पारितंत्र के घटकों के नाम और हर एक का काम बता सकेंगे।",
+       "खाद्य शृंखला में ऊर्जा का प्रवाह बता सकेंगे और दस प्रतिशत नियम लगा सकेंगे।",
+       "तीनों पारिस्थितिक पिरामिड बना सकेंगे और बता सकेंगे कि कौन-सा कब उल्टा होता है।",
+       "कार्बन और नाइट्रोजन चक्र को कुछ चरणों में समझा सकेंगे।",
+       "नंगी चट्टान से चरम समुदाय तक पारिस्थितिक अनुक्रमण का वर्णन कर सकेंगे।"
+      ],
+      "writeWhatYouKnow": "किसी गाँव के तालाब की हर सजीव और निर्जीव चीज़ लिखिए जो आपको सूझे। फिर तीर बनाइए कि कौन किसे खाता है।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch01-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Parts of an ecosystem and the flow of energy",
+      "text": "The word 'ecosystem' was coined by the British ecologist A. G. {{1}} in 1935. An ecosystem has biotic and {{2}} components. Green plants are {{3}}: they fix the sun's energy by photosynthesis. Animals that eat plants are primary consumers, or {{4}}. Bacteria and fungi that break down dead matter are {{5}}, and they return nutrients to the soil. Energy flows in one direction, while nutrients move in {{6}}. On average only about {{7}} per cent of the energy at one trophic level passes to the next; this was described by Raymond Lindeman in 1942. A chain that starts with living plants is a grazing food chain; one that starts with dead organic matter is a {{8}} food chain. Interlinked food chains form a food {{9}}. The pyramid of {{10}} can never be inverted. In a pond or the open sea, the pyramid of {{11}} can be inverted, because tiny phytoplankton are eaten quickly. The zone where two ecosystems meet, such as a mangrove between land and sea, is an {{12}}; it often holds more species than either side (the 'edge effect')."
+     },
+     "hi": {
+      "title": "पारितंत्र के घटक और ऊर्जा का प्रवाह",
+      "text": "'पारितंत्र' (ecosystem) शब्द ब्रिटिश पारिस्थितिकीविद् ए. जी. {{1}} ने 1935 में गढ़ा। पारितंत्र के जैविक और {{2}} घटक होते हैं। हरे पौधे {{3}} हैं: वे प्रकाश-संश्लेषण से सूर्य की ऊर्जा बाँधते हैं। पौधे खाने वाले जंतु प्राथमिक उपभोक्ता यानी {{4}} हैं। मृत पदार्थ को तोड़ने वाले जीवाणु और कवक {{5}} हैं, जो पोषक तत्व मिट्टी में लौटाते हैं। ऊर्जा एक ही दिशा में बहती है, जबकि पोषक तत्व {{6}} में घूमते हैं। औसतन एक पोषण-स्तर की केवल लगभग {{7}} प्रतिशत ऊर्जा अगले स्तर तक पहुँचती है; इसे रेमंड लिंडमैन ने 1942 में बताया। जीवित पौधों से शुरू होने वाली शृंखला चराई खाद्य शृंखला है; मृत कार्बनिक पदार्थ से शुरू होने वाली {{8}} खाद्य शृंखला है। आपस में जुड़ी खाद्य शृंखलाएँ खाद्य {{9}} बनाती हैं। {{10}} का पिरामिड कभी उल्टा नहीं हो सकता। तालाब या खुले समुद्र में {{11}} का पिरामिड उल्टा हो सकता है, क्योंकि नन्हे पादप-प्लवक (phytoplankton) जल्दी खा लिए जाते हैं। जहाँ दो पारितंत्र मिलते हैं, जैसे ज़मीन और समुद्र के बीच मैंग्रोव, वह क्षेत्र {{12}} कहलाता है; वहाँ अक्सर दोनों ओर से अधिक प्रजातियाँ होती हैं ('कोर प्रभाव' या edge effect)।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "Tansley",
+       "hi": "टैन्सले"
+      },
+      {
+       "n": 2,
+       "en": "abiotic",
+       "hi": "अजैविक"
+      },
+      {
+       "n": 3,
+       "en": "producers (autotrophs)",
+       "hi": "उत्पादक (स्वपोषी)"
+      },
+      {
+       "n": 4,
+       "en": "herbivores",
+       "hi": "शाकाहारी"
+      },
+      {
+       "n": 5,
+       "en": "decomposers",
+       "hi": "अपघटक"
+      },
+      {
+       "n": 6,
+       "en": "cycles",
+       "hi": "चक्रों"
+      },
+      {
+       "n": 7,
+       "en": "10",
+       "hi": "10"
+      },
+      {
+       "n": 8,
+       "en": "detritus",
+       "hi": "अपरद (detritus)"
+      },
+      {
+       "n": 9,
+       "en": "web",
+       "hi": "जाल"
+      },
+      {
+       "n": 10,
+       "en": "energy",
+       "hi": "ऊर्जा"
+      },
+      {
+       "n": 11,
+       "en": "biomass",
+       "hi": "जैवभार (biomass)"
+      },
+      {
+       "n": 12,
+       "en": "ecotone",
+       "hi": "इकोटोन (संक्रमण क्षेत्र)"
+      }
+     ]
+    },
+    {
+     "id": "ch01-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Cycles and succession",
+      "text": "Plants take carbon dioxide from the air by {{1}}; animals and decomposers return it by respiration. Burning {{2}} fuels releases carbon stored for millions of years. Oceans are the largest active store of carbon on Earth. Nitrogen makes up about {{3}} per cent of the air, but most plants cannot use it directly. Bacteria such as {{4}}, living in the root nodules of legumes, fix it into ammonia; lightning fixes a little too. Nitrifying bacteria turn ammonia into nitrites and then {{5}}, which plants absorb. {{6}} bacteria return nitrogen to the air. The phosphorus cycle has no large gaseous phase; its store is in {{7}}. Succession that begins on bare rock or new lava, where there was no soil, is {{8}} succession; succession that begins where soil is left, as after a forest fire or on an abandoned field, is {{9}} succession and is faster. The first species to settle on bare rock, often {{10}}, are called pioneer species. The stable, final community is the {{11}} community."
+     },
+     "hi": {
+      "title": "चक्र और अनुक्रमण",
+      "text": "पौधे {{1}} से हवा से कार्बन डाइऑक्साइड लेते हैं; जंतु और अपघटक श्वसन से उसे लौटाते हैं। {{2}} ईंधन जलाने से लाखों वर्षों से जमा कार्बन निकलता है। महासागर पृथ्वी पर कार्बन का सबसे बड़ा सक्रिय भंडार हैं। हवा में लगभग {{3}} प्रतिशत नाइट्रोजन है, पर ज़्यादातर पौधे उसे सीधे उपयोग नहीं कर सकते। दलहनी पौधों की जड़-ग्रंथियों में रहने वाले {{4}} जैसे जीवाणु उसे अमोनिया में बदलते (स्थिर करते) हैं; बिजली भी थोड़ा स्थिरीकरण करती है। नाइट्रीकारी जीवाणु अमोनिया को नाइट्राइट और फिर {{5}} में बदलते हैं, जिसे पौधे सोखते हैं। {{6}} जीवाणु नाइट्रोजन को हवा में लौटाते हैं। फ़ॉस्फ़ोरस चक्र में कोई बड़ा गैसीय चरण नहीं; उसका भंडार {{7}} में है। नंगी चट्टान या नए लावा पर, जहाँ मिट्टी नहीं थी, शुरू होने वाला अनुक्रमण {{8}} अनुक्रमण है; जहाँ मिट्टी बची हो, जैसे जंगल की आग के बाद या छोड़े गए खेत में, वह {{9}} अनुक्रमण है और तेज़ होता है। नंगी चट्टान पर सबसे पहले बसने वाली प्रजातियाँ, अक्सर {{10}}, अग्रणी (pioneer) प्रजातियाँ कहलाती हैं। स्थिर, अंतिम समुदाय {{11}} समुदाय है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "photosynthesis",
+       "hi": "प्रकाश-संश्लेषण"
+      },
+      {
+       "n": 2,
+       "en": "fossil",
+       "hi": "जीवाश्म"
+      },
+      {
+       "n": 3,
+       "en": "78",
+       "hi": "78"
+      },
+      {
+       "n": 4,
+       "en": "Rhizobium",
+       "hi": "राइज़ोबियम"
+      },
+      {
+       "n": 5,
+       "en": "nitrates",
+       "hi": "नाइट्रेट"
+      },
+      {
+       "n": 6,
+       "en": "Denitrifying",
+       "hi": "विनाइट्रीकारी"
+      },
+      {
+       "n": 7,
+       "en": "rocks (sedimentary rocks)",
+       "hi": "चट्टानों (अवसादी चट्टानों)"
+      },
+      {
+       "n": 8,
+       "en": "primary",
+       "hi": "प्राथमिक"
+      },
+      {
+       "n": 9,
+       "en": "secondary",
+       "hi": "द्वितीयक"
+      },
+      {
+       "n": 10,
+       "en": "lichens",
+       "hi": "लाइकेन"
+      },
+      {
+       "n": 11,
+       "en": "climax",
+       "hi": "चरम (climax)"
+      }
+     ]
+    },
+    {
+     "id": "ch01-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Three pyramids and the energy flow",
+      "describe": "Draw three pyramids side by side, each with four layers. Pyramid P is the pyramid of energy for a grassland. Pyramid Q is the pyramid of numbers for a single large tree with insects and birds on it. Pyramid R is the pyramid of biomass for the open sea. Draw each layer wide or narrow to show its true size. Under them, draw a straight arrow labelled 'sun' going into the bottom layer of P and wavy arrows leaving every layer, labelled S.",
+      "labels": [
+       "P (energy, grassland): shape ____, because ____",
+       "Q (numbers, one tree): shape ____, because ____",
+       "R (biomass, open sea): shape ____, because ____",
+       "S (wavy arrows): energy lost as ____",
+       "If grass fixes 10,000 units, a snake at the fourth level gets about ____ units"
+      ],
+      "task": "Draw each pyramid in its true shape, then fill the labels. Shade the producers green in all three."
+     },
+     "hi": {
+      "title": "तीन पिरामिड और ऊर्जा प्रवाह",
+      "describe": "तीन पिरामिड अगल-बगल बनाइए, हर एक में चार परतें। पिरामिड P घास के मैदान का ऊर्जा पिरामिड है। पिरामिड Q एक बड़े पेड़ और उस पर रहने वाले कीटों व पक्षियों का संख्या पिरामिड है। पिरामिड R खुले समुद्र का जैवभार पिरामिड है। हर परत को उसके असली आकार के हिसाब से चौड़ा या संकरा बनाइए। नीचे P की सबसे निचली परत में जाता 'सूर्य' नाम का सीधा तीर बनाइए और हर परत से निकलते लहरदार तीर, जिन पर S लिखा हो।",
+      "labels": [
+       "P (ऊर्जा, घास का मैदान): आकार ____, क्योंकि ____",
+       "Q (संख्या, एक पेड़): आकार ____, क्योंकि ____",
+       "R (जैवभार, खुला समुद्र): आकार ____, क्योंकि ____",
+       "S (लहरदार तीर): ऊर्जा ____ के रूप में खोती है",
+       "अगर घास 10,000 इकाई ऊर्जा बाँधे, तो चौथे स्तर पर साँप को लगभग ____ इकाई मिलेगी"
+      ],
+      "task": "हर पिरामिड उसके असली आकार में बनाइए, फिर लेबल भरिए। तीनों में उत्पादकों को हरे रंग से भरिए।"
+     }
+    },
+    {
+     "id": "ch01-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Ecosystem",
+       "Trophic level",
+       "Ecotone",
+       "Ecological niche",
+       "Keystone species",
+       "Biomagnification"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "पारितंत्र",
+       "पोषण-स्तर",
+       "इकोटोन",
+       "पारिस्थितिक निकेत (niche)",
+       "कीस्टोन प्रजाति",
+       "जैव-आवर्धन"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch01-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Which part of the ecosystem?",
+      "task": "Place each organism or thing in its role, and give one line of reason. The first two rows are done for you.",
+      "items": [
+       "Phytoplankton in a lake",
+       "Grasshopper",
+       "Frog that eats grasshoppers",
+       "Mushroom on a fallen log",
+       "Dissolved oxygen in water",
+       "Cow grazing in a field",
+       "Earthworm in compost"
+      ],
+      "wordBank": [
+       "producer",
+       "primary consumer",
+       "secondary consumer",
+       "decomposer",
+       "abiotic"
+      ],
+      "table": {
+       "columns": [
+        "Organism or thing",
+        "Role",
+        "Why"
+       ],
+       "rows": [
+        [
+         "Phytoplankton in a lake",
+         "producer",
+         "makes its own food by photosynthesis"
+        ],
+        [
+         "Grasshopper",
+         "primary consumer",
+         "eats green leaves"
+        ],
+        [
+         "Frog that eats grasshoppers",
+         "",
+         ""
+        ],
+        [
+         "Mushroom on a fallen log",
+         "",
+         ""
+        ],
+        [
+         "Dissolved oxygen in water",
+         "",
+         ""
+        ],
+        [
+         "Cow grazing in a field",
+         "",
+         ""
+        ],
+        [
+         "Earthworm in compost",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "पारितंत्र का कौन-सा घटक?",
+      "task": "हर जीव या वस्तु को उसकी भूमिका में रखिए और एक पंक्ति में कारण दीजिए। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "झील में पादप-प्लवक",
+       "टिड्डा",
+       "टिड्डे खाने वाला मेंढक",
+       "गिरे हुए लट्ठे पर कुकुरमुत्ता",
+       "पानी में घुली ऑक्सीजन",
+       "खेत में चरती गाय",
+       "खाद में केंचुआ"
+      ],
+      "wordBank": [
+       "उत्पादक",
+       "प्राथमिक उपभोक्ता",
+       "द्वितीयक उपभोक्ता",
+       "अपघटक",
+       "अजैविक"
+      ],
+      "table": {
+       "columns": [
+        "जीव या वस्तु",
+        "भूमिका",
+        "क्यों"
+       ],
+       "rows": [
+        [
+         "झील में पादप-प्लवक",
+         "उत्पादक",
+         "प्रकाश-संश्लेषण से अपना भोजन बनाता है"
+        ],
+        [
+         "टिड्डा",
+         "प्राथमिक उपभोक्ता",
+         "हरी पत्तियाँ खाता है"
+        ],
+        [
+         "टिड्डे खाने वाला मेंढक",
+         "",
+         ""
+        ],
+        [
+         "गिरे हुए लट्ठे पर कुकुरमुत्ता",
+         "",
+         ""
+        ],
+        [
+         "पानी में घुली ऑक्सीजन",
+         "",
+         ""
+        ],
+        [
+         "खेत में चरती गाय",
+         "",
+         ""
+        ],
+        [
+         "खाद में केंचुआ",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch01-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "What does the ten per cent rule say, and who described it?",
+       "Why is the pyramid of energy always upright?",
+       "Name two ways in which nitrogen is fixed.",
+       "What is the difference between primary and secondary succession?",
+       "What is biomagnification? Give one pollutant that shows it.",
+       "What is a keystone species? Give an Indian example."
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "दस प्रतिशत नियम क्या कहता है, और इसे किसने बताया?",
+       "ऊर्जा का पिरामिड हमेशा सीधा क्यों होता है?",
+       "नाइट्रोजन स्थिर होने के दो तरीक़े बताइए।",
+       "प्राथमिक और द्वितीयक अनुक्रमण में क्या अंतर है?",
+       "जैव-आवर्धन क्या है? ऐसा एक प्रदूषक बताइए।",
+       "कीस्टोन प्रजाति क्या है? एक भारतीय उदाहरण दीजिए।"
+      ]
+     }
+    },
+    {
+     "id": "ch01-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-environment-ch01-q1",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. The pyramid of energy is always upright.",
+         "2. The pyramid of biomass in the open sea can be inverted.",
+         "3. Nutrients, like energy, flow in only one direction through an ecosystem."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. ऊर्जा का पिरामिड हमेशा सीधा होता है।",
+         "2. खुले समुद्र में जैवभार का पिरामिड उल्टा हो सकता है।",
+         "3. ऊर्जा की तरह पोषक तत्व भी पारितंत्र में एक ही दिशा में बहते हैं।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because energy is lost as heat at every level and cannot be recycled.",
+         "hi": "कथन 1 सही है, क्योंकि हर स्तर पर ऊर्जा ऊष्मा बनकर खोती है और पुनर्चक्रित नहीं हो सकती।"
+        },
+        {
+         "en": "Statement 2 is correct because in the open sea the standing biomass of phytoplankton is smaller than that of the consumers it feeds.",
+         "hi": "कथन 2 सही है, क्योंकि खुले समुद्र में पादप-प्लवक का मौजूदा जैवभार उससे पलने वाले उपभोक्ताओं से कम होता है।"
+        },
+        {
+         "en": "Statement 3 is wrong because nutrients cycle; it is energy that flows one way.",
+         "hi": "कथन 3 ग़लत है, क्योंकि पोषक तत्व चक्र में घूमते हैं; एक दिशा में तो ऊर्जा बहती है।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch01-q2",
+       "en": {
+        "stem": "Which one of the following is the best description of an 'ecotone'?",
+        "options": [
+         "(a) The role a species plays in its habitat",
+         "(b) A transition zone where two ecosystems meet",
+         "(c) The final, stable stage of succession",
+         "(d) The total mass of living matter at a trophic level"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सा 'इकोटोन' का सबसे अच्छा वर्णन है?",
+        "options": [
+         "(a) किसी प्रजाति की अपने आवास में भूमिका",
+         "(b) वह संक्रमण क्षेत्र जहाँ दो पारितंत्र मिलते हैं",
+         "(c) अनुक्रमण का अंतिम, स्थिर चरण",
+         "(d) किसी पोषण-स्तर पर जीवित पदार्थ का कुल द्रव्यमान"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "An ecotone is the zone of transition between two communities, such as an estuary or a forest edge.",
+         "hi": "इकोटोन दो समुदायों के बीच का संक्रमण क्षेत्र है, जैसे ज्वारनदमुख (estuary) या जंगल का किनारा।"
+        },
+        {
+         "en": "Option (a) is a niche, (c) is a climax community and (d) is biomass.",
+         "hi": "विकल्प (a) निकेत है, (c) चरम समुदाय है और (d) जैवभार है।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch01-q3",
+       "en": {
+        "stem": "Which of the following organisms help to fix atmospheric nitrogen?",
+        "options": [
+         "(a) 1 and 2 only",
+         "(b) 2 and 3 only",
+         "(c) 1 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. Rhizobium",
+         "2. Mycorrhizal fungi",
+         "3. Cyanobacteria such as Anabaena"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-से जीव वायुमंडलीय नाइट्रोजन स्थिर करने में मदद करते हैं?",
+        "options": [
+         "(a) केवल 1 और 2",
+         "(b) केवल 2 और 3",
+         "(c) केवल 1 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. राइज़ोबियम",
+         "2. माइकोराइज़ा कवक",
+         "3. एनाबीना जैसे सायनोबैक्टीरिया"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Rhizobium fixes nitrogen in the root nodules of legumes.",
+         "hi": "राइज़ोबियम दलहनों की जड़-ग्रंथियों में नाइट्रोजन स्थिर करता है।"
+        },
+        {
+         "en": "Mycorrhizal fungi help roots take up phosphorus and water; they do not fix nitrogen.",
+         "hi": "माइकोराइज़ा कवक जड़ों को फ़ॉस्फ़ोरस और पानी सोखने में मदद करते हैं; वे नाइट्रोजन स्थिर नहीं करते।"
+        },
+        {
+         "en": "Blue-green algae (cyanobacteria) such as Anabaena fix nitrogen, which is why they are used as a biofertiliser in rice fields.",
+         "hi": "एनाबीना जैसे नील-हरित शैवाल (सायनोबैक्टीरिया) नाइट्रोजन स्थिर करते हैं, इसलिए धान के खेतों में जैव-उर्वरक के रूप में उपयोग होते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch01-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 10,
+      "words": 150
+     },
+     "en": {
+      "question": "Explain why energy flows in one direction through an ecosystem while nutrients cycle. What does this mean for how we grow food?",
+      "planningBox": [
+       "Intro: the sun as the only input; one line on the ten per cent rule: ____.",
+       "Body 1, energy: lost as ____ at every level, so it cannot return.",
+       "Body 2, nutrients: carbon, nitrogen, phosphorus cycles kept going by ____.",
+       "Body 3, for food: eating lower in the chain feeds more people; returning ____ to soil keeps the cycle; overuse of ____ breaks it.",
+       "Conclusion: farming that works with the cycles, for example ____."
+      ],
+      "selfCheck": [
+       "Did I explain both halves (energy and nutrients) with a reason each?",
+       "Did I link it to food and farming, not stop at the biology?",
+       "Did I give an Indian example?",
+       "Did I stay within 150 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers explain the ten per cent rule and stop. The question's second half asks what it means in practice: diets, crop residue, legumes in rotation, and fertiliser run-off.",
+      "indianExample": "Growing pulses in rotation with cereals, as in many rainfed parts of India, puts nitrogen back into the soil through Rhizobium and cuts the need for urea."
+     },
+     "hi": {
+      "question": "समझाइए कि पारितंत्र में ऊर्जा एक दिशा में क्यों बहती है जबकि पोषक तत्व चक्र में घूमते हैं। हमारे अन्न उगाने के तरीक़े के लिए इसका क्या अर्थ है?",
+      "planningBox": [
+       "भूमिका: एकमात्र निवेश सूर्य; दस प्रतिशत नियम पर एक पंक्ति: ____।",
+       "मुख्य भाग 1, ऊर्जा: हर स्तर पर ____ बनकर खोती है, इसलिए लौट नहीं सकती।",
+       "मुख्य भाग 2, पोषक तत्व: कार्बन, नाइट्रोजन, फ़ॉस्फ़ोरस चक्र, जिन्हें ____ चलाते हैं।",
+       "मुख्य भाग 3, अन्न के लिए: शृंखला में नीचे खाने से ज़्यादा लोगों का पेट भरता है; मिट्टी में ____ लौटाने से चक्र चलता है; ____ का अति-उपयोग उसे तोड़ता है।",
+       "निष्कर्ष: चक्रों के साथ चलने वाली खेती, जैसे ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने दोनों हिस्से (ऊर्जा और पोषक तत्व) कारण सहित समझाए?",
+       "क्या मैंने इसे अन्न और खेती से जोड़ा, सिर्फ़ जीवविज्ञान पर नहीं रुका/रुकी?",
+       "क्या मैंने कोई भारतीय उदाहरण दिया?",
+       "क्या मैं 150 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर दस प्रतिशत नियम समझाकर रुक जाते हैं। प्रश्न का दूसरा भाग पूछता है कि व्यवहार में इसका क्या अर्थ है: आहार, फ़सल-अवशेष, फ़सल-चक्र में दलहन, और उर्वरकों का बहकर निकलना।",
+      "indianExample": "भारत के कई वर्षा-आधारित इलाक़ों की तरह अनाज के साथ फ़सल-चक्र में दलहन उगाने से राइज़ोबियम के ज़रिए नाइट्रोजन मिट्टी में लौटती है और यूरिया की ज़रूरत घटती है।"
+     }
+    },
+    {
+     "id": "ch01-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: ecosystems in the news",
+      "prompts": [
+       "A report of a species decline that changed a food chain (vultures, bees, fish stocks).",
+       "A new study on soil health, nitrogen use or fertiliser subsidy.",
+       "Any ecosystem restoration project in your own state."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: ख़बरों में पारितंत्र",
+      "prompts": [
+       "किसी प्रजाति की गिरावट की ख़बर जिसने खाद्य शृंखला बदली (गिद्ध, मधुमक्खियाँ, मछली भंडार)।",
+       "मिट्टी के स्वास्थ्य, नाइट्रोजन के उपयोग या उर्वरक सब्सिडी पर कोई नया अध्ययन।",
+       "आपके अपने राज्य में कोई पारितंत्र बहाली परियोजना।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch01-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch01-fill1",
+     "en": "1 Tansley; 2 abiotic; 3 producers (autotrophs); 4 herbivores; 5 decomposers; 6 cycles; 7 10; 8 detritus; 9 web; 10 energy; 11 biomass; 12 ecotone.",
+     "hi": "1 टैन्सले; 2 अजैविक; 3 उत्पादक (स्वपोषी); 4 शाकाहारी; 5 अपघटक; 6 चक्रों; 7 10; 8 अपरद (detritus); 9 जाल; 10 ऊर्जा; 11 जैवभार (biomass); 12 इकोटोन (संक्रमण क्षेत्र)।"
+    },
+    {
+     "block": "ch01-fill2",
+     "en": "1 photosynthesis; 2 fossil; 3 78; 4 Rhizobium; 5 nitrates; 6 Denitrifying; 7 rocks (sedimentary rocks); 8 primary; 9 secondary; 10 lichens; 11 climax.",
+     "hi": "1 प्रकाश-संश्लेषण; 2 जीवाश्म; 3 78; 4 राइज़ोबियम; 5 नाइट्रेट; 6 विनाइट्रीकारी; 7 चट्टानों (अवसादी चट्टानों); 8 प्राथमिक; 9 द्वितीयक; 10 लाइकेन; 11 चरम (climax)।"
+    },
+    {
+     "block": "ch01-diagram",
+     "en": "P: upright, because energy is lost at every level and can never increase upward. Q: inverted at the base (spindle shaped), because one tree supports many insects. R: inverted, because the small standing biomass of phytoplankton is renewed very fast and supports a larger biomass of zooplankton and fish. S: heat (respiration). Snake: about 10 units (10,000 to 1,000 to 100 to 10).",
+     "hi": "P: सीधा, क्योंकि हर स्तर पर ऊर्जा खोती है और ऊपर कभी बढ़ नहीं सकती। Q: आधार पर उल्टा (तकुए जैसा), क्योंकि एक पेड़ पर बहुत से कीट पलते हैं। R: उल्टा, क्योंकि पादप-प्लवक का कम मौजूदा जैवभार बहुत तेज़ी से नवीनीकृत होता है और प्राणि-प्लवक व मछलियों के अधिक जैवभार को पालता है। S: ऊष्मा (श्वसन)। साँप: लगभग 10 इकाई (10,000 से 1,000 से 100 से 10)।"
+    },
+    {
+     "block": "ch01-sort",
+     "en": "Frog: secondary consumer, it eats a herbivore. Mushroom: decomposer, a fungus feeding on dead wood. Dissolved oxygen: abiotic, a non-living factor. Cow: primary consumer, a herbivore. Earthworm: a detritivore that breaks dead matter into small bits; decomposers (bacteria and fungi) finish the job, so 'decomposer chain' is accepted.",
+     "hi": "मेंढक: द्वितीयक उपभोक्ता, शाकाहारी को खाता है। कुकुरमुत्ता: अपघटक, मृत लकड़ी पर पलने वाला कवक। घुली ऑक्सीजन: अजैविक, निर्जीव कारक। गाय: प्राथमिक उपभोक्ता, शाकाहारी। केंचुआ: अपरदाहारी (detritivore), जो मृत पदार्थ को छोटे टुकड़ों में तोड़ता है; काम अपघटक (जीवाणु और कवक) पूरा करते हैं, इसलिए 'अपघटन शृंखला' भी सही है।"
+    },
+    {
+     "block": "ch01-recall",
+     "en": "1 Only about 10% of energy at one trophic level reaches the next; Raymond Lindeman, 1942. 2 Energy is lost as heat at every step and is never recycled, so each level has less than the one below. 3 Biological fixation by bacteria such as Rhizobium (and blue-green algae); lightning; industrial fixation (Haber process). 4 Primary starts where there was no soil (bare rock, lava); secondary starts where soil remains (after fire, flood, clearing) and is faster. 5 The rise in concentration of a persistent substance at each higher trophic level; DDT or mercury. 6 A species whose effect on the ecosystem is far larger than its numbers; for example the tiger as top predator, or fig trees that feed many animals when other fruit is scarce.",
+     "hi": "1 एक पोषण-स्तर की केवल लगभग 10% ऊर्जा अगले तक पहुँचती है; रेमंड लिंडमैन, 1942। 2 हर क़दम पर ऊर्जा ऊष्मा बनकर खोती है और कभी पुनर्चक्रित नहीं होती, इसलिए हर स्तर पर नीचे वाले से कम होती है। 3 राइज़ोबियम (और नील-हरित शैवाल) जैसे जीवाणुओं से जैविक स्थिरीकरण; बिजली; औद्योगिक स्थिरीकरण (हेबर विधि)। 4 प्राथमिक वहाँ शुरू होता है जहाँ मिट्टी नहीं थी (नंगी चट्टान, लावा); द्वितीयक वहाँ जहाँ मिट्टी बची हो (आग, बाढ़, कटाई के बाद) और तेज़ होता है। 5 किसी टिकाऊ पदार्थ की सांद्रता का हर ऊँचे पोषण-स्तर पर बढ़ना; DDT या पारा। 6 ऐसी प्रजाति जिसका पारितंत्र पर असर उसकी संख्या से कहीं बड़ा हो; जैसे शीर्ष शिकारी के रूप में बाघ, या अंजीर के पेड़ जो दूसरे फल न होने पर बहुत से जंतुओं का पेट भरते हैं।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Saying that energy and nutrients both cycle, or that every pyramid is upright. Energy only flows one way; nutrients cycle. The energy pyramid is always upright, but numbers (one tree) and biomass (open sea) can be inverted.",
+    "hi": "यह कहना कि ऊर्जा और पोषक तत्व दोनों चक्र में घूमते हैं, या कि हर पिरामिड सीधा होता है। ऊर्जा केवल एक दिशा में बहती है; पोषक तत्व चक्र में घूमते हैं। ऊर्जा का पिरामिड हमेशा सीधा है, पर संख्या (एक पेड़) और जैवभार (खुला समुद्र) के पिरामिड उल्टे हो सकते हैं।"
+   },
+   "indianExample": {
+    "en": "The near-loss of India's vultures after cattle were treated with the painkiller diclofenac (veterinary use banned in 2006) shows how one break in a food chain spreads: carcasses rotted, and feral dogs and disease rose.",
+    "hi": "मवेशियों को दर्दनिवारक डाइक्लोफ़ेनाक देने के बाद भारत के गिद्ध लगभग ख़त्म हो गए (पशु-चिकित्सा में इसका उपयोग 2006 में प्रतिबंधित हुआ)। इससे दिखता है कि खाद्य शृंखला की एक कड़ी टूटने का असर कैसे फैलता है: शव सड़ते रहे, और आवारा कुत्ते व बीमारियाँ बढ़ीं।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Counts of sites, reserves and species change often; check the current figure before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। स्थलों, रिज़र्वों और प्रजातियों की गिनती अक्सर बदलती है; परीक्षा से पहले ताज़ा आँकड़ा जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Biology, Class XII, chapters on Ecosystem and Organisms and Populations",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Ecosystem components, pyramids, succession, nutrient cycling"
+    },
+    {
+     "id": "s2",
+     "name": "Ministry of Environment, Forest and Climate Change, Action Plan for Vulture Conservation in India 2020-2025",
+     "url": "https://moef.gov.in/",
+     "opened": null,
+     "what": "Vulture decline and the 2006 diclofenac ban"
+    },
+    {
+     "id": "s3",
+     "name": "Lindeman, R. L. (1942), 'The Trophic-Dynamic Aspect of Ecology', Ecology 23(4)",
+     "url": "https://doi.org/10.2307/1930126",
+     "opened": null,
+     "what": "Ten per cent rule origin"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Year of veterinary diclofenac ban (2006)",
+     "outcome": "checked 2026-12-15: confirmed: DCGI banned veterinary use of diclofenac in August 2006 (gazetted 2008); the chapter's 2006 stands (MoEFCC, Action Plan for Vulture Conservation in India 2020-2025, via CMS copy, https://cami.cms.int/sites/default/files/document/India-National-Vulture-Action-Plan-2020-25.pdf)"
+    },
+    {
+     "fact": "Tansley 1935 coinage",
+     "outcome": "checked 2026-12-15: confirmed: A. G. Tansley introduced 'ecosystem' in 'The Use and Abuse of Vegetational Concepts and Terms', Ecology, 1935 (journal page refused access; Western Kentucky University biographical chronology used instead, https://people.wku.edu/charles.smith/chronob/TANS1871.htm)"
+    }
+   ]
+  },
+  {
+   "id": "wb-environment-ch02",
+   "book": "environment",
+   "n": 2,
+   "title": {
+    "en": "Biodiversity and its conservation",
+    "hi": "जैव विविधता और उसका संरक्षण"
+   },
+   "nodes": [
+    "gs3-env",
+    "pre-env"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-environment-ch02}}",
+   "readFirst": {
+    "en": "Read your main Environment book's chapter on this topic first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य पर्यावरण की किताब में इस विषय का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch02-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Biodiversity and its conservation",
+      "youWillBeAbleTo": [
+       "Name the three levels of biodiversity and say why each matters.",
+       "List India's four biodiversity hotspots and place them on a schematic map.",
+       "Tell in-situ from ex-situ conservation, and the kinds of protected areas under Indian law.",
+       "Read an IUCN Red List category correctly.",
+       "Say what Project Tiger, Project Elephant and the biosphere reserves do."
+      ],
+      "writeWhatYouKnow": "Write the names of any national parks, sanctuaries or tiger reserves you know, and the animal each is known for. Which is nearest to your home?",
+      "lines": 6
+     },
+     "hi": {
+      "title": "जैव विविधता और उसका संरक्षण",
+      "youWillBeAbleTo": [
+       "जैव विविधता के तीन स्तर और हर एक का महत्व बता सकेंगे।",
+       "भारत के चार जैव विविधता हॉटस्पॉट बता सकेंगे और सांकेतिक नक्शे पर दिखा सकेंगे।",
+       "स्व-स्थाने (in-situ) और बाह्य-स्थाने (ex-situ) संरक्षण का अंतर, और भारतीय क़ानून के तहत संरक्षित क्षेत्रों के प्रकार बता सकेंगे।",
+       "IUCN रेड लिस्ट की श्रेणी सही पढ़ सकेंगे।",
+       "प्रोजेक्ट टाइगर, प्रोजेक्ट एलिफ़ेंट और जैवमंडल आरक्षित क्षेत्रों का काम बता सकेंगे।"
+      ],
+      "writeWhatYouKnow": "जितने राष्ट्रीय उद्यान, अभयारण्य या टाइगर रिज़र्व आप जानते हैं, उनके नाम और हर एक किस जीव के लिए जाना जाता है, लिखिए। आपके घर के सबसे पास कौन-सा है?",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch02-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "What biodiversity is, and where it is richest",
+      "text": "Biodiversity is studied at three levels: genetic, {{1}} and ecosystem diversity. The term 'biodiversity hotspot' was introduced by the British ecologist Norman {{2}} in 1988. To qualify, a region must hold at least {{3}} species of vascular plants found nowhere else (endemic), and must have lost at least {{4}} per cent of its original habitat. Conservation International now lists 36 hotspots, of which India has parts of {{5}}: the Himalaya, Indo-Burma, the Western Ghats and Sri Lanka, and {{6}} (which includes the Nicobar Islands). India is one of the world's 17 {{7}} countries, which together hold most of the Earth's species. Species found only in one region are called {{8}} species. The variety of rice and mango types grown by farmers is an example of {{9}} diversity. The main drivers of loss are habitat loss and fragmentation, {{10}} species, over-exploitation, pollution and climate change."
+     },
+     "hi": {
+      "title": "जैव विविधता क्या है, और कहाँ सबसे समृद्ध है",
+      "text": "जैव विविधता का अध्ययन तीन स्तरों पर होता है: आनुवंशिक, {{1}} और पारितंत्र विविधता। 'जैव विविधता हॉटस्पॉट' शब्द ब्रिटिश पारिस्थितिकीविद् नॉर्मन {{2}} ने 1988 में दिया। हॉटस्पॉट बनने के लिए किसी क्षेत्र में संवहनी पौधों की कम से कम {{3}} ऐसी प्रजातियाँ होनी चाहिए जो कहीं और न मिलें (स्थानिक), और उसका कम से कम {{4}} प्रतिशत मूल आवास नष्ट हो चुका हो। कंज़र्वेशन इंटरनेशनल अब 36 हॉटस्पॉट गिनाता है, जिनमें से {{5}} के हिस्से भारत में हैं: हिमालय, इंडो-बर्मा, पश्चिमी घाट और श्रीलंका, और {{6}} (जिसमें निकोबार द्वीप आते हैं)। भारत दुनिया के 17 {{7}} देशों में है, जिनमें मिलकर पृथ्वी की अधिकांश प्रजातियाँ हैं। केवल एक क्षेत्र में मिलने वाली प्रजातियाँ {{8}} प्रजातियाँ कहलाती हैं। किसानों की उगाई धान और आम की क़िस्मों की विविधता {{9}} विविधता का उदाहरण है। क्षति के मुख्य कारण हैं: आवास का नाश और विखंडन, {{10}} प्रजातियाँ, अति-दोहन, प्रदूषण और जलवायु परिवर्तन।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "species",
+       "hi": "प्रजाति"
+      },
+      {
+       "n": 2,
+       "en": "Myers",
+       "hi": "मायर्स"
+      },
+      {
+       "n": 3,
+       "en": "1,500",
+       "hi": "1,500"
+      },
+      {
+       "n": 4,
+       "en": "70",
+       "hi": "70"
+      },
+      {
+       "n": 5,
+       "en": "four",
+       "hi": "चार"
+      },
+      {
+       "n": 6,
+       "en": "Sundaland",
+       "hi": "सुंडालैंड"
+      },
+      {
+       "n": 7,
+       "en": "megadiverse",
+       "hi": "महाविविधता वाले (megadiverse)"
+      },
+      {
+       "n": 8,
+       "en": "endemic",
+       "hi": "स्थानिक"
+      },
+      {
+       "n": 9,
+       "en": "genetic",
+       "hi": "आनुवंशिक"
+      },
+      {
+       "n": 10,
+       "en": "invasive alien",
+       "hi": "आक्रामक विदेशी"
+      }
+     ]
+    },
+    {
+     "id": "ch02-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "How India protects it",
+      "text": "Protecting species in their natural home is {{1}} conservation; protecting them outside it, in zoos, botanical gardens and seed banks, is {{2}} conservation. The Wild Life (Protection) Act, {{3}}, provides for four kinds of protected areas: national parks, wildlife sanctuaries, {{4}} reserves and community reserves. In a national park, no grazing or private rights are allowed; a sanctuary may allow some regulated activities. Project Tiger began in {{5}}; since a 2006 amendment, tiger reserves are notified under the Act and overseen by the National Tiger {{6}} Authority. Project Elephant began in {{7}}. Biosphere reserves follow UNESCO's Man and the {{8}} programme; each has a core zone, a {{9}} zone and a transition zone. The IUCN Red List places species in categories; the three 'threatened' categories are Critically Endangered, Endangered and {{10}}. The National Gene Bank for crop seeds is run by the National Bureau of Plant Genetic Resources in {{11}}."
+     },
+     "hi": {
+      "title": "भारत इसे कैसे बचाता है",
+      "text": "प्रजातियों को उनके प्राकृतिक घर में बचाना {{1}} संरक्षण है; उसके बाहर, चिड़ियाघरों, वनस्पति उद्यानों और बीज बैंकों में बचाना {{2}} संरक्षण है। वन्य जीव (संरक्षण) अधिनियम, {{3}} चार प्रकार के संरक्षित क्षेत्रों का प्रावधान करता है: राष्ट्रीय उद्यान, वन्यजीव अभयारण्य, {{4}} रिज़र्व और सामुदायिक रिज़र्व। राष्ट्रीय उद्यान में चराई या निजी अधिकार की अनुमति नहीं; अभयारण्य में कुछ नियंत्रित गतिविधियाँ हो सकती हैं। प्रोजेक्ट टाइगर {{5}} में शुरू हुआ; 2006 के संशोधन के बाद टाइगर रिज़र्व इसी अधिनियम के तहत अधिसूचित होते हैं और राष्ट्रीय बाघ {{6}} प्राधिकरण उनकी देखरेख करता है। प्रोजेक्ट एलिफ़ेंट {{7}} में शुरू हुआ। जैवमंडल आरक्षित क्षेत्र (biosphere reserve) UNESCO के 'मानव और {{8}}' कार्यक्रम के अनुसार होते हैं; हर एक में एक कोर क्षेत्र, एक {{9}} क्षेत्र और एक संक्रमण क्षेत्र होता है। IUCN रेड लिस्ट प्रजातियों को श्रेणियों में रखती है; तीन 'संकटग्रस्त' (threatened) श्रेणियाँ हैं: गंभीर रूप से संकटग्रस्त, संकटग्रस्त और {{10}}। फ़सलों के बीजों का राष्ट्रीय जीन बैंक {{11}} में राष्ट्रीय पादप आनुवंशिक संसाधन ब्यूरो चलाता है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "in-situ",
+       "hi": "स्व-स्थाने (in-situ)"
+      },
+      {
+       "n": 2,
+       "en": "ex-situ",
+       "hi": "बाह्य-स्थाने (ex-situ)"
+      },
+      {
+       "n": 3,
+       "en": "1972",
+       "hi": "1972"
+      },
+      {
+       "n": 4,
+       "en": "conservation",
+       "hi": "संरक्षण (conservation)"
+      },
+      {
+       "n": 5,
+       "en": "1973",
+       "hi": "1973"
+      },
+      {
+       "n": 6,
+       "en": "Conservation",
+       "hi": "संरक्षण"
+      },
+      {
+       "n": 7,
+       "en": "1992",
+       "hi": "1992"
+      },
+      {
+       "n": 8,
+       "en": "Biosphere",
+       "hi": "जैवमंडल"
+      },
+      {
+       "n": 9,
+       "en": "buffer",
+       "hi": "बफ़र (मध्यवर्ती)"
+      },
+      {
+       "n": 10,
+       "en": "Vulnerable",
+       "hi": "सुभेद्य (Vulnerable)"
+      },
+      {
+       "n": 11,
+       "en": "New Delhi",
+       "hi": "नई दिल्ली"
+      }
+     ]
+    },
+    {
+     "id": "ch02-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "India's hotspots and a biosphere reserve",
+      "describe": "Left half: a schematic outline of the Indian subcontinent with no national borders, only the coastline and the Himalayan arc drawn as a wavy band across the north. Mark four shaded areas with letters: H along the northern mountain arc, I in the north-east hills, W along the west coast hills, N on a chain of islands in the south-east of the Bay of Bengal. Right half: three circles one inside another (like a target), labelled X (innermost), Y (middle ring) and Z (outer ring), with small houses drawn only in Z and a few in Y.",
+      "labels": [
+       "H: hotspot ____",
+       "I: hotspot ____",
+       "W: hotspot ____ (shared with ____)",
+       "N: hotspot ____",
+       "X: ____ zone, what is allowed: ____",
+       "Y: ____ zone, what is allowed: ____",
+       "Z: ____ zone, what is allowed: ____"
+      ],
+      "task": "Fill the labels. Colour each hotspot differently and write one endemic species next to each (for example the lion-tailed macaque for W)."
+     },
+     "hi": {
+      "title": "भारत के हॉटस्पॉट और एक जैवमंडल आरक्षित क्षेत्र",
+      "describe": "बायाँ आधा: भारतीय उपमहाद्वीप की सांकेतिक रूपरेखा, कोई अंतरराष्ट्रीय सीमा नहीं, केवल तटरेखा और उत्तर में लहरदार पट्टी के रूप में हिमालय का चाप। चार छायांकित क्षेत्रों पर अक्षर लिखिए: उत्तरी पर्वत चाप पर H, उत्तर-पूर्व की पहाड़ियों में I, पश्चिमी तट की पहाड़ियों पर W, बंगाल की खाड़ी के दक्षिण-पूर्व में द्वीपों की एक कतार पर N। दायाँ आधा: एक के भीतर एक तीन वृत्त (निशाने जैसे), X (सबसे भीतरी), Y (बीच का छल्ला) और Z (बाहरी छल्ला), जिनमें छोटे घर केवल Z में और कुछ Y में बने हों।",
+      "labels": [
+       "H: हॉटस्पॉट ____",
+       "I: हॉटस्पॉट ____",
+       "W: हॉटस्पॉट ____ (____ के साथ साझा)",
+       "N: हॉटस्पॉट ____",
+       "X: ____ क्षेत्र, क्या अनुमत है: ____",
+       "Y: ____ क्षेत्र, क्या अनुमत है: ____",
+       "Z: ____ क्षेत्र, क्या अनुमत है: ____"
+      ],
+      "task": "लेबल भरिए। हर हॉटस्पॉट को अलग रंग दीजिए और हर एक के पास एक स्थानिक प्रजाति लिखिए (जैसे W के लिए शेर-पूँछ मकाक)।"
+     }
+    },
+    {
+     "id": "ch02-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Endemic species",
+       "Biodiversity hotspot",
+       "In-situ conservation",
+       "Buffer zone",
+       "Critically Endangered",
+       "Invasive alien species"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "स्थानिक प्रजाति",
+       "जैव विविधता हॉटस्पॉट",
+       "स्व-स्थाने संरक्षण",
+       "बफ़र क्षेत्र",
+       "गंभीर रूप से संकटग्रस्त",
+       "आक्रामक विदेशी प्रजाति"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch02-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "In-situ or ex-situ? And under which law or programme?",
+      "task": "Sort each example and name the law or programme behind it. The first two rows are done for you.",
+      "items": [
+       "Kaziranga National Park",
+       "Seed vault of the National Gene Bank",
+       "Nilgiri Biosphere Reserve",
+       "Captive breeding of vultures at Pinjore",
+       "Chilika Lake",
+       "A sacred grove looked after by a village",
+       "Cheetahs brought to Kuno and released into the wild"
+      ],
+      "wordBank": [
+       "in-situ",
+       "ex-situ",
+       "WPA 1972",
+       "UNESCO MAB",
+       "Ramsar",
+       "NBPGR"
+      ],
+      "table": {
+       "columns": [
+        "Example",
+        "In-situ or ex-situ",
+        "Law or programme"
+       ],
+       "rows": [
+        [
+         "Kaziranga National Park",
+         "in-situ",
+         "WPA 1972 (national park; also a tiger reserve)"
+        ],
+        [
+         "Seed vault of the National Gene Bank",
+         "ex-situ",
+         "NBPGR (ICAR)"
+        ],
+        [
+         "Nilgiri Biosphere Reserve",
+         "",
+         ""
+        ],
+        [
+         "Captive breeding of vultures at Pinjore",
+         "",
+         ""
+        ],
+        [
+         "Chilika Lake",
+         "",
+         ""
+        ],
+        [
+         "A sacred grove looked after by a village",
+         "",
+         ""
+        ],
+        [
+         "Cheetahs brought to Kuno and released into the wild",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "स्व-स्थाने या बाह्य-स्थाने? और किस क़ानून या कार्यक्रम के तहत?",
+      "task": "हर उदाहरण को छाँटिए और उसके पीछे का क़ानून या कार्यक्रम लिखिए। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "काज़ीरंगा राष्ट्रीय उद्यान",
+       "राष्ट्रीय जीन बैंक का बीज भंडार",
+       "नीलगिरि जैवमंडल आरक्षित क्षेत्र",
+       "पिंजौर में गिद्धों का बंदी प्रजनन",
+       "चिल्का झील",
+       "गाँव का सँभाला हुआ पवित्र उपवन (देवराई)",
+       "कूनो में लाए गए और जंगल में छोड़े गए चीते"
+      ],
+      "wordBank": [
+       "स्व-स्थाने",
+       "बाह्य-स्थाने",
+       "वन्य जीव अधिनियम 1972",
+       "UNESCO MAB",
+       "रामसर",
+       "NBPGR"
+      ],
+      "table": {
+       "columns": [
+        "उदाहरण",
+        "स्व-स्थाने या बाह्य-स्थाने",
+        "क़ानून या कार्यक्रम"
+       ],
+       "rows": [
+        [
+         "काज़ीरंगा राष्ट्रीय उद्यान",
+         "स्व-स्थाने",
+         "वन्य जीव अधिनियम 1972 (राष्ट्रीय उद्यान; टाइगर रिज़र्व भी)"
+        ],
+        [
+         "राष्ट्रीय जीन बैंक का बीज भंडार",
+         "बाह्य-स्थाने",
+         "NBPGR (ICAR)"
+        ],
+        [
+         "नीलगिरि जैवमंडल आरक्षित क्षेत्र",
+         "",
+         ""
+        ],
+        [
+         "पिंजौर में गिद्धों का बंदी प्रजनन",
+         "",
+         ""
+        ],
+        [
+         "चिल्का झील",
+         "",
+         ""
+        ],
+        [
+         "गाँव का सँभाला हुआ पवित्र उपवन (देवराई)",
+         "",
+         ""
+        ],
+        [
+         "कूनो में लाए गए और जंगल में छोड़े गए चीते",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch02-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Name the three levels of biodiversity with one example each.",
+       "What two conditions make a region a biodiversity hotspot?",
+       "Name India's four hotspots.",
+       "Name the four kinds of protected areas under the Wild Life (Protection) Act, 1972.",
+       "List the IUCN categories from 'Extinct' to 'Least Concern' in order.",
+       "What are the three zones of a biosphere reserve?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "जैव विविधता के तीन स्तर, हर एक का एक उदाहरण सहित बताइए।",
+       "किसी क्षेत्र को जैव विविधता हॉटस्पॉट बनाने वाली दो शर्तें क्या हैं?",
+       "भारत के चार हॉटस्पॉट बताइए।",
+       "वन्य जीव (संरक्षण) अधिनियम, 1972 के तहत संरक्षित क्षेत्रों के चार प्रकार बताइए।",
+       "IUCN की श्रेणियाँ 'विलुप्त' से 'कम चिंता' तक क्रम से लिखिए।",
+       "जैवमंडल आरक्षित क्षेत्र के तीन क्षेत्र कौन-से हैं?"
+      ]
+     }
+    },
+    {
+     "id": "ch02-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-environment-ch02-q1",
+       "en": {
+        "stem": "Consider the following statements about protected areas under the Wild Life (Protection) Act, 1972:",
+        "options": [
+         "(a) 1 only",
+         "(b) 2 only",
+         "(c) 1 and 3 only",
+         "(d) 2 and 3 only"
+        ],
+        "statements": [
+         "1. Grazing of livestock is not permitted inside a national park.",
+         "2. Biosphere reserves are notified under this Act.",
+         "3. Community reserves were added to the Act by an amendment."
+        ]
+       },
+       "hi": {
+        "stem": "वन्य जीव (संरक्षण) अधिनियम, 1972 के तहत संरक्षित क्षेत्रों के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 2",
+         "(c) केवल 1 और 3",
+         "(d) केवल 2 और 3"
+        ],
+        "statements": [
+         "1. राष्ट्रीय उद्यान के भीतर मवेशियों की चराई की अनुमति नहीं है।",
+         "2. जैवमंडल आरक्षित क्षेत्र इसी अधिनियम के तहत अधिसूचित होते हैं।",
+         "3. सामुदायिक रिज़र्व एक संशोधन से अधिनियम में जोड़े गए।"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Act does not allow grazing of livestock in a national park.",
+         "hi": "कथन 1 सही है, क्योंकि अधिनियम राष्ट्रीय उद्यान में मवेशियों की चराई की अनुमति नहीं देता।"
+        },
+        {
+         "en": "Statement 2 is wrong because biosphere reserves are not created under the Act; they are a UNESCO MAB designation recognised by the government.",
+         "hi": "कथन 2 ग़लत है, क्योंकि जैवमंडल आरक्षित क्षेत्र इस अधिनियम के तहत नहीं बनते; वे UNESCO MAB का दर्जा हैं जिसे सरकार मान्यता देती है।"
+        },
+        {
+         "en": "Statement 3 is correct because conservation reserves and community reserves were added by the 2002 amendment (in force from 2003).",
+         "hi": "कथन 3 सही है, क्योंकि संरक्षण रिज़र्व और सामुदायिक रिज़र्व 2002 के संशोधन (2003 से लागू) से जोड़े गए।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch02-q2",
+       "en": {
+        "stem": "Which one of the following is NOT one of the biodiversity hotspots found (in part) in India?",
+        "options": [
+         "(a) Indo-Burma",
+         "(b) Sundaland",
+         "(c) Eastern Ghats",
+         "(d) Himalaya"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सा भारत में (आंशिक रूप से) पाए जाने वाले जैव विविधता हॉटस्पॉट में से नहीं है?",
+        "options": [
+         "(a) इंडो-बर्मा",
+         "(b) सुंडालैंड",
+         "(c) पूर्वी घाट",
+         "(d) हिमालय"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "India's four are the Himalaya, Indo-Burma, the Western Ghats and Sri Lanka, and Sundaland.",
+         "hi": "भारत के चार हैं: हिमालय, इंडो-बर्मा, पश्चिमी घाट और श्रीलंका, और सुंडालैंड।"
+        },
+        {
+         "en": "The Eastern Ghats are rich in species but are not listed as a separate hotspot.",
+         "hi": "पूर्वी घाट प्रजातियों में समृद्ध हैं, पर अलग हॉटस्पॉट के रूप में सूचीबद्ध नहीं हैं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch02-q3",
+       "en": {
+        "stem": "A species is listed as 'Vulnerable' on the IUCN Red List. This means that it:",
+        "options": [
+         "(a) is not threatened at present",
+         "(b) faces a high risk of extinction in the wild",
+         "(c) survives only in captivity",
+         "(d) has not yet been assessed"
+        ]
+       },
+       "hi": {
+        "stem": "IUCN रेड लिस्ट में कोई प्रजाति 'सुभेद्य' (Vulnerable) है। इसका अर्थ है कि वह:",
+        "options": [
+         "(a) अभी संकट में नहीं है",
+         "(b) वन में विलुप्त होने के ऊँचे जोखिम में है",
+         "(c) केवल बंदी अवस्था में जीवित है",
+         "(d) अभी आँकी नहीं गई है"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Vulnerable is the lowest of the three threatened categories: a high risk of extinction in the wild.",
+         "hi": "सुभेद्य, तीन संकटग्रस्त श्रेणियों में सबसे निचली है: वन में विलुप्ति का ऊँचा जोखिम।"
+        },
+        {
+         "en": "Surviving only in captivity is 'Extinct in the Wild'; not assessed is 'Not Evaluated'.",
+         "hi": "केवल बंदी अवस्था में जीवित रहना 'वन में विलुप्त' है; न आँकी गई 'अमूल्यांकित' है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch02-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "Protected areas alone cannot conserve India's biodiversity. Discuss, with reference to the role of local communities.",
+      "planningBox": [
+       "Intro: India's protected areas cover only about ____ per cent of its land (check the latest figure).",
+       "Body 1, what PAs do well: tiger numbers, ____.",
+       "Body 2, their limits: wildlife outside PAs, corridors, ____ conflict, ____ species.",
+       "Body 3, community role: sacred groves, community reserves, ____ (Forest Rights Act 2006), Biodiversity Management Committees.",
+       "Conclusion: a landscape approach, for example ____."
+      ],
+      "selfCheck": [
+       "Did I give credit to protected areas before showing their limits?",
+       "Did I name at least two community institutions or laws?",
+       "Did I use an Indian example?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers praise community conservation in general terms. Name the legal hooks: community reserves under WPA 1972, Biodiversity Management Committees under the Biological Diversity Act 2002, and community forest rights under the Forest Rights Act 2006.",
+      "indianExample": "The Bishnoi community of Rajasthan has protected blackbuck and khejri trees for centuries; the Great Indian Bustard, by contrast, survives mostly outside protected areas, where power lines kill it."
+     },
+     "hi": {
+      "question": "केवल संरक्षित क्षेत्र भारत की जैव विविधता को नहीं बचा सकते। स्थानीय समुदायों की भूमिका के संदर्भ में चर्चा कीजिए।",
+      "planningBox": [
+       "भूमिका: भारत के संरक्षित क्षेत्र उसकी भूमि का केवल लगभग ____ प्रतिशत हैं (ताज़ा आँकड़ा जाँचिए)।",
+       "मुख्य भाग 1, संरक्षित क्षेत्र क्या अच्छा करते हैं: बाघों की संख्या, ____।",
+       "मुख्य भाग 2, उनकी सीमाएँ: संरक्षित क्षेत्रों के बाहर वन्यजीव, गलियारे, ____ संघर्ष, ____ प्रजातियाँ।",
+       "मुख्य भाग 3, समुदाय की भूमिका: पवित्र उपवन, सामुदायिक रिज़र्व, ____ (वन अधिकार अधिनियम 2006), जैव विविधता प्रबंधन समितियाँ।",
+       "निष्कर्ष: भू-परिदृश्य दृष्टिकोण, जैसे ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने सीमाएँ बताने से पहले संरक्षित क्षेत्रों की उपलब्धि मानी?",
+       "क्या मैंने कम से कम दो सामुदायिक संस्थाएँ या क़ानून बताए?",
+       "क्या मैंने कोई भारतीय उदाहरण दिया?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर सामुदायिक संरक्षण की सामान्य प्रशंसा करते हैं। क़ानूनी आधार का नाम लीजिए: वन्य जीव अधिनियम 1972 के तहत सामुदायिक रिज़र्व, जैव विविधता अधिनियम 2002 के तहत जैव विविधता प्रबंधन समितियाँ, और वन अधिकार अधिनियम 2006 के तहत सामुदायिक वन अधिकार।",
+      "indianExample": "राजस्थान का बिश्नोई समुदाय सदियों से काले हिरण और खेजड़ी के पेड़ों की रक्षा करता आया है; इसके उलट, सोन चिरैया (Great Indian Bustard) अधिकतर संरक्षित क्षेत्रों के बाहर बची है, जहाँ बिजली की लाइनें उसकी जान लेती हैं।"
+     }
+    },
+    {
+     "id": "ch02-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: species and protected areas",
+      "prompts": [
+       "A new national park, tiger reserve, Ramsar site or biosphere reserve. Write the current total.",
+       "A species whose IUCN status changed, up or down.",
+       "Updates on Project Cheetah, tiger census or elephant census."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: प्रजातियाँ और संरक्षित क्षेत्र",
+      "prompts": [
+       "कोई नया राष्ट्रीय उद्यान, टाइगर रिज़र्व, रामसर स्थल या जैवमंडल आरक्षित क्षेत्र। ताज़ा कुल संख्या लिखिए।",
+       "कोई प्रजाति जिसकी IUCN स्थिति ऊपर या नीचे बदली।",
+       "प्रोजेक्ट चीता, बाघ गणना या हाथी गणना की ताज़ा जानकारी।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch02-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch02-fill1",
+     "en": "1 species; 2 Myers; 3 1,500; 4 70; 5 four; 6 Sundaland; 7 megadiverse; 8 endemic; 9 genetic; 10 invasive alien.",
+     "hi": "1 प्रजाति; 2 मायर्स; 3 1,500; 4 70; 5 चार; 6 सुंडालैंड; 7 महाविविधता वाले (megadiverse); 8 स्थानिक; 9 आनुवंशिक; 10 आक्रामक विदेशी।"
+    },
+    {
+     "block": "ch02-fill2",
+     "en": "1 in-situ; 2 ex-situ; 3 1972; 4 conservation; 5 1973; 6 Conservation; 7 1992; 8 Biosphere; 9 buffer; 10 Vulnerable; 11 New Delhi.",
+     "hi": "1 स्व-स्थाने (in-situ); 2 बाह्य-स्थाने (ex-situ); 3 1972; 4 संरक्षण (conservation); 5 1973; 6 संरक्षण; 7 1992; 8 जैवमंडल; 9 बफ़र (मध्यवर्ती); 10 सुभेद्य (Vulnerable); 11 नई दिल्ली।"
+    },
+    {
+     "block": "ch02-diagram",
+     "en": "H: Himalaya. I: Indo-Burma. W: Western Ghats and Sri Lanka (shared with Sri Lanka). N: Sundaland (Nicobar Islands). X: core zone, strictly protected; only monitoring and research that does not disturb. Y: buffer zone, research, education, eco-tourism and other activities that fit with conservation. Z: transition zone, settlements, farming and sustainable use with local people.",
+     "hi": "H: हिमालय। I: इंडो-बर्मा। W: पश्चिमी घाट और श्रीलंका (श्रीलंका के साथ साझा)। N: सुंडालैंड (निकोबार द्वीप)। X: कोर क्षेत्र, कड़ाई से संरक्षित; केवल ऐसी निगरानी और शोध जो ख़लल न डाले। Y: बफ़र क्षेत्र, शोध, शिक्षा, इको-पर्यटन और संरक्षण के अनुकूल अन्य गतिविधियाँ। Z: संक्रमण क्षेत्र, बस्तियाँ, खेती और स्थानीय लोगों के साथ टिकाऊ उपयोग।"
+    },
+    {
+     "block": "ch02-sort",
+     "en": "Nilgiri: in-situ; India's first biosphere reserve (1986), part of UNESCO's MAB network. Pinjore: ex-situ; a vulture conservation breeding centre under the national vulture action plan. Chilika: in-situ; a Ramsar site (listed 1981) and a wildlife sanctuary in part (Nalabana). Sacred grove: in-situ; community conservation, can be notified as a community reserve under WPA 1972. Kuno: in-situ reintroduction into a national park under WPA 1972 (Project Cheetah, from 2022), after a period in enclosures.",
+     "hi": "नीलगिरि: स्व-स्थाने; भारत का पहला जैवमंडल आरक्षित क्षेत्र (1986), UNESCO MAB नेटवर्क का हिस्सा। पिंजौर: बाह्य-स्थाने; राष्ट्रीय गिद्ध कार्य योजना के तहत गिद्ध संरक्षण प्रजनन केंद्र। चिल्का: स्व-स्थाने; रामसर स्थल (1981 में सूचीबद्ध) और आंशिक रूप से वन्यजीव अभयारण्य (नलबन)। पवित्र उपवन: स्व-स्थाने; सामुदायिक संरक्षण, वन्य जीव अधिनियम 1972 के तहत सामुदायिक रिज़र्व घोषित हो सकता है। कूनो: बाड़ों में कुछ समय के बाद राष्ट्रीय उद्यान में स्व-स्थाने पुनर्स्थापन, वन्य जीव अधिनियम 1972 के तहत (प्रोजेक्ट चीता, 2022 से)।"
+    },
+    {
+     "block": "ch02-recall",
+     "en": "1 Genetic (rice varieties), species (number of bird species in a forest), ecosystem (forest, wetland, desert). 2 At least 1,500 endemic vascular plant species and at least 70% of original habitat lost. 3 Himalaya; Indo-Burma; Western Ghats and Sri Lanka; Sundaland. 4 National parks, wildlife sanctuaries, conservation reserves, community reserves. 5 Extinct, Extinct in the Wild, Critically Endangered, Endangered, Vulnerable, Near Threatened, Least Concern (plus Data Deficient and Not Evaluated). 6 Core, buffer, transition.",
+     "hi": "1 आनुवंशिक (धान की क़िस्में), प्रजाति (किसी जंगल में पक्षी प्रजातियों की संख्या), पारितंत्र (वन, आर्द्रभूमि, मरुस्थल)। 2 कम से कम 1,500 स्थानिक संवहनी पादप प्रजातियाँ और कम से कम 70% मूल आवास का नाश। 3 हिमालय; इंडो-बर्मा; पश्चिमी घाट और श्रीलंका; सुंडालैंड। 4 राष्ट्रीय उद्यान, वन्यजीव अभयारण्य, संरक्षण रिज़र्व, सामुदायिक रिज़र्व। 5 विलुप्त, वन में विलुप्त, गंभीर रूप से संकटग्रस्त, संकटग्रस्त, सुभेद्य, निकट संकटग्रस्त, कम चिंता (साथ में आँकड़े अपर्याप्त और अमूल्यांकित)। 6 कोर, बफ़र, संक्रमण।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Calling biosphere reserves a category under the Wild Life (Protection) Act. They are not: the Act has national parks, sanctuaries, conservation reserves and community reserves (and tiger reserves under Chapter IVB). Biosphere reserves come from UNESCO's MAB programme.",
+    "hi": "जैवमंडल आरक्षित क्षेत्रों को वन्य जीव (संरक्षण) अधिनियम की श्रेणी बताना। वे नहीं हैं: अधिनियम में राष्ट्रीय उद्यान, अभयारण्य, संरक्षण रिज़र्व और सामुदायिक रिज़र्व हैं (और अध्याय IVB के तहत टाइगर रिज़र्व)। जैवमंडल आरक्षित क्षेत्र UNESCO के MAB कार्यक्रम से आते हैं।"
+   },
+   "indianExample": {
+    "en": "Project Tiger began on 1 April 1973 with nine reserves; by 2026 the network had grown to 58 tiger reserves (check the current number with NTCA).",
+    "hi": "प्रोजेक्ट टाइगर 1 अप्रैल 1973 को नौ रिज़र्वों के साथ शुरू हुआ; 2026 तक यह नेटवर्क 58 टाइगर रिज़र्व तक पहुँच चुका था (ताज़ा संख्या NTCA से जाँचिए)।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Counts of sites, reserves and species change often; check the current figure before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। स्थलों, रिज़र्वों और प्रजातियों की गिनती अक्सर बदलती है; परीक्षा से पहले ताज़ा आँकड़ा जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "The Wild Life (Protection) Act, 1972, as amended up to 2022 (India Code)",
+     "url": "https://www.indiacode.nic.in/",
+     "opened": null,
+     "what": "Kinds of protected areas; Chapter IVB tiger reserves; schedules"
+    },
+    {
+     "id": "s2",
+     "name": "National Tiger Conservation Authority, Ministry of Environment, Forest and Climate Change",
+     "url": "https://ntca.gov.in/",
+     "opened": "2026-12-06",
+     "what": "Project Tiger start; number of tiger reserves (58, NTCA road map June 2026 and reports)"
+    },
+    {
+     "id": "s3",
+     "name": "Conservation International, Biodiversity Hotspots",
+     "url": "https://www.conservation.org/",
+     "opened": null,
+     "what": "Hotspot criteria and the list of 36"
+    },
+    {
+     "id": "s4",
+     "name": "IUCN Red List of Threatened Species, Categories and Criteria",
+     "url": "https://www.iucnredlist.org/",
+     "opened": null,
+     "what": "Category names and order"
+    },
+    {
+     "id": "s5",
+     "name": "UNESCO Man and the Biosphere Programme, World Network of Biosphere Reserves",
+     "url": "https://www.unesco.org/en/mab",
+     "opened": null,
+     "what": "Zonation; Indian sites in the network"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Number of tiger reserves, 58 (block ch02 example)",
+     "outcome": "checked 2026-12-06: NTCA documents and reports of 2026 give 58; the number grows, so the book asks the reader to check"
+    },
+    {
+     "fact": "Number of tiger reserves (58 in 2026)",
+     "outcome": "checked 2026-12-15: confirmed: 58 tiger reserves in 18 states, about 2.56% of India's area (PIB backgrounder, July 2026, https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026728934401.pdf)"
+    },
+    {
+     "fact": "Share of land under protected areas",
+     "outcome": "checked 2026-12-15: confirmed, no text change: the book prints no figure (the planning box leaves a blank and says 'check the latest figure'); WII/MoEFCC put protected areas at about 5.3% of land, and the latest MoEFCC sheet (February 2025) lists 574 wildlife sanctuaries over 1,27,241 sq km (MoEFCC EIACP, https://eiacp.moef.gov.in/file/PA_Information_WLS1764326529117658.pdf)"
+    },
+    {
+     "fact": "Year Nilgiri BR set up (1986)",
+     "outcome": "checked 2026-12-15: confirmed: designated nationally in 1986 as India's first biosphere reserve; UNESCO lists its MAB nomination in 2000; the answer key's wording stands (UNESCO MAB, Nilgiri, https://www.unesco.org/en/mab/nilgiri)"
+    },
+    {
+     "fact": "Project Elephant start year (1992)",
+     "outcome": "checked 2026-12-15: confirmed: MoEFCC gives 1991-92 (launched February 1992); the fill-in answer 1992 stands (MoEFCC, Project Elephant, https://moef.gov.in/index.php/project-elephant-pe)"
+    }
+   ]
+  },
+  {
+   "id": "wb-environment-ch03",
+   "book": "environment",
+   "n": 3,
+   "title": {
+    "en": "Pollution: air, water, waste",
+    "hi": "प्रदूषण: वायु, जल, अपशिष्ट"
+   },
+   "nodes": [
+    "gs3-env",
+    "pre-env"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-environment-ch03}}",
+   "readFirst": {
+    "en": "Read your main Environment book's chapter on this topic first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य पर्यावरण की किताब में इस विषय का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch03-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Pollution: air, water, waste",
+      "youWillBeAbleTo": [
+       "Name the main air pollutants and read an Air Quality Index reading.",
+       "Explain BOD, eutrophication and why sewage harms a river.",
+       "List India's main pollution laws and the body that enforces them.",
+       "Describe the waste hierarchy and extended producer responsibility.",
+       "Say what the National Clean Air Programme aims for."
+      ],
+      "writeWhatYouKnow": "Write what you see, smell or hear of pollution on a normal day where you live. Which of it do you think is the most harmful, and why?",
+      "lines": 6
+     },
+     "hi": {
+      "title": "प्रदूषण: वायु, जल, अपशिष्ट",
+      "youWillBeAbleTo": [
+       "मुख्य वायु प्रदूषकों के नाम बता सकेंगे और वायु गुणवत्ता सूचकांक की रीडिंग पढ़ सकेंगे।",
+       "BOD, सुपोषण (eutrophication), और सीवेज नदी को क्यों नुक़सान पहुँचाता है, समझा सकेंगे।",
+       "भारत के मुख्य प्रदूषण क़ानून और उन्हें लागू करने वाली संस्था बता सकेंगे।",
+       "अपशिष्ट पदानुक्रम और विस्तारित उत्पादक उत्तरदायित्व (EPR) का वर्णन कर सकेंगे।",
+       "बता सकेंगे कि राष्ट्रीय स्वच्छ वायु कार्यक्रम का लक्ष्य क्या है।"
+      ],
+      "writeWhatYouKnow": "जहाँ आप रहते हैं वहाँ एक सामान्य दिन में प्रदूषण का जो कुछ आप देखते, सूँघते या सुनते हैं, लिखिए। आपके हिसाब से सबसे हानिकारक क्या है, और क्यों?",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch03-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Air",
+      "text": "Particulate matter is named by size: PM10 particles are 10 micrometres or less across, and PM2.5 particles are {{1}} micrometres or less, small enough to enter the lungs and blood. India's National Air Quality Index was launched in {{2}}; it reports on up to {{3}} pollutants and places the reading in one of {{4}} categories, from 'good' to 'severe'. The pollutant with the worst sub-index decides the overall AQI. Ground-level {{5}} is not emitted directly: it forms when nitrogen oxides and volatile organic compounds react in sunlight. Sulphur dioxide from coal plants is cut by flue gas {{6}} units. The Air (Prevention and Control of Pollution) Act was passed in {{7}}. The National Clean Air Programme, launched in January {{8}}, set a revised target to cut PM10 levels by up to {{9}} per cent by 2025-26 against 2017-18 in its listed cities; no newer target had been announced as of December 2026. In the National Capital Region, the Commission for Air Quality {{10}} was set up by a 2021 Act and runs the Graded Response Action Plan. A temperature {{11}}, common on winter nights in north India, traps pollutants near the ground."
+     },
+     "hi": {
+      "title": "वायु",
+      "text": "कणीय पदार्थ का नाम आकार से रखा जाता है: PM10 कण 10 माइक्रोमीटर या उससे छोटे होते हैं, और PM2.5 कण {{1}} माइक्रोमीटर या उससे छोटे, इतने कि फेफड़ों और ख़ून तक पहुँच जाएँ। भारत का राष्ट्रीय वायु गुणवत्ता सूचकांक {{2}} में शुरू हुआ; यह अधिकतम {{3}} प्रदूषकों पर रिपोर्ट करता है और रीडिंग को 'अच्छा' से 'गंभीर' तक {{4}} श्रेणियों में से एक में रखता है। जिस प्रदूषक का उप-सूचकांक सबसे ख़राब हो, वही कुल AQI तय करता है। ज़मीनी स्तर की {{5}} सीधे उत्सर्जित नहीं होती: यह तब बनती है जब नाइट्रोजन ऑक्साइड और वाष्पशील कार्बनिक यौगिक धूप में प्रतिक्रिया करते हैं। कोयला संयंत्रों की सल्फ़र डाइऑक्साइड फ़्लू गैस {{6}} इकाइयों से घटाई जाती है। वायु (प्रदूषण निवारण और नियंत्रण) अधिनियम {{7}} में पारित हुआ। राष्ट्रीय स्वच्छ वायु कार्यक्रम, जनवरी {{8}} में शुरू, का संशोधित लक्ष्य था कि अपने सूचीबद्ध शहरों में 2017-18 की तुलना में 2025-26 तक PM10 स्तर में {{9}} प्रतिशत तक कमी हो; दिसंबर 2026 तक कोई नया लक्ष्य घोषित नहीं हुआ था। राष्ट्रीय राजधानी क्षेत्र में वायु गुणवत्ता {{10}} आयोग 2021 के एक अधिनियम से बना और ग्रेडेड रिस्पॉन्स एक्शन प्लान चलाता है। तापमान {{11}}, जो उत्तर भारत की सर्दी की रातों में आम है, प्रदूषकों को ज़मीन के पास क़ैद कर देता है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "2.5",
+       "hi": "2.5"
+      },
+      {
+       "n": 2,
+       "en": "2014",
+       "hi": "2014"
+      },
+      {
+       "n": 3,
+       "en": "eight",
+       "hi": "आठ"
+      },
+      {
+       "n": 4,
+       "en": "six",
+       "hi": "छह"
+      },
+      {
+       "n": 5,
+       "en": "ozone",
+       "hi": "ओज़ोन"
+      },
+      {
+       "n": 6,
+       "en": "desulphurisation (FGD)",
+       "hi": "विसल्फ़रीकरण (FGD)"
+      },
+      {
+       "n": 7,
+       "en": "1981",
+       "hi": "1981"
+      },
+      {
+       "n": 8,
+       "en": "2019",
+       "hi": "2019"
+      },
+      {
+       "n": 9,
+       "en": "40",
+       "hi": "40"
+      },
+      {
+       "n": 10,
+       "en": "Management",
+       "hi": "प्रबंधन"
+      },
+      {
+       "n": 11,
+       "en": "inversion",
+       "hi": "व्युत्क्रमण (inversion)"
+      }
+     ]
+    },
+    {
+     "id": "ch03-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Water and waste",
+      "text": "Biochemical oxygen demand (BOD) is the amount of {{1}} that microbes need to break down the organic matter in water; the higher the BOD, the more {{2}} the water. When run-off rich in nitrates and {{3}} enters a lake, algae bloom, then die and rot, and the water loses oxygen; this is {{4}}. Fish die in such 'dead zones'. The Water (Prevention and Control of Pollution) Act, {{5}}, set up the Central Pollution Control Board and the state boards. Arsenic in groundwater is a serious problem in the {{6}} plains of West Bengal and Bihar, and fluoride in parts of Rajasthan and Telangana. Minamata disease, first found in Japan, is caused by {{7}} poisoning. For waste, the preferred order (the waste hierarchy) is: reduce, {{8}}, recycle, recover energy, and only then dispose of it in a landfill. Under the Plastic Waste Management Rules, makers and brand owners must take back and manage the plastic they put on the market; this is extended {{9}} responsibility. Identified single-use plastic items were banned across India from 1 July {{10}}."
+     },
+     "hi": {
+      "title": "जल और अपशिष्ट",
+      "text": "जैव-रासायनिक ऑक्सीजन माँग (BOD) {{1}} की वह मात्रा है जो सूक्ष्मजीवों को पानी के कार्बनिक पदार्थ तोड़ने के लिए चाहिए; BOD जितनी अधिक, पानी उतना {{2}}। जब नाइट्रेट और {{3}} से भरा बहाव किसी झील में पहुँचता है, तो शैवाल तेज़ी से बढ़ते हैं, फिर मरकर सड़ते हैं, और पानी की ऑक्सीजन घट जाती है; यही {{4}} है। ऐसे 'मृत क्षेत्रों' में मछलियाँ मर जाती हैं। जल (प्रदूषण निवारण और नियंत्रण) अधिनियम, {{5}} ने केंद्रीय प्रदूषण नियंत्रण बोर्ड और राज्य बोर्ड बनाए। भूजल में आर्सेनिक पश्चिम बंगाल और बिहार के {{6}} मैदानों में गंभीर समस्या है, और फ़्लोराइड राजस्थान व तेलंगाना के कुछ हिस्सों में। जापान में सबसे पहले मिली मिनामाता बीमारी {{7}} विषाक्तता से होती है। अपशिष्ट के लिए पसंदीदा क्रम (अपशिष्ट पदानुक्रम) है: कम करना, {{8}}, पुनर्चक्रण, ऊर्जा की प्राप्ति, और उसके बाद ही लैंडफ़िल में निपटान। प्लास्टिक अपशिष्ट प्रबंधन नियमों के तहत निर्माताओं और ब्रांड मालिकों को बाज़ार में लाया गया प्लास्टिक वापस लेकर सँभालना होता है; यह विस्तारित {{9}} उत्तरदायित्व है। चिह्नित एकल-उपयोग प्लास्टिक वस्तुएँ 1 जुलाई {{10}} से पूरे भारत में प्रतिबंधित हुईं।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "dissolved oxygen",
+       "hi": "घुली हुई ऑक्सीजन"
+      },
+      {
+       "n": 2,
+       "en": "polluted",
+       "hi": "प्रदूषित"
+      },
+      {
+       "n": 3,
+       "en": "phosphates",
+       "hi": "फ़ॉस्फ़ेट"
+      },
+      {
+       "n": 4,
+       "en": "eutrophication",
+       "hi": "सुपोषण (eutrophication)"
+      },
+      {
+       "n": 5,
+       "en": "1974",
+       "hi": "1974"
+      },
+      {
+       "n": 6,
+       "en": "Ganga (Gangetic)",
+       "hi": "गंगा के"
+      },
+      {
+       "n": 7,
+       "en": "mercury",
+       "hi": "पारा"
+      },
+      {
+       "n": 8,
+       "en": "reuse",
+       "hi": "पुन: उपयोग"
+      },
+      {
+       "n": 9,
+       "en": "producer (EPR)",
+       "hi": "उत्पादक (EPR)"
+      },
+      {
+       "n": 10,
+       "en": "2022",
+       "hi": "2022"
+      }
+     ]
+    },
+    {
+     "id": "ch03-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Reading the AQI, and a river's oxygen sag",
+      "describe": "Top: a horizontal bar split into six equal boxes, from left to right, with the boxes numbered 1 to 6 and space under each for a range of index values and a colour. Bottom: a graph with 'distance downstream' on the x-axis and 'dissolved oxygen' on the y-axis. Draw a flat line at a high level, then mark a point A where a sewage pipe enters. After A, the line dips into a U shape to its lowest point B, then rises slowly back to near the first level at point C.",
+      "labels": [
+       "Box 1: ____ (0 to 50)",
+       "Box 2: ____ (51 to 100)",
+       "Box 3: ____ (101 to 200)",
+       "Box 4: ____ (201 to 300)",
+       "Box 5: ____ (301 to 400)",
+       "Box 6: ____ (401 to 500)",
+       "A: ____ enters; B: oxygen lowest because ____",
+       "C: the river has ____ itself (self-purification)"
+      ],
+      "task": "Write the category name in each box and shade it in a colour of your choice, from light to dark. Then label the river graph and write what happens to BOD at B."
+     },
+     "hi": {
+      "title": "AQI पढ़ना, और नदी में ऑक्सीजन का गिरना",
+      "describe": "ऊपर: छह बराबर डिब्बों में बँटी एक आड़ी पट्टी, बाएँ से दाएँ 1 से 6 तक क्रमांकित, हर डिब्बे के नीचे सूचकांक-सीमा और रंग लिखने की जगह। नीचे: एक ग्राफ़, x-अक्ष पर 'बहाव की दिशा में दूरी' और y-अक्ष पर 'घुली ऑक्सीजन'। ऊँचे स्तर पर एक सीधी रेखा बनाइए, फिर बिंदु A चिह्नित कीजिए जहाँ सीवेज का पाइप मिलता है। A के बाद रेखा U आकार में गिरकर सबसे निचले बिंदु B तक जाती है, फिर धीरे-धीरे उठकर बिंदु C पर लगभग पहले स्तर तक लौट आती है।",
+      "labels": [
+       "डिब्बा 1: ____ (0 से 50)",
+       "डिब्बा 2: ____ (51 से 100)",
+       "डिब्बा 3: ____ (101 से 200)",
+       "डिब्बा 4: ____ (201 से 300)",
+       "डिब्बा 5: ____ (301 से 400)",
+       "डिब्बा 6: ____ (401 से 500)",
+       "A: ____ मिलता है; B: ऑक्सीजन सबसे कम क्योंकि ____",
+       "C: नदी ने ख़ुद को ____ कर लिया (स्व-शुद्धिकरण)"
+      ],
+      "task": "हर डिब्बे में श्रेणी का नाम लिखिए और हल्के से गहरे तक अपनी पसंद का रंग भरिए। फिर नदी वाले ग्राफ़ पर लेबल लगाइए और लिखिए कि B पर BOD का क्या होता है।"
+     }
+    },
+    {
+     "id": "ch03-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "PM2.5",
+       "Temperature inversion",
+       "BOD",
+       "Eutrophication",
+       "Extended producer responsibility",
+       "Bioremediation"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "PM2.5",
+       "तापमान व्युत्क्रमण",
+       "BOD",
+       "सुपोषण",
+       "विस्तारित उत्पादक उत्तरदायित्व",
+       "जैव-उपचार (bioremediation)"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch03-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Pollutant, main source, main harm",
+      "task": "Fill the source and the harm for each pollutant. The first two rows are done for you.",
+      "items": [
+       "Sulphur dioxide (SO2)",
+       "Carbon monoxide (CO)",
+       "PM2.5 in north Indian winters",
+       "Nitrates in groundwater",
+       "Lead and cadmium",
+       "Chlorofluorocarbons (CFCs)",
+       "Nitrogen oxides (NOx)"
+      ],
+      "wordBank": [
+       "vehicles",
+       "coal plants",
+       "fertiliser run-off",
+       "crop-residue burning",
+       "e-waste",
+       "refrigerants"
+      ],
+      "table": {
+       "columns": [
+        "Pollutant",
+        "Main source",
+        "Main harm"
+       ],
+       "rows": [
+        [
+         "Sulphur dioxide (SO2)",
+         "coal-fired power plants",
+         "acid rain; breathing problems"
+        ],
+        [
+         "Carbon monoxide (CO)",
+         "incomplete burning, vehicles",
+         "binds to haemoglobin, less oxygen reaches the body"
+        ],
+        [
+         "PM2.5 in north Indian winters",
+         "",
+         ""
+        ],
+        [
+         "Nitrates in groundwater",
+         "",
+         ""
+        ],
+        [
+         "Lead and cadmium",
+         "",
+         ""
+        ],
+        [
+         "Chlorofluorocarbons (CFCs)",
+         "",
+         ""
+        ],
+        [
+         "Nitrogen oxides (NOx)",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "प्रदूषक, मुख्य स्रोत, मुख्य नुक़सान",
+      "task": "हर प्रदूषक का स्रोत और नुक़सान भरिए। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "सल्फ़र डाइऑक्साइड (SO2)",
+       "कार्बन मोनोऑक्साइड (CO)",
+       "उत्तर भारत की सर्दियों में PM2.5",
+       "भूजल में नाइट्रेट",
+       "सीसा और कैडमियम",
+       "क्लोरोफ़्लोरोकार्बन (CFC)",
+       "नाइट्रोजन ऑक्साइड (NOx)"
+      ],
+      "wordBank": [
+       "वाहन",
+       "कोयला संयंत्र",
+       "उर्वरक का बहाव",
+       "पराली जलाना",
+       "ई-अपशिष्ट",
+       "शीतलक (refrigerants)"
+      ],
+      "table": {
+       "columns": [
+        "प्रदूषक",
+        "मुख्य स्रोत",
+        "मुख्य नुक़सान"
+       ],
+       "rows": [
+        [
+         "सल्फ़र डाइऑक्साइड (SO2)",
+         "कोयला आधारित बिजलीघर",
+         "अम्लीय वर्षा; साँस की तकलीफ़"
+        ],
+        [
+         "कार्बन मोनोऑक्साइड (CO)",
+         "अधूरा दहन, वाहन",
+         "हीमोग्लोबिन से जुड़कर शरीर तक ऑक्सीजन घटाती है"
+        ],
+        [
+         "उत्तर भारत की सर्दियों में PM2.5",
+         "",
+         ""
+        ],
+        [
+         "भूजल में नाइट्रेट",
+         "",
+         ""
+        ],
+        [
+         "सीसा और कैडमियम",
+         "",
+         ""
+        ],
+        [
+         "क्लोरोफ़्लोरोकार्बन (CFC)",
+         "",
+         ""
+        ],
+        [
+         "नाइट्रोजन ऑक्साइड (NOx)",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch03-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "What is the difference between PM10 and PM2.5, and why does it matter?",
+       "How many pollutants and how many categories does India's AQI use?",
+       "What is BOD, and what does a high BOD tell you?",
+       "Put the waste hierarchy in order, from most preferred to least.",
+       "Which Acts set up the Central Pollution Control Board, and which Act covers air?",
+       "What is the target of the National Clean Air Programme?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "PM10 और PM2.5 में क्या अंतर है, और इससे क्या फ़र्क पड़ता है?",
+       "भारत का AQI कितने प्रदूषक और कितनी श्रेणियाँ इस्तेमाल करता है?",
+       "BOD क्या है, और ऊँची BOD क्या बताती है?",
+       "अपशिष्ट पदानुक्रम को सबसे पसंदीदा से सबसे कम तक क्रम में लिखिए।",
+       "केंद्रीय प्रदूषण नियंत्रण बोर्ड किस अधिनियम से बना, और वायु कौन-सा अधिनियम देखता है?",
+       "राष्ट्रीय स्वच्छ वायु कार्यक्रम का लक्ष्य क्या है?"
+      ]
+     }
+    },
+    {
+     "id": "ch03-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-environment-ch03-q1",
+       "en": {
+        "stem": "Which of the following are included in India's National Air Quality Index?",
+        "options": [
+         "(a) 1, 2 and 3 only",
+         "(b) 1, 3 and 4 only",
+         "(c) 2 and 4 only",
+         "(d) 1, 2, 3 and 4"
+        ],
+        "statements": [
+         "1. Ammonia",
+         "2. Carbon dioxide",
+         "3. Lead",
+         "4. Ozone"
+        ]
+       },
+       "hi": {
+        "stem": "भारत के राष्ट्रीय वायु गुणवत्ता सूचकांक में निम्नलिखित में से कौन-से शामिल हैं?",
+        "options": [
+         "(a) केवल 1, 2 और 3",
+         "(b) केवल 1, 3 और 4",
+         "(c) केवल 2 और 4",
+         "(d) 1, 2, 3 और 4"
+        ],
+        "statements": [
+         "1. अमोनिया",
+         "2. कार्बन डाइऑक्साइड",
+         "3. सीसा",
+         "4. ओज़ोन"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Ammonia (NH3) is one of the eight pollutants in the index.",
+         "hi": "अमोनिया (NH3) सूचकांक के आठ प्रदूषकों में से एक है।"
+        },
+        {
+         "en": "Carbon dioxide is a greenhouse gas but not one of the AQI pollutants.",
+         "hi": "कार्बन डाइऑक्साइड ग्रीनहाउस गैस है, पर AQI के प्रदूषकों में नहीं।"
+        },
+        {
+         "en": "Lead (Pb) is included.",
+         "hi": "सीसा (Pb) शामिल है।"
+        },
+        {
+         "en": "Ozone (O3) is included.",
+         "hi": "ओज़ोन (O3) शामिल है।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch03-q2",
+       "en": {
+        "stem": "A lake receives heavy run-off from farms. Soon after, the water turns green and fish begin to die. The most likely cause is:",
+        "options": [
+         "(a) Acid rain lowering the pH",
+         "(b) Eutrophication followed by a fall in dissolved oxygen",
+         "(c) Thermal pollution from a power plant",
+         "(d) Biomagnification of DDT"
+        ]
+       },
+       "hi": {
+        "stem": "एक झील में खेतों से भारी बहाव आता है। कुछ ही समय बाद पानी हरा हो जाता है और मछलियाँ मरने लगती हैं। सबसे संभावित कारण है:",
+        "options": [
+         "(a) अम्लीय वर्षा से pH गिरना",
+         "(b) सुपोषण, उसके बाद घुली ऑक्सीजन में गिरावट",
+         "(c) बिजलीघर से तापीय प्रदूषण",
+         "(d) DDT का जैव-आवर्धन"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Nitrates and phosphates from fertiliser feed an algal bloom; when the algae die, decomposers use up the oxygen.",
+         "hi": "उर्वरक के नाइट्रेट और फ़ॉस्फ़ेट शैवाल को तेज़ी से बढ़ाते हैं; शैवाल मरने पर अपघटक ऑक्सीजन ख़र्च कर देते हैं।"
+        },
+        {
+         "en": "The green colour is the clue; the other options do not cause a sudden algal bloom.",
+         "hi": "हरा रंग ही संकेत है; बाक़ी विकल्पों से अचानक शैवाल नहीं बढ़ते।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch03-q3",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 2 only",
+         "(c) Both 1 and 2",
+         "(d) Neither 1 nor 2"
+        ],
+        "statements": [
+         "1. Ground-level ozone is a secondary pollutant.",
+         "2. The Commission for Air Quality Management in the National Capital Region was set up under the Air (Prevention and Control of Pollution) Act, 1981."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 2",
+         "(c) 1 और 2 दोनों",
+         "(d) न 1, न 2"
+        ],
+        "statements": [
+         "1. ज़मीनी स्तर की ओज़ोन एक द्वितीयक प्रदूषक है।",
+         "2. राष्ट्रीय राजधानी क्षेत्र का वायु गुणवत्ता प्रबंधन आयोग वायु (प्रदूषण निवारण और नियंत्रण) अधिनियम, 1981 के तहत बना।"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because ground-level ozone forms from NOx and volatile organic compounds in sunlight.",
+         "hi": "कथन 1 सही है, क्योंकि ज़मीनी ओज़ोन धूप में NOx और वाष्पशील कार्बनिक यौगिकों से बनती है।"
+        },
+        {
+         "en": "Statement 2 is wrong because the Commission for Air Quality Management was set up by an Act of Parliament in 2021 (after an ordinance in 2020), not under the Air Act, 1981.",
+         "hi": "कथन 2 ग़लत है, क्योंकि वायु गुणवत्ता प्रबंधन आयोग 2021 में संसद के एक अधिनियम से बना (2020 के अध्यादेश के बाद), वायु अधिनियम, 1981 के तहत नहीं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch03-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "Winter air pollution in north India returns every year despite many measures. Analyse the causes and suggest what would make the measures work.",
+      "planningBox": [
+       "Intro: one line on the scale, with a source: ____.",
+       "Body 1, causes: local (vehicles, dust, industry), seasonal (crop-residue burning), weather (____, low wind), geography (landlocked basin).",
+       "Body 2, what exists: NCAP, CAQM and GRAP, ____ (for example BS-VI, FGD rules).",
+       "Body 3, why it falls short: airshed not city, ____ between states, enforcement, alternatives for farmers such as ____.",
+       "Conclusion: year-round, regional action, for example ____."
+      ],
+      "selfCheck": [
+       "Did I separate emission sources from weather and geography?",
+       "Did I name existing institutions correctly (NCAP 2019, CAQM 2021)?",
+       "Did my suggestions answer the causes I listed?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers blame stubble burning alone. It is a large share for a few weeks, but vehicles, dust and industry pollute all year; the weather only traps it. An 'airshed' approach across state lines is the point most answers miss.",
+      "indianExample": "The Supreme Court's long-running M. C. Mehta v. Union of India case on Delhi's air led to the shift of Delhi's public buses to CNG in the early 2000s."
+     },
+     "hi": {
+      "question": "अनेक उपायों के बावजूद उत्तर भारत में सर्दियों का वायु प्रदूषण हर साल लौट आता है। कारणों का विश्लेषण कीजिए और सुझाइए कि उपाय कारगर कैसे होंगे।",
+      "planningBox": [
+       "भूमिका: पैमाने पर एक पंक्ति, स्रोत सहित: ____।",
+       "मुख्य भाग 1, कारण: स्थानीय (वाहन, धूल, उद्योग), मौसमी (पराली जलाना), मौसम (____, धीमी हवा), भूगोल (स्थल-रुद्ध बेसिन)।",
+       "मुख्य भाग 2, क्या मौजूद है: NCAP, CAQM और GRAP, ____ (जैसे BS-VI, FGD नियम)।",
+       "मुख्य भाग 3, कमी क्यों: शहर नहीं, वायु-क्षेत्र (airshed); राज्यों के बीच ____; अमल; किसानों के लिए विकल्प जैसे ____।",
+       "निष्कर्ष: साल भर, क्षेत्रीय कार्रवाई, जैसे ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने उत्सर्जन के स्रोतों को मौसम और भूगोल से अलग रखा?",
+       "क्या मैंने मौजूदा संस्थाओं के नाम सही लिखे (NCAP 2019, CAQM 2021)?",
+       "क्या मेरे सुझाव मेरे बताए कारणों का जवाब देते हैं?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर केवल पराली को दोष देते हैं। कुछ हफ़्तों के लिए उसका हिस्सा बड़ा होता है, पर वाहन, धूल और उद्योग साल भर प्रदूषण करते हैं; मौसम केवल उसे क़ैद करता है। राज्यों की सीमाओं के पार 'वायु-क्षेत्र' (airshed) का दृष्टिकोण वह बात है जो ज़्यादातर उत्तर छोड़ देते हैं।",
+      "indianExample": "दिल्ली की हवा पर सर्वोच्च न्यायालय के लंबे चले एम. सी. मेहता बनाम भारत संघ मामले से 2000 के दशक की शुरुआत में दिल्ली की सार्वजनिक बसें CNG पर आईं।"
+     }
+    },
+    {
+     "id": "ch03-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: pollution",
+      "prompts": [
+       "Your city's AQI on a bad day, and which pollutant was the worst.",
+       "A new or amended rule on plastic, e-waste, solid waste or batteries.",
+       "A court order or CPCB report on a polluted river stretch."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: प्रदूषण",
+      "prompts": [
+       "किसी बुरे दिन आपके शहर का AQI, और कौन-सा प्रदूषक सबसे ख़राब था।",
+       "प्लास्टिक, ई-अपशिष्ट, ठोस अपशिष्ट या बैटरी पर कोई नया या संशोधित नियम।",
+       "किसी प्रदूषित नदी-खंड पर अदालत का आदेश या CPCB की रिपोर्ट।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch03-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch03-fill1",
+     "en": "1 2.5; 2 2014; 3 eight; 4 six; 5 ozone; 6 desulphurisation (FGD); 7 1981; 8 2019; 9 40; 10 Management; 11 inversion.",
+     "hi": "1 2.5; 2 2014; 3 आठ; 4 छह; 5 ओज़ोन; 6 विसल्फ़रीकरण (FGD); 7 1981; 8 2019; 9 40; 10 प्रबंधन; 11 व्युत्क्रमण (inversion)।"
+    },
+    {
+     "block": "ch03-fill2",
+     "en": "1 dissolved oxygen; 2 polluted; 3 phosphates; 4 eutrophication; 5 1974; 6 Ganga (Gangetic); 7 mercury; 8 reuse; 9 producer (EPR); 10 2022.",
+     "hi": "1 घुली हुई ऑक्सीजन; 2 प्रदूषित; 3 फ़ॉस्फ़ेट; 4 सुपोषण (eutrophication); 5 1974; 6 गंगा के; 7 पारा; 8 पुन: उपयोग; 9 उत्पादक (EPR); 10 2022।"
+    },
+    {
+     "block": "ch03-diagram",
+     "en": "1 Good, 2 Satisfactory, 3 Moderate, 4 Poor, 5 Very Poor, 6 Severe. A: sewage (organic waste) enters. B: microbes use up dissolved oxygen to break down the waste, so BOD is highest and oxygen lowest. C: the river has cleaned (purified) itself as the waste is broken down and air dissolves back in.",
+     "hi": "1 अच्छा, 2 संतोषजनक, 3 मध्यम, 4 ख़राब, 5 बहुत ख़राब, 6 गंभीर। A: सीवेज (कार्बनिक अपशिष्ट) मिलता है। B: सूक्ष्मजीव अपशिष्ट तोड़ने में घुली ऑक्सीजन ख़र्च कर देते हैं, इसलिए BOD सबसे अधिक और ऑक्सीजन सबसे कम। C: अपशिष्ट टूटने और हवा के फिर से घुलने से नदी ने ख़ुद को साफ़ (शुद्ध) कर लिया।"
+    },
+    {
+     "block": "ch03-sort",
+     "en": "PM2.5: vehicles, construction dust, industry and crop-residue burning, worsened by inversion; lung and heart disease. Nitrates: fertiliser run-off and sewage; 'blue baby syndrome' (methaemoglobinaemia) in infants, and eutrophication. Lead and cadmium: e-waste, batteries, old paints; damage to the nervous system and kidneys. CFCs: old refrigerants and aerosols; they destroy stratospheric ozone. NOx: vehicles and power plants; smog, ground-level ozone, acid rain.",
+     "hi": "PM2.5: वाहन, निर्माण की धूल, उद्योग और पराली जलाना, व्युत्क्रमण से और बदतर; फेफड़ों और हृदय के रोग। नाइट्रेट: उर्वरक का बहाव और सीवेज; शिशुओं में 'ब्लू बेबी सिंड्रोम' (मेथीमोग्लोबिनेमिया), और सुपोषण। सीसा और कैडमियम: ई-अपशिष्ट, बैटरियाँ, पुराने पेंट; तंत्रिका तंत्र और गुर्दों को नुक़सान। CFC: पुराने शीतलक और एरोसोल; समतापमंडलीय ओज़ोन नष्ट करते हैं। NOx: वाहन और बिजलीघर; धुंध (smog), ज़मीनी ओज़ोन, अम्लीय वर्षा।"
+    },
+    {
+     "block": "ch03-recall",
+     "en": "1 PM10 is 10 micrometres or less, PM2.5 is 2.5 or less; the smaller particles go deeper into the lungs and into the blood. 2 Up to eight pollutants (PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb), six categories. 3 The oxygen microbes need to break down organic matter; a high BOD means heavy organic pollution. 4 Reduce, reuse, recycle, recover (energy), dispose. 5 The Water Act, 1974 set up the CPCB (its functions were extended by the Air Act, 1981). 6 Up to 40% cut in PM10 by 2025-26 from 2017-18 levels in its cities (the first target, in 2019, was 20 to 30% by 2024).",
+     "hi": "1 PM10 10 माइक्रोमीटर या कम, PM2.5 2.5 या कम; छोटे कण फेफड़ों में गहरे और ख़ून तक जाते हैं। 2 अधिकतम आठ प्रदूषक (PM10, PM2.5, NO2, SO2, CO, O3, NH3, Pb), छह श्रेणियाँ। 3 कार्बनिक पदार्थ तोड़ने के लिए सूक्ष्मजीवों को चाहिए ऑक्सीजन; ऊँची BOD का अर्थ भारी कार्बनिक प्रदूषण। 4 कम करना, पुन: उपयोग, पुनर्चक्रण, (ऊर्जा) प्राप्ति, निपटान। 5 जल अधिनियम, 1974 से CPCB बना (वायु अधिनियम, 1981 ने उसके काम बढ़ाए)। 6 अपने शहरों में 2017-18 के स्तर से 2025-26 तक PM10 में 40% तक कमी (2019 का पहला लक्ष्य 2024 तक 20 से 30% था)।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Counting carbon dioxide as an AQI pollutant, or treating ozone only as 'good'. CO2 is a greenhouse gas, not one of the eight AQI pollutants; ozone protects us high in the stratosphere but harms us at ground level.",
+    "hi": "कार्बन डाइऑक्साइड को AQI का प्रदूषक गिनना, या ओज़ोन को केवल 'अच्छा' मानना। CO2 ग्रीनहाउस गैस है, AQI के आठ प्रदूषकों में नहीं; ओज़ोन ऊपर समतापमंडल में हमारी रक्षा करती है पर ज़मीनी स्तर पर नुक़सान पहुँचाती है।"
+   },
+   "indianExample": {
+    "en": "1 July 2022: India banned identified single-use plastic items, such as plastic cutlery, straws and earbuds with plastic sticks, under the Plastic Waste Management Amendment Rules, 2021.",
+    "hi": "1 जुलाई 2022: प्लास्टिक अपशिष्ट प्रबंधन संशोधन नियम, 2021 के तहत भारत ने चिह्नित एकल-उपयोग प्लास्टिक वस्तुएँ प्रतिबंधित कीं, जैसे प्लास्टिक के छुरी-काँटे, स्ट्रॉ और प्लास्टिक डंडी वाले ईयरबड।",
+    "source": "s3"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Counts of sites, reserves and species change often; check the current figure before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। स्थलों, रिज़र्वों और प्रजातियों की गिनती अक्सर बदलती है; परीक्षा से पहले ताज़ा आँकड़ा जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "Central Pollution Control Board, National Air Quality Index (2014) and the Water and Air Acts",
+     "url": "https://cpcb.nic.in/",
+     "opened": null,
+     "what": "AQI pollutants and categories; CPCB set up under the Water Act 1974"
+    },
+    {
+     "id": "s2",
+     "name": "Ministry of Environment, Forest and Climate Change, National Clean Air Programme (PRANA portal)",
+     "url": "https://prana.cpcb.gov.in/",
+     "opened": null,
+     "what": "NCAP launch (January 2019) and revised target"
+    },
+    {
+     "id": "s3",
+     "name": "Plastic Waste Management Amendment Rules, 2021 (notified 12 August 2021)",
+     "url": "https://moef.gov.in/",
+     "opened": null,
+     "what": "Single-use plastic ban from 1 July 2022; EPR"
+    },
+    {
+     "id": "s4",
+     "name": "The Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021",
+     "url": "https://www.indiacode.nic.in/",
+     "opened": null,
+     "what": "CAQM set up by Act"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "NCAP revised target wording (up to 40% by 2025-26) and any newer target",
+     "outcome": "checked 2026-12-15: changed: 'now aims to cut PM10 levels by up to 40 per cent by 2025-26' -> 'set a revised target to cut ... by 2025-26 ...; no newer target had been announced as of December 2026' (the 2025-26 target year has ended; PIB September 2026 reports results against the 2017-18 base and names no new target) (PIB backgrounder, 7 Sep 2026, https://pib.gov.in/PressReleasePage.aspx?PRID=2307658)"
+    },
+    {
+     "fact": "Whether new Solid Waste Management Rules have replaced the 2016 Rules",
+     "outcome": "checked 2026-12-15: confirmed: Solid Waste Management Rules, 2026 notified 27 January 2026, in force 1 April 2026, replacing the 2016 Rules; the chapter names no SWM Rules year, so no text change (PIB, MoEFCC, 30 Mar 2026, https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246814)"
+    }
+   ]
+  },
+  {
+   "id": "wb-environment-ch04",
+   "book": "environment",
+   "n": 4,
+   "title": {
+    "en": "Climate change: science, treaties and India's targets",
+    "hi": "जलवायु परिवर्तन: विज्ञान, संधियाँ और भारत के लक्ष्य"
+   },
+   "nodes": [
+    "gs3-env",
+    "pre-env"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-environment-ch04}}",
+   "readFirst": {
+    "en": "Read your main Environment book's chapter on this topic first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य पर्यावरण की किताब में इस विषय का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch04-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Climate change",
+      "youWillBeAbleTo": [
+       "Explain the greenhouse effect and name the main greenhouse gases.",
+       "Trace the climate treaties from the UNFCCC to the Paris Agreement.",
+       "State India's climate targets for 2030 and 2035, and its net-zero year.",
+       "Explain what a carbon market is and how India's Carbon Credit Trading Scheme works.",
+       "Use the idea of 'common but differentiated responsibilities' in an answer."
+      ],
+      "writeWhatYouKnow": "Write any change in weather you or your family have noticed over the years (heat, rain, a crop, a river). What do you think causes it?",
+      "lines": 6
+     },
+     "hi": {
+      "title": "जलवायु परिवर्तन",
+      "youWillBeAbleTo": [
+       "ग्रीनहाउस प्रभाव समझा सकेंगे और मुख्य ग्रीनहाउस गैसों के नाम बता सकेंगे।",
+       "UNFCCC से पेरिस समझौते तक जलवायु संधियों का क्रम बता सकेंगे।",
+       "2030 और 2035 के लिए भारत के जलवायु लक्ष्य, और उसका नेट-ज़ीरो वर्ष बता सकेंगे।",
+       "कार्बन बाज़ार क्या है और भारत की कार्बन क्रेडिट ट्रेडिंग योजना कैसे काम करती है, समझा सकेंगे।",
+       "'साझा पर विभेदित ज़िम्मेदारियाँ' के विचार का उत्तर में उपयोग कर सकेंगे।"
+      ],
+      "writeWhatYouKnow": "मौसम का कोई बदलाव लिखिए जो आपने या आपके परिवार ने बरसों में देखा हो (गर्मी, बारिश, कोई फ़सल, कोई नदी)। आपके हिसाब से इसका कारण क्या है?",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch04-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "From the science to the Paris Agreement",
+      "text": "Greenhouse gases let sunlight in but trap part of the outgoing {{1}} radiation from the Earth. The main ones are carbon dioxide, {{2}} (from rice paddies, cattle and landfills), nitrous oxide (from fertilisers) and fluorinated gases such as HFCs. Gases are compared by their global warming {{3}}, with carbon dioxide taken as 1. The Intergovernmental Panel on Climate Change was set up in {{4}} by the World Meteorological Organization and UNEP. The UN Framework Convention on Climate Change was opened for signature at the Rio Earth Summit in {{5}}; its yearly meeting is the Conference of the {{6}} (COP). The {{7}} Protocol of 1997 set binding cuts only for developed (Annex I) countries. The Paris Agreement of {{8}} aims to keep warming 'well below' 2 °C and to pursue efforts to limit it to {{9}} °C. Under it, every country sets its own targets, called nationally determined {{10}}, and updates them every five years. A global {{11}} reviews collective progress every five years; the first was completed at COP28 in Dubai in 2023. Article {{12}} of the Agreement lets countries trade emission reductions. The principle of 'common but differentiated responsibilities and respective capabilities' holds that all must act, but rich countries, which emitted most in the past, must do more."
+     },
+     "hi": {
+      "title": "विज्ञान से पेरिस समझौते तक",
+      "text": "ग्रीनहाउस गैसें सूर्य का प्रकाश भीतर आने देती हैं, पर पृथ्वी से बाहर जाने वाले {{1}} विकिरण का एक हिस्सा रोक लेती हैं। मुख्य गैसें हैं कार्बन डाइऑक्साइड, {{2}} (धान के खेतों, मवेशियों और लैंडफ़िल से), नाइट्रस ऑक्साइड (उर्वरकों से) और HFC जैसी फ़्लोरीन वाली गैसें। गैसों की तुलना उनकी वैश्विक तापन {{3}} से होती है, जिसमें कार्बन डाइऑक्साइड को 1 माना जाता है। जलवायु परिवर्तन पर अंतर-सरकारी पैनल (IPCC) {{4}} में विश्व मौसम विज्ञान संगठन और UNEP ने बनाया। संयुक्त राष्ट्र जलवायु परिवर्तन फ़्रेमवर्क अभिसमय (UNFCCC) {{5}} में रियो पृथ्वी सम्मेलन में हस्ताक्षर के लिए खुला; इसकी वार्षिक बैठक {{6}} सम्मेलन (COP) कहलाती है। 1997 के {{7}} प्रोटोकॉल ने बाध्यकारी कटौती केवल विकसित (Annex I) देशों पर रखी। {{8}} का पेरिस समझौता तापवृद्धि को 2 °C से 'काफ़ी नीचे' रखने और उसे {{9}} °C तक सीमित करने के प्रयास का लक्ष्य रखता है। इसके तहत हर देश अपने लक्ष्य ख़ुद तय करता है, जिन्हें राष्ट्रीय स्तर पर निर्धारित {{10}} (NDC) कहते हैं, और हर पाँच साल में उन्हें अद्यतन करता है। हर पाँच साल में एक वैश्विक {{11}} सामूहिक प्रगति की समीक्षा करता है; पहला 2023 में दुबई में COP28 में पूरा हुआ। समझौते का अनुच्छेद {{12}} देशों को उत्सर्जन-कटौती का व्यापार करने देता है। 'साझा पर विभेदित ज़िम्मेदारियाँ और संबंधित क्षमताएँ' का सिद्धांत कहता है कि सबको कदम उठाने हैं, पर अमीर देश, जिन्होंने अतीत में सबसे अधिक उत्सर्जन किया, ज़्यादा करें।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "infrared (heat)",
+       "hi": "अवरक्त (ऊष्मा)"
+      },
+      {
+       "n": 2,
+       "en": "methane",
+       "hi": "मीथेन"
+      },
+      {
+       "n": 3,
+       "en": "potential",
+       "hi": "क्षमता (potential)"
+      },
+      {
+       "n": 4,
+       "en": "1988",
+       "hi": "1988"
+      },
+      {
+       "n": 5,
+       "en": "1992",
+       "hi": "1992"
+      },
+      {
+       "n": 6,
+       "en": "Parties",
+       "hi": "पक्षकारों का"
+      },
+      {
+       "n": 7,
+       "en": "Kyoto",
+       "hi": "क्योटो"
+      },
+      {
+       "n": 8,
+       "en": "2015",
+       "hi": "2015"
+      },
+      {
+       "n": 9,
+       "en": "1.5",
+       "hi": "1.5"
+      },
+      {
+       "n": 10,
+       "en": "contributions",
+       "hi": "योगदान"
+      },
+      {
+       "n": 11,
+       "en": "stocktake",
+       "hi": "स्टॉकटेक (global stocktake)"
+      },
+      {
+       "n": 12,
+       "en": "6",
+       "hi": "6"
+      }
+     ]
+    },
+    {
+     "id": "ch04-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "India's targets and tools",
+      "text": "India's National Action Plan on Climate Change was released in {{1}} with eight national missions, among them the National {{2}} Mission and the Green India Mission. At COP26 in Glasgow in 2021, India announced it would reach net-zero emissions by {{3}}. India's updated NDC of August 2022 set two main targets for 2030: cut the emissions intensity of GDP by {{4}} per cent from the 2005 level, and get about {{5}} per cent of installed electric power capacity from non-fossil sources. India's NDC for 2031 to 2035, approved by the Union Cabinet in 2026, raises these to a {{6}} per cent cut in emissions intensity by 2035 from 2005, and {{7}} per cent non-fossil capacity by 2035, with an additional carbon sink of 3.5 to 4 billion tonnes of carbon dioxide equivalent through forest and tree cover. India's own carbon market, the Carbon Credit Trading Scheme, was notified in {{8}} under the Energy {{9}} Act, 2001, as amended in 2022; the Bureau of Energy Efficiency administers it. The 'Lifestyle for Environment' campaign, or {{10}}, asks people to change daily habits."
+     },
+     "hi": {
+      "title": "भारत के लक्ष्य और साधन",
+      "text": "भारत की जलवायु परिवर्तन पर राष्ट्रीय कार्य योजना {{1}} में आठ राष्ट्रीय मिशनों के साथ जारी हुई, जिनमें राष्ट्रीय {{2}} मिशन और हरित भारत मिशन शामिल हैं। 2021 में ग्लासगो में COP26 में भारत ने घोषणा की कि वह {{3}} तक नेट-ज़ीरो उत्सर्जन तक पहुँचेगा। भारत के अगस्त 2022 के अद्यतन NDC ने 2030 के लिए दो मुख्य लक्ष्य रखे: GDP की उत्सर्जन तीव्रता 2005 के स्तर से {{4}} प्रतिशत घटाना, और स्थापित विद्युत क्षमता का लगभग {{5}} प्रतिशत ग़ैर-जीवाश्म स्रोतों से पाना। 2031 से 2035 के लिए भारत का NDC, जिसे केंद्रीय मंत्रिमंडल ने 2026 में मंज़ूरी दी, इन्हें बढ़ाकर 2035 तक 2005 के स्तर से उत्सर्जन तीव्रता में {{6}} प्रतिशत कटौती और 2035 तक {{7}} प्रतिशत ग़ैर-जीवाश्म क्षमता करता है, साथ में वन और वृक्ष आवरण से 3.5 से 4 अरब टन कार्बन डाइऑक्साइड समतुल्य का अतिरिक्त कार्बन सिंक। भारत का अपना कार्बन बाज़ार, कार्बन क्रेडिट ट्रेडिंग योजना, {{8}} में ऊर्जा {{9}} अधिनियम, 2001 (2022 में संशोधित) के तहत अधिसूचित हुआ; ऊर्जा दक्षता ब्यूरो इसे चलाता है। 'पर्यावरण के लिए जीवनशैली' अभियान, यानी {{10}}, लोगों से रोज़ की आदतें बदलने को कहता है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "2008",
+       "hi": "2008"
+      },
+      {
+       "n": 2,
+       "en": "Solar",
+       "hi": "सौर"
+      },
+      {
+       "n": 3,
+       "en": "2070",
+       "hi": "2070"
+      },
+      {
+       "n": 4,
+       "en": "45",
+       "hi": "45"
+      },
+      {
+       "n": 5,
+       "en": "50",
+       "hi": "50"
+      },
+      {
+       "n": 6,
+       "en": "47",
+       "hi": "47"
+      },
+      {
+       "n": 7,
+       "en": "60",
+       "hi": "60"
+      },
+      {
+       "n": 8,
+       "en": "2023",
+       "hi": "2023"
+      },
+      {
+       "n": 9,
+       "en": "Conservation",
+       "hi": "संरक्षण"
+      },
+      {
+       "n": 10,
+       "en": "LiFE (Mission LiFE)",
+       "hi": "LiFE (मिशन LiFE)"
+      }
+     ]
+    },
+    {
+     "id": "ch04-timeline",
+     "type": "timeline",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Timeline: the climate treaties",
+      "task": "Put the year and the main outcome against each event. The first two rows are done for you.",
+      "items": [
+       "1988",
+       "1992",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1992",
+       "1997",
+       "2015",
+       "2021",
+       "2023",
+       "2024"
+      ],
+      "table": {
+       "columns": [
+        "Year",
+        "Event",
+        "Main outcome"
+       ],
+       "rows": [
+        [
+         "1988",
+         "IPCC set up",
+         "a scientific body to assess climate science for governments"
+        ],
+        [
+         "1992",
+         "UNFCCC at the Rio Earth Summit",
+         "framework treaty; CBDR principle"
+        ],
+        [
+         "",
+         "Kyoto Protocol (COP3)",
+         ""
+        ],
+        [
+         "",
+         "Paris Agreement (COP21)",
+         ""
+        ],
+        [
+         "",
+         "COP26, Glasgow",
+         ""
+        ],
+        [
+         "",
+         "COP28, Dubai",
+         ""
+        ],
+        [
+         "",
+         "COP29, Baku",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "समयरेखा: जलवायु संधियाँ",
+      "task": "हर घटना के आगे वर्ष और मुख्य परिणाम लिखिए। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "1988",
+       "1992",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1992",
+       "1997",
+       "2015",
+       "2021",
+       "2023",
+       "2024"
+      ],
+      "table": {
+       "columns": [
+        "वर्ष",
+        "घटना",
+        "मुख्य परिणाम"
+       ],
+       "rows": [
+        [
+         "1988",
+         "IPCC की स्थापना",
+         "सरकारों के लिए जलवायु विज्ञान का आकलन करने वाली वैज्ञानिक संस्था"
+        ],
+        [
+         "1992",
+         "रियो पृथ्वी सम्मेलन में UNFCCC",
+         "फ़्रेमवर्क संधि; CBDR सिद्धांत"
+        ],
+        [
+         "",
+         "क्योटो प्रोटोकॉल (COP3)",
+         ""
+        ],
+        [
+         "",
+         "पेरिस समझौता (COP21)",
+         ""
+        ],
+        [
+         "",
+         "COP26, ग्लासगो",
+         ""
+        ],
+        [
+         "",
+         "COP28, दुबई",
+         ""
+        ],
+        [
+         "",
+         "COP29, बाकू",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch04-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Global warming potential",
+       "Nationally determined contribution",
+       "Net zero",
+       "Emissions intensity",
+       "Carbon credit",
+       "CBDR-RC"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "वैश्विक तापन क्षमता",
+       "राष्ट्रीय स्तर पर निर्धारित योगदान",
+       "नेट-ज़ीरो",
+       "उत्सर्जन तीव्रता",
+       "कार्बन क्रेडिट",
+       "CBDR-RC"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch04-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Name four greenhouse gases and one source of each.",
+       "What is the difference between the Kyoto Protocol and the Paris Agreement in who must act?",
+       "State India's two main 2030 targets from the 2022 NDC.",
+       "State India's 2035 targets.",
+       "What is emissions intensity, and why does India use it rather than an absolute cap?",
+       "Under which Act was India's Carbon Credit Trading Scheme notified, and who runs it?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "चार ग्रीनहाउस गैसें और हर एक का एक स्रोत बताइए।",
+       "कदम किसे उठाने हैं, इस पर क्योटो प्रोटोकॉल और पेरिस समझौते में क्या अंतर है?",
+       "2022 के NDC से भारत के 2030 के दो मुख्य लक्ष्य बताइए।",
+       "भारत के 2035 के लक्ष्य बताइए।",
+       "उत्सर्जन तीव्रता क्या है, और भारत पूर्ण सीमा के बजाय इसका उपयोग क्यों करता है?",
+       "भारत की कार्बन क्रेडिट ट्रेडिंग योजना किस अधिनियम के तहत अधिसूचित हुई, और इसे कौन चलाता है?"
+      ]
+     }
+    },
+    {
+     "id": "ch04-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-environment-ch04-q1",
+       "en": {
+        "stem": "Consider the following statements about the Paris Agreement:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. It entered into force in 2016.",
+         "2. Each party sets its own nationally determined contribution.",
+         "3. It sets legally binding emission cuts only for developed countries listed in an annex."
+        ]
+       },
+       "hi": {
+        "stem": "पेरिस समझौते के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. यह 2016 में लागू हुआ।",
+         "2. हर पक्षकार अपना राष्ट्रीय स्तर पर निर्धारित योगदान ख़ुद तय करता है।",
+         "3. यह केवल एक अनुलग्नक में सूचीबद्ध विकसित देशों के लिए क़ानूनी रूप से बाध्यकारी कटौती तय करता है।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Agreement entered into force on 4 November 2016.",
+         "hi": "कथन 1 सही है, क्योंकि समझौता 4 नवंबर 2016 को लागू हुआ।"
+        },
+        {
+         "en": "Statement 2 is correct because NDCs are set by each country itself and communicated every five years.",
+         "hi": "कथन 2 सही है, क्योंकि NDC हर देश ख़ुद तय करता है और हर पाँच साल में भेजता है।"
+        },
+        {
+         "en": "Statement 3 is wrong because the Agreement does not fix binding emission cuts for any group of countries; that was the Kyoto approach.",
+         "hi": "कथन 3 ग़लत है, क्योंकि समझौता किसी देश-समूह के लिए बाध्यकारी कटौती तय नहीं करता; वह क्योटो का तरीक़ा था।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch04-q2",
+       "en": {
+        "stem": "India's nationally determined contribution for 2031 to 2035 commits to reduce the emissions intensity of GDP, from the 2005 level, by:",
+        "options": [
+         "(a) 33 to 35 per cent",
+         "(b) 45 per cent",
+         "(c) 47 per cent",
+         "(d) 60 per cent"
+        ]
+       },
+       "hi": {
+        "stem": "2031 से 2035 के लिए भारत का राष्ट्रीय स्तर पर निर्धारित योगदान GDP की उत्सर्जन तीव्रता को 2005 के स्तर से कितना घटाने का वचन देता है?",
+        "options": [
+         "(a) 33 से 35 प्रतिशत",
+         "(b) 45 प्रतिशत",
+         "(c) 47 प्रतिशत",
+         "(d) 60 प्रतिशत"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "47% by 2035 is the new target; 45% by 2030 was the 2022 target and 33 to 35% the 2015 target.",
+         "hi": "2035 तक 47% नया लक्ष्य है; 2030 तक 45% 2022 का लक्ष्य था और 33 से 35% 2015 का।"
+        },
+        {
+         "en": "60% is the non-fossil share of installed power capacity by 2035, not the intensity cut.",
+         "hi": "60% 2035 तक स्थापित बिजली क्षमता में ग़ैर-जीवाश्म हिस्सा है, तीव्रता में कटौती नहीं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch04-q3",
+       "en": {
+        "stem": "Which one of the following gases has the highest global warming potential over 100 years?",
+        "options": [
+         "(a) Carbon dioxide",
+         "(b) Methane",
+         "(c) Nitrous oxide",
+         "(d) Sulphur hexafluoride"
+        ]
+       },
+       "hi": {
+        "stem": "100 वर्षों में निम्नलिखित में से किस गैस की वैश्विक तापन क्षमता सबसे अधिक है?",
+        "options": [
+         "(a) कार्बन डाइऑक्साइड",
+         "(b) मीथेन",
+         "(c) नाइट्रस ऑक्साइड",
+         "(d) सल्फ़र हेक्साफ़्लोराइड"
+        ]
+       },
+       "answerIndex": 3,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Sulphur hexafluoride has a GWP in the tens of thousands, by far the highest of the four.",
+         "hi": "सल्फ़र हेक्साफ़्लोराइड की GWP दसियों हज़ार में है, चारों में कहीं सबसे अधिक।"
+        },
+        {
+         "en": "Order for the other three: carbon dioxide (1) < methane (about 28) < nitrous oxide (about 265), per the IPCC's Fifth Assessment values.",
+         "hi": "बाक़ी तीन का क्रम: कार्बन डाइऑक्साइड (1) < मीथेन (लगभग 28) < नाइट्रस ऑक्साइड (लगभग 265), IPCC के पाँचवें आकलन के मानों के अनुसार।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch04-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "India's climate targets balance development and responsibility. Examine this with reference to India's nationally determined contributions.",
+      "planningBox": [
+       "Intro: India's per-capita emissions vs the world average: ____ (check the latest figure).",
+       "Body 1, the targets: 2030 (45%, 50%), 2035 (____, ____), net zero by ____.",
+       "Body 2, why intensity, not caps: CBDR-RC, energy access, ____.",
+       "Body 3, how: solar and wind, ____ (carbon market), green hydrogen, LiFE; and the gaps: coal, finance, ____.",
+       "Conclusion: a fair share, if finance and ____ flow."
+      ],
+      "selfCheck": [
+       "Did I state the targets with the right years and base year?",
+       "Did I explain why India chose intensity targets?",
+       "Did I note at least one gap or challenge honestly?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers mix up the targets of 2015, 2022 and the new NDC. Keep a clear table in your head: 33-35% / 40% (2015, for 2030); 45% / 50% (2022, for 2030); 47% / 60% (for 2035).",
+      "indianExample": "The government says India met its 2015 targets early: non-fossil sources passed 40% of installed capacity in 2021, nine years ahead of 2030."
+     },
+     "hi": {
+      "question": "भारत के जलवायु लक्ष्य विकास और ज़िम्मेदारी के बीच संतुलन बनाते हैं। भारत के राष्ट्रीय स्तर पर निर्धारित योगदानों के संदर्भ में इसका परीक्षण कीजिए।",
+      "planningBox": [
+       "भूमिका: भारत का प्रति व्यक्ति उत्सर्जन बनाम विश्व औसत: ____ (ताज़ा आँकड़ा जाँचिए)।",
+       "मुख्य भाग 1, लक्ष्य: 2030 (45%, 50%), 2035 (____, ____), नेट-ज़ीरो ____ तक।",
+       "मुख्य भाग 2, सीमा नहीं, तीव्रता क्यों: CBDR-RC, ऊर्जा तक पहुँच, ____।",
+       "मुख्य भाग 3, कैसे: सौर और पवन, ____ (कार्बन बाज़ार), हरित हाइड्रोजन, LiFE; और कमियाँ: कोयला, वित्त, ____।",
+       "निष्कर्ष: एक न्यायोचित हिस्सा, यदि वित्त और ____ मिलें।"
+      ],
+      "selfCheck": [
+       "क्या मैंने लक्ष्य सही वर्षों और आधार वर्ष के साथ लिखे?",
+       "क्या मैंने समझाया कि भारत ने तीव्रता वाले लक्ष्य क्यों चुने?",
+       "क्या मैंने कम से कम एक कमी या चुनौती ईमानदारी से बताई?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर 2015, 2022 और नए NDC के लक्ष्य मिला देते हैं। दिमाग़ में एक साफ़ तालिका रखिए: 33-35% / 40% (2015, 2030 के लिए); 45% / 50% (2022, 2030 के लिए); 47% / 60% (2035 के लिए)।",
+      "indianExample": "सरकार के अनुसार भारत ने 2015 के लक्ष्य समय से पहले पूरे किए: ग़ैर-जीवाश्म स्रोत 2021 में स्थापित क्षमता के 40% से आगे निकल गए, 2030 से नौ साल पहले।"
+     }
+    },
+    {
+     "id": "ch04-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: climate",
+      "prompts": [
+       "The outcome of the latest COP, in one line each for mitigation, finance and adaptation.",
+       "India's latest non-fossil share of installed capacity (Ministry of New and Renewable Energy or CEA).",
+       "First trades or rules under the Indian Carbon Market."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: जलवायु",
+      "prompts": [
+       "ताज़ा COP का परिणाम, शमन, वित्त और अनुकूलन पर एक-एक पंक्ति।",
+       "स्थापित क्षमता में भारत का ताज़ा ग़ैर-जीवाश्म हिस्सा (नवीन और नवीकरणीय ऊर्जा मंत्रालय या CEA)।",
+       "भारतीय कार्बन बाज़ार के तहत पहले सौदे या नियम।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch04-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch04-fill1",
+     "en": "1 infrared (heat); 2 methane; 3 potential; 4 1988; 5 1992; 6 Parties; 7 Kyoto; 8 2015; 9 1.5; 10 contributions; 11 stocktake; 12 6.",
+     "hi": "1 अवरक्त (ऊष्मा); 2 मीथेन; 3 क्षमता (potential); 4 1988; 5 1992; 6 पक्षकारों का; 7 क्योटो; 8 2015; 9 1.5; 10 योगदान; 11 स्टॉकटेक (global stocktake); 12 6।"
+    },
+    {
+     "block": "ch04-fill2",
+     "en": "1 2008; 2 Solar; 3 2070; 4 45; 5 50; 6 47; 7 60; 8 2023; 9 Conservation; 10 LiFE (Mission LiFE).",
+     "hi": "1 2008; 2 सौर; 3 2070; 4 45; 5 50; 6 47; 7 60; 8 2023; 9 संरक्षण; 10 LiFE (मिशन LiFE)।"
+    },
+    {
+     "block": "ch04-timeline",
+     "en": "Kyoto, 1997: binding emission cuts for Annex I countries; market mechanisms such as the Clean Development Mechanism. Paris, 2015: all countries set NDCs; well below 2 °C, pursue 1.5 °C. Glasgow, 2021: India's net zero by 2070 announced; 'phase down' of unabated coal power. Dubai, 2023: first global stocktake; loss and damage fund made operational; call to transition away from fossil fuels in energy systems. Baku, 2024: new finance goal of at least 300 billion dollars a year for developing countries by 2035; rules for Article 6 carbon markets agreed.",
+     "hi": "क्योटो, 1997: Annex I देशों के लिए बाध्यकारी उत्सर्जन कटौती; स्वच्छ विकास तंत्र जैसे बाज़ार तंत्र। पेरिस, 2015: सभी देश NDC तय करें; 2 °C से काफ़ी नीचे, 1.5 °C का प्रयास। ग्लासगो, 2021: भारत के 2070 तक नेट-ज़ीरो की घोषणा; बिना रोक वाली कोयला बिजली को 'चरणबद्ध रूप से घटाना'। दुबई, 2023: पहला वैश्विक स्टॉकटेक; हानि और क्षति कोष चालू; ऊर्जा प्रणालियों में जीवाश्म ईंधन से दूर जाने का आह्वान। बाकू, 2024: विकासशील देशों के लिए 2035 तक हर साल कम से कम 300 अरब डॉलर का नया वित्त लक्ष्य; अनुच्छेद 6 के कार्बन बाज़ारों के नियम तय।"
+    },
+    {
+     "block": "ch04-recall",
+     "en": "1 Carbon dioxide (burning coal, oil, gas), methane (paddy, cattle, landfills), nitrous oxide (nitrogen fertiliser), HFCs (refrigeration and air conditioning). 2 Kyoto bound only developed (Annex I) countries; under Paris every country sets its own NDC. 3 Cut emissions intensity of GDP by 45% from 2005 levels; about 50% of installed power capacity from non-fossil sources. 4 47% cut in emissions intensity from 2005 levels; 60% non-fossil installed power capacity; an added carbon sink of 3.5 to 4 billion tonnes CO2e. 5 Emissions per unit of GDP; it lets a developing economy keep growing while cutting emissions per rupee of output, in line with CBDR. 6 The Energy Conservation Act, 2001 (amended 2022); notified 2023; administered by the Bureau of Energy Efficiency.",
+     "hi": "1 कार्बन डाइऑक्साइड (कोयला, तेल, गैस जलाना), मीथेन (धान, मवेशी, लैंडफ़िल), नाइट्रस ऑक्साइड (नाइट्रोजन उर्वरक), HFC (प्रशीतन और एयर कंडीशनिंग)। 2 क्योटो केवल विकसित (Annex I) देशों पर बाध्यकारी था; पेरिस में हर देश अपना NDC तय करता है। 3 GDP की उत्सर्जन तीव्रता 2005 के स्तर से 45% घटाना; लगभग 50% स्थापित बिजली क्षमता ग़ैर-जीवाश्म स्रोतों से। 4 2005 के स्तर से उत्सर्जन तीव्रता में 47% कटौती; 60% ग़ैर-जीवाश्म स्थापित बिजली क्षमता; 3.5 से 4 अरब टन CO2e का अतिरिक्त कार्बन सिंक। 5 GDP की प्रति इकाई उत्सर्जन; इससे विकासशील अर्थव्यवस्था बढ़ते हुए प्रति रुपया उत्पादन उत्सर्जन घटा सकती है, CBDR के अनुरूप। 6 ऊर्जा संरक्षण अधिनियम, 2001 (2022 में संशोधित); 2023 में अधिसूचित; ऊर्जा दक्षता ब्यूरो चलाता है।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Writing that India's NDC sets an absolute emissions cap, or mixing up the years. India's targets are intensity targets (emissions per unit of GDP) against 2005, plus a share of non-fossil power capacity, not of electricity generated.",
+    "hi": "यह लिखना कि भारत का NDC उत्सर्जन की पूर्ण सीमा तय करता है, या वर्ष मिला देना। भारत के लक्ष्य 2005 के मुक़ाबले तीव्रता लक्ष्य (GDP की प्रति इकाई उत्सर्जन) हैं, साथ में बिजली की स्थापित क्षमता में ग़ैर-जीवाश्म हिस्सा, उत्पादित बिजली में नहीं।"
+   },
+   "indianExample": {
+    "en": "March 2026: the Union Cabinet approved India's NDC for 2031 to 2035: a 47% cut in emissions intensity from 2005, 60% non-fossil power capacity and a 3.5 to 4 billion tonne carbon sink by 2035.",
+    "hi": "मार्च 2026: केंद्रीय मंत्रिमंडल ने 2031 से 2035 के लिए भारत के NDC को मंज़ूरी दी: 2035 तक 2005 से उत्सर्जन तीव्रता में 47% कटौती, 60% ग़ैर-जीवाश्म बिजली क्षमता और 3.5 से 4 अरब टन का कार्बन सिंक।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Counts of sites, reserves and species change often; check the current figure before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। स्थलों, रिज़र्वों और प्रजातियों की गिनती अक्सर बदलती है; परीक्षा से पहले ताज़ा आँकड़ा जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "UNFCCC, text of the Convention (1992), the Kyoto Protocol (1997) and the Paris Agreement (2015)",
+     "url": "https://unfccc.int/",
+     "opened": null,
+     "what": "Treaty dates; Paris goals; Article 6; global stocktake"
+    },
+    {
+     "id": "s2",
+     "name": "PM India / PIB, 'Cabinet approves India's Nationally Determined Contribution 2031-2035', March 2026",
+     "url": "https://www.pmindia.gov.in/en/news_updates/cabinet-approves-indias-nationally-determined-contribution-2031-2035-to-be-communicated-to-the-united-nations-framework-convention-on-climate-change/",
+     "opened": "2026-12-06",
+     "what": "47% intensity, 60% non-fossil capacity, 3.5-4 GtCO2e sink by 2035; 2015 targets met early"
+    },
+    {
+     "id": "s3",
+     "name": "India's Updated First NDC (August 2022) on the UNFCCC NDC registry",
+     "url": "https://unfccc.int/NDCREG",
+     "opened": null,
+     "what": "45% and 50% targets for 2030"
+    },
+    {
+     "id": "s4",
+     "name": "Carbon Credit Trading Scheme, 2023, Ministry of Power (Gazette notification, June 2023)",
+     "url": "https://beeindia.gov.in/",
+     "opened": null,
+     "what": "Legal basis and administrator"
+    },
+    {
+     "id": "s5",
+     "name": "IPCC Fifth Assessment Report, Working Group I, Chapter 8 (GWP-100 values)",
+     "url": "https://www.ipcc.ch/report/ar5/wg1/",
+     "opened": null,
+     "what": "GWP values used in the practice question"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "India's NDC 2031-35: 47% emissions-intensity cut from 2005, 60% non-fossil installed capacity, 3.5-4.0 GtCO2e sink, all by 2035; 2015 targets met early (blocks ch04-fill2, ch04-recall, ch04-upsc q2, example)",
+     "outcome": "checked 2026-12-06 against the PM India / Cabinet release of March 2026: correct as printed"
+    },
+    {
+     "fact": "Month India communicated the 2031-35 NDC to the UNFCCC (reported April 2026)",
+     "outcome": "checked 2026-12-15: confirmed: submitted in April 2026 (reported Friday 24 April 2026; UNFCCC file dated 2026-04); the book gives Cabinet approval in March 2026 and no submission month, so no text change (UNFCCC NDC file, https://unfccc.int/sites/default/files/2026-04/INDIA%20NDC%202031-35.pdf, with Business Standard, 27 Apr 2026, https://www.business-standard.com/india-news/india-submits-revised-targets-for-2031-35-to-un-s-climate-change-body-126042701209_1.html)"
+    },
+    {
+     "fact": "Year non-fossil capacity crossed 40% (2021)",
+     "outcome": "checked 2026-12-15: confirmed: MNRE said the 40% non-fossil installed-capacity target was reached in November 2021 (Business Standard report of MNRE statement, 2 Dec 2021, https://business-standard.com/article/economy-policy/india-hits-target-of-40-power-generation-capacity-from-non-fossil-sources-121120201289_1.html)"
+    },
+    {
+     "fact": "Outcome of COP31 (November 2026), if it changes any line here",
+     "outcome": "checked 2026-12-15: confirmed, no text change: COP31 (Antalya, 9-22 Nov 2026) ended without an agreed cover decision; no change to the 300 billion dollar Baku goal or Paris rules; Article 6.4 proceeds can go to the Adaptation Fund (Carbon Brief, https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya; no single UNFCCC summary page)"
+    }
+   ]
+  },
+  {
+   "id": "wb-environment-ch05",
+   "book": "environment",
+   "n": 5,
+   "title": {
+    "en": "International environmental conventions",
+    "hi": "अंतरराष्ट्रीय पर्यावरण अभिसमय"
+   },
+   "nodes": [
+    "gs3-env",
+    "pre-env"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-environment-ch05}}",
+   "readFirst": {
+    "en": "Read your main Environment book's chapter on this topic first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य पर्यावरण की किताब में इस विषय का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch05-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "International environmental conventions",
+      "youWillBeAbleTo": [
+       "Match each major convention to its subject, year and place.",
+       "Tell the chemicals conventions (Basel, Rotterdam, Stockholm, Minamata) apart.",
+       "Explain the Montreal Protocol and its Kigali Amendment, and India's phase-down dates.",
+       "Name the CBD's protocols and the 2022 Kunming-Montreal framework.",
+       "Read a CITES appendix and a Ramsar listing correctly."
+      ],
+      "writeWhatYouKnow": "List every environmental convention or treaty whose name you remember. Next to each, write what you think it is about. Leave a gap for what you are unsure of.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "अंतरराष्ट्रीय पर्यावरण अभिसमय",
+      "youWillBeAbleTo": [
+       "हर प्रमुख अभिसमय का विषय, वर्ष और स्थान मिला सकेंगे।",
+       "रसायन वाले अभिसमयों (बेसल, रॉटरडैम, स्टॉकहोम, मिनामाता) को अलग-अलग पहचान सकेंगे।",
+       "मॉन्ट्रियल प्रोटोकॉल और उसका किगाली संशोधन, और भारत की कटौती की तिथियाँ समझा सकेंगे।",
+       "CBD के प्रोटोकॉल और 2022 का कुनमिंग-मॉन्ट्रियल फ़्रेमवर्क बता सकेंगे।",
+       "CITES का परिशिष्ट और रामसर सूची सही पढ़ सकेंगे।"
+      ],
+      "writeWhatYouKnow": "हर पर्यावरण अभिसमय या संधि लिखिए जिसका नाम आपको याद हो। हर एक के आगे लिखिए कि आपके हिसाब से वह किस बारे में है। जिस पर संदेह हो, वहाँ जगह छोड़िए।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch05-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Nature conventions and the ozone layer",
+      "text": "The Ramsar Convention on wetlands was signed in 1971 in Ramsar, {{1}}; World Wetlands Day is on 2 {{2}}. Its list of sites in trouble is the {{3}} Record. India's first two Ramsar sites, listed in 1981, were Chilika Lake and {{4}} National Park. CITES, signed in Washington in {{5}}, regulates international trade in wild animals and plants; species most threatened with extinction are in Appendix {{6}}, where commercial trade is in general banned. The Convention on Biological Diversity was opened for signature at Rio in 1992 with three aims: conservation, sustainable use, and fair and equitable sharing of {{7}}. Its Cartagena Protocol deals with {{8}}, and its Nagoya Protocol with access and benefit-sharing. The Kunming-Montreal Global Biodiversity Framework of 2022 aims to protect {{9}} per cent of land and sea by 2030. The Vienna Convention of 1985 and the {{10}} Protocol of 1987 protect the ozone layer; the Protocol's {{11}} Amendment of 2016 adds HFCs, which do not harm ozone but are strong greenhouse gases. India, in its group of countries, must freeze HFC use in {{12}} and cut it by 85 per cent by 2047."
+     },
+     "hi": {
+      "title": "प्रकृति के अभिसमय और ओज़ोन परत",
+      "text": "आर्द्रभूमियों पर रामसर अभिसमय 1971 में रामसर, {{1}} में हस्ताक्षरित हुआ; विश्व आर्द्रभूमि दिवस 2 {{2}} को है। संकट में पड़े स्थलों की उसकी सूची {{3}} रिकॉर्ड है। भारत के पहले दो रामसर स्थल, 1981 में सूचीबद्ध, चिल्का झील और {{4}} राष्ट्रीय उद्यान थे। CITES, {{5}} में वॉशिंगटन में हस्ताक्षरित, वन्य जीवों और पौधों के अंतरराष्ट्रीय व्यापार का नियमन करता है; विलुप्ति के सबसे अधिक ख़तरे वाली प्रजातियाँ परिशिष्ट {{6}} में हैं, जहाँ व्यावसायिक व्यापार सामान्यतः प्रतिबंधित है। जैव विविधता अभिसमय (CBD) 1992 में रियो में हस्ताक्षर के लिए खुला, तीन उद्देश्यों के साथ: संरक्षण, टिकाऊ उपयोग, और {{7}} का उचित और न्यायसंगत बँटवारा। इसका कार्टाजेना प्रोटोकॉल {{8}} से संबंधित है, और नागोया प्रोटोकॉल पहुँच और लाभ-साझेदारी से। 2022 का कुनमिंग-मॉन्ट्रियल वैश्विक जैव विविधता फ़्रेमवर्क 2030 तक ज़मीन और समुद्र के {{9}} प्रतिशत की रक्षा का लक्ष्य रखता है। 1985 का वियना अभिसमय और 1987 का {{10}} प्रोटोकॉल ओज़ोन परत की रक्षा करते हैं; प्रोटोकॉल का 2016 का {{11}} संशोधन HFC जोड़ता है, जो ओज़ोन को नुक़सान नहीं पहुँचाते पर तेज़ ग्रीनहाउस गैसें हैं। भारत को, अपने देश-समूह में, {{12}} में HFC का उपयोग स्थिर (freeze) करना है और 2047 तक 85 प्रतिशत घटाना है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "Iran",
+       "hi": "ईरान"
+      },
+      {
+       "n": 2,
+       "en": "February",
+       "hi": "फ़रवरी"
+      },
+      {
+       "n": 3,
+       "en": "Montreux",
+       "hi": "मॉन्त्रो (Montreux)"
+      },
+      {
+       "n": 4,
+       "en": "Keoladeo",
+       "hi": "केवलादेव"
+      },
+      {
+       "n": 5,
+       "en": "1973",
+       "hi": "1973"
+      },
+      {
+       "n": 6,
+       "en": "I",
+       "hi": "I"
+      },
+      {
+       "n": 7,
+       "en": "benefits from genetic resources",
+       "hi": "आनुवंशिक संसाधनों से मिलने वाले लाभों"
+      },
+      {
+       "n": 8,
+       "en": "biosafety (living modified organisms)",
+       "hi": "जैव-सुरक्षा (जीवित संशोधित जीव)"
+      },
+      {
+       "n": 9,
+       "en": "30",
+       "hi": "30"
+      },
+      {
+       "n": 10,
+       "en": "Montreal",
+       "hi": "मॉन्ट्रियल"
+      },
+      {
+       "n": 11,
+       "en": "Kigali",
+       "hi": "किगाली"
+      },
+      {
+       "n": 12,
+       "en": "2028",
+       "hi": "2028"
+      }
+     ]
+    },
+    {
+     "id": "ch05-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Match the convention: subject, year, place",
+      "task": "Fill the subject, year and place. The first two rows are done for you. Then mark with a star the three that make up the 'chemicals cluster' with Minamata.",
+      "items": [
+       "Ramsar",
+       "CITES",
+       "Basel",
+       "Rotterdam",
+       "Stockholm",
+       "Minamata",
+       "CMS (Bonn)",
+       "UNCCD"
+      ],
+      "wordBank": [
+       "hazardous waste across borders",
+       "prior informed consent",
+       "persistent organic pollutants",
+       "mercury",
+       "migratory species",
+       "desertification",
+       "1979",
+       "1989",
+       "1994",
+       "1998",
+       "2001",
+       "2013"
+      ],
+      "table": {
+       "columns": [
+        "Convention",
+        "Subject",
+        "Year and place"
+       ],
+       "rows": [
+        [
+         "Ramsar",
+         "wetlands of international importance",
+         "1971, Ramsar (Iran)"
+        ],
+        [
+         "CITES",
+         "international trade in wild species",
+         "1973, Washington"
+        ],
+        [
+         "Basel",
+         "",
+         ""
+        ],
+        [
+         "Rotterdam",
+         "",
+         ""
+        ],
+        [
+         "Stockholm",
+         "",
+         ""
+        ],
+        [
+         "Minamata",
+         "",
+         ""
+        ],
+        [
+         "CMS (Bonn)",
+         "",
+         ""
+        ],
+        [
+         "UNCCD",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "अभिसमय मिलाइए: विषय, वर्ष, स्थान",
+      "task": "विषय, वर्ष और स्थान भरिए। पहली दो पंक्तियाँ भरी हुई हैं। फिर मिनामाता के साथ 'रसायन समूह' बनाने वाले तीन पर तारा लगाइए।",
+      "items": [
+       "रामसर",
+       "CITES",
+       "बेसल",
+       "रॉटरडैम",
+       "स्टॉकहोम",
+       "मिनामाता",
+       "CMS (बॉन)",
+       "UNCCD"
+      ],
+      "wordBank": [
+       "सीमा-पार ख़तरनाक अपशिष्ट",
+       "पूर्व सूचित सहमति",
+       "स्थायी कार्बनिक प्रदूषक",
+       "पारा",
+       "प्रवासी प्रजातियाँ",
+       "मरुस्थलीकरण",
+       "1979",
+       "1989",
+       "1994",
+       "1998",
+       "2001",
+       "2013"
+      ],
+      "table": {
+       "columns": [
+        "अभिसमय",
+        "विषय",
+        "वर्ष और स्थान"
+       ],
+       "rows": [
+        [
+         "रामसर",
+         "अंतरराष्ट्रीय महत्व की आर्द्रभूमियाँ",
+         "1971, रामसर (ईरान)"
+        ],
+        [
+         "CITES",
+         "वन्य प्रजातियों का अंतरराष्ट्रीय व्यापार",
+         "1973, वॉशिंगटन"
+        ],
+        [
+         "बेसल",
+         "",
+         ""
+        ],
+        [
+         "रॉटरडैम",
+         "",
+         ""
+        ],
+        [
+         "स्टॉकहोम",
+         "",
+         ""
+        ],
+        [
+         "मिनामाता",
+         "",
+         ""
+        ],
+        [
+         "CMS (बॉन)",
+         "",
+         ""
+        ],
+        [
+         "UNCCD",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch05-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "A family tree of conventions",
+      "describe": "Draw a tree with three main branches growing from a trunk labelled '1972 Stockholm Conference on the Human Environment (UNEP set up)'. Branch K is 'Nature', branch L is 'Atmosphere', branch M is 'Chemicals and waste'. On each branch draw leaves (small ovals) to write convention names and years. Under branch L, draw a smaller twig from one leaf for an amendment. At the base of the trunk, draw a box labelled '1992 Rio Earth Summit' with three arrows going up into the tree.",
+      "labels": [
+       "K (nature): ____, ____, ____, ____",
+       "L (atmosphere): ____, ____, and its amendment ____",
+       "M (chemicals and waste): ____, ____, ____, ____",
+       "The three arrows from Rio go to: ____, ____, ____"
+      ],
+      "task": "Write each convention on its leaf with its year. Use the colour from your colour code for 'conventions'. Then add any convention India has hosted a COP of, with the year, in a box beside the tree."
+     },
+     "hi": {
+      "title": "अभिसमयों का वंश-वृक्ष",
+      "describe": "एक पेड़ बनाइए जिसके तने पर लिखा हो '1972 मानव पर्यावरण पर स्टॉकहोम सम्मेलन (UNEP की स्थापना)' और उससे तीन मुख्य शाखाएँ निकलें। शाखा K 'प्रकृति', शाखा L 'वायुमंडल', शाखा M 'रसायन और अपशिष्ट'। हर शाखा पर पत्तियाँ (छोटे अंडाकार) बनाइए जिनमें अभिसमयों के नाम और वर्ष लिखे जा सकें। शाखा L में एक पत्ती से संशोधन के लिए एक छोटी टहनी बनाइए। तने के आधार पर '1992 रियो पृथ्वी सम्मेलन' का एक डिब्बा बनाइए जिससे तीन तीर ऊपर पेड़ में जाएँ।",
+      "labels": [
+       "K (प्रकृति): ____, ____, ____, ____",
+       "L (वायुमंडल): ____, ____, और उसका संशोधन ____",
+       "M (रसायन और अपशिष्ट): ____, ____, ____, ____",
+       "रियो से तीन तीर जाते हैं: ____, ____, ____"
+      ],
+      "task": "हर अभिसमय को उसके वर्ष के साथ उसकी पत्ती पर लिखिए। अपने रंग-कोड में 'अभिसमय' वाला रंग इस्तेमाल कीजिए। फिर पेड़ के पास एक डिब्बे में वे अभिसमय जोड़िए जिनका COP भारत ने आयोजित किया, वर्ष सहित।"
+     }
+    },
+    {
+     "id": "ch05-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Montreux Record",
+       "CITES Appendix I",
+       "Prior informed consent",
+       "Persistent organic pollutant",
+       "Access and benefit-sharing",
+       "30 by 30"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "मॉन्त्रो रिकॉर्ड",
+       "CITES परिशिष्ट I",
+       "पूर्व सूचित सहमति",
+       "स्थायी कार्बनिक प्रदूषक",
+       "पहुँच और लाभ-साझेदारी",
+       "30 by 30"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch05-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "What do the three CITES appendices mean?",
+       "Name the CBD's three objectives and its two protocols.",
+       "Why was the Kigali Amendment needed if HFCs do not harm ozone?",
+       "What do Basel, Rotterdam and Stockholm each cover, in one line?",
+       "Name the three 'Rio conventions'.",
+       "What is the Montreux Record?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "CITES के तीनों परिशिष्टों का क्या अर्थ है?",
+       "CBD के तीन उद्देश्य और उसके दो प्रोटोकॉल बताइए।",
+       "जब HFC ओज़ोन को नुक़सान नहीं पहुँचाते, तो किगाली संशोधन की ज़रूरत क्यों पड़ी?",
+       "बेसल, रॉटरडैम और स्टॉकहोम, हर एक किस बारे में है, एक पंक्ति में।",
+       "तीन 'रियो अभिसमयों' के नाम बताइए।",
+       "मॉन्त्रो रिकॉर्ड क्या है?"
+      ]
+     }
+    },
+    {
+     "id": "ch05-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-environment-ch05-q1",
+       "en": {
+        "stem": "Consider the following pairs:",
+        "options": [
+         "(a) Only one",
+         "(b) Only two",
+         "(c) All three",
+         "(d) None"
+        ],
+        "statements": [
+         "1. Rotterdam Convention : Prior informed consent for hazardous chemicals",
+         "2. Stockholm Convention : Mercury",
+         "3. Basel Convention : Hazardous wastes across borders"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित युग्मों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल एक",
+         "(b) केवल दो",
+         "(c) तीनों",
+         "(d) कोई नहीं"
+        ],
+        "statements": [
+         "1. रॉटरडैम अभिसमय : ख़तरनाक रसायनों के लिए पूर्व सूचित सहमति",
+         "2. स्टॉकहोम अभिसमय : पारा",
+         "3. बेसल अभिसमय : सीमा-पार ख़तरनाक अपशिष्ट"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Pair 1 is correct because the Rotterdam Convention is built on prior informed consent.",
+         "hi": "युग्म 1 सही है, क्योंकि रॉटरडैम अभिसमय पूर्व सूचित सहमति पर बना है।"
+        },
+        {
+         "en": "Pair 2 is wrong because the Stockholm Convention covers persistent organic pollutants; mercury is covered by the Minamata Convention.",
+         "hi": "युग्म 2 ग़लत है, क्योंकि स्टॉकहोम अभिसमय स्थायी कार्बनिक प्रदूषकों के बारे में है; पारा मिनामाता अभिसमय में है।"
+        },
+        {
+         "en": "Pair 3 is correct because the Basel Convention controls transboundary movements of hazardous wastes.",
+         "hi": "युग्म 3 सही है, क्योंकि बेसल अभिसमय ख़तरनाक अपशिष्टों की सीमा-पार आवाजाही को नियंत्रित करता है।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch05-q2",
+       "en": {
+        "stem": "The Kigali Amendment to the Montreal Protocol is aimed at phasing down:",
+        "options": [
+         "(a) Chlorofluorocarbons",
+         "(b) Hydrochlorofluorocarbons",
+         "(c) Hydrofluorocarbons",
+         "(d) Methane"
+        ]
+       },
+       "hi": {
+        "stem": "मॉन्ट्रियल प्रोटोकॉल का किगाली संशोधन किसे चरणबद्ध रूप से घटाने के लिए है?",
+        "options": [
+         "(a) क्लोरोफ़्लोरोकार्बन",
+         "(b) हाइड्रोक्लोरोफ़्लोरोकार्बन",
+         "(c) हाइड्रोफ़्लोरोकार्बन",
+         "(d) मीथेन"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Kigali (2016) brought HFCs, which are greenhouse gases, under the Montreal Protocol.",
+         "hi": "किगाली (2016) ने HFC, जो ग्रीनहाउस गैसें हैं, को मॉन्ट्रियल प्रोटोकॉल के तहत लाया।"
+        },
+        {
+         "en": "CFCs and HCFCs were already being phased out under the original Protocol and its earlier amendments.",
+         "hi": "CFC और HCFC मूल प्रोटोकॉल और उसके पहले के संशोधनों के तहत पहले से हटाए जा रहे थे।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch05-q3",
+       "en": {
+        "stem": "Which one of the following is NOT an objective of the Convention on Biological Diversity?",
+        "options": [
+         "(a) Conservation of biological diversity",
+         "(b) Sustainable use of its components",
+         "(c) Fair and equitable sharing of benefits from genetic resources",
+         "(d) A ban on all trade in endangered species"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सा जैव विविधता अभिसमय का उद्देश्य नहीं है?",
+        "options": [
+         "(a) जैव विविधता का संरक्षण",
+         "(b) उसके घटकों का टिकाऊ उपयोग",
+         "(c) आनुवंशिक संसाधनों से लाभों का उचित और न्यायसंगत बँटवारा",
+         "(d) संकटग्रस्त प्रजातियों के सारे व्यापार पर प्रतिबंध"
+        ]
+       },
+       "answerIndex": 3,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The first three are the CBD's three objectives, in Article 1.",
+         "hi": "पहले तीन, अनुच्छेद 1 में दिए CBD के तीन उद्देश्य हैं।"
+        },
+        {
+         "en": "Trade in endangered species is regulated by CITES, and even CITES does not ban all trade.",
+         "hi": "संकटग्रस्त प्रजातियों का व्यापार CITES नियंत्रित करता है, और CITES भी सारा व्यापार प्रतिबंधित नहीं करता।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch05-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 10,
+      "words": 150
+     },
+     "en": {
+      "question": "The Montreal Protocol is often called the most successful environmental treaty. What made it work, and what can climate negotiations learn from it?",
+      "planningBox": [
+       "Intro: what it did, in one line: ____.",
+       "Body 1, why it worked: clear science, few producers, available ____, the Multilateral ____ for developing countries, trade measures.",
+       "Body 2, Kigali: ____ phase-down; India's freeze year ____.",
+       "Body 3, lessons for climate: finance, ____, sector-by-sector deals; and the limits of the comparison: ____.",
+       "Conclusion: ____."
+      ],
+      "selfCheck": [
+       "Did I give reasons, not just praise?",
+       "Did I mention Kigali and India's dates correctly?",
+       "Did I say where the comparison with climate change breaks down?",
+       "Did I stay within 150 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers forget the Multilateral Fund (1990), which paid developing countries the extra cost of switching. It is the clearest lesson for climate finance.",
+      "indianExample": "India ratified the Kigali Amendment in 2021 and released an India Cooling Action Plan in 2019, which links HFC phase-down to energy-efficient cooling."
+     },
+     "hi": {
+      "question": "मॉन्ट्रियल प्रोटोकॉल को अक्सर सबसे सफल पर्यावरण संधि कहा जाता है। इसे किस चीज़ ने सफल बनाया, और जलवायु वार्ताएँ इससे क्या सीख सकती हैं?",
+      "planningBox": [
+       "भूमिका: इसने क्या किया, एक पंक्ति में: ____।",
+       "मुख्य भाग 1, यह क्यों सफल हुआ: स्पष्ट विज्ञान, कम उत्पादक, उपलब्ध ____, विकासशील देशों के लिए बहुपक्षीय ____, व्यापार उपाय।",
+       "मुख्य भाग 2, किगाली: ____ में कटौती; भारत का freeze वर्ष ____।",
+       "मुख्य भाग 3, जलवायु के लिए सबक: वित्त, ____, क्षेत्र-दर-क्षेत्र समझौते; और तुलना की सीमाएँ: ____।",
+       "निष्कर्ष: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने कारण दिए, सिर्फ़ प्रशंसा नहीं की?",
+       "क्या मैंने किगाली और भारत की तिथियाँ सही लिखीं?",
+       "क्या मैंने बताया कि जलवायु परिवर्तन से तुलना कहाँ टूटती है?",
+       "क्या मैं 150 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर बहुपक्षीय कोष (1990) भूल जाते हैं, जिसने विकासशील देशों को बदलाव की अतिरिक्त लागत दी। जलवायु वित्त के लिए यही सबसे साफ़ सबक है।",
+      "indianExample": "भारत ने 2021 में किगाली संशोधन का अनुसमर्थन किया और 2019 में भारत शीतलन कार्य योजना (India Cooling Action Plan) जारी की, जो HFC कटौती को ऊर्जा-कुशल शीतलन से जोड़ती है।"
+     }
+    },
+    {
+     "id": "ch05-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: conventions",
+      "prompts": [
+       "The latest COP of the CBD, CITES, Ramsar or the chemicals conventions: one decision that matters for India.",
+       "New Indian Ramsar sites. Write the new total.",
+       "A CITES listing change for an Indian species."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: अभिसमय",
+      "prompts": [
+       "CBD, CITES, रामसर या रसायन अभिसमयों का ताज़ा COP: भारत के लिए अहम एक निर्णय।",
+       "भारत के नए रामसर स्थल। नई कुल संख्या लिखिए।",
+       "किसी भारतीय प्रजाति की CITES सूची में बदलाव।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch05-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch05-fill1",
+     "en": "1 Iran; 2 February; 3 Montreux; 4 Keoladeo; 5 1973; 6 I; 7 benefits from genetic resources; 8 biosafety (living modified organisms); 9 30; 10 Montreal; 11 Kigali; 12 2028.",
+     "hi": "1 ईरान; 2 फ़रवरी; 3 मॉन्त्रो (Montreux); 4 केवलादेव; 5 1973; 6 I; 7 आनुवंशिक संसाधनों से मिलने वाले लाभों; 8 जैव-सुरक्षा (जीवित संशोधित जीव); 9 30; 10 मॉन्ट्रियल; 11 किगाली; 12 2028।"
+    },
+    {
+     "block": "ch05-sort",
+     "en": "Basel: control of transboundary movement of hazardous wastes; 1989, Basel. Rotterdam: prior informed consent for trade in certain hazardous chemicals and pesticides; 1998, Rotterdam. Stockholm: persistent organic pollutants (POPs) such as DDT; 2001, Stockholm. Minamata: mercury; adopted 2013 (signed at Kumamoto, Japan). CMS: conservation of migratory species of wild animals; 1979, Bonn. UNCCD: desertification; 1994, Paris. Chemicals cluster with Minamata: Basel, Rotterdam, Stockholm.",
+     "hi": "बेसल: ख़तरनाक अपशिष्टों की सीमा-पार आवाजाही का नियंत्रण; 1989, बेसल। रॉटरडैम: कुछ ख़तरनाक रसायनों और कीटनाशकों के व्यापार में पूर्व सूचित सहमति; 1998, रॉटरडैम। स्टॉकहोम: DDT जैसे स्थायी कार्बनिक प्रदूषक (POPs); 2001, स्टॉकहोम। मिनामाता: पारा; 2013 में अपनाया (कुमामोटो, जापान में हस्ताक्षरित)। CMS: वन्य जंतुओं की प्रवासी प्रजातियों का संरक्षण; 1979, बॉन। UNCCD: मरुस्थलीकरण; 1994, पेरिस। मिनामाता के साथ रसायन समूह: बेसल, रॉटरडैम, स्टॉकहोम।"
+    },
+    {
+     "block": "ch05-diagram",
+     "en": "K: Ramsar (1971), CITES (1973), CMS (1979), CBD (1992), and UNCCD (1994). L: Vienna Convention (1985), Montreal Protocol (1987), Kigali Amendment (2016); the UNFCCC (1992) with Kyoto and Paris can also sit here. M: Basel (1989), Rotterdam (1998), Stockholm (2001), Minamata (2013). The three Rio conventions: UNFCCC, CBD and UNCCD (the UNCCD came out of a Rio call and was adopted in 1994). India has hosted, for example, CBD COP11 (Hyderabad, 2012), UNCCD COP14 (Greater Noida, 2019) and CMS COP13 (Gandhinagar, 2020).",
+     "hi": "K: रामसर (1971), CITES (1973), CMS (1979), CBD (1992), और UNCCD (1994)। L: वियना अभिसमय (1985), मॉन्ट्रियल प्रोटोकॉल (1987), किगाली संशोधन (2016); क्योटो और पेरिस सहित UNFCCC (1992) भी यहाँ रखा जा सकता है। M: बेसल (1989), रॉटरडैम (1998), स्टॉकहोम (2001), मिनामाता (2013)। रियो के तीन अभिसमय: UNFCCC, CBD और UNCCD (UNCCD रियो के आह्वान से निकला और 1994 में अपनाया गया)। भारत ने, उदाहरण के लिए, CBD COP11 (हैदराबाद, 2012), UNCCD COP14 (ग्रेटर नोएडा, 2019) और CMS COP13 (गांधीनगर, 2020) आयोजित किए।"
+    },
+    {
+     "block": "ch05-recall",
+     "en": "1 Appendix I: threatened with extinction, commercial trade generally banned. Appendix II: trade controlled by permits so that it does not threaten survival. Appendix III: listed by one country that asks others to help control trade. 2 Conservation, sustainable use, fair sharing of benefits from genetic resources; Cartagena (biosafety) and Nagoya (access and benefit-sharing). 3 HFCs replaced ozone-depleting CFCs and HCFCs but have very high global warming potential, so phasing them down avoids a lot of warming. 4 Basel: movement of hazardous waste across borders. Rotterdam: prior informed consent before trading listed hazardous chemicals. Stockholm: eliminating or restricting persistent organic pollutants. 5 UNFCCC, CBD, UNCCD. 6 The Ramsar list of sites where ecological change has occurred, is occurring or is likely, needing priority attention.",
+     "hi": "1 परिशिष्ट I: विलुप्ति के ख़तरे में, व्यावसायिक व्यापार सामान्यतः प्रतिबंधित। परिशिष्ट II: परमिट से नियंत्रित व्यापार ताकि अस्तित्व पर ख़तरा न हो। परिशिष्ट III: किसी एक देश की ओर से सूचीबद्ध, जो व्यापार नियंत्रण में दूसरों से मदद माँगता है। 2 संरक्षण, टिकाऊ उपयोग, आनुवंशिक संसाधनों के लाभों का न्यायसंगत बँटवारा; कार्टाजेना (जैव-सुरक्षा) और नागोया (पहुँच और लाभ-साझेदारी)। 3 HFC ने ओज़ोन घटाने वाले CFC और HCFC की जगह ली, पर उनकी वैश्विक तापन क्षमता बहुत ऊँची है, इसलिए उन्हें घटाने से काफ़ी तापवृद्धि टलती है। 4 बेसल: ख़तरनाक अपशिष्ट की सीमा-पार आवाजाही। रॉटरडैम: सूचीबद्ध ख़तरनाक रसायनों के व्यापार से पहले पूर्व सूचित सहमति। स्टॉकहोम: स्थायी कार्बनिक प्रदूषकों को समाप्त या सीमित करना। 5 UNFCCC, CBD, UNCCD। 6 रामसर की उन स्थलों की सूची जहाँ पारिस्थितिक बदलाव हुआ है, हो रहा है या होने की संभावना है, और जिन्हें प्राथमिकता से ध्यान चाहिए।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Mixing up Stockholm the conference (1972, the UN Conference on the Human Environment) with Stockholm the convention (2001, persistent organic pollutants), and putting mercury under Stockholm instead of Minamata.",
+    "hi": "स्टॉकहोम सम्मेलन (1972, मानव पर्यावरण पर संयुक्त राष्ट्र सम्मेलन) और स्टॉकहोम अभिसमय (2001, स्थायी कार्बनिक प्रदूषक) को मिला देना, और पारे को मिनामाता के बजाय स्टॉकहोम में रखना।"
+   },
+   "indianExample": {
+    "en": "India's Ramsar network has grown fast: from 26 sites in 2014 to 103 by October 2026 (check the current count on the Ramsar Sites Information Service).",
+    "hi": "भारत का रामसर नेटवर्क तेज़ी से बढ़ा है: 2014 में 26 स्थलों से अक्टूबर 2026 तक 103 (ताज़ा संख्या रामसर साइट्स इन्फ़ॉर्मेशन सर्विस पर जाँचिए)।",
+    "source": "s1"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Counts of sites, reserves and species change often; check the current figure before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। स्थलों, रिज़र्वों और प्रजातियों की गिनती अक्सर बदलती है; परीक्षा से पहले ताज़ा आँकड़ा जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "Ramsar Convention Secretariat and Ramsar Sites Information Service; MoEFCC wetlands division",
+     "url": "https://rsis.ramsar.org/",
+     "opened": null,
+     "what": "Convention year, Montreux Record, Indian sites and count"
+    },
+    {
+     "id": "s2",
+     "name": "CITES, text of the Convention and Appendices",
+     "url": "https://cites.org/",
+     "opened": null,
+     "what": "Year, appendices"
+    },
+    {
+     "id": "s3",
+     "name": "Convention on Biological Diversity, Article 1; Kunming-Montreal Global Biodiversity Framework (CBD/COP/DEC/15/4)",
+     "url": "https://www.cbd.int/",
+     "opened": null,
+     "what": "Objectives, protocols, target 3 (30 by 30)"
+    },
+    {
+     "id": "s4",
+     "name": "Ozone Secretariat (UNEP), Montreal Protocol and Kigali Amendment",
+     "url": "https://ozone.unep.org/",
+     "opened": null,
+     "what": "Kigali schedule for Article 5 Group 2 parties"
+    },
+    {
+     "id": "s5",
+     "name": "Basel, Rotterdam and Stockholm Conventions Secretariat; Minamata Convention Secretariat",
+     "url": "https://www.brsmeas.org/",
+     "opened": null,
+     "what": "Subjects and years"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "India's Kigali freeze year 2028 and 85% cut by 2047 (Group 2 schedule)",
+     "outcome": "checked 2026-12-15: confirmed: Article 5 Group 2 freezes in 2028 and reaches 85% by 2047; India's steps 10% 2032, 20% 2037, 30% 2042, 85% 2047 (Ozone Secretariat, KA@10 briefing, https://ozone.unep.org/sites/default/files/Meeting_Documents/mop/38mop/activities/KA%4010-briefing.pdf; PIB, 18 Aug 2021, https://pib.gov.in/PressReleasePage.aspx?PRID=1746946)"
+    },
+    {
+     "fact": "India's Ramsar count (26 in 2014; over 100 in 2026)",
+     "outcome": "checked 2026-12-15: changed: 'more than 100 by 2026' -> '103 by October 2026' (Sukhna and Sauj Jheel added 15 Oct 2026; 26 in 2014 confirmed) (All India Radio News, 15 Oct 2026, https://newsonair.gov.in/with-inclusion-of-sukhna-lake-and-sauj-jheel-indias-ramsar-tally-reaches-103/; 26 in 2014: https://www.newsonair.gov.in/world-wetlands-day-indias-ramsar-sites-grow-from-26-to-98-says-minister-kirti-vardhan-singh)"
+    },
+    {
+     "fact": "Year India ratified Kigali (2021)",
+     "outcome": "checked 2026-12-15: confirmed: Cabinet approval 18 Aug 2021; instrument deposited 27 September 2021 (UN depositary notification C.N.282.2021, https://treaties.un.org/doc/Publication/CN/2021/CN.282.2021-Eng.pdf)"
+    }
+   ]
+  },
+  {
+   "id": "wb-environment-ch06",
+   "book": "environment",
+   "n": 6,
+   "title": {
+    "en": "Indian environment law and institutions",
+    "hi": "भारत के पर्यावरण क़ानून और संस्थाएँ"
+   },
+   "nodes": [
+    "gs3-env",
+    "pre-env"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-environment-ch06}}",
+   "readFirst": {
+    "en": "Read your main Environment book's chapter on this topic first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य पर्यावरण की किताब में इस विषय का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch06-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Indian environment law and institutions",
+      "youWillBeAbleTo": [
+       "Name the Articles of the Constitution that deal with the environment.",
+       "Put India's main environment Acts in order and say what each does.",
+       "Explain the stages of an environmental impact assessment.",
+       "Say what the National Green Tribunal is and the principles it must apply.",
+       "Use key Supreme Court judgments (polluter pays, precautionary principle, public trust) in an answer."
+      ],
+      "writeWhatYouKnow": "Write the name of any environment law, court case or authority you have heard of, and what you think it did.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "भारत के पर्यावरण क़ानून और संस्थाएँ",
+      "youWillBeAbleTo": [
+       "पर्यावरण से जुड़े संविधान के अनुच्छेदों के नाम बता सकेंगे।",
+       "भारत के मुख्य पर्यावरण अधिनियमों को क्रम में रखकर हर एक का काम बता सकेंगे।",
+       "पर्यावरण प्रभाव आकलन (EIA) के चरण समझा सकेंगे।",
+       "बता सकेंगे कि राष्ट्रीय हरित अधिकरण क्या है और उसे किन सिद्धांतों को लागू करना होता है।",
+       "सर्वोच्च न्यायालय के प्रमुख निर्णयों (प्रदूषक भुगतान करे, एहतियाती सिद्धांत, लोक न्यास) का उत्तर में उपयोग कर सकेंगे।"
+      ],
+      "writeWhatYouKnow": "किसी पर्यावरण क़ानून, अदालती मामले या प्राधिकरण का नाम लिखिए जिसके बारे में आपने सुना हो, और आपके हिसाब से उसने क्या किया।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch06-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The Constitution and the Acts",
+      "text": "The Constitution (Forty-second Amendment) Act, {{1}} added Article {{2}}, a Directive Principle: the State shall try to protect and improve the environment and safeguard forests and wildlife. It also added Article 51A(g), a fundamental {{3}} of every citizen to protect the natural environment. The same amendment moved 'forests' and 'protection of wild animals and birds' from the State List to the {{4}} List. The Supreme Court has read the right to a clean environment into Article {{5}}, the right to life. After the UN conference at Stockholm in 1972, India passed the Wild Life (Protection) Act, 1972 and the Water Act, 1974. The Forest (Conservation) Act, {{6}} requires central approval before forest land is used for non-forest purposes; a 2023 amendment renamed it the Van (Sanrakshan Evam {{7}}) Adhiniyam. After the Bhopal gas leak of December {{8}}, Parliament passed the Environment (Protection) Act, {{9}}, an umbrella law that lets the Centre set standards and issue directions; the EIA and coastal regulation zone notifications are issued under it. The National Green Tribunal was set up under an Act of {{10}}. The Biological Diversity Act, 2002 created a three-tier system: the National Biodiversity Authority at {{11}}, State Biodiversity Boards, and Biodiversity {{12}} Committees in local bodies."
+     },
+     "hi": {
+      "title": "संविधान और अधिनियम",
+      "text": "संविधान (बयालीसवाँ संशोधन) अधिनियम, {{1}} ने अनुच्छेद {{2}} जोड़ा, एक नीति निदेशक तत्व: राज्य पर्यावरण की रक्षा और सुधार का और वनों और वन्य जीवों की रक्षा का प्रयास करेगा। इसने अनुच्छेद 51A(g) भी जोड़ा, हर नागरिक का प्राकृतिक पर्यावरण की रक्षा का मूल {{3}}। इसी संशोधन ने 'वन' और 'वन्य जंतुओं और पक्षियों का संरक्षण' को राज्य सूची से {{4}} सूची में डाला। सर्वोच्च न्यायालय ने स्वच्छ पर्यावरण के अधिकार को अनुच्छेद {{5}}, यानी जीवन के अधिकार में पढ़ा है। 1972 में स्टॉकहोम के संयुक्त राष्ट्र सम्मेलन के बाद भारत ने वन्य जीव (संरक्षण) अधिनियम, 1972 और जल अधिनियम, 1974 पारित किए। वन (संरक्षण) अधिनियम, {{6}} के तहत वन भूमि को ग़ैर-वन कार्यों में लगाने से पहले केंद्र की मंज़ूरी चाहिए; 2023 के संशोधन ने इसका नाम वन (संरक्षण एवं {{7}}) अधिनियम कर दिया। दिसंबर {{8}} के भोपाल गैस रिसाव के बाद संसद ने पर्यावरण (संरक्षण) अधिनियम, {{9}} पारित किया, एक छत्र क़ानून जो केंद्र को मानक तय करने और निर्देश देने का अधिकार देता है; EIA और तटीय विनियमन क्षेत्र अधिसूचनाएँ इसी के तहत जारी होती हैं। राष्ट्रीय हरित अधिकरण {{10}} के एक अधिनियम से बना। जैव विविधता अधिनियम, 2002 ने तीन-स्तरीय व्यवस्था बनाई: {{11}} में राष्ट्रीय जैव विविधता प्राधिकरण, राज्य जैव विविधता बोर्ड, और स्थानीय निकायों में जैव विविधता {{12}} समितियाँ।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1976",
+       "hi": "1976"
+      },
+      {
+       "n": 2,
+       "en": "48A",
+       "hi": "48क (48A)"
+      },
+      {
+       "n": 3,
+       "en": "duty",
+       "hi": "कर्तव्य"
+      },
+      {
+       "n": 4,
+       "en": "Concurrent",
+       "hi": "समवर्ती"
+      },
+      {
+       "n": 5,
+       "en": "21",
+       "hi": "21"
+      },
+      {
+       "n": 6,
+       "en": "1980",
+       "hi": "1980"
+      },
+      {
+       "n": 7,
+       "en": "Samvardhan",
+       "hi": "संवर्धन"
+      },
+      {
+       "n": 8,
+       "en": "1984",
+       "hi": "1984"
+      },
+      {
+       "n": 9,
+       "en": "1986",
+       "hi": "1986"
+      },
+      {
+       "n": 10,
+       "en": "2010",
+       "hi": "2010"
+      },
+      {
+       "n": 11,
+       "en": "Chennai",
+       "hi": "चेन्नई"
+      },
+      {
+       "n": 12,
+       "en": "Management",
+       "hi": "प्रबंधन"
+      }
+     ]
+    },
+    {
+     "id": "ch06-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The path of a project through EIA",
+      "describe": "Draw a vertical flow chart of six boxes joined by downward arrows. Box 1 at the top is 'Project proposal'. Box 1 splits into two arrows: one to a side box labelled 'Category A' and one to a side box labelled 'Category B'; both arrows then rejoin into Box 2. Boxes 2 to 5 are four stages, numbered and blank. Box 6 at the bottom is 'Decision: clearance granted with conditions, or rejected'. Beside Box 6, draw a small box with an arrow pointing away from it, labelled 'Appeal'.",
+      "labels": [
+       "Category A is appraised by ____ at the ____ level",
+       "Category B is appraised by the ____ (SEIAA) at the ____ level",
+       "Box 2: ____ (is an EIA report needed?)",
+       "Box 3: ____ (terms of reference for the study)",
+       "Box 4: ____ (public hearing and written comments)",
+       "Box 5: ____ (the expert committee examines everything)",
+       "Appeal against a clearance lies before the ____"
+      ],
+      "task": "Fill the boxes and labels. Then draw a red mark next to the stage where local people get their say, and write one line on why that stage is often criticised."
+     },
+     "hi": {
+      "title": "EIA में किसी परियोजना का रास्ता",
+      "describe": "नीचे की ओर तीरों से जुड़े छह डिब्बों का एक खड़ा प्रवाह-चित्र बनाइए। सबसे ऊपर डिब्बा 1 'परियोजना प्रस्ताव' है। डिब्बा 1 से दो तीर निकलते हैं: एक 'श्रेणी A' वाले बगल के डिब्बे में और एक 'श्रेणी B' वाले बगल के डिब्बे में; दोनों तीर फिर डिब्बा 2 में मिल जाते हैं। डिब्बे 2 से 5 चार चरण हैं, क्रमांकित और ख़ाली। सबसे नीचे डिब्बा 6 'निर्णय: शर्तों के साथ मंज़ूरी, या अस्वीकृति' है। डिब्बा 6 के पास एक छोटा डिब्बा बनाइए जिसकी ओर से एक तीर बाहर जाता हो, उस पर 'अपील' लिखा हो।",
+      "labels": [
+       "श्रेणी A का मूल्यांकन ____ स्तर पर ____ करती है",
+       "श्रेणी B का मूल्यांकन ____ स्तर पर ____ (SEIAA) करता है",
+       "डिब्बा 2: ____ (क्या EIA रिपोर्ट चाहिए?)",
+       "डिब्बा 3: ____ (अध्ययन के लिए संदर्भ-शर्तें)",
+       "डिब्बा 4: ____ (जन सुनवाई और लिखित टिप्पणियाँ)",
+       "डिब्बा 5: ____ (विशेषज्ञ समिति सब कुछ जाँचती है)",
+       "मंज़ूरी के ख़िलाफ़ अपील ____ के सामने होती है"
+      ],
+      "task": "डिब्बे और लेबल भरिए। फिर उस चरण के पास लाल निशान लगाइए जहाँ स्थानीय लोगों को अपनी बात रखने का मौक़ा मिलता है, और एक पंक्ति लिखिए कि उस चरण की अक्सर आलोचना क्यों होती है।"
+     }
+    },
+    {
+     "id": "ch06-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Article 48A",
+       "Polluter pays principle",
+       "Precautionary principle",
+       "Public trust doctrine",
+       "Absolute liability",
+       "Environmental impact assessment"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "अनुच्छेद 48क",
+       "प्रदूषक भुगतान करे सिद्धांत",
+       "एहतियाती सिद्धांत",
+       "लोक न्यास सिद्धांत",
+       "पूर्ण दायित्व",
+       "पर्यावरण प्रभाव आकलन"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch06-timeline",
+     "type": "timeline",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Timeline: laws and landmark judgments",
+      "task": "Write the year, then one line on what each law or judgment did. The first two rows are done for you.",
+      "items": [
+       "1972",
+       "1974",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1986",
+       "1987",
+       "1991",
+       "1996",
+       "1997",
+       "2006",
+       "2010",
+       "2024"
+      ],
+      "table": {
+       "columns": [
+        "Year",
+        "Law or case",
+        "What it did"
+       ],
+       "rows": [
+        [
+         "1972",
+         "Wild Life (Protection) Act",
+         "protected areas; schedules of protected species"
+        ],
+        [
+         "1974",
+         "Water (Prevention and Control of Pollution) Act",
+         "pollution control boards set up"
+        ],
+        [
+         "",
+         "M. C. Mehta v. Union of India (oleum gas leak)",
+         ""
+        ],
+        [
+         "",
+         "Subhash Kumar v. State of Bihar",
+         ""
+        ],
+        [
+         "",
+         "Vellore Citizens' Welfare Forum v. Union of India",
+         ""
+        ],
+        [
+         "",
+         "M. C. Mehta v. Kamal Nath",
+         ""
+        ],
+        [
+         "",
+         "Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act",
+         ""
+        ],
+        [
+         "",
+         "M. K. Ranjitsinh v. Union of India (Great Indian Bustard)",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "समयरेखा: क़ानून और ऐतिहासिक निर्णय",
+      "task": "वर्ष लिखिए, फिर एक पंक्ति में बताइए कि हर क़ानून या निर्णय ने क्या किया। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "1972",
+       "1974",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1986",
+       "1987",
+       "1991",
+       "1996",
+       "1997",
+       "2006",
+       "2010",
+       "2024"
+      ],
+      "table": {
+       "columns": [
+        "वर्ष",
+        "क़ानून या मामला",
+        "इसने क्या किया"
+       ],
+       "rows": [
+        [
+         "1972",
+         "वन्य जीव (संरक्षण) अधिनियम",
+         "संरक्षित क्षेत्र; संरक्षित प्रजातियों की अनुसूचियाँ"
+        ],
+        [
+         "1974",
+         "जल (प्रदूषण निवारण और नियंत्रण) अधिनियम",
+         "प्रदूषण नियंत्रण बोर्ड बने"
+        ],
+        [
+         "",
+         "एम. सी. मेहता बनाम भारत संघ (ओलियम गैस रिसाव)",
+         ""
+        ],
+        [
+         "",
+         "सुभाष कुमार बनाम बिहार राज्य",
+         ""
+        ],
+        [
+         "",
+         "वेल्लोर सिटिज़न्स वेलफ़ेयर फ़ोरम बनाम भारत संघ",
+         ""
+        ],
+        [
+         "",
+         "एम. सी. मेहता बनाम कमल नाथ",
+         ""
+        ],
+        [
+         "",
+         "अनुसूचित जनजाति और अन्य परंपरागत वन निवासी (वन अधिकारों की मान्यता) अधिनियम",
+         ""
+        ],
+        [
+         "",
+         "एम. के. रणजीतसिंह बनाम भारत संघ (सोन चिरैया)",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch06-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Which amendment added Articles 48A and 51A(g), and what does each say?",
+       "Why is the Environment (Protection) Act, 1986 called an 'umbrella' law?",
+       "Name the four stages of EIA in order.",
+       "Which principles must the National Green Tribunal apply when it decides a case?",
+       "What did the Supreme Court decide in the oleum gas leak case?",
+       "Name the three tiers under the Biological Diversity Act, 2002."
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "अनुच्छेद 48क और 51A(g) किस संशोधन से जुड़े, और हर एक क्या कहता है?",
+       "पर्यावरण (संरक्षण) अधिनियम, 1986 को 'छत्र' क़ानून क्यों कहते हैं?",
+       "EIA के चार चरण क्रम से बताइए।",
+       "राष्ट्रीय हरित अधिकरण को मामला तय करते समय कौन-से सिद्धांत लागू करने होते हैं?",
+       "ओलियम गैस रिसाव मामले में सर्वोच्च न्यायालय ने क्या तय किया?",
+       "जैव विविधता अधिनियम, 2002 के तीन स्तर बताइए।"
+      ]
+     }
+    },
+    {
+     "id": "ch06-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-environment-ch06-q1",
+       "en": {
+        "stem": "Consider the following statements about the National Green Tribunal:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. It is a statutory body.",
+         "2. It must apply the precautionary principle and the polluter pays principle.",
+         "3. An appeal against its order lies before the High Court of the state concerned."
+        ]
+       },
+       "hi": {
+        "stem": "राष्ट्रीय हरित अधिकरण के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. यह एक सांविधिक निकाय है।",
+         "2. इसे एहतियाती सिद्धांत और प्रदूषक भुगतान करे सिद्धांत लागू करना होता है।",
+         "3. इसके आदेश के विरुद्ध अपील संबंधित राज्य के उच्च न्यायालय में होती है।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Tribunal was set up under the National Green Tribunal Act, 2010.",
+         "hi": "कथन 1 सही है, क्योंकि अधिकरण राष्ट्रीय हरित अधिकरण अधिनियम, 2010 के तहत बना।"
+        },
+        {
+         "en": "Statement 2 is correct because Section 20 of the Act requires it to apply sustainable development, the precautionary principle and polluter pays.",
+         "hi": "कथन 2 सही है, क्योंकि अधिनियम की धारा 20 उसे सतत विकास, एहतियाती सिद्धांत और प्रदूषक भुगतान करे लागू करने को कहती है।"
+        },
+        {
+         "en": "Statement 3 is wrong because appeals from the Tribunal go to the Supreme Court, not the High Courts.",
+         "hi": "कथन 3 ग़लत है, क्योंकि अधिकरण के निर्णयों के विरुद्ध अपील सर्वोच्च न्यायालय में होती है, उच्च न्यायालयों में नहीं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch06-q2",
+       "en": {
+        "stem": "'Forests' and 'Protection of wild animals and birds' were moved from the State List to the Concurrent List by the:",
+        "options": [
+         "(a) 24th Amendment",
+         "(b) 42nd Amendment",
+         "(c) 44th Amendment",
+         "(d) 73rd Amendment"
+        ]
+       },
+       "hi": {
+        "stem": "'वन' और 'वन्य जंतुओं और पक्षियों का संरक्षण' को राज्य सूची से समवर्ती सूची में किसने डाला?",
+        "options": [
+         "(a) 24वाँ संशोधन",
+         "(b) 42वाँ संशोधन",
+         "(c) 44वाँ संशोधन",
+         "(d) 73वाँ संशोधन"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The 42nd Amendment, 1976 added entries 17A (forests) and 17B (protection of wild animals and birds) to the Concurrent List.",
+         "hi": "42वें संशोधन, 1976 ने समवर्ती सूची में प्रविष्टि 17A (वन) और 17B (वन्य जंतुओं और पक्षियों का संरक्षण) जोड़ीं।"
+        },
+        {
+         "en": "The same amendment added Articles 48A and 51A.",
+         "hi": "इसी संशोधन ने अनुच्छेद 48क और 51A जोड़े।"
+        }
+       ]
+      },
+      {
+       "id": "wb-environment-ch06-q3",
+       "en": {
+        "stem": "Under the EIA Notification, 2006, a project in category B2:",
+        "options": [
+         "(a) is appraised by the central Expert Appraisal Committee",
+         "(b) does not need an EIA report",
+         "(c) needs a public hearing in every case",
+         "(d) is exempt from any prior clearance"
+        ]
+       },
+       "hi": {
+        "stem": "EIA अधिसूचना, 2006 के तहत श्रेणी B2 की परियोजना:",
+        "options": [
+         "(a) का मूल्यांकन केंद्रीय विशेषज्ञ मूल्यांकन समिति करती है",
+         "(b) को EIA रिपोर्ट नहीं चाहिए",
+         "(c) को हर हाल में जन सुनवाई चाहिए",
+         "(d) किसी भी पूर्व मंज़ूरी से मुक्त है"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "At screening, category B projects are split into B1 (EIA report needed) and B2 (no EIA report needed).",
+         "hi": "स्क्रीनिंग पर श्रेणी B की परियोजनाएँ B1 (EIA रिपोर्ट चाहिए) और B2 (EIA रिपोर्ट नहीं चाहिए) में बँटती हैं।"
+        },
+        {
+         "en": "B2 projects still need prior environmental clearance from the state authority, so (d) is wrong.",
+         "hi": "B2 परियोजनाओं को भी राज्य प्राधिकरण से पूर्व पर्यावरण मंज़ूरी चाहिए, इसलिए (d) ग़लत है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch06-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "The judiciary has shaped Indian environmental law as much as Parliament has. Discuss with examples, and comment on the limits of this role.",
+      "planningBox": [
+       "Intro: Article 21 read widely, and public interest litigation: ____.",
+       "Body 1, doctrines the courts brought in: absolute liability (1986), ____ (1996), public trust (____).",
+       "Body 2, continuing orders: forests (T. N. Godavarman), Delhi air (____), climate rights (2024).",
+       "Body 3, limits: courts are not expert bodies; ____; orders not followed; separation of powers.",
+       "Conclusion: courts as a push; lasting change needs ____ and strong regulators."
+      ],
+      "selfCheck": [
+       "Did I name at least three cases with their principle?",
+       "Did I give the other side (limits) a full paragraph?",
+       "Did I mention a law Parliament passed, so the comparison is fair?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers list cases and stop. The question asks you to 'comment on the limits'. Say that courts cannot run day-to-day regulation, and that the NGT was created partly so that specialist judges and experts could do this work.",
+      "indianExample": "In M. K. Ranjitsinh v. Union of India (2024), on power lines in the Great Indian Bustard's habitat, the Supreme Court recognised a right against the adverse effects of climate change."
+     },
+     "hi": {
+      "question": "भारतीय पर्यावरण क़ानून को न्यायपालिका ने उतना ही आकार दिया है जितना संसद ने। उदाहरणों सहित चर्चा कीजिए, और इस भूमिका की सीमाओं पर टिप्पणी कीजिए।",
+      "planningBox": [
+       "भूमिका: अनुच्छेद 21 की व्यापक व्याख्या, और जनहित याचिका: ____।",
+       "मुख्य भाग 1, अदालतों के लाए सिद्धांत: पूर्ण दायित्व (1986), ____ (1996), लोक न्यास (____)।",
+       "मुख्य भाग 2, चलते रहने वाले आदेश: वन (टी. एन. गोदावर्मन), दिल्ली की हवा (____), जलवायु अधिकार (2024)।",
+       "मुख्य भाग 3, सीमाएँ: अदालतें विशेषज्ञ निकाय नहीं; ____; आदेशों का पालन नहीं; शक्तियों का पृथक्करण।",
+       "निष्कर्ष: अदालतें धक्का देती हैं; स्थायी बदलाव के लिए ____ और मज़बूत नियामक चाहिए।"
+      ],
+      "selfCheck": [
+       "क्या मैंने कम से कम तीन मामले उनके सिद्धांत के साथ बताए?",
+       "क्या मैंने दूसरे पक्ष (सीमाओं) को पूरा अनुच्छेद दिया?",
+       "क्या मैंने संसद का पारित कोई क़ानून बताया, ताकि तुलना न्यायसंगत हो?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर मामले गिनाकर रुक जाते हैं। प्रश्न 'सीमाओं पर टिप्पणी' माँगता है। लिखिए कि अदालतें रोज़ का नियमन नहीं चला सकतीं, और NGT आंशिक रूप से इसलिए बना कि विशेषज्ञ न्यायाधीश और जानकार यह काम कर सकें।",
+      "indianExample": "एम. के. रणजीतसिंह बनाम भारत संघ (2024) में, सोन चिरैया के आवास में बिजली की लाइनों के मामले पर, सर्वोच्च न्यायालय ने जलवायु परिवर्तन के दुष्प्रभावों के विरुद्ध अधिकार को मान्यता दी।"
+     }
+    },
+    {
+     "id": "ch06-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: law and institutions",
+      "prompts": [
+       "A new rule or amendment under the Environment (Protection) Act (EIA, CRZ, waste, green credit).",
+       "An NGT order that made the news: what was ordered, against whom.",
+       "A Supreme Court judgment on forests, wildlife or pollution."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: क़ानून और संस्थाएँ",
+      "prompts": [
+       "पर्यावरण (संरक्षण) अधिनियम के तहत कोई नया नियम या संशोधन (EIA, CRZ, अपशिष्ट, ग्रीन क्रेडिट)।",
+       "ख़बरों में आया NGT का कोई आदेश: क्या आदेश हुआ, किसके विरुद्ध।",
+       "वनों, वन्य जीवों या प्रदूषण पर सर्वोच्च न्यायालय का कोई निर्णय।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch06-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch06-fill1",
+     "en": "1 1976; 2 48A; 3 duty; 4 Concurrent; 5 21; 6 1980; 7 Samvardhan; 8 1984; 9 1986; 10 2010; 11 Chennai; 12 Management.",
+     "hi": "1 1976; 2 48क (48A); 3 कर्तव्य; 4 समवर्ती; 5 21; 6 1980; 7 संवर्धन; 8 1984; 9 1986; 10 2010; 11 चेन्नई; 12 प्रबंधन।"
+    },
+    {
+     "block": "ch06-diagram",
+     "en": "Category A: the Expert Appraisal Committee of the Ministry of Environment, Forest and Climate Change, at the central level. Category B: the State Environment Impact Assessment Authority (with its State Expert Appraisal Committee), at the state level. Box 2: screening (sorts B projects into B1, needing an EIA, and B2, not needing one). Box 3: scoping. Box 4: public consultation. Box 5: appraisal. Appeal: the National Green Tribunal. Common criticism of public consultation: hearings held at short notice, far from affected villages, with reports not in the local language.",
+     "hi": "श्रेणी A: केंद्रीय स्तर पर पर्यावरण, वन और जलवायु परिवर्तन मंत्रालय की विशेषज्ञ मूल्यांकन समिति। श्रेणी B: राज्य स्तर पर राज्य पर्यावरण प्रभाव आकलन प्राधिकरण (अपनी राज्य विशेषज्ञ मूल्यांकन समिति के साथ)। डिब्बा 2: स्क्रीनिंग (B परियोजनाओं को B1, जिन्हें EIA चाहिए, और B2, जिन्हें नहीं, में बाँटती है)। डिब्बा 3: स्कोपिंग। डिब्बा 4: जन परामर्श। डिब्बा 5: मूल्यांकन। अपील: राष्ट्रीय हरित अधिकरण। जन परामर्श की आम आलोचना: कम समय की सूचना पर, प्रभावित गाँवों से दूर सुनवाई, और रिपोर्टें स्थानीय भाषा में नहीं।"
+    },
+    {
+     "block": "ch06-timeline",
+     "en": "1986 (decided 20 December 1986, reported 1987): M. C. Mehta (oleum gas leak), absolute liability for hazardous industries, with no exceptions. 1991: Subhash Kumar, right to pollution-free water and air is part of Article 21. 1996: Vellore Citizens, precautionary principle and polluter pays are part of Indian environmental law. 1996 (decided December 1996, reported 1997): M. C. Mehta v. Kamal Nath, public trust doctrine: the State holds natural resources in trust for the public. 2006: Forest Rights Act, recognises individual and community forest rights of forest-dwelling communities. 2024: Ranjitsinh, a right against the adverse effects of climate change, read from Articles 14 and 21.",
+     "hi": "1986 (निर्णय 20 दिसंबर 1986, रिपोर्ट 1987): एम. सी. मेहता (ओलियम गैस रिसाव), ख़तरनाक उद्योगों पर बिना अपवाद के पूर्ण दायित्व। 1991: सुभाष कुमार, प्रदूषण-मुक्त जल और वायु का अधिकार अनुच्छेद 21 का भाग। 1996: वेल्लोर सिटिज़न्स, एहतियाती सिद्धांत और प्रदूषक भुगतान करे भारतीय पर्यावरण क़ानून का भाग। 1996 (निर्णय दिसंबर 1996, 1997 में प्रकाशित): एम. सी. मेहता बनाम कमल नाथ, लोक न्यास सिद्धांत: राज्य प्राकृतिक संसाधनों को जनता के न्यासी के रूप में रखता है। 2006: वन अधिकार अधिनियम, वनवासी समुदायों के व्यक्तिगत और सामुदायिक वन अधिकारों को मान्यता। 2024: रणजीतसिंह, अनुच्छेद 14 और 21 से जलवायु परिवर्तन के दुष्प्रभावों के विरुद्ध अधिकार।"
+    },
+    {
+     "block": "ch06-recall",
+     "en": "1 The 42nd Amendment, 1976. Article 48A: the State shall endeavour to protect and improve the environment and safeguard forests and wildlife. Article 51A(g): every citizen's duty to protect and improve the natural environment, including forests, lakes, rivers and wildlife, and to have compassion for living creatures. 2 It covers all parts of the environment and lets the Centre make rules, set standards and issue directions; many notifications (EIA, CRZ, waste rules) are made under it. 3 Screening, scoping, public consultation, appraisal. 4 Sustainable development, the precautionary principle and the polluter pays principle (Section 20 of the NGT Act). 5 An enterprise in a hazardous industry is absolutely liable for harm caused, with no exceptions such as act of God. 6 National Biodiversity Authority, State Biodiversity Boards, Biodiversity Management Committees.",
+     "hi": "1 42वाँ संशोधन, 1976। अनुच्छेद 48क: राज्य पर्यावरण की रक्षा और सुधार का और वनों और वन्य जीवों की रक्षा का प्रयास करेगा। अनुच्छेद 51A(g): हर नागरिक का कर्तव्य कि वह वनों, झीलों, नदियों और वन्य जीवों सहित प्राकृतिक पर्यावरण की रक्षा और सुधार करे और प्राणियों के प्रति दया रखे। 2 यह पर्यावरण के सभी हिस्सों को समेटता है और केंद्र को नियम बनाने, मानक तय करने और निर्देश देने की शक्ति देता है; कई अधिसूचनाएँ (EIA, CRZ, अपशिष्ट नियम) इसी के तहत बनती हैं। 3 स्क्रीनिंग, स्कोपिंग, जन परामर्श, मूल्यांकन। 4 सतत विकास, एहतियाती सिद्धांत और प्रदूषक भुगतान करे सिद्धांत (NGT अधिनियम की धारा 20)। 5 ख़तरनाक उद्योग का उद्यम हुए नुक़सान के लिए पूरी तरह ज़िम्मेदार है, दैवी घटना जैसे किसी अपवाद के बिना। 6 राष्ट्रीय जैव विविधता प्राधिकरण, राज्य जैव विविधता बोर्ड, जैव विविधता प्रबंधन समितियाँ।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Writing that Article 48A is a fundamental right, or that the NGT came with the Environment (Protection) Act. Article 48A is a Directive Principle; Article 51A(g) is a fundamental duty; the right comes from Article 21 as read by the courts. The NGT came from its own Act of 2010.",
+    "hi": "यह लिखना कि अनुच्छेद 48क मौलिक अधिकार है, या NGT पर्यावरण (संरक्षण) अधिनियम के साथ आया। अनुच्छेद 48क नीति निदेशक तत्व है; अनुच्छेद 51A(g) मूल कर्तव्य है; अधिकार अनुच्छेद 21 से, जैसा अदालतों ने उसे पढ़ा है, आता है। NGT 2010 के अपने अधिनियम से बना।"
+   },
+   "indianExample": {
+    "en": "The National Green Tribunal was set up on 18 October 2010, with its principal bench in New Delhi and zonal benches in Bhopal, Pune, Kolkata and Chennai.",
+    "hi": "राष्ट्रीय हरित अधिकरण 18 अक्टूबर 2010 को बना, जिसकी प्रधान पीठ नई दिल्ली में और क्षेत्रीय पीठें भोपाल, पुणे, कोलकाता और चेन्नई में हैं।",
+    "source": "s3"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Counts of sites, reserves and species change often; check the current figure before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। स्थलों, रिज़र्वों और प्रजातियों की गिनती अक्सर बदलती है; परीक्षा से पहले ताज़ा आँकड़ा जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "Constitution of India, Articles 21, 48A, 51A(g); Seventh Schedule, List III entries 17A and 17B (Legislative Department)",
+     "url": "https://legislative.gov.in/constitution-of-india/",
+     "opened": null,
+     "what": "Text of the Articles and entries; 42nd Amendment 1976"
+    },
+    {
+     "id": "s2",
+     "name": "The Environment (Protection) Act, 1986; Forest (Conservation) Amendment Act, 2023; Biological Diversity Act, 2002 (India Code)",
+     "url": "https://www.indiacode.nic.in/",
+     "opened": null,
+     "what": "Act years and contents; 2023 renaming"
+    },
+    {
+     "id": "s3",
+     "name": "National Green Tribunal Act, 2010, Sections 14-22; NGT website",
+     "url": "https://greentribunal.gov.in/",
+     "opened": null,
+     "what": "Set-up date, benches, principles (s.20), appeal (s.22)"
+    },
+    {
+     "id": "s4",
+     "name": "EIA Notification, 2006 (S.O. 1533(E), 14 September 2006), MoEFCC",
+     "url": "https://parivesh.nic.in/",
+     "opened": null,
+     "what": "Categories A and B; four stages"
+    },
+    {
+     "id": "s5",
+     "name": "Supreme Court judgments: M. C. Mehta (1987) 1 SCC 395; Subhash Kumar (1991) 1 SCC 598; Vellore Citizens (1996) 5 SCC 647; M. C. Mehta v. Kamal Nath (1997) 1 SCC 388; M. K. Ranjitsinh (2024)",
+     "url": "https://main.sci.gov.in/",
+     "opened": null,
+     "what": "Doctrines and years"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "NGT set-up date (18 October 2010) and zonal benches",
+     "outcome": "checked 2026-12-15: confirmed: established 18.10.2010; principal bench New Delhi; zonal benches Bhopal, Pune, Kolkata, Chennai (NGT, About us, https://greentribunal.gov.in/about-us)"
+    },
+    {
+     "fact": "Ranjitsinh judgment date (March 2024; reasons released April 2024)",
+     "outcome": "checked 2026-12-15: confirmed: judgment dated 21 March 2024 (2024 INSC 280), right to be free from the adverse effects of climate change from Articles 14 and 21; the book prints only '2024' (Supreme Court judgment PDF, https://main.sci.gov.in/supremecourt/2019/20754/20754_2019_1_25_51677_Judgement_21-Mar-2024.pdf)"
+    }
+   ]
+  }
+ ]
+}

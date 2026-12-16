@@ -1,0 +1,291 @@
+{
+  "id": "mech-p2-05",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mechanical-engineering",
+  "paper": 2,
+  "why": {
+    "en": "Convection is a core heat transfer topic in Mechanical Engineering Paper 2: boundary layers, dimensionless numbers, correlations for flow over plates and in tubes, free convection, and the Reynolds analogy. Questions mix derivations with numericals using standard correlations. This note explains the physics behind each number and when to use which correlation.",
+    "hi": "संवहन मैकेनिकल इंजीनियरिंग पेपर 2 का मुख्य ऊष्मा अंतरण विषय है: परिसीमा परतें, विमाहीन संख्याएँ, प्लेटों पर और नलियों में प्रवाह के सहसंबंध, मुक्त संवहन, और रेनॉल्ड्स सादृश्य। प्रश्न व्युत्पत्तियों को मानक सहसंबंधों वाले संख्यात्मक से मिलाते हैं। यह नोट हर संख्या के पीछे की भौतिकी और कौन-सा सहसंबंध कब उपयोग करें, यह समझाता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Explain the physical significance of Reynolds, Prandtl, Nusselt and Grashof numbers.",
+        "hi": "रेनॉल्ड्स, प्रांटल, नसेल्ट और ग्राशॉफ़ संख्याओं का भौतिक महत्व समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Explain velocity and thermal boundary layers over a flat plate and state the relation between their thicknesses.",
+        "hi": "समतल प्लेट पर वेग और ऊष्मीय परिसीमा परतें समझाइए और उनकी मोटाइयों के बीच संबंध बताइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "State the Reynolds analogy and the Colburn modification.",
+        "hi": "रेनॉल्ड्स सादृश्य और कोलबर्न संशोधन बताइए।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Convection and the heat transfer coefficient\nConvection is heat transfer between a surface and a moving fluid, combining conduction at the wall with transport by fluid motion. Newton's law of cooling writes it as q = hA(Ts − T∞), where h is the heat transfer coefficient. h is not a property of the fluid: it depends on velocity, geometry, flow regime and fluid properties. Forced convection uses a pump or fan; free or natural convection is driven by buoyancy from density differences.\nWhy is h not a fluid property like conductivity?\n\n2. Boundary layers\nPrandtl in 1904 showed that viscous effects are confined to a thin velocity boundary layer near the wall. Similarly, temperature changes from Ts to T∞ across a thermal boundary layer. Over a flat plate, flow is laminar up to a Reynolds number of about 5 × 10⁵, then becomes turbulent. In laminar flow, the velocity boundary layer thickness grows as δ ≈ 5x/sqrt(Re_x). The ratio of thermal to velocity boundary layer thickness is about Pr^(−1/3), so for oils with high Pr the thermal layer is much thinner.\nWhy does turbulence raise the heat transfer coefficient?\n\n3. Dimensionless numbers\nReynolds number Re = ρVL/μ compares inertia with viscous forces and fixes the flow regime. Prandtl number Pr = μcp/k compares momentum diffusion with heat diffusion; it is about 0.7 for air, 7 for water and much higher for oils. Nusselt number Nu = hL/k is the dimensionless heat transfer coefficient, the ratio of convection to pure conduction across the layer. Grashof number Gr = gβΔTL³/ν² compares buoyancy with viscous forces in free convection; the Rayleigh number is Gr × Pr.\nWhat does a Nusselt number of 1 mean?\n\n4. Correlations\nFor laminar flow over a flat plate, the average Nu = 0.664 Re^0.5 Pr^(1/3). For fully developed laminar flow in a tube, Nu = 3.66 at constant wall temperature and 4.36 at constant heat flux. For turbulent tube flow, Dittus-Boelter gives Nu = 0.023 Re^0.8 Pr^n, with n = 0.4 for heating and 0.3 for cooling. Free convection on a vertical plate uses Nu = C Ra^m, with m = 1/4 for laminar and 1/3 for turbulent.\nWhy is Nu constant in fully developed laminar tube flow?\n\n5. Analogies\nReynolds noted that momentum and heat are carried by the same eddies, so St = Cf/2, where St = Nu/(Re Pr) is the Stanton number. This holds for Pr near 1. Colburn extended it to other fluids: St Pr^(2/3) = Cf/2. The analogy lets engineers estimate heat transfer from friction data.\nWhy does the simple Reynolds analogy need Pr close to 1?",
+    "hi": "1. संवहन और ऊष्मा अंतरण गुणांक\nसंवहन सतह और गतिशील तरल के बीच ऊष्मा अंतरण है, जो दीवार पर चालन और तरल गति से परिवहन को जोड़ता है। न्यूटन का शीतलन नियम इसे q = hA(Ts − T∞) लिखता है, जहाँ h ऊष्मा अंतरण गुणांक है। h तरल का गुणधर्म नहीं है: यह वेग, ज्यामिति, प्रवाह व्यवस्था और तरल गुणों पर निर्भर है। प्रणोदित संवहन पंप या पंखे से होता है; मुक्त या प्राकृतिक संवहन घनत्व अंतर से उत्प्लावकता चलाती है।\nh चालकता की तरह तरल का गुणधर्म क्यों नहीं है?\n\n2. परिसीमा परतें\nप्रांटल ने 1904 में दिखाया कि श्यान प्रभाव दीवार के पास एक पतली वेग परिसीमा परत तक सीमित रहते हैं। इसी तरह तापमान ऊष्मीय परिसीमा परत के आर-पार Ts से T∞ तक बदलता है। समतल प्लेट पर प्रवाह लगभग 5 × 10⁵ रेनॉल्ड्स संख्या तक स्तरीय रहता है, फिर विक्षुब्ध हो जाता है। स्तरीय प्रवाह में वेग परिसीमा परत की मोटाई δ ≈ 5x/sqrt(Re_x) की तरह बढ़ती है। ऊष्मीय और वेग परिसीमा परत की मोटाई का अनुपात लगभग Pr^(−1/3) है, इसलिए ऊँचे Pr वाले तेलों में ऊष्मीय परत बहुत पतली होती है।\nविक्षोभ ऊष्मा अंतरण गुणांक क्यों बढ़ाता है?\n\n3. विमाहीन संख्याएँ\nरेनॉल्ड्स संख्या Re = ρVL/μ जड़त्व की तुलना श्यान बलों से करती है और प्रवाह व्यवस्था तय करती है। प्रांटल संख्या Pr = μcp/k संवेग विसरण की तुलना ऊष्मा विसरण से करती है; यह हवा के लिए लगभग 0.7, पानी के लिए 7 और तेलों के लिए बहुत ज़्यादा है। नसेल्ट संख्या Nu = hL/k विमाहीन ऊष्मा अंतरण गुणांक है, यानी परत के आर-पार संवहन और शुद्ध चालन का अनुपात। ग्राशॉफ़ संख्या Gr = gβΔTL³/ν² मुक्त संवहन में उत्प्लावकता की तुलना श्यान बलों से करती है; रैले संख्या Gr × Pr है।\nनसेल्ट संख्या 1 का क्या अर्थ है?\n\n4. सहसंबंध\nसमतल प्लेट पर स्तरीय प्रवाह के लिए औसत Nu = 0.664 Re^0.5 Pr^(1/3)। नली में पूरी तरह विकसित स्तरीय प्रवाह के लिए स्थिर दीवार तापमान पर Nu = 3.66 और स्थिर ऊष्मा फ़्लक्स पर 4.36। नली में विक्षुब्ध प्रवाह के लिए डिटस-बोएल्टर Nu = 0.023 Re^0.8 Pr^n देता है, गर्म करने पर n = 0.4 और ठंडा करने पर 0.3। ऊर्ध्वाधर प्लेट पर मुक्त संवहन Nu = C Ra^m लेता है, स्तरीय के लिए m = 1/4 और विक्षुब्ध के लिए 1/3।\nपूरी तरह विकसित स्तरीय नली प्रवाह में Nu स्थिर क्यों है?\n\n5. सादृश्य\nरेनॉल्ड्स ने देखा कि संवेग और ऊष्मा एक ही भँवरों से ढोए जाते हैं, इसलिए St = Cf/2, जहाँ St = Nu/(Re Pr) स्टैंटन संख्या है। यह Pr के 1 के पास होने पर सही है। कोलबर्न ने इसे दूसरे तरलों तक बढ़ाया: St Pr^(2/3) = Cf/2। यह सादृश्य इंजीनियरों को घर्षण आँकड़ों से ऊष्मा अंतरण का अनुमान लगाने देता है।\nसरल रेनॉल्ड्स सादृश्य के लिए Pr का 1 के पास होना क्यों ज़रूरी है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Newton's law of cooling; h depends on flow.",
+      "Velocity and thermal boundary layers; Re_cr 5 × 10⁵; δt/δ ≈ Pr^(−1/3).",
+      "Re, Pr, Nu, Gr, Ra meanings.",
+      "Plate, tube (3.66, 4.36, Dittus-Boelter), free convection; Reynolds-Colburn."
+    ],
+    "hi": [
+      "न्यूटन का शीतलन नियम; h प्रवाह पर निर्भर।",
+      "वेग और ऊष्मीय परिसीमा परतें; Re_cr 5 × 10⁵; δt/δ ≈ Pr^(−1/3)।",
+      "Re, Pr, Nu, Gr, Ra के अर्थ।",
+      "प्लेट, नली (3.66, 4.36, डिटस-बोएल्टर), मुक्त संवहन; रेनॉल्ड्स-कोलबर्न।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is the Nusselt number?",
+        "hi": "नसेल्ट संख्या क्या है?"
+      },
+      "a": {
+        "en": "Nu = hL/k, the ratio of convective to conductive heat transfer across a fluid layer.",
+        "hi": "Nu = hL/k, तरल परत के आर-पार संवहनी और चालनी ऊष्मा अंतरण का अनुपात।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the Prandtl number?",
+        "hi": "प्रांटल संख्या क्या है?"
+      },
+      "a": {
+        "en": "Pr = μcp/k, the ratio of momentum diffusivity to thermal diffusivity.",
+        "hi": "Pr = μcp/k, संवेग विसरणशीलता और ऊष्मीय विसरणशीलता का अनुपात।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the Grashof number?",
+        "hi": "ग्राशॉफ़ संख्या क्या है?"
+      },
+      "a": {
+        "en": "Gr = gβΔTL³/ν², the ratio of buoyancy to viscous forces.",
+        "hi": "Gr = gβΔTL³/ν², उत्प्लावकता और श्यान बलों का अनुपात।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare forced and free convection.",
+        "hi": "प्रणोदित और मुक्त संवहन की तुलना करें।"
+      },
+      "a": {
+        "en": "Forced uses external flow and depends on Re and Pr; free is buoyancy driven and depends on Gr and Pr.",
+        "hi": "प्रणोदित बाहरी प्रवाह लेता है और Re और Pr पर निर्भर; मुक्त उत्प्लावकता से चलता है और Gr और Pr पर निर्भर।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare thermal boundary layers in air and oil.",
+        "hi": "हवा और तेल में ऊष्मीय परिसीमा परतों की तुलना करें।"
+      },
+      "a": {
+        "en": "Air (Pr ≈ 0.7) has similar thermal and velocity layers; oil (high Pr) has a much thinner thermal layer.",
+        "hi": "हवा (Pr ≈ 0.7) में ऊष्मीय और वेग परतें लगभग बराबर; तेल (ऊँचा Pr) में ऊष्मीय परत बहुत पतली।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a free convection example in daily life.",
+        "hi": "रोज़ की ज़िंदगी में मुक्त संवहन का उदाहरण दें।"
+      },
+      "a": {
+        "en": "Warm air rising from a room heater or a hot pan.",
+        "hi": "रूम हीटर या गर्म कड़ाही से उठती गर्म हवा।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Name the correlation for turbulent flow in tubes.",
+        "hi": "नलियों में विक्षुब्ध प्रवाह का सहसंबंध बताएँ।"
+      },
+      "a": {
+        "en": "Dittus-Boelter: Nu = 0.023 Re^0.8 Pr^n.",
+        "hi": "डिटस-बोएल्टर: Nu = 0.023 Re^0.8 Pr^n।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Water in a tube: Re = 20,000, Pr = 5, heated. Find Nu.",
+        "hi": "नली में पानी: Re = 20,000, Pr = 5, गर्म। Nu निकालें।"
+      },
+      "a": {
+        "en": "0.023 × 20000^0.8 × 5^0.4 ≈ 120.",
+        "hi": "0.023 × 20000^0.8 × 5^0.4 ≈ 120।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Fan speed doubles in turbulent forced convection. How does h change?",
+        "hi": "विक्षुब्ध प्रणोदित संवहन में पंखे की गति दोगुनी हो। h कैसे बदलेगा?"
+      },
+      "a": {
+        "en": "About 2^0.8 ≈ 1.74 times.",
+        "hi": "लगभग 2^0.8 ≈ 1.74 गुना।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Re_x = 10⁶ on a plate. Laminar or turbulent?",
+        "hi": "प्लेट पर Re_x = 10⁶। स्तरीय या विक्षुब्ध?"
+      },
+      "a": {
+        "en": "Turbulent; it exceeds 5 × 10⁵.",
+        "hi": "विक्षुब्ध; यह 5 × 10⁵ से ज़्यादा है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Each number is a ratio.",
+        "hi": "हर संख्या एक अनुपात है।"
+      },
+      "headings": [
+        {
+          "en": "Re.",
+          "hi": "Re।"
+        },
+        {
+          "en": "Pr.",
+          "hi": "Pr।"
+        },
+        {
+          "en": "Nu.",
+          "hi": "Nu।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: Gr and Ra.",
+        "hi": "निष्कर्ष: Gr और Ra।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Two thin layers near the wall.",
+        "hi": "दीवार के पास दो पतली परतें।"
+      },
+      "headings": [
+        {
+          "en": "Velocity layer.",
+          "hi": "वेग परत।"
+        },
+        {
+          "en": "Thermal layer.",
+          "hi": "ऊष्मीय परत।"
+        },
+        {
+          "en": "Ratio via Pr.",
+          "hi": "Pr से अनुपात।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: transition.",
+        "hi": "निष्कर्ष: संक्रमण।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Same eddies carry heat and momentum.",
+        "hi": "एक ही भँवर ऊष्मा और संवेग ढोते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Reynolds form.",
+          "hi": "रेनॉल्ड्स रूप।"
+        },
+        {
+          "en": "Limitation.",
+          "hi": "सीमा।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: Colburn j-factor.",
+        "hi": "निष्कर्ष: कोलबर्न j-गुणक।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Ludwig Prandtl presented boundary layer theory at Heidelberg in 1904, transforming fluid mechanics and heat transfer.",
+      "hi": "लुडविग प्रांटल ने 1904 में हाइडेलबर्ग में परिसीमा परत सिद्धांत प्रस्तुत किया, जिसने तरल यांत्रिकी और ऊष्मा अंतरण को बदल दिया।",
+      "source": "Prandtl, Third International Congress of Mathematicians, 1904"
+    },
+    {
+      "en": "Dittus and Boelter published their tube correlation in 1930 from studies of automobile radiators.",
+      "hi": "डिटस और बोएल्टर ने 1930 में मोटरगाड़ी रेडिएटरों के अध्ययन से अपना नली सहसंबंध प्रकाशित किया।",
+      "source": "University of California Publications in Engineering, 1930"
+    },
+    {
+      "en": "Data centre cooling in India increasingly uses liquid cooling because water's higher h removes heat far better than air.",
+      "hi": "भारत में डेटा केंद्र शीतलन में तरल शीतलन बढ़ रहा है क्योंकि पानी का ऊँचा h हवा से कहीं बेहतर ऊष्मा हटाता है।",
+      "source": "Industry reports on data centre cooling"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Ludwig Prandtl",
+      "idea": {
+        "en": "Viscous effects are confined to a thin boundary layer near solid surfaces.",
+        "hi": "श्यान प्रभाव ठोस सतहों के पास पतली परिसीमा परत तक सीमित हैं।"
+      }
+    },
+    {
+      "name": "Osborne Reynolds",
+      "idea": {
+        "en": "Heat and momentum transfer in turbulent flow are closely linked.",
+        "hi": "विक्षुब्ध प्रवाह में ऊष्मा और संवेग अंतरण गहराई से जुड़े हैं।"
+      }
+    }
+  ],
+  "links": [
+    "mechanical-engineering/mech-p2-04",
+    "mechanical-engineering/mech-p2-06",
+    "mechanical-engineering/mech-p2-02"
+  ],
+  "diagram": {
+    "en": "A flat plate with flow from the left, a velocity boundary layer growing as a curve and a thinner thermal boundary layer inside it, a transition zone labelled Re about 5 × 10⁵, then a thicker turbulent layer; small velocity and temperature profiles drawn at two stations.",
+    "hi": "बाईं ओर से प्रवाह वाली समतल प्लेट, वक्र की तरह बढ़ती वेग परिसीमा परत और उसके अंदर पतली ऊष्मीय परिसीमा परत, Re लगभग 5 × 10⁵ लिखा संक्रमण क्षेत्र, फिर मोटी विक्षुब्ध परत; दो स्थानों पर छोटे वेग और तापमान प्रोफ़ाइल।"
+  },
+  "factsToCheck": [
+    "Nu calc 0.023×20000^0.8×5^0.4 ≈ 120.8"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

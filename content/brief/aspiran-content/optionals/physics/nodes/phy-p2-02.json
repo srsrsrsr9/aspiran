@@ -1,0 +1,292 @@
+{
+  "id": "phy-p2-02",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "physics",
+  "paper": 2,
+  "why": {
+    "en": "One-dimensional problems are the workhorse of quantum mechanics in Paper 2: particle in a box, the step and barrier, tunnelling, and the harmonic oscillator. Numerical questions on energy levels and transmission are common. This note sets up the time-independent Schrödinger equation, the boundary conditions, and the key results with their physical meaning.",
+    "hi": "एक-विमीय समस्याएँ पेपर 2 में क्वांटम यांत्रिकी की रीढ़ हैं: बॉक्स में कण, विभव सोपान और अवरोध, सुरंगन, और आवर्ती दोलित्र। ऊर्जा स्तरों और पारगमन पर संख्यात्मक प्रश्न आम हैं। यह नोट काल-स्वतंत्र श्रोडिंगर समीकरण, सीमा शर्तें, और मुख्य नतीजे उनके भौतिक अर्थ के साथ देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Solve the Schrödinger equation for a particle in a one-dimensional infinite well and obtain the energy eigenvalues and normalised eigenfunctions.",
+        "hi": "एक-विमीय अनंत कूप में कण के लिए श्रोडिंगर समीकरण हल कीजिए और ऊर्जा आइगेन मान और प्रसामान्यीकृत आइगेन फलन निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Explain quantum tunnelling through a rectangular barrier and give the approximate transmission coefficient. Mention two applications.",
+        "hi": "आयताकार अवरोध से क्वांटम सुरंगन समझाइए और अनुमानित पारगमन गुणांक दीजिए। दो उपयोग बताइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What is zero-point energy? Derive it for the linear harmonic oscillator.",
+        "hi": "शून्य-बिंदु ऊर्जा क्या है? रैखिक आवर्ती दोलित्र के लिए इसे निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. The equation and its conditions\nFor a particle of mass m in a potential V(x), stationary states obey −(ħ^2/2m) ψ'' + Vψ = Eψ. A physically allowed ψ must be single-valued, finite and normalisable. ψ is continuous everywhere, and ψ' is continuous wherever V is finite. These conditions, not the equation alone, are what quantise the energy. For bound states the energy comes out discrete; for scattering states with E above V at infinity, any energy is allowed.\nWhy do boundary conditions, rather than the equation, produce quantisation?\n\n2. Particle in an infinite well\nTake V = 0 for 0 < x < L and infinite outside. Then ψ must vanish at both walls. Inside, ψ = A sin(kx) with kL = nπ, n = 1, 2, 3 and so on. So E_n = n^2 π^2 ħ^2 / (2mL^2), and the normalised states are ψ_n = sqrt(2/L) sin(nπx/L). The ground energy is not zero, which agrees with the uncertainty principle. The levels spread out as n^2, and the state ψ_n has n − 1 nodes inside the well.\nWhy can the lowest energy not be zero?\n\n3. Step potential\nFor a step of height V0 and E > V0, a wave from the left is partly reflected even though classically it would pass. Matching ψ and ψ' at the step gives R = ((k1 − k2)/(k1 + k2))^2 and T = 1 − R. For E < V0 the wave decays as e^(−κx) inside the step, with κ = sqrt(2m(V0 − E))/ħ, so there is a finite chance of finding the particle in the forbidden region, yet R = 1.\nWhy is there reflection even when E exceeds the step?\n\n4. Barrier and tunnelling\nFor a barrier of height V0 and width a with E < V0, the decaying wave reaches the far side with a small amplitude. For κa much greater than 1, T is approximately 16 (E/V0)(1 − E/V0) e^(−2κa). The exponential makes T very sensitive to width and mass. Tunnelling explains alpha decay (Gamow, 1928), the scanning tunnelling microscope, tunnel diodes and nuclear fusion in the Sun.\nWhy does tunnelling fall so steeply with barrier width?\n\n5. Harmonic oscillator\nFor V = (1/2) m ω^2 x^2, the energies are E_n = (n + 1/2) ħω, equally spaced. The ground state is a Gaussian, and its energy ħω/2 is the zero-point energy. The eigenfunctions are Hermite polynomials times a Gaussian and alternate between even and odd parity. The model describes molecular vibrations, phonons in solids and each mode of the electromagnetic field.\nWhy are oscillator levels equally spaced while box levels are not?",
+    "hi": "1. समीकरण और उसकी शर्तें\nविभव V(x) में m द्रव्यमान के कण के लिए स्थिर अवस्थाएँ −(ħ^2/2m) ψ'' + Vψ = Eψ मानती हैं। भौतिक रूप से मान्य ψ एकल-मानी, परिमित और प्रसामान्यीकरण योग्य होना चाहिए। ψ हर जगह संतत होता है, और जहाँ V परिमित है वहाँ ψ' भी संतत होता है। केवल समीकरण नहीं, ये शर्तें ऊर्जा को क्वांटीकृत करती हैं। बद्ध अवस्थाओं में ऊर्जा असतत निकलती है; अनंत पर V से ऊपर E वाली प्रकीर्णन अवस्थाओं में कोई भी ऊर्जा संभव है।\nक्वांटीकरण समीकरण से नहीं, सीमा शर्तों से क्यों आता है?\n\n2. अनंत कूप में कण\n0 < x < L के लिए V = 0 और बाहर अनंत लें। तब ψ दोनों दीवारों पर शून्य होना चाहिए। अंदर ψ = A sin(kx), जहाँ kL = nπ, n = 1, 2, 3 आदि। इसलिए E_n = n^2 π^2 ħ^2 / (2mL^2), और प्रसामान्यीकृत अवस्थाएँ ψ_n = sqrt(2/L) sin(nπx/L) हैं। निम्नतम ऊर्जा शून्य नहीं है, जो अनिश्चितता सिद्धांत से मेल खाता है। स्तर n^2 के अनुसार फैलते हैं, और अवस्था ψ_n में कूप के अंदर n − 1 निस्पंद होते हैं।\nनिम्नतम ऊर्जा शून्य क्यों नहीं हो सकती?\n\n3. विभव सोपान\nऊँचाई V0 के सोपान पर E > V0 होने पर भी बाईं ओर से आती तरंग का कुछ हिस्सा परावर्तित होता है, जबकि शास्त्रीय रूप से वह पार हो जाती। सोपान पर ψ और ψ' मिलाने से R = ((k1 − k2)/(k1 + k2))^2 और T = 1 − R मिलता है। E < V0 पर तरंग सोपान के अंदर e^(−κx) की तरह घटती है, जहाँ κ = sqrt(2m(V0 − E))/ħ, इसलिए वर्जित क्षेत्र में कण मिलने की परिमित संभावना है, फिर भी R = 1।\nE के सोपान से ज़्यादा होने पर भी परावर्तन क्यों होता है?\n\n4. अवरोध और सुरंगन\nऊँचाई V0 और चौड़ाई a के अवरोध पर E < V0 होने पर घटती तरंग छोटे आयाम के साथ दूसरी ओर पहुँचती है। κa के 1 से बहुत बड़ा होने पर T लगभग 16 (E/V0)(1 − E/V0) e^(−2κa) है। चरघातांकी पद T को चौड़ाई और द्रव्यमान के प्रति बहुत संवेदनशील बनाता है। सुरंगन से अल्फा क्षय (गैमो, 1928), स्कैनिंग टनलिंग माइक्रोस्कोप, टनल डायोड और सूर्य में नाभिकीय संलयन समझ आते हैं।\nसुरंगन अवरोध की चौड़ाई के साथ इतनी तेज़ी से क्यों घटता है?\n\n5. आवर्ती दोलित्र\nV = (1/2) m ω^2 x^2 के लिए ऊर्जाएँ E_n = (n + 1/2) ħω हैं, बराबर अंतराल पर। मूल अवस्था गाउसीय है, और उसकी ऊर्जा ħω/2 शून्य-बिंदु ऊर्जा है। आइगेन फलन हर्मीट बहुपद गुणा गाउसीय हैं और सम और विषम समता में बारी-बारी आते हैं। यह मॉडल अणुओं के कंपन, ठोसों में फ़ोनॉन और विद्युत-चुंबकीय क्षेत्र के हर मोड का वर्णन करता है।\nदोलित्र के स्तर बराबर अंतराल पर क्यों हैं, जबकि बॉक्स के नहीं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "TISE; conditions on ψ and ψ'; bound vs scattering.",
+      "Infinite well: E_n ∝ n^2; nodes; zero-point.",
+      "Step: R and T; evanescent wave.",
+      "Barrier: T ~ e^(−2κa); alpha decay, STM. Oscillator: (n + 1/2)ħω."
+    ],
+    "hi": [
+      "TISE; ψ और ψ' पर शर्तें; बद्ध बनाम प्रकीर्णन।",
+      "अनंत कूप: E_n ∝ n^2; निस्पंद; शून्य-बिंदु।",
+      "सोपान: R और T; क्षीण तरंग।",
+      "अवरोध: T ~ e^(−2κa); अल्फा क्षय, STM। दोलित्र: (n + 1/2)ħω।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is zero-point energy?",
+        "hi": "शून्य-बिंदु ऊर्जा क्या है?"
+      },
+      "a": {
+        "en": "The lowest energy a quantum system can have, above the potential minimum, e.g. ħω/2 for an oscillator.",
+        "hi": "क्वांटम निकाय की न्यूनतम ऊर्जा, विभव न्यूनतम से ऊपर, जैसे दोलित्र के लिए ħω/2।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the transmission coefficient?",
+        "hi": "पारगमन गुणांक क्या है?"
+      },
+      "a": {
+        "en": "The ratio of transmitted to incident probability current.",
+        "hi": "पारगमित और आपतित प्रायिकता धारा का अनुपात।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is an evanescent wave?",
+        "hi": "क्षीण तरंग क्या है?"
+      },
+      "a": {
+        "en": "A solution decaying exponentially inside a classically forbidden region.",
+        "hi": "शास्त्रीय रूप से वर्जित क्षेत्र के अंदर चरघातांकी रूप से घटता हल।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare energy spacing in a box and an oscillator.",
+        "hi": "बॉक्स और दोलित्र में ऊर्जा अंतराल की तुलना करें।"
+      },
+      "a": {
+        "en": "Box levels grow as n^2 and spread apart; oscillator levels are equally spaced by ħω.",
+        "hi": "बॉक्स के स्तर n^2 की तरह बढ़कर फैलते हैं; दोलित्र के स्तर ħω के बराबर अंतराल पर हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare classical and quantum behaviour at a barrier with E < V0.",
+        "hi": "E < V0 पर अवरोध पर शास्त्रीय और क्वांटम व्यवहार की तुलना करें।"
+      },
+      "a": {
+        "en": "Classically the particle always reflects; quantum mechanically it can tunnel with small probability.",
+        "hi": "शास्त्रीय रूप से कण हमेशा लौटता है; क्वांटम रूप से छोटी संभावना से सुरंगन कर सकता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a device that works by tunnelling.",
+        "hi": "सुरंगन पर चलने वाला उपकरण बताएँ।"
+      },
+      "a": {
+        "en": "The scanning tunnelling microscope, whose current changes sharply with tip-surface gap.",
+        "hi": "स्कैनिंग टनलिंग माइक्रोस्कोप, जिसकी धारा नोक-सतह दूरी से तेज़ी से बदलती है।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a natural process explained by tunnelling.",
+        "hi": "सुरंगन से समझ आने वाली प्राकृतिक प्रक्रिया बताएँ।"
+      },
+      "a": {
+        "en": "Alpha decay, explained by Gamow in 1928.",
+        "hi": "अल्फा क्षय, जिसे गैमो ने 1928 में समझाया।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "If the well width doubles, what happens to E_1?",
+        "hi": "कूप की चौड़ाई दोगुनी हो तो E_1 का क्या होगा?"
+      },
+      "a": {
+        "en": "It falls to one quarter, since E ∝ 1/L^2.",
+        "hi": "यह एक चौथाई रह जाती है, क्योंकि E ∝ 1/L^2।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Ratio of E_3 to E_1 in an infinite well?",
+        "hi": "अनंत कूप में E_3 और E_1 का अनुपात?"
+      },
+      "a": {
+        "en": "9, since E ∝ n^2.",
+        "hi": "9, क्योंकि E ∝ n^2।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Energy gap between oscillator levels n = 2 and n = 3?",
+        "hi": "दोलित्र के स्तर n = 2 और n = 3 के बीच ऊर्जा अंतर?"
+      },
+      "a": {
+        "en": "ħω, the same for any adjacent pair.",
+        "hi": "ħω, किसी भी पास के जोड़े के लिए यही।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Walls force ψ to zero and quantise k.",
+        "hi": "दीवारें ψ को शून्य करती हैं और k को क्वांटीकृत करती हैं।"
+      },
+      "headings": [
+        {
+          "en": "Set up TISE inside.",
+          "hi": "अंदर TISE लिखें।"
+        },
+        {
+          "en": "Apply boundary conditions.",
+          "hi": "सीमा शर्तें लगाएँ।"
+        },
+        {
+          "en": "Normalise.",
+          "hi": "प्रसामान्यीकरण करें।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: E_n and nodes.",
+        "hi": "निष्कर्ष: E_n और निस्पंद।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "A decaying wave leaks through.",
+        "hi": "घटती तरंग पार रिसती है।"
+      },
+      "headings": [
+        {
+          "en": "Three regions and solutions.",
+          "hi": "तीन क्षेत्र और हल।"
+        },
+        {
+          "en": "Matching conditions.",
+          "hi": "मिलान शर्तें।"
+        },
+        {
+          "en": "Approximate T.",
+          "hi": "अनुमानित T।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: alpha decay, STM.",
+        "hi": "निष्कर्ष: अल्फा क्षय, STM।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Uncertainty forbids rest at the minimum.",
+        "hi": "अनिश्चितता न्यूनतम पर विराम रोकती है।"
+      },
+      "headings": [
+        {
+          "en": "Oscillator potential.",
+          "hi": "दोलित्र विभव।"
+        },
+        {
+          "en": "Ground state Gaussian.",
+          "hi": "मूल अवस्था गाउसीय।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: E0 = ħω/2.",
+        "hi": "निष्कर्ष: E0 = ħω/2।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Binnig and Rohrer built the scanning tunnelling microscope at IBM Zurich in 1981 and shared the 1986 Nobel Prize in Physics.",
+      "hi": "बिनिग और रोहरर ने 1981 में IBM ज़्यूरिख़ में स्कैनिंग टनलिंग माइक्रोस्कोप बनाया और 1986 का भौतिकी नोबेल साझा किया।",
+      "source": "Nobel Prize in Physics 1986, nobelprize.org"
+    },
+    {
+      "en": "Leo Esaki's tunnel diode of 1957 showed negative resistance from electron tunnelling and won him a share of the 1973 Nobel Prize.",
+      "hi": "लियो एसाकी के 1957 के टनल डायोड ने इलेक्ट्रॉन सुरंगन से ऋणात्मक प्रतिरोध दिखाया और उन्हें 1973 के नोबेल में हिस्सा मिला।",
+      "source": "Nobel Prize in Physics 1973, nobelprize.org"
+    },
+    {
+      "en": "Proton-proton fusion in the Sun's core proceeds only because protons tunnel through their Coulomb barrier.",
+      "hi": "सूर्य के केंद्र में प्रोटॉन-प्रोटॉन संलयन केवल इसलिए होता है क्योंकि प्रोटॉन अपने कूलॉम अवरोध से सुरंगन करते हैं।",
+      "source": "Standard astrophysics texts"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "George Gamow",
+      "idea": {
+        "en": "Alpha particles escape nuclei by tunnelling through the Coulomb barrier.",
+        "hi": "अल्फा कण कूलॉम अवरोध से सुरंगन करके नाभिक से निकलते हैं।"
+      }
+    },
+    {
+      "name": "Erwin Schrödinger",
+      "idea": {
+        "en": "A wave equation governs matter, and its allowed solutions fix the energies.",
+        "hi": "एक तरंग समीकरण पदार्थ को चलाता है, और उसके मान्य हल ऊर्जाएँ तय करते हैं।"
+      }
+    }
+  ],
+  "links": [
+    "physics/phy-p2-01",
+    "physics/phy-p2-03",
+    "physics/phy-p2-04"
+  ],
+  "diagram": {
+    "en": "Three stacked panels: an infinite well with sine waves for n = 1, 2, 3 on rising levels; a rectangular barrier with an oscillating wave on the left, a decaying curve inside and a smaller wave on the right; a parabola with equally spaced horizontal levels.",
+    "hi": "तीन ऊपर-नीचे पैनल: अनंत कूप जिसमें n = 1, 2, 3 के लिए बढ़ते स्तरों पर ज्या तरंगें; आयताकार अवरोध, बाईं ओर दोलित तरंग, अंदर घटता वक्र और दाईं ओर छोटी तरंग; परवलय जिसमें बराबर दूरी पर क्षैतिज स्तर।"
+  },
+  "factsToCheck": [
+    "Esaki tunnel diode year 1957 and Nobel 1973 share",
+    "Barrier transmission prefactor 16(E/V0)(1−E/V0) for κa >> 1"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

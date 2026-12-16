@@ -1,0 +1,291 @@
+{
+  "id": "phy-p1-07",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "physics",
+  "paper": 1,
+  "why": {
+    "en": "Special relativity is a fixed part of Physics Paper 1. Questions ask for the Lorentz transformation, length contraction and time dilation with numericals, velocity addition, and mass-energy relations. This note gives Einstein's two postulates, derives the key results and links each to an experiment an examiner expects you to cite.",
+    "hi": "विशेष सापेक्षता भौतिकी पेपर 1 का तय हिस्सा है। प्रश्न लोरेंट्ज़ रूपांतरण, लंबाई संकुचन और काल वृद्धि संख्यात्मक के साथ, वेग योग, और द्रव्यमान-ऊर्जा संबंध पूछते हैं। यह नोट आइंस्टीन के दो अभिगृहीत देता है, मुख्य नतीजे निकालता है और हर एक को उस प्रयोग से जोड़ता है जिसका ज़िक्र परीक्षक चाहता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "State the postulates of special relativity and derive the Lorentz transformation equations.",
+        "hi": "विशेष सापेक्षता के अभिगृहीत बताइए और लोरेंट्ज़ रूपांतरण समीकरण निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Explain time dilation with reference to the muon experiment. A muon with proper lifetime 2.2 μs moves at 0.99c; how far does it travel on average?",
+        "hi": "म्यूऑन प्रयोग के संदर्भ में काल वृद्धि समझाइए। 2.2 μs उचित आयु वाला म्यूऑन 0.99c से चलता है; औसतन कितनी दूरी तय करता है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Derive the relativistic velocity addition formula and show that no speed exceeds c.",
+        "hi": "सापेक्षिक वेग योग सूत्र निकालिए और दिखाइए कि कोई चाल c से ज़्यादा नहीं होती।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. The postulates\nEinstein in 1905 started from two postulates. First, the laws of physics are the same in all inertial frames. Second, the speed of light in vacuum is the same, c, for every inertial observer, whatever the motion of the source. The Michelson-Morley experiment of 1887 had found no ether drift, which fits the second postulate. Together they force space and time to mix: simultaneity is no longer absolute, so two events simultaneous in one frame need not be so in another.\nWhy does a constant speed of light break absolute simultaneity?\n\n2. Lorentz transformation\nFor frame S' moving at speed v along x relative to S, with γ = 1/sqrt(1 − v^2/c^2): x' = γ(x − vt), t' = γ(t − vx/c^2), y' = y, z' = z. It follows from linearity, the first postulate, and requiring that a light pulse x = ct in S has x' = ct' in S'. For v much smaller than c, γ is close to 1 and the equations reduce to the Galilean transformation. The interval c^2t^2 − x^2 − y^2 − z^2 is the same in all frames.\nWhy does the Galilean transformation survive at low speeds?\n\n3. Length contraction and time dilation\nA rod of proper length L0 at rest in S' is measured in S as L = L0/γ, shorter along the motion. A clock at rest in S' that ticks proper time τ0 is seen in S to take Δt = γτ0. Muons made in the upper atmosphere have a proper mean life of about 2.2 μs; at 0.99c, γ is about 7.1, so they travel about 4.6 km on average rather than 650 m, which is why many reach sea level.\nWhy do more muons reach the ground than a non-relativistic estimate predicts?\n\n4. Velocity addition\nIf a body moves at u' in S', its speed in S is u = (u' + v)/(1 + u'v/c^2). If u' = c, then u = c for any v, so light speed is the same for all, and two speeds below c never add to more than c. The Fizeau experiment on light in moving water matched this formula.\nWhat does the formula give when u' = c?\n\n5. Mass and energy\nRelativistic momentum is p = γmv and energy E = γmc^2, so E^2 = p^2c^2 + m^2c^4. At rest E = mc^2. Kinetic energy is (γ − 1)mc^2, which reduces to (1/2)mv^2 at low speed. Mass-energy equivalence explains the binding energy of nuclei and the energy released in fission and fusion.\nHow does kinetic energy reduce to the classical form?",
+    "hi": "1. अभिगृहीत\nआइंस्टीन ने 1905 में दो अभिगृहीतों से शुरू किया। पहला, भौतिकी के नियम सभी जड़त्वीय निर्देश तंत्रों में एक जैसे हैं। दूसरा, निर्वात में प्रकाश की चाल हर जड़त्वीय प्रेक्षक के लिए एक ही, c, है, स्रोत की गति कुछ भी हो। 1887 के माइकलसन-मॉर्ले प्रयोग में ईथर का कोई बहाव नहीं मिला था, जो दूसरे अभिगृहीत से मेल खाता है। दोनों मिलकर दिक् और काल को मिलाने पर मजबूर करते हैं: समकालिकता निरपेक्ष नहीं रहती, इसलिए एक तंत्र में समकालिक दो घटनाएँ दूसरे में ज़रूरी नहीं कि समकालिक हों।\nप्रकाश की स्थिर चाल निरपेक्ष समकालिकता को क्यों तोड़ती है?\n\n2. लोरेंट्ज़ रूपांतरण\nS के सापेक्ष x दिशा में v चाल से चलते तंत्र S' के लिए, γ = 1/sqrt(1 − v^2/c^2) लेकर: x' = γ(x − vt), t' = γ(t − vx/c^2), y' = y, z' = z। यह रैखिकता, पहले अभिगृहीत, और इस शर्त से निकलता है कि S में प्रकाश स्पंद x = ct के लिए S' में x' = ct' हो। v के c से बहुत कम होने पर γ लगभग 1 होता है और समीकरण गैलीलियन रूपांतरण बन जाते हैं। अंतराल c^2t^2 − x^2 − y^2 − z^2 सभी तंत्रों में एक ही है।\nकम चाल पर गैलीलियन रूपांतरण क्यों बचा रहता है?\n\n3. लंबाई संकुचन और काल वृद्धि\nS' में स्थिर, उचित लंबाई L0 की छड़ S में L = L0/γ मापी जाती है, यानी गति की दिशा में छोटी। S' में स्थिर घड़ी जो उचित काल τ0 गिनती है, S में Δt = γτ0 लेती दिखती है। ऊपरी वायुमंडल में बने म्यूऑन की उचित औसत आयु लगभग 2.2 μs है; 0.99c पर γ लगभग 7.1 है, इसलिए वे 650 m की जगह औसतन लगभग 4.6 km चलते हैं, और इसी कारण कई समुद्र तल तक पहुँचते हैं।\nगैर-सापेक्षिक अनुमान से ज़्यादा म्यूऑन ज़मीन तक क्यों पहुँचते हैं?\n\n4. वेग योग\nअगर कोई पिंड S' में u' से चलता है, तो S में उसकी चाल u = (u' + v)/(1 + u'v/c^2) है। u' = c हो तो किसी भी v के लिए u = c, इसलिए प्रकाश की चाल सबके लिए एक है, और c से कम दो चालें जुड़कर कभी c से ज़्यादा नहीं होतीं। चलते पानी में प्रकाश पर फ़िज़ो का प्रयोग इस सूत्र से मेल खाया।\nu' = c होने पर सूत्र क्या देता है?\n\n5. द्रव्यमान और ऊर्जा\nसापेक्षिक संवेग p = γmv और ऊर्जा E = γmc^2 है, इसलिए E^2 = p^2c^2 + m^2c^4। विराम में E = mc^2। गतिज ऊर्जा (γ − 1)mc^2 है, जो कम चाल पर (1/2)mv^2 बन जाती है। द्रव्यमान-ऊर्जा तुल्यता नाभिकों की बंधन ऊर्जा और विखंडन और संलयन में निकलने वाली ऊर्जा को समझाती है।\nगतिज ऊर्जा शास्त्रीय रूप में कैसे बदलती है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Two postulates; Michelson-Morley; relativity of simultaneity.",
+      "Lorentz transformation; γ; invariant interval.",
+      "L = L0/γ; Δt = γτ0; muons.",
+      "Velocity addition; E = γmc^2; E^2 = p^2c^2 + m^2c^4."
+    ],
+    "hi": [
+      "दो अभिगृहीत; माइकलसन-मॉर्ले; समकालिकता की सापेक्षता।",
+      "लोरेंट्ज़ रूपांतरण; γ; अपरिवर्ती अंतराल।",
+      "L = L0/γ; Δt = γτ0; म्यूऑन।",
+      "वेग योग; E = γmc^2; E^2 = p^2c^2 + m^2c^4।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is proper time?",
+        "hi": "उचित काल क्या है?"
+      },
+      "a": {
+        "en": "Time measured by a clock at rest relative to the events, the shortest interval any frame records.",
+        "hi": "घटनाओं के सापेक्ष स्थिर घड़ी से मापा गया समय, जो किसी भी तंत्र में दर्ज सबसे छोटा अंतराल है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the Lorentz factor?",
+        "hi": "लोरेंट्ज़ गुणक क्या है?"
+      },
+      "a": {
+        "en": "γ = 1/sqrt(1 − v^2/c^2), always at least 1.",
+        "hi": "γ = 1/sqrt(1 − v^2/c^2), हमेशा कम से कम 1।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is an inertial frame?",
+        "hi": "जड़त्वीय निर्देश तंत्र क्या है?"
+      },
+      "a": {
+        "en": "A frame in which a free body moves with constant velocity.",
+        "hi": "ऐसा तंत्र जिसमें मुक्त पिंड स्थिर वेग से चलता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare Galilean and Lorentz transformations.",
+        "hi": "गैलीलियन और लोरेंट्ज़ रूपांतरण की तुलना करें।"
+      },
+      "a": {
+        "en": "Galilean keeps time absolute; Lorentz mixes x and t and keeps c fixed, reducing to Galilean when v << c.",
+        "hi": "गैलीलियन समय को निरपेक्ष रखता है; लोरेंट्ज़ x और t को मिलाता है और c स्थिर रखता है, v << c पर गैलीलियन बनता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare length contraction and time dilation.",
+        "hi": "लंबाई संकुचन और काल वृद्धि की तुलना करें।"
+      },
+      "a": {
+        "en": "Moving lengths shrink by γ along the motion; moving clocks run slow by γ.",
+        "hi": "चलती लंबाइयाँ गति की दिशा में γ से घटती हैं; चलती घड़ियाँ γ से धीमी चलती हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Which experiment found no ether drift?",
+        "hi": "किस प्रयोग में ईथर बहाव नहीं मिला?"
+      },
+      "a": {
+        "en": "Michelson-Morley, 1887.",
+        "hi": "माइकलसन-मॉर्ले, 1887।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Where is time dilation used in daily technology?",
+        "hi": "काल वृद्धि का रोज़ की तकनीक में कहाँ उपयोग है?"
+      },
+      "a": {
+        "en": "GPS satellite clocks are corrected for special and general relativistic effects.",
+        "hi": "GPS उपग्रहों की घड़ियाँ विशेष और सामान्य सापेक्षिक प्रभावों के लिए सुधारी जाती हैं।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "What is γ at v = 0.6c?",
+        "hi": "v = 0.6c पर γ क्या है?"
+      },
+      "a": {
+        "en": "1.25, since sqrt(1 − 0.36) = 0.8.",
+        "hi": "1.25, क्योंकि sqrt(1 − 0.36) = 0.8।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Add 0.5c and 0.5c relativistically.",
+        "hi": "0.5c और 0.5c को सापेक्षिक रूप से जोड़ें।"
+      },
+      "a": {
+        "en": "u = 1.0c / 1.25 = 0.8c.",
+        "hi": "u = 1.0c / 1.25 = 0.8c।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A 1 m rod moves at 0.8c; its measured length?",
+        "hi": "1 m छड़ 0.8c से चलती है; मापी गई लंबाई?"
+      },
+      "a": {
+        "en": "0.6 m, since γ = 5/3.",
+        "hi": "0.6 m, क्योंकि γ = 5/3।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Two postulates and linearity fix the transformation.",
+        "hi": "दो अभिगृहीत और रैखिकता रूपांतरण तय करते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Postulates and Michelson-Morley.",
+          "hi": "अभिगृहीत और माइकलसन-मॉर्ले।"
+        },
+        {
+          "en": "Linear form and light pulse.",
+          "hi": "रैखिक रूप और प्रकाश स्पंद।"
+        },
+        {
+          "en": "Solve for γ.",
+          "hi": "γ निकालें।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: Galilean limit.",
+        "hi": "निष्कर्ष: गैलीलियन सीमा।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Moving clocks run slow, so muons survive.",
+        "hi": "चलती घड़ियाँ धीमी, इसलिए म्यूऑन बचते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Proper time and Δt = γτ0.",
+          "hi": "उचित काल और Δt = γτ0।"
+        },
+        {
+          "en": "Compute γ ≈ 7.1.",
+          "hi": "γ ≈ 7.1 निकालें।"
+        },
+        {
+          "en": "Distance ≈ 4.6 km.",
+          "hi": "दूरी ≈ 4.6 km।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: muon frame sees contraction.",
+        "hi": "निष्कर्ष: म्यूऑन तंत्र में संकुचन।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Differentiate Lorentz equations.",
+        "hi": "लोरेंट्ज़ समीकरणों का अवकलन करें।"
+      },
+      "headings": [
+        {
+          "en": "dx' and dt'.",
+          "hi": "dx' और dt'।"
+        },
+        {
+          "en": "Ratio gives formula.",
+          "hi": "अनुपात से सूत्र।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: u' = c gives c.",
+        "hi": "निष्कर्ष: u' = c से c।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Michelson and Morley's 1887 interferometer at Cleveland found no shift as Earth moved through the supposed ether.",
+      "hi": "माइकलसन और मॉर्ले के 1887 के क्लीवलैंड के व्यतिकरणमापी में पृथ्वी के कथित ईथर से गुज़रने पर कोई विस्थापन नहीं मिला।",
+      "source": "American Journal of Science, 1887"
+    },
+    {
+      "en": "In 1971 Hafele and Keating flew caesium clocks around the world and measured time shifts matching relativity.",
+      "hi": "1971 में हफ़ेले और कीटिंग ने सीज़ियम घड़ियों को विमान से दुनिया के चारों ओर उड़ाया और सापेक्षता से मेल खाते समय अंतर मापे।",
+      "source": "Science, 1972"
+    },
+    {
+      "en": "Muons at CERN's storage ring in 1977 lived about 29 times longer than at rest, matching γ.",
+      "hi": "1977 में CERN के भंडारण वलय में म्यूऑन विराम की तुलना में लगभग 29 गुना ज़्यादा जीवित रहे, जो γ से मेल खाता है।",
+      "source": "Bailey et al., Nature, 1977"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Albert Einstein",
+      "idea": {
+        "en": "The laws of physics and the speed of light are the same for all inertial observers.",
+        "hi": "भौतिकी के नियम और प्रकाश की चाल सभी जड़त्वीय प्रेक्षकों के लिए एक जैसे हैं।"
+      }
+    },
+    {
+      "name": "Hendrik Lorentz",
+      "idea": {
+        "en": "Coordinates transform between moving frames so that Maxwell's equations keep their form.",
+        "hi": "चलते तंत्रों के बीच निर्देशांक ऐसे बदलते हैं कि मैक्सवेल समीकरणों का रूप न बदले।"
+      }
+    }
+  ],
+  "links": [
+    "physics/phy-p1-08",
+    "physics/phy-p1-20"
+  ],
+  "diagram": {
+    "en": "Two frames S and S' drawn as axes, S' sliding right with arrow v; above, a rod shown shorter in S; below, a light clock with a vertical bouncing pulse in S' and a zigzag path in S.",
+    "hi": "दो तंत्र S और S' अक्षों की तरह, S' दाईं ओर v तीर के साथ खिसकता; ऊपर S में छोटी दिखती छड़; नीचे S' में सीधा उछलता स्पंद और S में ज़िगज़ैग पथ वाली प्रकाश घड़ी।"
+  },
+  "factsToCheck": [
+    "CERN muon g-2 1977 time dilation factor about 29 (Bailey et al.)",
+    "Hafele-Keating published in Science 1972"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

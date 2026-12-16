@@ -1,0 +1,292 @@
+{
+  "id": "elec-p2-03",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "electrical-engineering",
+  "paper": 2,
+  "why": {
+    "en": "Stability analysis is the heart of control systems in Electrical Engineering Paper 2 and is asked every year: Routh-Hurwitz tables, root locus sketches, Bode plots with gain and phase margins, and the Nyquist criterion. This note explains what each method shows, how to apply it step by step, and how the methods agree.",
+    "hi": "स्थिरता विश्लेषण इलेक्ट्रिकल इंजीनियरिंग पेपर 2 में नियंत्रण तंत्र का केंद्र है और हर साल पूछा जाता है: रूथ-हर्विट्ज़ सारणी, मूल बिंदुपथ रेखाचित्र, लब्धि और कला उपांत के साथ बोड आलेख, और नाइक्विस्ट मानदंड। यह नोट बताता है कि हर विधि क्या दिखाती है, उसे चरण-दर-चरण कैसे लगाएँ, और विधियाँ आपस में कैसे मेल खाती हैं।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Using the Routh-Hurwitz criterion, find the range of K for which the system with characteristic equation s³ + 6s² + 11s + 6 + K = 0 is stable.",
+        "hi": "रूथ-हर्विट्ज़ मानदंड से K का वह परास निकालिए जिसके लिए अभिलक्षणिक समीकरण s³ + 6s² + 11s + 6 + K = 0 वाला तंत्र स्थिर है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Sketch the root locus of G(s)H(s) = K/(s(s+2)(s+4)) and find the value of K at which it crosses the imaginary axis.",
+        "hi": "G(s)H(s) = K/(s(s+2)(s+4)) का मूल बिंदुपथ बनाइए और K का वह मान निकालिए जिस पर यह काल्पनिक अक्ष को पार करता है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Define gain margin and phase margin and explain how they are read from Bode and Nyquist plots.",
+        "hi": "लब्धि उपांत और कला उपांत की परिभाषा दीजिए और समझाइए कि इन्हें बोड और नाइक्विस्ट आलेखों से कैसे पढ़ा जाता है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    }
+  ],
+  "note": {
+    "en": "1. What stability means\nA linear time-invariant system is bounded-input bounded-output stable if every bounded input gives a bounded output. This holds exactly when all poles of the closed-loop transfer function lie in the left half of the s-plane. Poles on the imaginary axis give sustained oscillation, called marginal stability; any pole in the right half gives growing response. The closed-loop poles are roots of the characteristic equation 1 + G(s)H(s) = 0.\nWhy do right-half-plane poles cause instability?\n\n2. Routh-Hurwitz criterion\nRouth's 1877 method tells how many roots lie in the right half-plane without solving the equation. Arrange coefficients in the first two rows, compute the rest, and count sign changes in the first column; each change is one right-half-plane root. For s³ + 6s² + 11s + 6 + K = 0, the s¹ row element is (66 − 6 − K)/6, which must be positive, so K < 60; the s⁰ element 6 + K must be positive, so K > −6. Special cases are a zero in the first column, handled with a small ε, and an entire zero row, handled with the auxiliary polynomial, which gives the frequency of oscillation.\nWhat does an entire row of zeros indicate?\n\n3. Root locus\nEvans's root locus of 1948 shows how closed-loop poles move as gain K rises from zero to infinity. Branches start at open-loop poles and end at open-loop zeros or go to infinity along asymptotes. Rules give the real-axis segments, asymptote angles and centroid, breakaway points and imaginary-axis crossings. For K/(s(s+2)(s+4)), asymptotes are at 60, 180 and 300 degrees from a centroid of −2, and the locus crosses the jω axis at ω = sqrt(8) when K = 48.\nHow does adding a zero change the root locus?\n\n4. Bode plot and margins\nA Bode plot shows magnitude in decibels and phase against log frequency. Gain margin is how much gain can rise before instability, read at the phase crossover where phase is −180 degrees. Phase margin is how much extra lag is tolerable, read at the gain crossover where magnitude is 0 dB. Positive margins mean a stable closed loop for minimum-phase systems; a phase margin of about 45 to 60 degrees gives good damping.\nWhy does a small phase margin give an oscillatory response?\n\n5. Nyquist criterion\nNyquist in 1932 related closed-loop stability to the plot of G(jω)H(jω). Z = N + P, where P is the number of open-loop right-half-plane poles, N the number of clockwise encirclements of −1, and Z the closed-loop right-half-plane poles. Stability requires Z = 0. Nyquist handles time delays and unstable open loops, which Bode alone cannot.\nWhy can the Nyquist criterion handle time delay?",
+    "hi": "1. स्थिरता का अर्थ\nरैखिक काल-अपरिवर्ती तंत्र परिबद्ध-निवेश परिबद्ध-निर्गम स्थिर है अगर हर परिबद्ध निवेश परिबद्ध निर्गम दे। यह ठीक तब होता है जब बंद-लूप स्थानांतरण फलन के सभी ध्रुव s-तल के बाएँ आधे भाग में हों। काल्पनिक अक्ष पर ध्रुव लगातार दोलन देते हैं, जिसे सीमांत स्थिरता कहते हैं; दाएँ आधे भाग में कोई भी ध्रुव बढ़ती अनुक्रिया देता है। बंद-लूप ध्रुव अभिलक्षणिक समीकरण 1 + G(s)H(s) = 0 के मूल हैं।\nदाएँ आधे तल के ध्रुव अस्थिरता क्यों लाते हैं?\n\n2. रूथ-हर्विट्ज़ मानदंड\nरूथ की 1877 की विधि समीकरण हल किए बिना बताती है कि कितने मूल दाएँ आधे तल में हैं। गुणांकों को पहली दो पंक्तियों में रखें, बाक़ी निकालें, और पहले स्तंभ में चिह्न बदलाव गिनें; हर बदलाव एक दाएँ आधे तल का मूल है। s³ + 6s² + 11s + 6 + K = 0 के लिए s¹ पंक्ति का अवयव (66 − 6 − K)/6 है, जो धनात्मक होना चाहिए, इसलिए K < 60; s⁰ अवयव 6 + K धनात्मक होना चाहिए, इसलिए K > −6। विशेष स्थितियाँ हैं पहले स्तंभ में शून्य, जिसे छोटे ε से सँभाला जाता है, और पूरी शून्य पंक्ति, जिसे सहायक बहुपद से सँभाला जाता है, जो दोलन की आवृत्ति देता है।\nपूरी शून्य पंक्ति क्या दर्शाती है?\n\n3. मूल बिंदुपथ\nइवांस का 1948 का मूल बिंदुपथ दिखाता है कि लब्धि K के शून्य से अनंत तक बढ़ने पर बंद-लूप ध्रुव कैसे चलते हैं। शाखाएँ खुले-लूप ध्रुवों से शुरू होकर खुले-लूप शून्यों पर ख़त्म होती हैं या अनंतस्पर्शियों के साथ अनंत तक जाती हैं। नियम वास्तविक अक्ष के खंड, अनंतस्पर्शी कोण और केंद्रक, विच्छेद बिंदु और काल्पनिक अक्ष के प्रतिच्छेद देते हैं। K/(s(s+2)(s+4)) के लिए अनंतस्पर्शी −2 केंद्रक से 60, 180 और 300 डिग्री पर हैं, और बिंदुपथ K = 48 पर ω = sqrt(8) पर jω अक्ष पार करता है।\nएक शून्य जोड़ने से मूल बिंदुपथ कैसे बदलता है?\n\n4. बोड आलेख और उपांत\nबोड आलेख लघुगणकीय आवृत्ति के सापेक्ष डेसिबल में परिमाण और कला दिखाता है। लब्धि उपांत बताता है कि अस्थिरता से पहले लब्धि कितनी बढ़ सकती है, जो कला पारण पर पढ़ा जाता है जहाँ कला −180 डिग्री है। कला उपांत बताता है कि कितना अतिरिक्त पश्चता सहनीय है, जो लब्धि पारण पर पढ़ा जाता है जहाँ परिमाण 0 dB है। न्यूनतम-कला तंत्रों में धनात्मक उपांतों का अर्थ स्थिर बंद लूप है; लगभग 45 से 60 डिग्री का कला उपांत अच्छा अवमंदन देता है।\nछोटा कला उपांत दोलनी अनुक्रिया क्यों देता है?\n\n5. नाइक्विस्ट मानदंड\nनाइक्विस्ट ने 1932 में बंद-लूप स्थिरता को G(jω)H(jω) के आलेख से जोड़ा। Z = N + P, जहाँ P खुले-लूप के दाएँ आधे तल के ध्रुवों की संख्या, N बिंदु −1 के दक्षिणावर्त घेरों की संख्या, और Z बंद-लूप के दाएँ आधे तल के ध्रुव हैं। स्थिरता के लिए Z = 0 चाहिए। नाइक्विस्ट समय विलंब और अस्थिर खुले लूपों को सँभालता है, जो अकेला बोड नहीं कर सकता।\nनाइक्विस्ट मानदंड समय विलंब को कैसे सँभाल पाता है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "BIBO stability; pole locations.",
+      "Routh array; sign changes; ε and auxiliary polynomial; K range example.",
+      "Root locus rules; asymptotes, breakaway, jω crossing.",
+      "Bode GM and PM; Nyquist Z = N + P."
+    ],
+    "hi": [
+      "BIBO स्थिरता; ध्रुवों की स्थिति।",
+      "रूथ सारणी; चिह्न बदलाव; ε और सहायक बहुपद; K परास उदाहरण।",
+      "मूल बिंदुपथ नियम; अनंतस्पर्शी, विच्छेद, jω प्रतिच्छेद।",
+      "बोड GM और PM; नाइक्विस्ट Z = N + P।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is BIBO stability?",
+        "hi": "BIBO स्थिरता क्या है?"
+      },
+      "a": {
+        "en": "Every bounded input produces a bounded output.",
+        "hi": "हर परिबद्ध निवेश परिबद्ध निर्गम देता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is phase margin?",
+        "hi": "कला उपांत क्या है?"
+      },
+      "a": {
+        "en": "The extra phase lag at the gain crossover frequency that would bring the system to instability.",
+        "hi": "लब्धि पारण आवृत्ति पर वह अतिरिक्त कला पश्चता जो तंत्र को अस्थिरता तक ले आए।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a breakaway point?",
+        "hi": "विच्छेद बिंदु क्या है?"
+      },
+      "a": {
+        "en": "A point where root locus branches leave the real axis, found from dK/ds = 0.",
+        "hi": "वह बिंदु जहाँ मूल बिंदुपथ की शाखाएँ वास्तविक अक्ष छोड़ती हैं, dK/ds = 0 से।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare Routh-Hurwitz and Nyquist methods.",
+        "hi": "रूथ-हर्विट्ज़ और नाइक्विस्ट विधियों की तुलना करें।"
+      },
+      "a": {
+        "en": "Routh gives absolute stability from polynomial coefficients; Nyquist gives relative stability from frequency response and handles delays.",
+        "hi": "रूथ बहुपद गुणांकों से निरपेक्ष स्थिरता देता है; नाइक्विस्ट आवृत्ति अनुक्रिया से सापेक्ष स्थिरता देता है और विलंब सँभालता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare gain margin and phase margin.",
+        "hi": "लब्धि उपांत और कला उपांत की तुलना करें।"
+      },
+      "a": {
+        "en": "GM is read at phase crossover; PM at gain crossover; both measure distance from instability.",
+        "hi": "GM कला पारण पर; PM लब्धि पारण पर; दोनों अस्थिरता से दूरी मापते हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a system that is marginally stable.",
+        "hi": "सीमांत स्थिर तंत्र का उदाहरण दें।"
+      },
+      "a": {
+        "en": "An undamped LC circuit or ideal spring-mass system with poles on the jω axis.",
+        "hi": "अनवमंदित LC परिपथ या jω अक्ष पर ध्रुवों वाला आदर्श स्प्रिंग-द्रव्यमान तंत्र।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a common cause of reduced phase margin in practice.",
+        "hi": "व्यवहार में कला उपांत घटने का आम कारण बताएँ।"
+      },
+      "a": {
+        "en": "Time delay in sensors or communication links.",
+        "hi": "संवेदकों या संचार कड़ियों में समय विलंब।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Characteristic equation s² + 4s + K = 0. Stable for which K?",
+        "hi": "अभिलक्षणिक समीकरण s² + 4s + K = 0। किस K के लिए स्थिर?"
+      },
+      "a": {
+        "en": "K > 0.",
+        "hi": "K > 0।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Gain margin is 6 dB. By what factor can gain rise?",
+        "hi": "लब्धि उपांत 6 dB है। लब्धि कितने गुना बढ़ सकती है?"
+      },
+      "a": {
+        "en": "About 2 times.",
+        "hi": "लगभग 2 गुना।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Open loop has one RHP pole and Nyquist plot encircles −1 once anticlockwise. Stable?",
+        "hi": "खुले लूप में एक RHP ध्रुव है और नाइक्विस्ट आलेख −1 को एक बार वामावर्त घेरता है। स्थिर?"
+      },
+      "a": {
+        "en": "Yes: N = −1, P = 1, so Z = 0.",
+        "hi": "हाँ: N = −1, P = 1, इसलिए Z = 0।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "First column decides.",
+        "hi": "पहला स्तंभ तय करता है।"
+      },
+      "headings": [
+        {
+          "en": "Build the array.",
+          "hi": "सारणी बनाएँ।"
+        },
+        {
+          "en": "Conditions on K.",
+          "hi": "K पर शर्तें।"
+        },
+        {
+          "en": "Range.",
+          "hi": "परास।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: K = 60 oscillation.",
+        "hi": "निष्कर्ष: K = 60 पर दोलन।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Poles move with gain.",
+        "hi": "ध्रुव लब्धि के साथ चलते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Poles and real-axis segments.",
+          "hi": "ध्रुव और वास्तविक अक्ष खंड।"
+        },
+        {
+          "en": "Asymptotes and centroid.",
+          "hi": "अनंतस्पर्शी और केंद्रक।"
+        },
+        {
+          "en": "Breakaway.",
+          "hi": "विच्छेद।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: K = 48 at jω.",
+        "hi": "निष्कर्ष: jω पर K = 48।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Two crossovers, two margins.",
+        "hi": "दो पारण, दो उपांत।"
+      },
+      "headings": [
+        {
+          "en": "Definitions.",
+          "hi": "परिभाषाएँ।"
+        },
+        {
+          "en": "Bode reading.",
+          "hi": "बोड से पढ़ना।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: Nyquist reading.",
+        "hi": "निष्कर्ष: नाइक्विस्ट से पढ़ना।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Harry Nyquist published his regeneration theory at Bell Labs in 1932 to explain feedback amplifier oscillations.",
+      "hi": "हैरी नाइक्विस्ट ने 1932 में बेल लैब्स में फ़ीडबैक प्रवर्धक दोलनों को समझाने के लिए अपना पुनर्जनन सिद्धांत प्रकाशित किया।",
+      "source": "Bell System Technical Journal, 1932"
+    },
+    {
+      "en": "Walter Evans introduced the root locus method in 1948 while working on aircraft control.",
+      "hi": "वॉल्टर इवांस ने 1948 में विमान नियंत्रण पर काम करते हुए मूल बिंदुपथ विधि शुरू की।",
+      "source": "Evans, AIEE Transactions, 1948"
+    },
+    {
+      "en": "ISRO launch vehicle autopilots are designed with gain and phase margins to stay stable despite fuel slosh and structural flexibility.",
+      "hi": "इसरो के प्रक्षेपण यानों के स्वचालक ईंधन हिलोर और संरचनात्मक लचीलेपन के बावजूद स्थिर रहने के लिए लब्धि और कला उपांतों के साथ डिज़ाइन किए जाते हैं।",
+      "source": "ISRO technical publications on launch vehicle control"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Edward Routh",
+      "idea": {
+        "en": "The number of unstable roots can be counted from a table of polynomial coefficients.",
+        "hi": "अस्थिर मूलों की संख्या बहुपद गुणांकों की सारणी से गिनी जा सकती है।"
+      }
+    },
+    {
+      "name": "Harry Nyquist",
+      "idea": {
+        "en": "Closed-loop stability can be read from encirclements of the open-loop frequency plot.",
+        "hi": "बंद-लूप स्थिरता खुले-लूप आवृत्ति आलेख के घेरों से पढ़ी जा सकती है।"
+      }
+    }
+  ],
+  "links": [
+    "electrical-engineering/elec-p2-02",
+    "electrical-engineering/elec-p2-04",
+    "electrical-engineering/elec-p2-01",
+    "electrical-engineering/elec-p1-05"
+  ],
+  "diagram": {
+    "en": "An s-plane with left half shaded and labelled stable, crosses for poles and a root locus with three branches; beside it a Bode plot with magnitude crossing 0 dB and phase crossing −180°, with the gain and phase margins marked by arrows.",
+    "hi": "s-तल जिसका बायाँ आधा छायांकित और स्थिर लिखा, ध्रुवों के लिए क्रॉस और तीन शाखाओं वाला मूल बिंदुपथ; बगल में बोड आलेख जिसमें परिमाण 0 dB और कला −180° पार करते, लब्धि और कला उपांत तीरों से चिह्नित।"
+  },
+  "factsToCheck": [
+    "Root locus jω crossing: s³+6s²+8s+K; Routh K=48, ω²=8"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

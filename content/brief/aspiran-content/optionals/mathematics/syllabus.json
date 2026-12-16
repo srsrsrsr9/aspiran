@@ -1,0 +1,545 @@
+{
+  "id": "opt-mathematics-syllabus",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mathematics",
+  "papers": [
+    {
+      "paper": 1,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Linear algebra",
+            "hi": "1. रैखिक बीजगणित"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "math-p1-01",
+              "title": {
+                "en": "Vector spaces over R and C: linear dependence, subspaces, bases and dimension",
+                "hi": "R और C पर सदिश समष्टियाँ: रैखिक आश्रितता, उपसमष्टियाँ, आधार और विमा"
+              }
+            },
+            {
+              "n": 2,
+              "id": "math-p1-02",
+              "title": {
+                "en": "Linear transformations: rank, nullity and the matrix of a linear transformation",
+                "hi": "रैखिक रूपांतरण: जाति, शून्यता और रैखिक रूपांतरण का आव्यूह"
+              }
+            },
+            {
+              "n": 3,
+              "id": "math-p1-03",
+              "title": {
+                "en": "Algebra of matrices: row and column reduction, echelon form, congruence and similarity, rank and inverse",
+                "hi": "आव्यूहों का बीजगणित: पंक्ति और स्तंभ समानयन, सोपानक रूप, सर्वांगसमता और समरूपता, जाति और व्युत्क्रम"
+              }
+            },
+            {
+              "n": 4,
+              "id": "math-p1-04",
+              "title": {
+                "en": "Systems of linear equations",
+                "hi": "रैखिक समीकरण निकाय"
+              }
+            },
+            {
+              "n": 5,
+              "id": "math-p1-05",
+              "title": {
+                "en": "Eigenvalues and eigenvectors, characteristic polynomial, Cayley-Hamilton theorem",
+                "hi": "आइगेन मान और आइगेन सदिश, अभिलक्षणिक बहुपद, कैली-हैमिल्टन प्रमेय"
+              }
+            },
+            {
+              "n": 6,
+              "id": "math-p1-06",
+              "title": {
+                "en": "Symmetric, skew-symmetric, Hermitian, skew-Hermitian, orthogonal and unitary matrices and their eigenvalues",
+                "hi": "सममित, विषम-सममित, हर्मिटी, विषम-हर्मिटी, लांबिक और ऐकिक आव्यूह और उनके आइगेन मान"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Calculus",
+            "hi": "2. कलन"
+          },
+          "nodes": [
+            {
+              "n": 7,
+              "id": "math-p1-07",
+              "title": {
+                "en": "Real numbers, limits, continuity, differentiability, mean value theorem, Taylor's theorem",
+                "hi": "वास्तविक संख्याएँ, सीमा, सांतत्य, अवकलनीयता, माध्यमान प्रमेय, टेलर प्रमेय"
+              }
+            },
+            {
+              "n": 8,
+              "id": "math-p1-08",
+              "title": {
+                "en": "Indeterminate forms, maxima and minima, asymptotes and curve tracing",
+                "hi": "अनिर्धार्य रूप, उच्चिष्ठ और निम्निष्ठ, अनंतस्पर्शी और वक्र अनुरेखण"
+              }
+            },
+            {
+              "n": 9,
+              "id": "math-p1-09",
+              "title": {
+                "en": "Functions of two or three variables: limits, continuity, partial derivatives, extrema, Lagrange multipliers, Jacobian",
+                "hi": "दो या तीन चरों के फलन: सीमा, सांतत्य, आंशिक अवकलज, चरम मान, लग्रांज गुणक, जैकोबियन"
+              }
+            },
+            {
+              "n": 10,
+              "id": "math-p1-10",
+              "title": {
+                "en": "Riemann integral, indefinite and improper integrals",
+                "hi": "रीमान समाकल, अनिश्चित और अनुचित समाकल"
+              }
+            },
+            {
+              "n": 11,
+              "id": "math-p1-11",
+              "title": {
+                "en": "Double and triple integrals; areas, surfaces and volumes",
+                "hi": "द्वि और त्रि समाकल; क्षेत्रफल, पृष्ठ और आयतन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Analytic geometry",
+            "hi": "3. विश्लेषिक ज्यामिति"
+          },
+          "nodes": [
+            {
+              "n": 12,
+              "id": "math-p1-12",
+              "title": {
+                "en": "Cartesian and polar coordinates in three dimensions; straight lines and shortest distance between skew lines; the plane",
+                "hi": "त्रिविमीय कार्तीय और ध्रुवीय निर्देशांक; सरल रेखाएँ और विषमतलीय रेखाओं के बीच न्यूनतम दूरी; समतल"
+              }
+            },
+            {
+              "n": 13,
+              "id": "math-p1-13",
+              "title": {
+                "en": "Second-degree equations in three variables and reduction to canonical form",
+                "hi": "तीन चरों में द्वितीय घात समीकरण और विहित रूप में समानयन"
+              }
+            },
+            {
+              "n": 14,
+              "id": "math-p1-14",
+              "title": {
+                "en": "Sphere, cone and cylinder",
+                "hi": "गोला, शंकु और बेलन"
+              }
+            },
+            {
+              "n": 15,
+              "id": "math-p1-15",
+              "title": {
+                "en": "Paraboloid, ellipsoid and hyperboloids of one and two sheets",
+                "hi": "परवलयज, दीर्घवृत्तज और एक तथा दो पृष्ठी अतिपरवलयज"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Ordinary differential equations",
+            "hi": "4. साधारण अवकल समीकरण"
+          },
+          "nodes": [
+            {
+              "n": 16,
+              "id": "math-p1-16",
+              "title": {
+                "en": "Formulation; first-order first-degree equations; integrating factor; orthogonal trajectories",
+                "hi": "निरूपण; प्रथम कोटि प्रथम घात समीकरण; समाकलन गुणक; लांबिक संछेदी"
+              }
+            },
+            {
+              "n": 17,
+              "id": "math-p1-17",
+              "title": {
+                "en": "First-order equations not of first degree; Clairaut's equation; singular solutions",
+                "hi": "प्रथम कोटि पर प्रथम घात से भिन्न समीकरण; क्लैरो समीकरण; विचित्र हल"
+              }
+            },
+            {
+              "n": 18,
+              "id": "math-p1-18",
+              "title": {
+                "en": "Higher-order linear equations with constant coefficients",
+                "hi": "अचर गुणांकों वाले उच्च कोटि रैखिक समीकरण"
+              }
+            },
+            {
+              "n": 19,
+              "id": "math-p1-19",
+              "title": {
+                "en": "Second-order equations with variable coefficients; Euler-Cauchy equation; variation of parameters",
+                "hi": "चर गुणांकों वाले द्वितीय कोटि समीकरण; ऑयलर-कॉशी समीकरण; प्राचल विचरण"
+              }
+            },
+            {
+              "n": 20,
+              "id": "math-p1-20",
+              "title": {
+                "en": "Laplace and inverse Laplace transforms and initial value problems",
+                "hi": "लाप्लास और प्रतिलोम लाप्लास रूपांतर और प्रारंभिक मान समस्याएँ"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "5. Dynamics and statics",
+            "hi": "5. गतिकी और स्थैतिकी"
+          },
+          "nodes": [
+            {
+              "n": 21,
+              "id": "math-p1-21",
+              "title": {
+                "en": "Rectilinear motion, simple harmonic motion, motion in a plane, projectiles, constrained motion",
+                "hi": "सरल रेखीय गति, सरल आवर्त गति, समतल में गति, प्रक्षेप्य, प्रतिबंधित गति"
+              }
+            },
+            {
+              "n": 22,
+              "id": "math-p1-22",
+              "title": {
+                "en": "Work and energy; Kepler's laws and orbits under central forces",
+                "hi": "कार्य और ऊर्जा; केप्लर के नियम और केंद्रीय बलों के अधीन कक्षाएँ"
+              }
+            },
+            {
+              "n": 23,
+              "id": "math-p1-23",
+              "title": {
+                "en": "Equilibrium of particles; friction; common catenary; virtual work; stability; forces in three dimensions",
+                "hi": "कणों का संतुलन; घर्षण; साधारण कैटिनरी; कल्पित कार्य; स्थायित्व; त्रिविमीय बल"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "6. Vector analysis",
+            "hi": "6. सदिश विश्लेषण"
+          },
+          "nodes": [
+            {
+              "n": 24,
+              "id": "math-p1-24",
+              "title": {
+                "en": "Scalar and vector fields; gradient, divergence and curl; vector identities",
+                "hi": "अदिश और सदिश क्षेत्र; प्रवणता, अपसरण और कर्ल; सदिश सर्वसमिकाएँ"
+              }
+            },
+            {
+              "n": 25,
+              "id": "math-p1-25",
+              "title": {
+                "en": "Curves in space: curvature, torsion and the Serret-Frenet formulae",
+                "hi": "आकाशीय वक्र: वक्रता, ऐंठन और सेरे-फ़्रेने सूत्र"
+              }
+            },
+            {
+              "n": 26,
+              "id": "math-p1-26",
+              "title": {
+                "en": "Gauss and Stokes theorems; Green's identities",
+                "hi": "गाउस और स्टोक्स प्रमेय; ग्रीन सर्वसमिकाएँ"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paper": 2,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Algebra",
+            "hi": "1. बीजगणित"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "math-p2-01",
+              "title": {
+                "en": "Groups, subgroups, cyclic groups, cosets and Lagrange's theorem",
+                "hi": "समूह, उपसमूह, चक्रीय समूह, सहसमुच्चय और लग्रांज प्रमेय"
+              }
+            },
+            {
+              "n": 2,
+              "id": "math-p2-02",
+              "title": {
+                "en": "Normal subgroups, quotient groups, homomorphisms and isomorphism theorems; permutation groups and Cayley's theorem",
+                "hi": "प्रसामान्य उपसमूह, विभाग समूह, समाकारिता और तुल्याकारिता प्रमेय; क्रमचय समूह और कैली प्रमेय"
+              }
+            },
+            {
+              "n": 3,
+              "id": "math-p2-03",
+              "title": {
+                "en": "Rings, subrings, ideals and ring homomorphisms",
+                "hi": "वलय, उपवलय, गुणजावली और वलय समाकारिता"
+              }
+            },
+            {
+              "n": 4,
+              "id": "math-p2-04",
+              "title": {
+                "en": "Integral domains, PIDs, Euclidean domains, UFDs; fields and quotient fields",
+                "hi": "पूर्णांकीय प्रांत, मुख्य गुणजावली प्रांत, यूक्लिडीय प्रांत, अद्वितीय गुणनखंडन प्रांत; क्षेत्र और विभाग क्षेत्र"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Real analysis",
+            "hi": "2. वास्तविक विश्लेषण"
+          },
+          "nodes": [
+            {
+              "n": 5,
+              "id": "math-p2-05",
+              "title": {
+                "en": "The real number system; sequences, Cauchy sequences and completeness",
+                "hi": "वास्तविक संख्या निकाय; अनुक्रम, कॉशी अनुक्रम और पूर्णता"
+              }
+            },
+            {
+              "n": 6,
+              "id": "math-p2-06",
+              "title": {
+                "en": "Series: convergence, absolute and conditional convergence, rearrangement",
+                "hi": "श्रेणी: अभिसरण, निरपेक्ष और सप्रतिबंध अभिसरण, पुनर्विन्यास"
+              }
+            },
+            {
+              "n": 7,
+              "id": "math-p2-07",
+              "title": {
+                "en": "Continuity, uniform continuity and continuous functions on compact sets",
+                "hi": "सांतत्य, एकसमान सांतत्य और संहत समुच्चयों पर संतत फलन"
+              }
+            },
+            {
+              "n": 8,
+              "id": "math-p2-08",
+              "title": {
+                "en": "Riemann integral, improper integrals, fundamental theorems of integral calculus",
+                "hi": "रीमान समाकल, अनुचित समाकल, समाकलन गणित के मूल प्रमेय"
+              }
+            },
+            {
+              "n": 9,
+              "id": "math-p2-09",
+              "title": {
+                "en": "Uniform convergence of sequences and series of functions; functions of several variables",
+                "hi": "फलनों के अनुक्रमों और श्रेणियों का एकसमान अभिसरण; अनेक चरों के फलन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Complex analysis",
+            "hi": "3. सम्मिश्र विश्लेषण"
+          },
+          "nodes": [
+            {
+              "n": 10,
+              "id": "math-p2-10",
+              "title": {
+                "en": "Analytic functions and the Cauchy-Riemann equations",
+                "hi": "विश्लेषिक फलन और कॉशी-रीमान समीकरण"
+              }
+            },
+            {
+              "n": 11,
+              "id": "math-p2-11",
+              "title": {
+                "en": "Cauchy's theorem and integral formula; power series and Taylor series",
+                "hi": "कॉशी प्रमेय और समाकल सूत्र; घात श्रेणी और टेलर श्रेणी"
+              }
+            },
+            {
+              "n": 12,
+              "id": "math-p2-12",
+              "title": {
+                "en": "Singularities, Laurent series, residue theorem and contour integration",
+                "hi": "विचित्रताएँ, लोराँ श्रेणी, अवशेष प्रमेय और कंटूर समाकलन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Linear programming",
+            "hi": "4. रैखिक प्रोग्रामन"
+          },
+          "nodes": [
+            {
+              "n": 13,
+              "id": "math-p2-13",
+              "title": {
+                "en": "LP problems: basic, feasible and optimal solutions; graphical and simplex methods",
+                "hi": "LP समस्याएँ: आधारी, सुसंगत और इष्टतम हल; आलेखी और सिम्प्लेक्स विधियाँ"
+              }
+            },
+            {
+              "n": 14,
+              "id": "math-p2-14",
+              "title": {
+                "en": "Duality; transportation and assignment problems",
+                "hi": "द्वैतता; परिवहन और नियतन समस्याएँ"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "5. Partial differential equations",
+            "hi": "5. आंशिक अवकल समीकरण"
+          },
+          "nodes": [
+            {
+              "n": 15,
+              "id": "math-p2-15",
+              "title": {
+                "en": "Formulation of PDEs; first-order quasilinear equations; Cauchy's method of characteristics",
+                "hi": "आंशिक अवकल समीकरणों का निरूपण; प्रथम कोटि अर्ध-रैखिक समीकरण; कॉशी की अभिलक्षण विधि"
+              }
+            },
+            {
+              "n": 16,
+              "id": "math-p2-16",
+              "title": {
+                "en": "Second-order linear PDEs with constant coefficients; canonical form",
+                "hi": "अचर गुणांकों वाले द्वितीय कोटि रैखिक आंशिक समीकरण; विहित रूप"
+              }
+            },
+            {
+              "n": 17,
+              "id": "math-p2-17",
+              "title": {
+                "en": "Vibrating string, heat equation and Laplace equation",
+                "hi": "कंपित डोरी, ऊष्मा समीकरण और लाप्लास समीकरण"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "6. Numerical analysis and computer programming",
+            "hi": "6. संख्यात्मक विश्लेषण और कंप्यूटर प्रोग्रामन"
+          },
+          "nodes": [
+            {
+              "n": 18,
+              "id": "math-p2-18",
+              "title": {
+                "en": "Roots of equations: bisection, regula falsi, Newton-Raphson",
+                "hi": "समीकरणों के मूल: द्विविभाजन, रेगुला फ़ाल्सी, न्यूटन-रैफ़सन"
+              }
+            },
+            {
+              "n": 19,
+              "id": "math-p2-19",
+              "title": {
+                "en": "Linear systems: Gaussian elimination, Gauss-Jordan and Gauss-Seidel; interpolation (Newton and Lagrange)",
+                "hi": "रैखिक निकाय: गाउसीय विलोपन, गाउस-जॉर्डन और गाउस-सीडल; अंतर्वेशन (न्यूटन और लग्रांज)"
+              }
+            },
+            {
+              "n": 20,
+              "id": "math-p2-20",
+              "title": {
+                "en": "Numerical integration and numerical solution of ODEs: trapezoidal, Simpson, Gaussian quadrature, Euler, Runge-Kutta",
+                "hi": "संख्यात्मक समाकलन और साधारण अवकल समीकरणों का संख्यात्मक हल: समलंबी, सिम्पसन, गाउसीय क्षेत्रकलन, ऑयलर, रंगे-कुट्टा"
+              }
+            },
+            {
+              "n": 21,
+              "id": "math-p2-21",
+              "title": {
+                "en": "Number systems: binary, octal, hexadecimal, conversions and representation of integers and reals",
+                "hi": "संख्या पद्धतियाँ: द्विआधारी, अष्टआधारी, षोडशआधारी, रूपांतरण और पूर्णांकों तथा वास्तविक संख्याओं का निरूपण"
+              }
+            },
+            {
+              "n": 22,
+              "id": "math-p2-22",
+              "title": {
+                "en": "Computer systems and memory; logic gates, truth tables, Boolean algebra and normal forms; algorithms and flow charts",
+                "hi": "कंप्यूटर तंत्र और स्मृति; तर्क द्वार, सत्यता सारणी, बूलीय बीजगणित और प्रसामान्य रूप; एल्गोरिद्म और प्रवाह चित्र"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "7. Mechanics and fluid dynamics",
+            "hi": "7. यांत्रिकी और तरल गतिकी"
+          },
+          "nodes": [
+            {
+              "n": 23,
+              "id": "math-p2-23",
+              "title": {
+                "en": "Generalised coordinates, D'Alembert's principle, Lagrange's and Hamilton's equations",
+                "hi": "व्यापकीकृत निर्देशांक, डालांबेर सिद्धांत, लग्रांज और हैमिल्टन समीकरण"
+              }
+            },
+            {
+              "n": 24,
+              "id": "math-p2-24",
+              "title": {
+                "en": "Moment of inertia and motion of rigid bodies in two dimensions",
+                "hi": "जड़त्व आघूर्ण और दो विमाओं में दृढ़ पिंडों की गति"
+              }
+            },
+            {
+              "n": 25,
+              "id": "math-p2-25",
+              "title": {
+                "en": "Equation of continuity, Euler's equation, streamlines and potential flow",
+                "hi": "सांतत्य समीकरण, ऑयलर समीकरण, धारा रेखाएँ और विभव प्रवाह"
+              }
+            },
+            {
+              "n": 26,
+              "id": "math-p2-26",
+              "title": {
+                "en": "Two-dimensional and axisymmetric motion; sources, sinks and vortex motion; Navier-Stokes equation",
+                "hi": "द्विविमीय और अक्षसममित गति; स्रोत, अभिगम और भ्रमिल गति; नेवियर-स्टोक्स समीकरण"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "factsToCheck": [
+    "Syllabus text taken from UPSC Examination Notice No. 05/2026-CSE dated 04.02.2026 (Civil Services Examination 2026, Appendix I Section III, optional subjects), opened 2026-12-14 as a PDF copy of the notice, because the redesigned upsc.gov.in did not list the notice that day; check the wording against the copy on upsc.gov.in",
+    "Long UPSC syllabus items were split, and very short ones grouped, to make study-sized nodes; the split is an editorial choice, not UPSC's. Hindi titles are our own wording; check them against UPSC's Hindi notification"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

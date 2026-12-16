@@ -1,0 +1,343 @@
+{
+  "id": "opt-chemistry-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "chemistry",
+  "scope": {
+    "en": "The 25 Chemistry nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "रसायन विज्ञान के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "chem-p1-16",
+      "paper": 1,
+      "title": {
+        "en": "Coordination chemistry: valence bond and crystal field theories; magnetism and electronic spectra of complexes",
+        "hi": "उपसहसंयोजन रसायन: संयोजकता आबंध और क्रिस्टल क्षेत्र सिद्धांत; संकुलों का चुंबकत्व और इलेक्ट्रॉनिक स्पेक्ट्रम"
+      },
+      "why": {
+        "en": "Crystal field theory is asked every year.",
+        "hi": "क्रिस्टल क्षेत्र सिद्धांत हर साल पूछा जाता है।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "chem-p1-03",
+      "paper": 1,
+      "title": {
+        "en": "Valence bond and molecular orbital theories: resonance, LCAO, homonuclear and heteronuclear diatomics, bond order",
+        "hi": "संयोजकता आबंध और आण्विक कक्षक सिद्धांत: अनुनाद, LCAO, समनाभिकीय और विषमनाभिकीय द्विपरमाणुक, आबंध कोटि"
+      },
+      "why": {
+        "en": "MO theory and bond order are standard questions.",
+        "hi": "आण्विक कक्षक सिद्धांत और आबंध कोटि मानक सवाल हैं।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "chem-p2-09",
+      "paper": 2,
+      "title": {
+        "en": "Pericyclic reactions: Woodward-Hoffmann rules, electrocyclic, cycloaddition and sigmatropic reactions, FMO approach",
+        "hi": "परिचक्रीय अभिक्रियाएँ: वुडवर्ड-हॉफ़मान नियम, इलेक्ट्रोचक्रीय, चक्रीयोजन और सिग्माट्रोपिक अभिक्रियाएँ, FMO दृष्टिकोण"
+      },
+      "why": {
+        "en": "Woodward-Hoffmann rules are a favourite organic question.",
+        "hi": "वुडवर्ड-हॉफ़मान नियम पसंदीदा कार्बनिक सवाल है।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "chem-p1-12",
+      "paper": 1,
+      "title": {
+        "en": "Chemical kinetics: rate laws, complex and chain reactions, temperature effects, fast reactions, collision and transition state theories",
+        "hi": "रासायनिक बलगतिकी: दर नियम, जटिल और शृंखला अभिक्रियाएँ, ताप का प्रभाव, तीव्र अभिक्रियाएँ, संघट्ट और संक्रमण अवस्था सिद्धांत"
+      },
+      "why": {
+        "en": "Kinetics and rate theories are reliable marks.",
+        "hi": "बलगतिकी और दर सिद्धांत भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "chem-p1-08",
+      "paper": 1,
+      "title": {
+        "en": "Thermodynamics: second and third laws, entropy, free energy, Maxwell relations, J-T effect, equilibrium criteria",
+        "hi": "ऊष्मागतिकी: द्वितीय और तृतीय नियम, एन्ट्रॉपी, मुक्त ऊर्जा, मैक्सवेल संबंध, J-T प्रभाव, साम्य के मानदंड"
+      },
+      "why": {
+        "en": "Entropy and free energy are core physical chemistry.",
+        "hi": "एन्ट्रॉपी और मुक्त ऊर्जा भौतिक रसायन का केंद्र हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "chem-p2-07",
+      "paper": 2,
+      "title": {
+        "en": "Molecular rearrangements: pinacol, Hofmann, Beckmann, Baeyer-Villiger, Favorskii, Fries, Claisen, Cope, Stevens, Wagner-Meerwein",
+        "hi": "आण्विक पुनर्विन्यास: पिनाकोल, हॉफ़मान, बेकमान, बेयर-विलिगर, फ़ेवोर्स्की, फ़्राइस, क्लाइज़न, कोप, स्टीवेंस, वैग्नर-मीरवाइन"
+      },
+      "why": {
+        "en": "Named rearrangements are asked often.",
+        "hi": "नामित पुनर्विन्यास अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "chem-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Proton NMR and mass spectrometry: chemical shift, coupling; parent, base and metastable peaks, McLafferty rearrangement",
+        "hi": "प्रोटॉन NMR और द्रव्यमान स्पेक्ट्रममिति: रासायनिक विस्थापन, युग्मन; जनक, आधार और मितस्थायी शिखर, मैक्लैफ़र्टी पुनर्विन्यास"
+      },
+      "why": {
+        "en": "NMR and mass spectra problems recur.",
+        "hi": "NMR और द्रव्यमान स्पेक्ट्रम समस्याएँ बार-बार आती हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "chem-p2-04",
+      "paper": 2,
+      "title": {
+        "en": "Substitution reactions: SN1, SN2, SNi, neighbouring groups; aromatic and heterocyclic substitution",
+        "hi": "प्रतिस्थापन अभिक्रियाएँ: SN1, SN2, SNi, पड़ोसी समूह; ऐरोमैटिक और विषमचक्रीय प्रतिस्थापन"
+      },
+      "why": {
+        "en": "SN1 and SN2 are basic mechanism questions.",
+        "hi": "SN1 और SN2 मूल क्रियाविधि सवाल हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "chem-p1-01",
+      "paper": 1,
+      "title": {
+        "en": "Atomic structure: uncertainty principle, Schrodinger equation, particle in a box, quantum numbers, hydrogen wave functions, shapes of orbitals",
+        "hi": "परमाणु संरचना: अनिश्चितता सिद्धांत, श्रोडिंगर समीकरण, बॉक्स में कण, क्वांटम संख्याएँ, हाइड्रोजन तरंग फलन, कक्षकों की आकृतियाँ"
+      },
+      "why": {
+        "en": "Particle in a box and orbitals open Paper 1.",
+        "hi": "बॉक्स में कण और कक्षक पेपर 1 की शुरुआत हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "chem-p1-04",
+      "paper": 1,
+      "title": {
+        "en": "Solid state: crystal systems, unit cells, Bragg's law, close packing, radius ratio, common structures, defects, semiconductors",
+        "hi": "ठोस अवस्था: क्रिस्टल निकाय, एकक कोष्ठिका, ब्रैग नियम, निविड संकुलन, त्रिज्या अनुपात, सामान्य संरचनाएँ, दोष, अर्धचालक"
+      },
+      "why": {
+        "en": "Crystal structures and Bragg's law are standard.",
+        "hi": "क्रिस्टल संरचनाएँ और ब्रैग नियम मानक हैं।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "chem-p1-10",
+      "paper": 1,
+      "title": {
+        "en": "Electrochemistry: Debye-Huckel theory; galvanic and concentration cells; emf; fuel cells and batteries",
+        "hi": "वैद्युत रसायन: डिबाय-हकल सिद्धांत; गैल्वेनी और सांद्रता सेल; विद्युत वाहक बल; ईंधन सेल और बैटरियाँ"
+      },
+      "why": {
+        "en": "Cells and Debye-Huckel theory are frequent.",
+        "hi": "सेल और डिबाय-हकल सिद्धांत आम हैं।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "chem-p1-18",
+      "paper": 1,
+      "title": {
+        "en": "Organometallics: EAN rule, metal carbonyls, nitrosyls, olefin, alkyne and cyclopentadienyl complexes, oxidative addition, insertion, metal clusters",
+        "hi": "कार्बधात्विक: EAN नियम, धातु कार्बोनिल, नाइट्रोसिल, ओलिफ़िन, ऐल्काइन और साइक्लोपेंटाडाइनिल संकुल, ऑक्सीकारी योग, निवेशन, धातु गुच्छ"
+      },
+      "why": {
+        "en": "Metal carbonyls and the 18-electron rule recur.",
+        "hi": "धातु कार्बोनिल और 18-इलेक्ट्रॉन नियम बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "chem-p2-08",
+      "paper": 2,
+      "title": {
+        "en": "Named reactions and condensations: aldol, Claisen, Dieckmann, Perkin, Knoevenagel, Wittig, Clemmensen, Wolff-Kishner, Cannizzaro and others",
+        "hi": "नामित अभिक्रियाएँ और संघनन: ऐल्डोल, क्लाइज़न, डीकमान, पर्किन, नोवेनागेल, विटिग, क्लीमेन्सन, वोल्फ़-किश्नर, कैनिज़ारो और अन्य"
+      },
+      "why": {
+        "en": "Named reactions are reliable short questions.",
+        "hi": "नामित अभिक्रियाएँ भरोसेमंद छोटे सवाल हैं।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "chem-p2-03",
+      "paper": 2,
+      "title": {
+        "en": "Reactive intermediates: carbocations, carbanions, free radicals, carbenes, benzynes, nitrenes",
+        "hi": "सक्रिय मध्यवर्ती: कार्बोधनायन, कार्बऋणायन, मुक्त मूलक, कार्बीन, बेंज़ाइन, नाइट्रीन"
+      },
+      "why": {
+        "en": "Carbocations and carbenes are asked often.",
+        "hi": "कार्बोधनायन और कार्बीन अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "chem-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Phase equilibria and solutions: Clausius-Clapeyron, phase diagrams, binary systems, partial molar and excess functions",
+        "hi": "प्रावस्था साम्य और विलयन: क्लॉसियस-क्लैपेरॉन, प्रावस्था आरेख, द्विअंगी निकाय, आंशिक मोलर और आधिक्य फलन"
+      },
+      "why": {
+        "en": "Phase diagrams are a regular question.",
+        "hi": "प्रावस्था आरेख नियमित सवाल है।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "chem-p1-14",
+      "paper": 1,
+      "title": {
+        "en": "Surface phenomena and catalysis: adsorption, Langmuir and BET isotherms, heterogeneous catalysis",
+        "hi": "पृष्ठ परिघटना और उत्प्रेरण: अधिशोषण, लैंगम्यूर और BET समतापी, विषमांगी उत्प्रेरण"
+      },
+      "why": {
+        "en": "Langmuir and BET isotherms are frequent.",
+        "hi": "लैंगम्यूर और BET समतापी आम हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "chem-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "f-block elements: lanthanides and actinides, separation, oxidation states, magnetic and spectral properties, lanthanide contraction",
+        "hi": "f-ब्लॉक तत्त्व: लैंथेनाइड और ऐक्टिनाइड, पृथक्करण, ऑक्सीकरण अवस्थाएँ, चुंबकीय और स्पेक्ट्रमी गुण, लैंथेनाइड संकुचन"
+      },
+      "why": {
+        "en": "Lanthanide contraction is a classic short question.",
+        "hi": "लैंथेनाइड संकुचन प्रसिद्ध छोटा सवाल है।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "chem-p1-17",
+      "paper": 1,
+      "title": {
+        "en": "Isomerism, nomenclature and stereochemistry of complexes; chelate effect; trans effect; substitution kinetics and stability",
+        "hi": "संकुलों की समावयवता, नामपद्धति और त्रिविम रसायन; कीलेट प्रभाव; ट्रांस प्रभाव; प्रतिस्थापन बलगतिकी और स्थायित्व"
+      },
+      "why": {
+        "en": "Trans effect and isomerism recur.",
+        "hi": "ट्रांस प्रभाव और समावयवता बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "chem-p2-01",
+      "paper": 2,
+      "title": {
+        "en": "Delocalised bonding: aromaticity, anti-aromaticity, annulenes, azulenes, tropolones, fulvenes, sydnones",
+        "hi": "विस्थानीकृत आबंधन: ऐरोमैटिकता, प्रति-ऐरोमैटिकता, ऐन्यूलीन, ऐज़ुलीन, ट्रोपोलोन, फ़ल्वीन, सिडनोन"
+      },
+      "why": {
+        "en": "Aromaticity and Huckel's rule are common.",
+        "hi": "ऐरोमैटिकता और हकल नियम आम हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "chem-p2-11",
+      "paper": 2,
+      "title": {
+        "en": "Synthetic uses of reagents: OsO4, HIO4, CrO3, Pb(OAc)4, SeO2, NBS, B2H6, Na in liquid NH3, LiAlH4, NaBH4, n-BuLi, MCPBA",
+        "hi": "अभिकर्मकों के संश्लेषी उपयोग: OsO4, HIO4, CrO3, Pb(OAc)4, SeO2, NBS, B2H6, द्रव NH3 में Na, LiAlH4, NaBH4, n-BuLi, MCPBA"
+      },
+      "why": {
+        "en": "Reagent questions are quick marks.",
+        "hi": "अभिकर्मक सवाल जल्दी अंक देते हैं।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "chem-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "Electronic spectroscopy: transitions, Woodward-Fieser rules, charge-transfer spectra",
+        "hi": "इलेक्ट्रॉनिक स्पेक्ट्रोस्कोपी: संक्रमण, वुडवर्ड-फ़ीज़र नियम, आवेश-स्थानांतरण स्पेक्ट्रम"
+      },
+      "why": {
+        "en": "Woodward-Fieser calculations are standard.",
+        "hi": "वुडवर्ड-फ़ीज़र गणनाएँ मानक हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "chem-p2-05",
+      "paper": 2,
+      "title": {
+        "en": "Elimination reactions: E1, E2, E1cb; Saytzeff and Hofmann orientation; pyrolytic syn eliminations",
+        "hi": "विलोपन अभिक्रियाएँ: E1, E2, E1cb; सेत्ज़ेफ़ और हॉफ़मान अभिविन्यास; तापअपघटनी सिन विलोपन"
+      },
+      "why": {
+        "en": "E1, E2 and orientation are asked often.",
+        "hi": "E1, E2 और अभिविन्यास अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "chem-p1-19",
+      "paper": 1,
+      "title": {
+        "en": "Main group chemistry: boranes, borazines, phosphazenes, silicates, silicones, interhalogens, S-N compounds, noble gas compounds",
+        "hi": "मुख्य समूह रसायन: बोरेन, बोराज़ीन, फ़ॉस्फ़ेज़ीन, सिलिकेट, सिलिकोन, अंतराहैलोजन, S-N यौगिक, उत्कृष्ट गैस यौगिक"
+      },
+      "why": {
+        "en": "Boranes and phosphazenes are frequent inorganic questions.",
+        "hi": "बोरेन और फ़ॉस्फ़ेज़ीन आम अकार्बनिक सवाल हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "chem-p1-15",
+      "paper": 1,
+      "title": {
+        "en": "Bio-inorganic chemistry: metal ions in biology, ion transport, oxygen-uptake proteins, cytochromes, ferredoxins",
+        "hi": "जैव-अकार्बनिक रसायन: जीवविज्ञान में धातु आयन, आयन परिवहन, ऑक्सीजन-ग्रहण प्रोटीन, साइटोक्रोम, फ़ेरेडॉक्सिन"
+      },
+      "why": {
+        "en": "Haemoglobin and cytochromes link chemistry to biology.",
+        "hi": "हीमोग्लोबिन और साइटोक्रोम रसायन को जीवविज्ञान से जोड़ते हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "chem-p2-10",
+      "paper": 2,
+      "title": {
+        "en": "Polymers: synthetic polymers and rubbers; biopolymers: proteins, DNA and RNA",
+        "hi": "बहुलक: संश्लेषित बहुलक और रबर; जैव बहुलक: प्रोटीन, DNA और RNA"
+      },
+      "why": {
+        "en": "Polymers and biopolymers are short, scoring questions.",
+        "hi": "बहुलक और जैव बहुलक छोटे, अंक देने वाले सवाल हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}
