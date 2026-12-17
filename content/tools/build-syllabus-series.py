@@ -69,7 +69,7 @@ def story_for(ep, k):
     a, b = PAIRS[(ep["n"]) % len(PAIRS)]
     paper = ep["node"].rsplit("-", 1)[0].replace("pre", "prelims") if ep["node"].startswith("pre-") else ep["node"].rsplit("-", 1)[0]
     beats = [{"shot": "ca-open", "lines": lines(ep["open"]),
-              "data": {"kicker": f"{PAPER_LABEL.get(paper, paper)} · Syllabus · AI voices", "headline": ep["headline"],
+              "data": {"kicker": f"{PAPER_LABEL.get(paper, paper)} · Syllabus", "headline": ep["headline"],
                        "illustration": f"illustrations/syllabus/{ep['ill']}.svg"}}]
     for bt in ep["beats"]:
         data = {k2: v for k2, v in bt.items() if k2 not in ("shot", "lines")}

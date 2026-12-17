@@ -43,12 +43,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Nakul",
+   "B": "Ahana"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_alpha"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -108,7 +112,7 @@
     }
    ],
    "data": {
-    "kicker": "GS4 · Syllabus · AI voices",
+    "kicker": "GS4 · Syllabus",
     "headline": "Case studies: a four-step answer",
     "illustration": "illustrations/syllabus/pen.svg"
    },

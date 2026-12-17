@@ -44,12 +44,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Siddhant",
+   "B": "Charvi"
+  },
+  "kokoro": {
    "A": "hm_omega",
    "B": "hf_alpha"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -109,7 +113,7 @@
     }
    ],
    "data": {
-    "kicker": "PSIR II · Syllabus · AI voices",
+    "kicker": "PSIR II · Syllabus",
     "headline": "The changing world order",
     "illustration": "illustrations/syllabus/globe.svg"
    },

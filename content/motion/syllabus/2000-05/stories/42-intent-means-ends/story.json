@@ -44,12 +44,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Charvi",
+   "B": "Siddhant"
+  },
+  "kokoro": {
    "A": "hf_alpha",
    "B": "hm_omega"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -109,7 +113,7 @@
     }
    ],
    "data": {
-    "kicker": "GS4 · Syllabus · AI voices",
+    "kicker": "GS4 · Syllabus",
     "headline": "Ethics: intention, means and consequences",
     "illustration": "illustrations/syllabus/scales.svg"
    },

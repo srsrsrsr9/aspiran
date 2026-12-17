@@ -43,12 +43,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Siddhant",
+   "B": "Charvi"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_beta"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -108,7 +112,7 @@
     }
    ],
    "data": {
-    "kicker": "Sociology II · Syllabus · AI voices",
+    "kicker": "Sociology II · Syllabus",
     "headline": "Social classes: the agrarian structure",
     "illustration": "illustrations/syllabus/farm.svg"
    },

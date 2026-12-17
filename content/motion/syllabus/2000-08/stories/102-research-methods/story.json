@@ -44,12 +44,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Ahana",
+   "B": "Nakul"
+  },
+  "kokoro": {
    "A": "hf_alpha",
    "B": "hm_omega"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -109,7 +113,7 @@
     }
    ],
    "data": {
-    "kicker": "Sociology I · Syllabus · AI voices",
+    "kicker": "Sociology I · Syllabus",
     "headline": "Research methods: reliability and validity",
     "illustration": "illustrations/syllabus/chart.svg"
    },

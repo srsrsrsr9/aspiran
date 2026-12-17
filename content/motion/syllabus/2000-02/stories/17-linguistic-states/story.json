@@ -46,12 +46,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Nakul",
+   "B": "Ahana"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_alpha"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -111,7 +115,7 @@
     }
    ],
    "data": {
-    "kicker": "GS1 · Syllabus · AI voices",
+    "kicker": "GS1 · Syllabus",
     "headline": "Linguistic states: from Andhra to 1956",
     "illustration": "illustrations/syllabus/village.svg"
    },

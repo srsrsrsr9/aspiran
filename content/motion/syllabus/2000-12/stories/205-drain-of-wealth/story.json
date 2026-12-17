@@ -47,12 +47,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Siddhant",
+   "B": "Charvi"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_beta"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -112,7 +116,7 @@
     }
    ],
    "data": {
-    "kicker": "History II · Syllabus · AI voices",
+    "kicker": "History II · Syllabus",
     "headline": "Economic impact: the drain of wealth",
     "illustration": "illustrations/syllabus/budget.svg"
    },

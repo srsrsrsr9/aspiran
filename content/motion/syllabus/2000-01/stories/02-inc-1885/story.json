@@ -45,12 +45,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Charvi",
+   "B": "Siddhant"
+  },
+  "kokoro": {
    "A": "hf_beta",
    "B": "hm_omega"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -110,7 +114,7 @@
     }
    ],
    "data": {
-    "kicker": "Prelims · Syllabus · AI voices",
+    "kicker": "Prelims · Syllabus",
     "headline": "1885: the Indian National Congress is born",
     "illustration": "illustrations/syllabus/scroll.svg"
    },

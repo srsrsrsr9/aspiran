@@ -44,12 +44,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Charvi",
+   "B": "Siddhant"
+  },
+  "kokoro": {
    "A": "hf_alpha",
    "B": "hm_omega"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -109,7 +113,7 @@
     }
    ],
    "data": {
-    "kicker": "History II · Syllabus · AI voices",
+    "kicker": "History II · Syllabus",
     "headline": "Disintegration of the Soviet Union",
     "illustration": "illustrations/syllabus/globe.svg"
    },

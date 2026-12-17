@@ -46,12 +46,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Siddhant",
+   "B": "Charvi"
+  },
+  "kokoro": {
    "A": "hm_omega",
    "B": "hf_alpha"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -111,7 +115,7 @@
     }
    ],
    "data": {
-    "kicker": "GS2 · Syllabus · AI voices",
+    "kicker": "GS2 · Syllabus",
     "headline": "RPA 1950 and RPA 1951",
     "illustration": "illustrations/syllabus/ballot.svg"
    },

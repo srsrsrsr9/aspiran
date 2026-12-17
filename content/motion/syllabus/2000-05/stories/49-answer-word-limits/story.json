@@ -46,12 +46,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Nakul",
+   "B": "Ahana"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_beta"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -111,7 +115,7 @@
     }
    ],
    "data": {
-    "kicker": "Essay · Syllabus · AI voices",
+    "kicker": "Essay · Syllabus",
     "headline": "Mains answers: structure and word limits",
     "illustration": "illustrations/syllabus/pen.svg"
    },
