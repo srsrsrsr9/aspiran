@@ -22,7 +22,11 @@ const HOUR = 3600_000;
 const addDays = (day: string, n: number) => new Date(Date.parse(day + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : null);
 const PROJECT = (env: Env) => (/^\d{1,10}$/.test(env.POSTHOG_PROJECT_ID ?? "") ? env.POSTHOG_PROJECT_ID! : "729724");
-const REPLAY = (env: Env) => `https://us.posthog.com/project/${PROJECT(env)}/replay`;
+/** PostHog's private API (personal keys, /api/projects/.../query/) lives on us.posthog.com, not the us.i.posthog.com
+ * address that takes events: the events address refuses personal-key calls. Follows POSTHOG_HOST, so EU works too. */
+export const queryHost = (env: Env) =>
+  (env.POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/+$/, "").replace(".i.posthog.com", ".posthog.com");
+const REPLAY = (env: Env) => `${queryHost(env)}/project/${PROJECT(env)}/replay`;
 
 /** The studying events (part 1). Counted in "What gets used". */
 export const STUDY_EVENTS = ["note_open", "note_done", "audio_play", "audio_done", "video_play", "video_done", "practice_answer", "practice_piece",
@@ -43,13 +47,15 @@ export async function hogql(env: Env, name: string, query: string, now = Date.no
     try { const o = await env.BACKUPS.get(key); if (o) cached = await o.json(); } catch { cached = null; }
   }
   if (cached && now - cached.at < HOUR) return { connected: true, rows: cached.rows, columns: cached.columns, at: new Date(cached.at).toISOString() };
-  const base = env.AUTH_MODE === "dev" && env.POSTHOG_API_BASE ? env.POSTHOG_API_BASE : "https://us.i.posthog.com";
+  const base = env.AUTH_MODE === "dev" && env.POSTHOG_API_BASE ? env.POSTHOG_API_BASE : queryHost(env);
   try {
     const r = await fetch(`${base}/api/projects/${PROJECT(env)}/query/`, {
       method: "POST", headers: { authorization: `Bearer ${env.POSTHOG_PERSONAL_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({ query: { kind: "HogQLQuery", query }, name: `aspiran-insights-${name}` }),
     });
-    if (!r.ok) throw new Error(`PostHog answered ${r.status}`);
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403
+      ? `PostHog refused the key (${r.status}): it needs the "query:read" scope and access to project ${PROJECT(env)}`
+      : `PostHog answered ${r.status}`);
     const j = await r.json<any>();
     const fresh = { at: now, rows: Array.isArray(j.results) ? j.results : [], columns: Array.isArray(j.columns) ? j.columns : [] };
     memCache.set(key, fresh);
