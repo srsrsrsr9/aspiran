@@ -331,7 +331,7 @@ views.insights = async () => {
   const K = Kit, C = d.cards, n = (v) => (v == null ? "–" : num(v)), p = (v) => K.pct(v);
   const notConnected = h("div.banner.warn", {}, "PostHog isn't connected, so the website, screens and errors aren't shown. To connect it, the owner adds a read-only PostHog key with ",
     h("span.mono", {}, "npx wrangler secret put POSTHOG_PERSONAL_KEY --env production"), " (the runbook is in artefacts).");
-  const ph = (meta) => (meta?.connected ? (meta.error ? h("p.muted", {}, `PostHog didn't answer just now; showing what it said ${K.ago(meta.at)}.`) : h("p.muted", {}, `From PostHog, ${K.ago(meta.at)}.`)) : h("p.muted", {}, "PostHog not connected."));
+  const ph = (meta) => (meta?.connected ? (meta.error ? h("p.muted", {}, `PostHog didn't answer just now (${meta.error}); showing what it said ${K.ago(meta.at)}.`) : h("p.muted", {}, `From PostHog, ${K.ago(meta.at)}.`)) : h("p.muted", {}, "PostHog not connected."));
   const card = (c, ...kids) => K.card({ title: c.title, sub: c.says }, kids);
   const trend = (t) => (t && t.values ? h("div.row", { style: "align-items:center;gap:10px;margin-top:10px" }, K.spark(t.values, { w: 160, h: 32 }), h("span.muted", {}, t.what + ", last 30 days")) : null);
   const tbl = (cols, rows, o = {}) => K.table(cols, { rows, noun: o.noun || "rows", empty: o.empty || { icon: "chart", title: "Nothing yet", text: "Numbers appear as people use Aspiran." }, csv: o.csv });
