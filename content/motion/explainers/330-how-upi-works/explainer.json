@@ -1,0 +1,175 @@
+{
+ "n": 330,
+ "id": "how-upi-works",
+ "title": "How UPI Works",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-1"
+ ],
+ "gsPaper": [
+  "gs3"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "auto",
+ "endcard": {
+  "from": 1,
+  "line": "Paintings and diagrams: Aspiran"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "cards",
+    "title": "A few seconds",
+    "items": [
+     "A QR code on a vegetable cart",
+     "Bank to bank in seconds",
+     "What happens inside?"
+    ]
+   },
+   "say": "A QR code on a vegetable cart, and in seconds money moves from one bank to another. What actually happens in those seconds?",
+   "art": "A hand holding a phone up to a printed square code card at a small vegetable cart, tomatoes and greens in baskets, morning light, close shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "What UPI is",
+    "items": [
+     "Launched by NPCI in 2016",
+     "NPCI: RBI and banks' not-for-profit company",
+     "Many bank accounts, one app"
+    ]
+   },
+   "say": "UPI was launched in twenty sixteen by the National Payments Corporation of India, a not-for-profit company set up at the initiative of the RBI and the banks' association.",
+   "art": "A modern office building with glass walls at night, a few floors lit, reflections on a wet road in front, wide shot"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "A payment's journey",
+    "items": [
+     "Pay by UPI ID or QR",
+     "Approve with UPI PIN",
+     "Your bank → NPCI switch",
+     "Payee's bank credits the account"
+    ]
+   },
+   "say": "You enter the amount and your PIN. Your bank debits you and messages the NPCI switch, which passes it to the payee's bank, which credits the account.",
+   "art": "Rows of server racks with small blinking lights in a cool, dim data centre, long perspective shot down the aisle"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "App or bank?",
+    "left": {
+     "title": "Payment app",
+     "items": [
+      "Only an interface",
+      "Holds no money"
+     ]
+    },
+    "right": {
+     "title": "Bank",
+     "items": [
+      "Account and money stay here",
+      "Real transfer between banks"
+     ]
+    }
+   },
+   "say": "Note: the payment app holds no money. Money always moves bank account to bank account; the app is only a door. That is interoperability, any app to any bank.",
+   "art": "An open doorway in a whitewashed wall leading into a bright courtyard, sunlight streaming through, simple symmetrical shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "Why it spread",
+    "items": [
+     "Round the clock, instant",
+     "No merchant fee up to ₹2,000",
+     "QR codes cheap and easy"
+    ]
+   },
+   "say": "It runs round the clock, and merchant payments up to two thousand rupees carry no fee. In twenty twenty-six, monthly transactions reached around twenty-five billion.",
+   "numbers": [
+    {
+     "text": "25 अरब+",
+     "sub": "monthly transactions, October 2026 (NPCI)",
+     "word": "twenty-five"
+    }
+   ],
+   "art": "A busy evening street market with small stalls lit by bulbs, shoppers seen from behind, colourful and crowded, wide shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "Beyond borders",
+    "items": [
+     "Linked with Singapore's PayNow",
+     "Usable in several countries",
+     "Challenge: cyber fraud"
+    ]
+   },
+   "say": "UPI is now crossing borders. It is linked to Singapore's PayNow, and Indian travellers can use it in several countries. Cyber fraud remains a big challenge.",
+   "art": "Travellers in a bright airport terminal walking with luggage, seen from behind, large windows showing planes outside, wide shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "For your answer",
+    "items": [
+     "Digital public infrastructure",
+     "Financial inclusion",
+     "Security challenges"
+    ]
+   },
+   "say": "For GS Three: an example of digital public infrastructure, financial inclusion and security challenges. Take the latest figures from NPCI's website.",
+   "art": "A small village shop at dusk with a single bulb lit, a phone resting on the counter beside sacks of grain, warm light, medium shot"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "NPCI, UPI product overview: launched 2016; interoperable, real-time bank-account-to-bank-account payments authorised by UPI PIN",
+  "NPCI, About Us: umbrella organisation for retail payments set up under the guidance of RBI and the Indian Banks' Association as a not-for-profit company",
+  "NPCI data (reported by DD News, 1 December 2026): 25.47 billion UPI transactions in October 2026 and 24.72 billion in November 2026",
+  "RBI and Monetary Authority of Singapore, February 2023: UPI-PayNow linkage (PIB release)",
+  "Payment and Settlement Systems Act, 2007, Section 10A as amended by the Taxation and Other Laws (Amendment) Act, 2026; Department of Financial Services notification S.O. 5067(E), 14 September 2026: UPI and RuPay debit card payments up to Rs 2,000 charge-free; NPCI circular of 15 September 2026 set 0.4 per cent MDR on specified merchant payments above Rs 2,000 from 15 October 2026, deferred by NPCI on 13 October 2026 with no new date"
+ ],
+ "quiz": [
+  {
+   "q": "Which body developed UPI?",
+   "options": [
+    "SEBI",
+    "NPCI",
+    "NABARD",
+    "SBI"
+   ],
+   "answerIndex": 1,
+   "why": "The National Payments Corporation of India (NPCI) runs UPI."
+  },
+  {
+   "q": "In a UPI payment, where does money move?",
+   "options": [
+    "App wallet to app wallet",
+    "Into an RBI account",
+    "Bank account to bank account",
+    "In cash"
+   ],
+   "answerIndex": 2,
+   "why": "The app is only an interface; money moves between bank accounts."
+  },
+  {
+   "q": "In which year was UPI launched?",
+   "options": [
+    "2016",
+    "2014",
+    "2019",
+    "2012"
+   ],
+   "answerIndex": 0,
+   "why": "NPCI launched UPI in 2016."
+  }
+ ],
+ "reviewNote": "English written fresh from the Hindi draft, December 2026. Check NPCI's role, the zero merchant charge up to ₹2,000, and monthly volume above 25 billion transactions (NPCI data, October 2026). Moving facts: monthly volumes, any merchant fee framework, cross-border links.",
+ "status": "draft"
+}

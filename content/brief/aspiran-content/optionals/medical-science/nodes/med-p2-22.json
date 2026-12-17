@@ -1,0 +1,291 @@
+{
+  "id": "med-p2-22",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "medical-science",
+  "paper": 2,
+  "why": {
+    "en": "Epidemiology is the backbone of Community Medicine in Paper 2. Questions ask for measures of disease frequency and association, study designs and their strengths, bias and confounding, and screening test properties with numericals. This note sets out the definitions, formulas and design choices in the order examiners expect.",
+    "hi": "महामारी विज्ञान पेपर 2 में सामुदायिक चिकित्सा की रीढ़ है। प्रश्न रोग की आवृत्ति और संबंध के माप, अध्ययन डिज़ाइन और उनकी ताक़त, पूर्वाग्रह और भ्रामक कारक, और संख्यात्मक के साथ जाँच परीक्षण के गुण पूछते हैं। यह नोट परिभाषाएँ, सूत्र और डिज़ाइन के विकल्प परीक्षक की अपेक्षा के क्रम में देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Compare case-control and cohort studies with respect to design, measures of association and biases.",
+        "hi": "डिज़ाइन, संबंध के माप और पूर्वाग्रहों के संदर्भ में केस-कंट्रोल और कोहॉर्ट अध्ययनों की तुलना कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Define sensitivity, specificity and predictive values. How does prevalence affect predictive values?",
+        "hi": "संवेदनशीलता, विशिष्टता और पूर्वानुमान मानों की परिभाषा दीजिए। व्यापकता पूर्वानुमान मानों को कैसे प्रभावित करती है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What is confounding? How can it be controlled?",
+        "hi": "भ्रामक कारक क्या है? इसे कैसे नियंत्रित किया जा सकता है?"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Measures of frequency\nIncidence counts new cases in a population at risk over a period; prevalence counts all existing cases at a point or over a period. For stable conditions, prevalence is roughly incidence multiplied by mean duration. Attack rate is incidence during an outbreak. Mortality rates include crude, age-specific and cause-specific rates; the infant mortality rate is infant deaths per 1,000 live births. Rates are standardised by age to compare populations with different age structures.\nWhy does a new treatment that prolongs life without cure raise prevalence?\n\n2. Study designs\nDescriptive studies describe disease by time, place and person. Analytical studies test hypotheses. A case-control study starts with people who have the disease and those who do not and looks back at exposure; it is quick and suits rare diseases, and gives the odds ratio. A cohort study follows exposed and unexposed people forward to see who develops disease; it gives incidence, relative risk and attributable risk, and suits rare exposures. Randomised controlled trials assign exposure by chance and are the strongest test of a treatment.\nWhy does a case-control study give an odds ratio instead of relative risk?\n\n3. Association and causation\nRelative risk is incidence in exposed divided by incidence in unexposed; attributable risk is their difference, showing how much disease exposure adds. Association is not causation. Bradford Hill's 1965 points include strength, consistency, specificity, temporality, biological gradient, plausibility, coherence, experiment and analogy; temporality, exposure before disease, is essential.\nWhy is temporality the one criterion that must be met?\n\n4. Bias and confounding\nSelection bias arises from how participants are chosen; information bias from how data are measured, such as recall bias in case-control studies. A confounder is linked to both exposure and outcome without being on the causal path, such as smoking in a study of alcohol and lung cancer. It is controlled by randomisation, restriction, matching, stratification and multivariable analysis.\nHow does randomisation deal with unknown confounders?\n\n5. Screening\nSensitivity is the proportion of diseased people who test positive; specificity the proportion of healthy people who test negative. Positive predictive value is the proportion of positives who truly have disease. At low prevalence, even a good test gives many false positives, so PPV falls. Wilson and Jungner's 1968 criteria guide whether to screen for a disease: it should be an important problem, with a detectable early stage, an acceptable test and effective treatment.\nWhy are screening tests often run in series before treatment?",
+    "hi": "1. आवृत्ति के माप\nघटना किसी अवधि में जोखिम वाली आबादी में नए मामले गिनती है; व्यापकता किसी समय बिंदु या अवधि में सभी मौजूदा मामले गिनती है। स्थिर स्थितियों में व्यापकता लगभग घटना गुणा औसत अवधि होती है। आक्रमण दर प्रकोप के दौरान की घटना है। मृत्यु दरों में अपरिष्कृत, आयु-विशिष्ट और कारण-विशिष्ट दरें शामिल हैं; शिशु मृत्यु दर प्रति 1,000 जीवित जन्मों पर शिशु मौतें है। अलग आयु संरचना वाली आबादियों की तुलना के लिए दरों का आयु से मानकीकरण होता है।\nइलाज के बिना जीवन लंबा करने वाला नया उपचार व्यापकता क्यों बढ़ाता है?\n\n2. अध्ययन डिज़ाइन\nवर्णनात्मक अध्ययन रोग को समय, स्थान और व्यक्ति के अनुसार बताते हैं। विश्लेषणात्मक अध्ययन परिकल्पनाओं को परखते हैं। केस-कंट्रोल अध्ययन रोग वाले और बिना रोग वाले लोगों से शुरू होकर पीछे जोखिम को देखता है; यह जल्दी होता है, दुर्लभ रोगों के लिए ठीक है, और विषम अनुपात देता है। कोहॉर्ट अध्ययन जोखिम वाले और बिना जोखिम वाले लोगों को आगे तक देखता है कि किसे रोग होता है; यह घटना, सापेक्ष जोखिम और आरोप्य जोखिम देता है, और दुर्लभ जोखिमों के लिए ठीक है। यादृच्छिक नियंत्रित परीक्षण जोखिम को संयोग से बाँटते हैं और उपचार की सबसे मज़बूत परख हैं।\nकेस-कंट्रोल अध्ययन सापेक्ष जोखिम की जगह विषम अनुपात क्यों देता है?\n\n3. संबंध और कारणता\nसापेक्ष जोखिम जोखिम वालों में घटना बटा बिना जोखिम वालों में घटना है; आरोप्य जोखिम उनका अंतर है, जो बताता है कि जोखिम कितना रोग जोड़ता है। संबंध कारणता नहीं है। ब्रैडफ़र्ड हिल के 1965 के बिंदुओं में ताक़त, संगति, विशिष्टता, कालक्रम, जैविक प्रवणता, संभाव्यता, सामंजस्य, प्रयोग और सादृश्य शामिल हैं; कालक्रम, यानी रोग से पहले जोखिम, ज़रूरी है।\nकालक्रम ही ऐसा मानदंड क्यों है जिसे पूरा होना ही चाहिए?\n\n4. पूर्वाग्रह और भ्रामक कारक\nचयन पूर्वाग्रह प्रतिभागियों को चुनने के तरीके से आता है; सूचना पूर्वाग्रह आँकड़े मापने के तरीके से, जैसे केस-कंट्रोल अध्ययनों में याद पूर्वाग्रह। भ्रामक कारक जोखिम और परिणाम दोनों से जुड़ा होता है पर कारण पथ पर नहीं होता, जैसे शराब और फेफड़ों के कैंसर के अध्ययन में धूम्रपान। इसे यादृच्छिकीकरण, प्रतिबंध, मिलान, स्तरीकरण और बहुचर विश्लेषण से नियंत्रित किया जाता है।\nयादृच्छिकीकरण अज्ञात भ्रामक कारकों से कैसे निपटता है?\n\n5. जाँच\nसंवेदनशीलता रोगियों का वह अनुपात है जिनका परीक्षण धनात्मक आए; विशिष्टता स्वस्थ लोगों का वह अनुपात जिनका परीक्षण ऋणात्मक आए। धनात्मक पूर्वानुमान मान धनात्मक आए लोगों में सच में रोग वालों का अनुपात है। कम व्यापकता पर अच्छा परीक्षण भी कई झूठे धनात्मक देता है, इसलिए PPV घटता है। विल्सन और जंगनर के 1968 के मानदंड तय करने में मदद करते हैं कि किसी रोग की जाँच की जाए या नहीं: वह अहम समस्या हो, उसकी पहचान योग्य शुरुआती अवस्था हो, स्वीकार्य परीक्षण हो और कारगर इलाज हो।\nइलाज से पहले जाँच परीक्षण अक्सर क्रम में क्यों चलाए जाते हैं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Incidence, prevalence, P ≈ I × D; standardisation.",
+      "Case-control (OR), cohort (RR, AR), RCT.",
+      "Bradford Hill; temporality.",
+      "Bias, confounding, control; sensitivity, specificity, PPV and prevalence."
+    ],
+    "hi": [
+      "घटना, व्यापकता, P ≈ I × D; मानकीकरण।",
+      "केस-कंट्रोल (OR), कोहॉर्ट (RR, AR), RCT।",
+      "ब्रैडफ़र्ड हिल; कालक्रम।",
+      "पूर्वाग्रह, भ्रामक कारक, नियंत्रण; संवेदनशीलता, विशिष्टता, PPV और व्यापकता।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is incidence?",
+        "hi": "घटना क्या है?"
+      },
+      "a": {
+        "en": "The number of new cases in a population at risk over a specified period.",
+        "hi": "तय अवधि में जोखिम वाली आबादी में नए मामलों की संख्या।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a confounder?",
+        "hi": "भ्रामक कारक क्या है?"
+      },
+      "a": {
+        "en": "A factor linked to both exposure and outcome, not on the causal path, that distorts their association.",
+        "hi": "जोखिम और परिणाम दोनों से जुड़ा कारक, जो कारण पथ पर नहीं है, और उनके संबंध को बिगाड़ता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is positive predictive value?",
+        "hi": "धनात्मक पूर्वानुमान मान क्या है?"
+      },
+      "a": {
+        "en": "The proportion of people testing positive who truly have the disease.",
+        "hi": "धनात्मक परीक्षण वाले लोगों में सच में रोग वालों का अनुपात।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare relative risk and attributable risk.",
+        "hi": "सापेक्ष जोखिम और आरोप्य जोखिम की तुलना करें।"
+      },
+      "a": {
+        "en": "RR is a ratio showing strength of association; AR is a difference showing disease added by exposure.",
+        "hi": "RR अनुपात है जो संबंध की ताक़त दिखाता है; AR अंतर है जो जोखिम से जुड़ा रोग दिखाता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare sensitivity and specificity.",
+        "hi": "संवेदनशीलता और विशिष्टता की तुलना करें।"
+      },
+      "a": {
+        "en": "Sensitivity catches the sick; specificity clears the healthy.",
+        "hi": "संवेदनशीलता बीमारों को पकड़ती है; विशिष्टता स्वस्थों को साफ़ करती है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a classic case-control study.",
+        "hi": "एक प्रसिद्ध केस-कंट्रोल अध्ययन बताएँ।"
+      },
+      "a": {
+        "en": "Doll and Hill's 1950 study linking smoking to lung cancer.",
+        "hi": "डॉल और हिल का 1950 का अध्ययन, जिसने धूम्रपान को फेफड़ों के कैंसर से जोड़ा।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a classic cohort study.",
+        "hi": "एक प्रसिद्ध कोहॉर्ट अध्ययन बताएँ।"
+      },
+      "a": {
+        "en": "The Framingham Heart Study, started in 1948.",
+        "hi": "फ़्रेमिंघम हृदय अध्ययन, 1948 में शुरू।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Incidence 10 per 1,000 in smokers and 1 per 1,000 in non-smokers. Find RR and AR.",
+        "hi": "धूम्रपान करने वालों में घटना 10 प्रति 1,000 और न करने वालों में 1 प्रति 1,000। RR और AR निकालें।"
+      },
+      "a": {
+        "en": "RR = 10; AR = 9 per 1,000.",
+        "hi": "RR = 10; AR = 9 प्रति 1,000।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A test with 90% sensitivity and specificity is used where prevalence is 1%. Is PPV high?",
+        "hi": "90% संवेदनशीलता और विशिष्टता वाला परीक्षण 1% व्यापकता पर उपयोग हो। क्या PPV ऊँचा है?"
+      },
+      "a": {
+        "en": "No, about 8%; most positives are false.",
+        "hi": "नहीं, लगभग 8%; ज़्यादातर धनात्मक झूठे हैं।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A rare disease needs study fast. Which design?",
+        "hi": "दुर्लभ रोग का जल्दी अध्ययन करना है। कौन-सा डिज़ाइन?"
+      },
+      "a": {
+        "en": "Case-control.",
+        "hi": "केस-कंट्रोल।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Backward versus forward.",
+        "hi": "पीछे बनाम आगे।"
+      },
+      "headings": [
+        {
+          "en": "Design.",
+          "hi": "डिज़ाइन।"
+        },
+        {
+          "en": "Measures.",
+          "hi": "माप।"
+        },
+        {
+          "en": "Biases.",
+          "hi": "पूर्वाग्रह।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: when to use each.",
+        "hi": "निष्कर्ष: कब कौन-सा।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Test properties versus predictive values.",
+        "hi": "परीक्षण गुण बनाम पूर्वानुमान मान।"
+      },
+      "headings": [
+        {
+          "en": "2×2 table.",
+          "hi": "2×2 सारणी।"
+        },
+        {
+          "en": "Definitions.",
+          "hi": "परिभाषाएँ।"
+        },
+        {
+          "en": "Effect of prevalence.",
+          "hi": "व्यापकता का असर।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: worked example.",
+        "hi": "निष्कर्ष: हल किया उदाहरण।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "A third factor misleads.",
+        "hi": "तीसरा कारक भ्रम पैदा करता है।"
+      },
+      "headings": [
+        {
+          "en": "Definition and example.",
+          "hi": "परिभाषा और उदाहरण।"
+        },
+        {
+          "en": "Design-stage control.",
+          "hi": "डिज़ाइन स्तर पर नियंत्रण।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: analysis-stage control.",
+        "hi": "निष्कर्ष: विश्लेषण स्तर पर नियंत्रण।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "John Snow removed the Broad Street pump handle in London in 1854 after mapping cholera deaths around it.",
+      "hi": "जॉन स्नो ने 1854 में लंदन में ब्रॉड स्ट्रीट पंप के आसपास हैज़े की मौतों का नक्शा बनाकर उसका हत्था हटवाया।",
+      "source": "Snow, On the Mode of Communication of Cholera, 1855"
+    },
+    {
+      "en": "The 1948 MRC streptomycin trial for tuberculosis is regarded as the first modern randomised controlled trial.",
+      "hi": "क्षयरोग के लिए 1948 का MRC स्ट्रेप्टोमाइसिन परीक्षण पहला आधुनिक यादृच्छिक नियंत्रित परीक्षण माना जाता है।",
+      "source": "British Medical Journal, 1948"
+    },
+    {
+      "en": "India's National Family Health Survey rounds give district-level estimates of health indicators for planning.",
+      "hi": "भारत के राष्ट्रीय परिवार स्वास्थ्य सर्वेक्षण के दौर योजना के लिए ज़िला-स्तरीय स्वास्थ्य संकेतक देते हैं।",
+      "source": "NFHS, Ministry of Health and Family Welfare"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "John Snow",
+      "idea": {
+        "en": "Mapping cases by place can reveal the source of an epidemic.",
+        "hi": "मामलों को स्थान से नक्शे पर रखने से महामारी का स्रोत पता चल सकता है।"
+      }
+    },
+    {
+      "name": "Austin Bradford Hill",
+      "idea": {
+        "en": "Causation is judged from several viewpoints, with temporality essential.",
+        "hi": "कारणता कई दृष्टिकोणों से आँकी जाती है, और कालक्रम ज़रूरी है।"
+      }
+    }
+  ],
+  "links": [
+    "medical-science/med-p2-24",
+    "medical-science/med-p2-25",
+    "medical-science/med-p2-26"
+  ],
+  "diagram": {
+    "en": "A 2×2 table with rows test positive and test negative, columns disease present and absent, cells labelled a, b, c, d; beside it two arrows, one pointing back in time for case-control and one forward for cohort.",
+    "hi": "2×2 सारणी, पंक्तियाँ परीक्षण धनात्मक और ऋणात्मक, स्तंभ रोग मौजूद और अनुपस्थित, ख़ाने a, b, c, d; बगल में दो तीर, केस-कंट्रोल के लिए समय में पीछे और कोहॉर्ट के लिए आगे।"
+  },
+  "factsToCheck": [
+    "PPV ~8% for 90/90 test at 1% prevalence (0.9×0.01)/(0.9×0.01+0.1×0.99)=8.3%"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

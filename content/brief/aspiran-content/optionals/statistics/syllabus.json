@@ -1,0 +1,434 @@
+{
+  "id": "opt-statistics-syllabus",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "statistics",
+  "papers": [
+    {
+      "paper": 1,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Probability",
+            "hi": "1. प्रायिकता"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "stat-p1-01",
+              "title": {
+                "en": "Sample space, events, probability measure and probability space; random variable as a measurable function",
+                "hi": "प्रतिदर्श समष्टि, घटनाएँ, प्रायिकता माप और प्रायिकता समष्टि; मापनीय फलन के रूप में यादृच्छिक चर"
+              }
+            },
+            {
+              "n": 2,
+              "id": "stat-p1-02",
+              "title": {
+                "en": "Distribution functions; discrete and continuous random variables; pmf and pdf; joint, marginal and conditional distributions; independence",
+                "hi": "बंटन फलन; असतत और संतत यादृच्छिक चर; प्रायिकता द्रव्यमान और घनत्व फलन; संयुक्त, उपांत और सप्रतिबंध बंटन; स्वतंत्रता"
+              }
+            },
+            {
+              "n": 3,
+              "id": "stat-p1-03",
+              "title": {
+                "en": "Expectation, moments and conditional expectation",
+                "hi": "प्रत्याशा, आघूर्ण और सप्रतिबंध प्रत्याशा"
+              }
+            },
+            {
+              "n": 4,
+              "id": "stat-p1-04",
+              "title": {
+                "en": "Modes of convergence; Chebyshev's inequality; weak and strong laws of large numbers; Kolmogorov's theorems",
+                "hi": "अभिसरण के प्रकार; चेबीशेव असमिका; बड़ी संख्याओं के दुर्बल और प्रबल नियम; कोल्मोगोरोव प्रमेय"
+              }
+            },
+            {
+              "n": 5,
+              "id": "stat-p1-05",
+              "title": {
+                "en": "Generating functions, characteristic function, inversion theorem and the central limit theorem",
+                "hi": "जनक फलन, अभिलक्षणिक फलन, प्रतिलोमन प्रमेय और केंद्रीय सीमा प्रमेय"
+              }
+            },
+            {
+              "n": 6,
+              "id": "stat-p1-06",
+              "title": {
+                "en": "Standard discrete and continuous probability distributions",
+                "hi": "मानक असतत और संतत प्रायिकता बंटन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Statistical inference",
+            "hi": "2. सांख्यिकीय अनुमिति"
+          },
+          "nodes": [
+            {
+              "n": 7,
+              "id": "stat-p1-07",
+              "title": {
+                "en": "Properties of estimators: consistency, unbiasedness, efficiency, sufficiency, completeness; exponential family",
+                "hi": "आकलकों के गुण: संगति, अनभिनतता, दक्षता, पर्याप्तता, पूर्णता; चरघातांकी कुल"
+              }
+            },
+            {
+              "n": 8,
+              "id": "stat-p1-08",
+              "title": {
+                "en": "UMVU estimation: Rao-Blackwell, Lehmann-Scheffe and the Cramer-Rao inequality",
+                "hi": "UMVU आकलन: राव-ब्लैकवेल, लेहमन-शेफ़े और क्रैमर-राव असमिका"
+              }
+            },
+            {
+              "n": 9,
+              "id": "stat-p1-09",
+              "title": {
+                "en": "Methods of estimation: moments, maximum likelihood, least squares, minimum chi-square",
+                "hi": "आकलन की विधियाँ: आघूर्ण, अधिकतम संभाविता, न्यूनतम वर्ग, न्यूनतम काई-वर्ग"
+              }
+            },
+            {
+              "n": 10,
+              "id": "stat-p1-10",
+              "title": {
+                "en": "Bayesian and decision-theoretic estimation: priors, posteriors, loss, risk, minimax and Bayes estimators",
+                "hi": "बेज़ीय और निर्णय-सैद्धांतिक आकलन: पूर्व और पश्च बंटन, हानि, जोखिम, मिनीमैक्स और बेज़ आकलक"
+              }
+            },
+            {
+              "n": 11,
+              "id": "stat-p1-11",
+              "title": {
+                "en": "Testing hypotheses: MP and UMP tests, Neyman-Pearson lemma, monotone likelihood ratio, UMPU tests",
+                "hi": "परिकल्पना परीक्षण: MP और UMP परीक्षण, नेमन-पियर्सन प्रमेयिका, एकदिष्ट संभाविता अनुपात, UMPU परीक्षण"
+              }
+            },
+            {
+              "n": 12,
+              "id": "stat-p1-12",
+              "title": {
+                "en": "Likelihood ratio tests and confidence bounds",
+                "hi": "संभाविता अनुपात परीक्षण और विश्वास्यता सीमाएँ"
+              }
+            },
+            {
+              "n": 13,
+              "id": "stat-p1-13",
+              "title": {
+                "en": "Non-parametric tests: Kolmogorov-Smirnov, sign, Wilcoxon, run, Mann-Whitney and median tests",
+                "hi": "अप्राचलिक परीक्षण: कोल्मोगोरोव-स्मिर्नोव, चिह्न, विलकॉक्सन, रन, मान-व्हिटनी और माध्यिका परीक्षण"
+              }
+            },
+            {
+              "n": 14,
+              "id": "stat-p1-14",
+              "title": {
+                "en": "Wald's SPRT: OC and ASN functions and Wald's fundamental identity",
+                "hi": "वाल्ड का SPRT: OC और ASN फलन और वाल्ड की मूल सर्वसमिका"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Linear inference and multivariate analysis",
+            "hi": "3. रैखिक अनुमिति और बहुचर विश्लेषण"
+          },
+          "nodes": [
+            {
+              "n": 15,
+              "id": "stat-p1-15",
+              "title": {
+                "en": "Linear models, least squares and the Gauss-Markov theorem",
+                "hi": "रैखिक मॉडल, न्यूनतम वर्ग और गाउस-मार्कोव प्रमेय"
+              }
+            },
+            {
+              "n": 16,
+              "id": "stat-p1-16",
+              "title": {
+                "en": "Analysis of variance for one-, two- and three-way classified data",
+                "hi": "एक, दो और तीन मार्गी वर्गीकृत आँकड़ों का प्रसरण विश्लेषण"
+              }
+            },
+            {
+              "n": 17,
+              "id": "stat-p1-17",
+              "title": {
+                "en": "Regression: linear, curvilinear, orthogonal polynomials, multiple regression; multiple and partial correlation",
+                "hi": "प्रतिगमन: रैखिक, वक्ररेखीय, लांबिक बहुपद, बहु प्रतिगमन; बहु और आंशिक सहसंबंध"
+              }
+            },
+            {
+              "n": 18,
+              "id": "stat-p1-18",
+              "title": {
+                "en": "Multivariate normal distribution; Mahalanobis D-squared and Hotelling T-squared",
+                "hi": "बहुचर प्रसामान्य बंटन; महालनोबिस D-वर्ग और होटलिंग T-वर्ग"
+              }
+            },
+            {
+              "n": 19,
+              "id": "stat-p1-19",
+              "title": {
+                "en": "Discriminant analysis, canonical correlation and principal component analysis",
+                "hi": "विविक्तकर विश्लेषण, विहित सहसंबंध और मुख्य घटक विश्लेषण"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Sampling theory and design of experiments",
+            "hi": "4. प्रतिचयन सिद्धांत और प्रयोग अभिकल्पना"
+          },
+          "nodes": [
+            {
+              "n": 20,
+              "id": "stat-p1-20",
+              "title": {
+                "en": "Finite population sampling; simple random, stratified and systematic sampling",
+                "hi": "परिमित समष्टि प्रतिचयन; सरल यादृच्छिक, स्तरित और क्रमबद्ध प्रतिचयन"
+              }
+            },
+            {
+              "n": 21,
+              "id": "stat-p1-21",
+              "title": {
+                "en": "Cluster, two-stage, multi-stage and two-phase sampling; ratio and regression estimators",
+                "hi": "गुच्छ, द्विचरणी, बहुचरणी और द्विप्रावस्था प्रतिचयन; अनुपात और प्रतिगमन आकलक"
+              }
+            },
+            {
+              "n": 22,
+              "id": "stat-p1-22",
+              "title": {
+                "en": "PPS sampling; Hansen-Hurwitz and Horvitz-Thompson estimators; non-sampling errors",
+                "hi": "आकार अनुपाती प्रायिकता प्रतिचयन; हैनसेन-हर्विट्ज़ और हॉर्विट्ज़-थॉम्पसन आकलक; अप्रतिचयन त्रुटियाँ"
+              }
+            },
+            {
+              "n": 23,
+              "id": "stat-p1-23",
+              "title": {
+                "en": "Fixed, random and mixed effects models; CRD, RBD and LSD",
+                "hi": "स्थिर, यादृच्छिक और मिश्रित प्रभाव मॉडल; CRD, RBD और LSD"
+              }
+            },
+            {
+              "n": 24,
+              "id": "stat-p1-24",
+              "title": {
+                "en": "Incomplete block designs and BIBD; missing plot technique",
+                "hi": "अपूर्ण खंड अभिकल्पनाएँ और BIBD; लुप्त भूखंड तकनीक"
+              }
+            },
+            {
+              "n": 25,
+              "id": "stat-p1-25",
+              "title": {
+                "en": "Factorial experiments, confounding, split-plot and lattice designs; transformations; Duncan's test",
+                "hi": "बहुउपादानी प्रयोग, संकरण, विभक्त भूखंड और जालक अभिकल्पनाएँ; रूपांतरण; डंकन परीक्षण"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paper": 2,
+      "units": [
+        {
+          "unit": {
+            "en": "1. Industrial statistics",
+            "hi": "1. औद्योगिक सांख्यिकी"
+          },
+          "nodes": [
+            {
+              "n": 1,
+              "id": "stat-p2-01",
+              "title": {
+                "en": "Control charts for variables and attributes; cumulative sum chart",
+                "hi": "चरों और गुणों के लिए नियंत्रण चार्ट; संचयी योग चार्ट"
+              }
+            },
+            {
+              "n": 2,
+              "id": "stat-p2-02",
+              "title": {
+                "en": "Acceptance sampling plans: OC, ASN, AOQ and ATI curves; AQL, LTPD, AOQL; Dodge-Romig tables",
+                "hi": "स्वीकृति प्रतिचयन योजनाएँ: OC, ASN, AOQ और ATI वक्र; AQL, LTPD, AOQL; डॉज-रोमिग सारणियाँ"
+              }
+            },
+            {
+              "n": 3,
+              "id": "stat-p2-03",
+              "title": {
+                "en": "Reliability: failure rate, series and parallel systems, renewal, failure models, life testing",
+                "hi": "विश्वसनीयता: विफलता दर, श्रेणी और समांतर तंत्र, नवीकरण, विफलता मॉडल, आयु परीक्षण"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "2. Optimisation techniques",
+            "hi": "2. इष्टतमीकरण तकनीकें"
+          },
+          "nodes": [
+            {
+              "n": 4,
+              "id": "stat-p2-04",
+              "title": {
+                "en": "OR models, simulation and Monte Carlo methods",
+                "hi": "संक्रिया अनुसंधान मॉडल, अनुकरण और मोंटे कार्लो विधियाँ"
+              }
+            },
+            {
+              "n": 5,
+              "id": "stat-p2-05",
+              "title": {
+                "en": "Linear programming: simplex, two-phase and big-M; duality and sensitivity; transportation and assignment",
+                "hi": "रैखिक प्रोग्रामन: सिम्प्लेक्स, द्विप्रावस्था और बिग-M; द्वैतता और संवेदनशीलता; परिवहन और नियतन"
+              }
+            },
+            {
+              "n": 6,
+              "id": "stat-p2-06",
+              "title": {
+                "en": "Game theory: rectangular and two-person zero-sum games",
+                "hi": "खेल सिद्धांत: आयताकार और दो-व्यक्ति शून्य-योग खेल"
+              }
+            },
+            {
+              "n": 7,
+              "id": "stat-p2-07",
+              "title": {
+                "en": "Replacement and inventory models; storage (dam-type) models",
+                "hi": "प्रतिस्थापन और स्टॉक मॉडल; भंडारण (बाँध-प्रकार) मॉडल"
+              }
+            },
+            {
+              "n": 8,
+              "id": "stat-p2-08",
+              "title": {
+                "en": "Markov chains, Poisson process and queuing theory",
+                "hi": "मार्कोव शृंखलाएँ, प्वासों प्रक्रम और पंक्ति सिद्धांत"
+              }
+            },
+            {
+              "n": 9,
+              "id": "stat-p2-09",
+              "title": {
+                "en": "Solving statistical problems with software packages",
+                "hi": "सॉफ़्टवेयर पैकेजों से सांख्यिकीय समस्याओं का हल"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "3. Quantitative economics and official statistics",
+            "hi": "3. मात्रात्मक अर्थशास्त्र और शासकीय सांख्यिकी"
+          },
+          "nodes": [
+            {
+              "n": 10,
+              "id": "stat-p2-10",
+              "title": {
+                "en": "Time series: trend, seasonal and cyclical components; Box-Jenkins and ARIMA models; forecasting",
+                "hi": "काल श्रेणी: प्रवृत्ति, मौसमी और चक्रीय घटक; बॉक्स-जेनकिंस और ARIMA मॉडल; पूर्वानुमान"
+              }
+            },
+            {
+              "n": 11,
+              "id": "stat-p2-11",
+              "title": {
+                "en": "Index numbers: Laspeyres, Paasche, Fisher, chain-base; WPI, CPI, agricultural and industrial production; tests",
+                "hi": "सूचकांक: लास्पेयर्स, पाशे, फ़िशर, शृंखला-आधार; थोक और उपभोक्ता मूल्य, कृषि और औद्योगिक उत्पादन सूचकांक; परीक्षण"
+              }
+            },
+            {
+              "n": 12,
+              "id": "stat-p2-12",
+              "title": {
+                "en": "Econometrics: OLS and GLS; multicollinearity, autocorrelation and heteroscedasticity",
+                "hi": "अर्थमिति: OLS और GLS; बहुसंरेखता, स्वसहसंबंध और विषमविचालिता"
+              }
+            },
+            {
+              "n": 13,
+              "id": "stat-p2-13",
+              "title": {
+                "en": "Simultaneous equations: identification and two-stage least squares",
+                "hi": "युगपत समीकरण: अभिनिर्धारण और द्विचरणी न्यूनतम वर्ग"
+              }
+            },
+            {
+              "n": 14,
+              "id": "stat-p2-14",
+              "title": {
+                "en": "India's official statistical system: agencies, methods, reliability and publications",
+                "hi": "भारत की शासकीय सांख्यिकी प्रणाली: एजेंसियाँ, विधियाँ, विश्वसनीयता और प्रकाशन"
+              }
+            }
+          ]
+        },
+        {
+          "unit": {
+            "en": "4. Demography and psychometry",
+            "hi": "4. जनांकिकी और मनोमिति"
+          },
+          "nodes": [
+            {
+              "n": 15,
+              "id": "stat-p2-15",
+              "title": {
+                "en": "Demographic data sources; vital rates and ratios; measures of fertility, reproduction, morbidity and standardised death rates",
+                "hi": "जनांकिकीय आँकड़ों के स्रोत; जैव दरें और अनुपात; प्रजनन, पुनरुत्पादन, रुग्णता और मानकीकृत मृत्यु दर के माप"
+              }
+            },
+            {
+              "n": 16,
+              "id": "stat-p2-16",
+              "title": {
+                "en": "Life tables: complete and abridged, construction and uses",
+                "hi": "जीवन सारणियाँ: पूर्ण और संक्षिप्त, निर्माण और उपयोग"
+              }
+            },
+            {
+              "n": 17,
+              "id": "stat-p2-17",
+              "title": {
+                "en": "Population growth curves, logistic fitting, projection, stable and quasi-stable populations; cause-of-death classification and health statistics",
+                "hi": "जनसंख्या वृद्धि वक्र, लॉजिस्टिक आसंजन, प्रक्षेपण, स्थायी और अर्ध-स्थायी जनसंख्या; मृत्यु कारण वर्गीकरण और स्वास्थ्य सांख्यिकी"
+              }
+            },
+            {
+              "n": 18,
+              "id": "stat-p2-18",
+              "title": {
+                "en": "Psychometry: standardising scales and tests, Z, T and percentile scores, IQ, validity, reliability, factor and path analysis",
+                "hi": "मनोमिति: मापनियों और परीक्षणों का मानकीकरण, Z, T और शततमक अंक, बुद्धि-लब्धि, वैधता, विश्वसनीयता, कारक और पथ विश्लेषण"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "factsToCheck": [
+    "Syllabus text taken from UPSC Examination Notice No. 05/2026-CSE dated 04.02.2026 (Civil Services Examination 2026, Appendix I Section III, optional subjects), opened 2026-12-14 as a PDF copy of the notice, because the redesigned upsc.gov.in did not list the notice that day; check the wording against the copy on upsc.gov.in",
+    "Long UPSC syllabus items were split, and very short ones grouped, to make study-sized nodes; the split is an editorial choice, not UPSC's. Hindi titles are our own wording; check them against UPSC's Hindi notification",
+    "Paper 2 Optimisation names SPSS as an example package; notes use it only as an example"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

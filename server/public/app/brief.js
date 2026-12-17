@@ -209,7 +209,8 @@ export function afterHardMock(r) {
 
 /** The approved priority list for an optional, as a block on its subject page. Links to topics that are in the app. */
 export function optionalOrder(subject, haveIds) {
-  const p = lib("optional-priority").find((x) => x.optional === subject);
+  const key = (k) => (/-literature$/.test(k ?? "") ? "lit-" + k.replace(/-literature$/, "") : k);
+  const p = lib("optional-priority").find((x) => key(x.optional) === subject);
   if (!p?.nodes?.length) return null;
   const rows = [...p.nodes].sort((a, b) => a.rank - b.rank);
   return h("details.card", h("summary", h("strong", `Where to start: ${rows.length} topics in order`), h("div.small.muted", "The topics asked most often, and why each matters.")),

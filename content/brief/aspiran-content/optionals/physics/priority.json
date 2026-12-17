@@ -1,0 +1,343 @@
+{
+  "id": "opt-physics-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "physics",
+  "scope": {
+    "en": "The 25 Physics nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "भौतिकी के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "phy-p2-02",
+      "paper": 2,
+      "title": {
+        "en": "One-dimensional problems: free particle, box, finite well, harmonic oscillator, step and barrier",
+        "hi": "एकविमीय समस्याएँ: मुक्त कण, बॉक्स, परिमित कूप, आवर्ती दोलित्र, सोपान और प्राचीर"
+      },
+      "why": {
+        "en": "Particle in a box and the oscillator are asked every year.",
+        "hi": "बॉक्स में कण और दोलित्र हर साल पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "phy-p1-07",
+      "paper": 1,
+      "title": {
+        "en": "Special relativity: Michelson-Morley, Lorentz transformations, length contraction, time dilation, velocity addition",
+        "hi": "विशिष्ट आपेक्षिकता: माइकलसन-मॉर्ले, लोरेंत्ज़ रूपांतरण, लंबाई संकुचन, काल वृद्धि, वेग योग"
+      },
+      "why": {
+        "en": "Lorentz transformations are standard Paper 1 problems.",
+        "hi": "लोरेंत्ज़ रूपांतरण पेपर 1 की मानक समस्याएँ हैं।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "phy-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "Maxwell's equations, displacement current, wave equation, Poynting theorem, potentials and covariance",
+        "hi": "मैक्सवेल समीकरण, विस्थापन धारा, तरंग समीकरण, पॉइंटिंग प्रमेय, विभव और सहपरिवर्तिता"
+      },
+      "why": {
+        "en": "Maxwell's equations underlie all EM questions.",
+        "hi": "मैक्सवेल समीकरण सभी विद्युतचुंबकीय सवालों का आधार हैं।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "phy-p1-26",
+      "paper": 1,
+      "title": {
+        "en": "Statistical physics: microstates, Maxwell-Boltzmann, Bose-Einstein and Fermi-Dirac statistics; negative temperature",
+        "hi": "सांख्यिकीय भौतिकी: सूक्ष्म अवस्थाएँ, मैक्सवेल-बोल्ट्ज़मान, बोस-आइंस्टाइन और फ़र्मी-डिरैक सांख्यिकी; ऋणात्मक ताप"
+      },
+      "why": {
+        "en": "The three statistics are a frequent long question.",
+        "hi": "तीनों सांख्यिकियाँ आम लंबा सवाल हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "phy-p1-11",
+      "paper": 1,
+      "title": {
+        "en": "Interference: Young's experiment, Newton's rings, thin films, Michelson and Fabry-Perot interferometers",
+        "hi": "व्यतिकरण: यंग प्रयोग, न्यूटन वलय, पतली फ़िल्में, माइकलसन और फ़ैब्री-पेरो व्यतिकरणमापी"
+      },
+      "why": {
+        "en": "Interference and Newton's rings recur.",
+        "hi": "व्यतिकरण और न्यूटन वलय बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "phy-p1-12",
+      "paper": 1,
+      "title": {
+        "en": "Diffraction: Fraunhofer and Fresnel diffraction, gratings, resolving power, Airy pattern, zone plates",
+        "hi": "विवर्तन: फ़्रॉनहॉफ़र और फ़्रेनेल विवर्तन, ग्रेटिंग, विभेदन क्षमता, एयरी प्रतिरूप, ज़ोन प्लेट"
+      },
+      "why": {
+        "en": "Diffraction and resolving power are standard optics.",
+        "hi": "विवर्तन और विभेदन क्षमता मानक प्रकाशिकी हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "phy-p1-02",
+      "paper": 1,
+      "title": {
+        "en": "Central forces, angular momentum and Kepler's laws; gravitational fields and potentials; Gauss and Poisson equations",
+        "hi": "केंद्रीय बल, कोणीय संवेग और केप्लर नियम; गुरुत्वीय क्षेत्र और विभव; गाउस और प्वासों समीकरण"
+      },
+      "why": {
+        "en": "Kepler problems and gravitational potential are common.",
+        "hi": "केप्लर समस्याएँ और गुरुत्वीय विभव आम हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "phy-p2-08",
+      "paper": 2,
+      "title": {
+        "en": "Nuclear properties, semi-empirical mass formula, mass parabolas, the deuteron and nuclear forces",
+        "hi": "नाभिकीय गुण, अर्ध-आनुभविक द्रव्यमान सूत्र, द्रव्यमान परवलय, ड्यूटेरॉन और नाभिकीय बल"
+      },
+      "why": {
+        "en": "The semi-empirical mass formula is a regular question.",
+        "hi": "अर्ध-आनुभविक द्रव्यमान सूत्र नियमित सवाल है।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "phy-p2-13",
+      "paper": 2,
+      "title": {
+        "en": "Band theory; thermal properties and Debye theory; dia-, para- and ferromagnetism",
+        "hi": "बैंड सिद्धांत; ऊष्मीय गुण और डिबाय सिद्धांत; प्रति-, अनु- और लौहचुंबकत्व"
+      },
+      "why": {
+        "en": "Band theory and magnetism are core solid-state topics.",
+        "hi": "बैंड सिद्धांत और चुंबकत्व ठोस अवस्था के मुख्य विषय हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "phy-p1-23",
+      "paper": 1,
+      "title": {
+        "en": "Laws of thermodynamics, entropy and thermodynamic processes; Otto and Diesel engines",
+        "hi": "ऊष्मागतिकी के नियम, एन्ट्रॉपी और ऊष्मागतिक प्रक्रम; ऑटो और डीज़ल इंजन"
+      },
+      "why": {
+        "en": "Thermodynamic laws and entropy are reliable marks.",
+        "hi": "ऊष्मागतिकी के नियम और एन्ट्रॉपी भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "phy-p1-15",
+      "paper": 1,
+      "title": {
+        "en": "Lasers: Einstein coefficients, ruby and He-Ne lasers, coherence, three-level scheme; holography",
+        "hi": "लेज़र: आइंस्टाइन गुणांक, रूबी और He-Ne लेज़र, कलासंबद्धता, त्रि-स्तर योजना; होलोग्राफ़ी"
+      },
+      "why": {
+        "en": "Lasers and Einstein coefficients are asked often.",
+        "hi": "लेज़र और आइंस्टाइन गुणांक अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "phy-p2-04",
+      "paper": 2,
+      "title": {
+        "en": "Angular momentum, the hydrogen atom, spin-half particles and Pauli matrices",
+        "hi": "कोणीय संवेग, हाइड्रोजन परमाणु, अर्ध-चक्रण कण और पाउली आव्यूह"
+      },
+      "why": {
+        "en": "The hydrogen atom and spin are standard quantum questions.",
+        "hi": "हाइड्रोजन परमाणु और चक्रण मानक क्वांटम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "phy-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Rigid bodies: degrees of freedom, Euler's theorem, moments of inertia, rotation, molecular rotations, precession, top and gyroscope",
+        "hi": "दृढ़ पिंड: स्वातंत्र्य कोटि, ऑयलर प्रमेय, जड़त्व आघूर्ण, घूर्णन, आणविक घूर्णन, पुरस्सरण, लट्टू और घूर्णाक्षस्थापी"
+      },
+      "why": {
+        "en": "Moments of inertia and the gyroscope recur.",
+        "hi": "जड़त्व आघूर्ण और घूर्णाक्षस्थापी बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "phy-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Semiconductor devices: intrinsic and extrinsic semiconductors, transistors, FET, JFET, MOSFET, thermistors, solar cells",
+        "hi": "अर्धचालक युक्तियाँ: नैज और बाह्य अर्धचालक, ट्रांज़िस्टर, FET, JFET, MOSFET, थर्मिस्टर, सौर सेल"
+      },
+      "why": {
+        "en": "Transistors and FETs are frequent electronics questions.",
+        "hi": "ट्रांज़िस्टर और FET आम इलेक्ट्रॉनिकी सवाल हैं।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "phy-p2-05",
+      "paper": 2,
+      "title": {
+        "en": "Stern-Gerlach, electron spin, fine structure, L-S and j-j coupling, spectroscopic notation, Zeeman effect",
+        "hi": "स्टर्न-गेर्लाख, इलेक्ट्रॉन चक्रण, सूक्ष्म संरचना, L-S और j-j युग्मन, स्पेक्ट्रमी संकेतन, ज़ेमान प्रभाव"
+      },
+      "why": {
+        "en": "Zeeman effect and coupling schemes are asked often.",
+        "hi": "ज़ेमान प्रभाव और युग्मन योजनाएँ अक्सर पूछी जाती हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "phy-p2-11",
+      "paper": 2,
+      "title": {
+        "en": "Elementary particles: classification, conservation laws, quarks, field quanta, unification, neutrinos",
+        "hi": "मूल कण: वर्गीकरण, संरक्षण नियम, क्वार्क, क्षेत्र क्वांटा, एकीकरण, न्यूट्रिनो"
+      },
+      "why": {
+        "en": "Quarks and conservation laws are a steady question.",
+        "hi": "क्वार्क और संरक्षण नियम स्थायी सवाल हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "phy-p1-16",
+      "paper": 1,
+      "title": {
+        "en": "Electrostatics: Laplace and Poisson equations, multipole expansion, method of images, dipoles",
+        "hi": "स्थिरवैद्युतिकी: लाप्लास और प्वासों समीकरण, बहुध्रुव प्रसार, प्रतिबिंब विधि, द्विध्रुव"
+      },
+      "why": {
+        "en": "Method of images and multipoles are standard problems.",
+        "hi": "प्रतिबिंब विधि और बहुध्रुव मानक समस्याएँ हैं।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "phy-p1-22",
+      "paper": 1,
+      "title": {
+        "en": "Blackbody radiation: Planck's law, Stefan-Boltzmann, Wien and Rayleigh-Jeans laws",
+        "hi": "कृष्णिका विकिरण: प्लांक नियम, स्टीफ़न-बोल्ट्ज़मान, वीन और रैले-जीन्स नियम"
+      },
+      "why": {
+        "en": "Planck's law and its limits are asked often.",
+        "hi": "प्लांक नियम और उसकी सीमाएँ अक्सर पूछी जाती हैं।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "phy-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Waves: SHM, damped and forced oscillations, resonance, beats, stationary waves, wave packets, phase and group velocity",
+        "hi": "तरंगें: सरल आवर्त गति, अवमंदित और प्रणोदित दोलन, अनुनाद, विस्पंद, अप्रगामी तरंगें, तरंग पैकेट, कला और समूह वेग"
+      },
+      "why": {
+        "en": "Oscillations and group velocity are frequent short questions.",
+        "hi": "दोलन और समूह वेग आम छोटे सवाल हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "phy-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "Superconductivity: Meissner effect, Josephson junctions, high-temperature superconductors",
+        "hi": "अतिचालकता: माइस्नर प्रभाव, जोसेफ़सन संधि, उच्च-ताप अतिचालक"
+      },
+      "why": {
+        "en": "Superconductivity is a favourite short question.",
+        "hi": "अतिचालकता पसंदीदा छोटा सवाल है।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "phy-p1-13",
+      "paper": 1,
+      "title": {
+        "en": "Polarisation: linear and circular polarisation, double refraction, quarter-wave plate, optical activity",
+        "hi": "ध्रुवण: रैखिक और वृत्तीय ध्रुवण, द्विअपवर्तन, चतुर्थांश तरंग प्लेट, ध्रुवण घूर्णकता"
+      },
+      "why": {
+        "en": "Polarisation and wave plates recur.",
+        "hi": "ध्रुवण और तरंग प्लेटें बार-बार आती हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "phy-p2-06",
+      "paper": 2,
+      "title": {
+        "en": "Molecular spectra: rotational, vibrational and electronic; Franck-Condon principle; Raman effect",
+        "hi": "आणविक स्पेक्ट्रम: घूर्णी, कंपनिक और इलेक्ट्रॉनिक; फ़्रैंक-कॉन्डन सिद्धांत; रामन प्रभाव"
+      },
+      "why": {
+        "en": "Raman effect and molecular spectra are regular questions.",
+        "hi": "रामन प्रभाव और आणविक स्पेक्ट्रम नियमित सवाल हैं।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "phy-p2-10",
+      "paper": 2,
+      "title": {
+        "en": "Nuclear reactions: Q-value, fission, fusion, energy in stars, reactors",
+        "hi": "नाभिकीय अभिक्रियाएँ: Q-मान, विखंडन, संलयन, तारों में ऊर्जा, रिएक्टर"
+      },
+      "why": {
+        "en": "Fission, fusion and reactors tie to India's nuclear programme.",
+        "hi": "विखंडन, संलयन और रिएक्टर भारत के परमाणु कार्यक्रम से जुड़ते हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "phy-p2-16",
+      "paper": 2,
+      "title": {
+        "en": "Analogue and digital electronics: amplifiers, oscillators, op-amps, logic gates, Boolean algebra, microprocessors",
+        "hi": "अनुरूप और अंकीय इलेक्ट्रॉनिकी: प्रवर्धक, दोलित्र, ऑप-ऐम्प, तर्क द्वार, बूलीय बीजगणित, माइक्रोप्रोसेसर"
+      },
+      "why": {
+        "en": "Op-amps and logic circuits are short, scoring questions.",
+        "hi": "ऑप-ऐम्प और तर्क परिपथ छोटे, अंक देने वाले सवाल हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "phy-p1-25",
+      "paper": 1,
+      "title": {
+        "en": "Kinetic theory: Maxwell-Boltzmann velocities, transport phenomena, equipartition and virial theorems; specific heat of solids",
+        "hi": "अणुगति सिद्धांत: मैक्सवेल-बोल्ट्ज़मान वेग, परिवहन परिघटनाएँ, ऊर्जा समविभाजन और वीरियल प्रमेय; ठोसों की विशिष्ट ऊष्मा"
+      },
+      "why": {
+        "en": "Specific heat theories of solids are asked often.",
+        "hi": "ठोसों की विशिष्ट ऊष्मा के सिद्धांत अक्सर पूछे जाते हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

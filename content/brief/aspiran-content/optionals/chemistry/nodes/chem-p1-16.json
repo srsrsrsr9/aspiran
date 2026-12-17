@@ -1,0 +1,293 @@
+{
+  "id": "chem-p1-16",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "chemistry",
+  "paper": 1,
+  "why": {
+    "en": "Coordination chemistry carries steady marks in Chemistry Paper 1: crystal field splitting, spectrochemical series, magnetic moments, Jahn-Teller distortion and colour. Numericals on CFSE and spin-only moments recur. This note gives the bonding theories, the splitting patterns for octahedral and tetrahedral fields, and how to explain colour and magnetism.",
+    "hi": "समन्वय रसायन रसायन पेपर 1 में लगातार अंक देता है: क्रिस्टल क्षेत्र विपाटन, स्पेक्ट्रमरासायनिक श्रेणी, चुंबकीय आघूर्ण, जान-टेलर विरूपण और रंग। CFSE और केवल-स्पिन आघूर्ण पर संख्यात्मक बार-बार आते हैं। यह नोट बंधन सिद्धांत, अष्टफलकीय और चतुष्फलकीय क्षेत्रों के विपाटन पैटर्न, और रंग और चुंबकत्व समझाने का तरीका देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Explain crystal field splitting in octahedral and tetrahedral complexes. Why is Δt about 4/9 of Δo?",
+        "hi": "अष्टफलकीय और चतुष्फलकीय संकुलों में क्रिस्टल क्षेत्र विपाटन समझाइए। Δt लगभग Δo का 4/9 क्यों होता है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "[Fe(CN)6]4− is diamagnetic while [Fe(H2O)6]2+ is paramagnetic. Explain using crystal field theory and calculate the CFSE of each.",
+        "hi": "[Fe(CN)6]4− प्रतिचुंबकीय है जबकि [Fe(H2O)6]2+ अनुचुंबकीय। क्रिस्टल क्षेत्र सिद्धांत से समझाइए और हर एक का CFSE निकालिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What is the Jahn-Teller effect? Explain with Cu(II) complexes.",
+        "hi": "जान-टेलर प्रभाव क्या है? Cu(II) संकुलों से समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Werner and the language of complexes\nAlfred Werner showed in the 1890s that metals have a primary valence (oxidation state) and a secondary valence (coordination number), the latter pointing in fixed directions. A complex has a central metal, ligands donating electron pairs, and a coordination number, commonly 4 or 6. Ligands may be monodentate, like NH3, or chelating, like ethylenediamine and EDTA. Chelates are extra stable, mainly from the gain in entropy when one ligand replaces several.\nWhy does a chelating ligand form a more stable complex than several monodentate ones?\n\n2. Crystal field theory\nCFT treats ligands as point negative charges. In an octahedral field the five d orbitals split into a higher eg pair (dz2, dx2−y2), pointing at ligands, and a lower t2g set (dxy, dxz, dyz), lying between them. The gap is Δo; t2g lies 0.4Δo below the average and eg 0.6Δo above. In a tetrahedral field the order reverses and Δt is about (4/9)Δo, because there are fewer ligands and none point straight at any d orbital. So tetrahedral complexes are almost always high spin.\nWhy is the order of levels reversed in a tetrahedral field?\n\n3. Spectrochemical series and spin state\nLigands can be ranked by the splitting they cause: I− < Br− < Cl− < F− < OH− < H2O < NH3 < en < NO2− < CN− < CO. If Δo exceeds the pairing energy P, electrons pair in t2g giving a low-spin complex. Fe(II) is d6: with CN− it is low spin t2g6, no unpaired electrons, diamagnetic, CFSE −2.4Δo plus pairing terms; with H2O it is high spin t2g4eg2, four unpaired electrons, CFSE −0.4Δo. The spin-only moment is sqrt(n(n+2)) BM, about 4.90 BM for four unpaired electrons.\nWhy does CN− produce low-spin iron complexes?\n\n4. Colour and the Jahn-Teller effect\nComplexes are coloured because light excites an electron from t2g to eg; the colour seen is complementary to the absorbed one. [Ti(H2O)6]3+ absorbs near 500 nm and looks violet. The Jahn-Teller theorem says a non-linear molecule in a degenerate electronic state distorts to remove the degeneracy. Cu(II), d9, has an uneven eg set, so its octahedral complexes are elongated along one axis.\nWhy are Zn(II) complexes usually colourless?\n\n5. Beyond CFT\nLigand field and molecular orbital theory add covalency and pi bonding. Pi-acceptor ligands like CO and CN− lower t2g and raise Δo; pi-donors like halides do the reverse. The 18-electron rule guides metal carbonyl stability. Applications include cisplatin in cancer therapy, haemoglobin, and EDTA titrations for water hardness.\nHow does pi back-bonding explain CO's place in the series?",
+    "hi": "1. वर्नर और संकुलों की भाषा\nअल्फ़्रेड वर्नर ने 1890 के दशक में दिखाया कि धातुओं की एक प्राथमिक संयोजकता (ऑक्सीकरण अवस्था) और एक द्वितीयक संयोजकता (समन्वय संख्या) होती है, और दूसरी तय दिशाओं में होती है। संकुल में केंद्रीय धातु, इलेक्ट्रॉन युग्म देने वाले लिगैंड, और समन्वय संख्या होती है, आमतौर पर 4 या 6। लिगैंड एकदंती हो सकते हैं, जैसे NH3, या कीलेटी, जैसे एथिलीनडाइऐमीन और EDTA। कीलेट ज़्यादा स्थायी होते हैं, मुख्य रूप से उस एंट्रॉपी लाभ के कारण जो एक लिगैंड के कई की जगह लेने से मिलता है।\nकीलेटी लिगैंड कई एकदंती लिगैंडों से ज़्यादा स्थायी संकुल क्यों बनाता है?\n\n2. क्रिस्टल क्षेत्र सिद्धांत\nCFT लिगैंडों को बिंदु ऋण आवेश मानता है। अष्टफलकीय क्षेत्र में पाँच d कक्षक ऊपर के eg युग्म (dz2, dx2−y2) में, जो लिगैंडों की ओर हैं, और नीचे के t2g समूह (dxy, dxz, dyz) में बँटते हैं, जो उनके बीच हैं। अंतर Δo है; t2g औसत से 0.4Δo नीचे और eg 0.6Δo ऊपर है। चतुष्फलकीय क्षेत्र में क्रम उलट जाता है और Δt लगभग (4/9)Δo है, क्योंकि लिगैंड कम हैं और कोई भी सीधे किसी d कक्षक की ओर नहीं है। इसलिए चतुष्फलकीय संकुल लगभग हमेशा उच्च स्पिन होते हैं।\nचतुष्फलकीय क्षेत्र में स्तरों का क्रम उलटा क्यों होता है?\n\n3. स्पेक्ट्रमरासायनिक श्रेणी और स्पिन अवस्था\nलिगैंडों को उनके विपाटन के अनुसार क्रम में रखा जा सकता है: I− < Br− < Cl− < F− < OH− < H2O < NH3 < en < NO2− < CN− < CO। अगर Δo युग्मन ऊर्जा P से ज़्यादा हो, तो इलेक्ट्रॉन t2g में युग्मित होते हैं और निम्न स्पिन संकुल बनता है। Fe(II) d6 है: CN− के साथ यह निम्न स्पिन t2g6 है, कोई अयुग्मित इलेक्ट्रॉन नहीं, प्रतिचुंबकीय, CFSE −2.4Δo और युग्मन पद; H2O के साथ यह उच्च स्पिन t2g4eg2 है, चार अयुग्मित इलेक्ट्रॉन, CFSE −0.4Δo। केवल-स्पिन आघूर्ण sqrt(n(n+2)) BM है, चार अयुग्मित इलेक्ट्रॉनों के लिए लगभग 4.90 BM।\nCN− निम्न स्पिन आयरन संकुल क्यों बनाता है?\n\n4. रंग और जान-टेलर प्रभाव\nसंकुल रंगीन होते हैं क्योंकि प्रकाश इलेक्ट्रॉन को t2g से eg तक उत्तेजित करता है; दिखने वाला रंग अवशोषित रंग का पूरक होता है। [Ti(H2O)6]3+ लगभग 500 nm पर अवशोषित करता है और बैंगनी दिखता है। जान-टेलर प्रमेय कहता है कि अपभ्रष्ट इलेक्ट्रॉनिक अवस्था वाला अरैखिक अणु अपभ्रंशता हटाने के लिए विरूपित होता है। Cu(II), d9, में eg समूह असमान रूप से भरा है, इसलिए इसके अष्टफलकीय संकुल एक अक्ष पर लंबे हो जाते हैं।\nZn(II) संकुल आमतौर पर रंगहीन क्यों होते हैं?\n\n5. CFT से आगे\nलिगैंड क्षेत्र और आण्विक कक्षक सिद्धांत सहसंयोजकता और पाई बंधन जोड़ते हैं। CO और CN− जैसे पाई-ग्राही लिगैंड t2g को नीचे करते हैं और Δo बढ़ाते हैं; हैलाइड जैसे पाई-दाता इसका उलटा करते हैं। 18-इलेक्ट्रॉन नियम धातु कार्बोनिलों के स्थायित्व की दिशा देता है। उपयोगों में कैंसर उपचार में सिसप्लैटिन, हीमोग्लोबिन, और पानी की कठोरता के लिए EDTA अनुमापन शामिल हैं।\nपाई पश्च-बंधन श्रेणी में CO की जगह को कैसे समझाता है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Werner; ligands; chelate effect.",
+      "Octahedral t2g/eg; tetrahedral Δt ≈ 4/9 Δo.",
+      "Spectrochemical series; high vs low spin; CFSE; sqrt(n(n+2)).",
+      "Colour d-d; Jahn-Teller Cu(II); pi back-bonding."
+    ],
+    "hi": [
+      "वर्नर; लिगैंड; कीलेट प्रभाव।",
+      "अष्टफलकीय t2g/eg; चतुष्फलकीय Δt ≈ 4/9 Δo।",
+      "स्पेक्ट्रमरासायनिक श्रेणी; उच्च बनाम निम्न स्पिन; CFSE; sqrt(n(n+2))।",
+      "रंग d-d; जान-टेलर Cu(II); पाई पश्च-बंधन।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is CFSE?",
+        "hi": "CFSE क्या है?"
+      },
+      "a": {
+        "en": "Crystal field stabilisation energy: the energy lowering of d electrons in the split field compared with the average.",
+        "hi": "क्रिस्टल क्षेत्र स्थायीकरण ऊर्जा: औसत की तुलना में विपाटित क्षेत्र में d इलेक्ट्रॉनों की ऊर्जा में कमी।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a chelating ligand?",
+        "hi": "कीलेटी लिगैंड क्या है?"
+      },
+      "a": {
+        "en": "A ligand binding the metal through two or more donor atoms, forming a ring.",
+        "hi": "ऐसा लिगैंड जो दो या ज़्यादा दाता परमाणुओं से धातु से जुड़कर वलय बनाता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "State the Jahn-Teller theorem.",
+        "hi": "जान-टेलर प्रमेय बताएँ।"
+      },
+      "a": {
+        "en": "A non-linear molecule in a degenerate electronic state distorts to lower its symmetry and energy.",
+        "hi": "अपभ्रष्ट इलेक्ट्रॉनिक अवस्था वाला अरैखिक अणु अपनी सममिति और ऊर्जा घटाने के लिए विरूपित होता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare high-spin and low-spin complexes.",
+        "hi": "उच्च स्पिन और निम्न स्पिन संकुलों की तुलना करें।"
+      },
+      "a": {
+        "en": "High spin when Δo < P, more unpaired electrons; low spin when Δo > P, electrons pair in t2g.",
+        "hi": "Δo < P पर उच्च स्पिन, ज़्यादा अयुग्मित इलेक्ट्रॉन; Δo > P पर निम्न स्पिन, इलेक्ट्रॉन t2g में युग्मित।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare CFT and ligand field theory.",
+        "hi": "CFT और लिगैंड क्षेत्र सिद्धांत की तुलना करें।"
+      },
+      "a": {
+        "en": "CFT is purely electrostatic; ligand field theory adds covalent and pi bonding.",
+        "hi": "CFT पूरी तरह स्थिरवैद्युत है; लिगैंड क्षेत्र सिद्धांत सहसंयोजक और पाई बंधन जोड़ता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a strong-field and a weak-field ligand.",
+        "hi": "एक प्रबल क्षेत्र और एक दुर्बल क्षेत्र लिगैंड बताएँ।"
+      },
+      "a": {
+        "en": "CN− is strong field; I− is weak field.",
+        "hi": "CN− प्रबल क्षेत्र है; I− दुर्बल क्षेत्र।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Name a metal complex used as a medicine.",
+        "hi": "दवा के रूप में उपयोग होने वाला धातु संकुल बताएँ।"
+      },
+      "a": {
+        "en": "Cisplatin, cis-[PtCl2(NH3)2], used against several cancers.",
+        "hi": "सिसप्लैटिन, cis-[PtCl2(NH3)2], कई कैंसरों में उपयोगी।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Spin-only moment of a d5 high-spin ion?",
+        "hi": "d5 उच्च स्पिन आयन का केवल-स्पिन आघूर्ण?"
+      },
+      "a": {
+        "en": "Five unpaired electrons: sqrt(35) ≈ 5.92 BM.",
+        "hi": "पाँच अयुग्मित इलेक्ट्रॉन: sqrt(35) ≈ 5.92 BM।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "CFSE of octahedral d3?",
+        "hi": "अष्टफलकीय d3 का CFSE?"
+      },
+      "a": {
+        "en": "t2g3: 3 × (−0.4Δo) = −1.2Δo.",
+        "hi": "t2g3: 3 × (−0.4Δo) = −1.2Δo।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Why is [Ni(CN)4]2− square planar and diamagnetic?",
+        "hi": "[Ni(CN)4]2− वर्ग समतली और प्रतिचुंबकीय क्यों है?"
+      },
+      "a": {
+        "en": "d8 with strong-field CN− pairs all electrons; the empty dx2−y2 favours square planar.",
+        "hi": "d8 और प्रबल क्षेत्र CN− सभी इलेक्ट्रॉनों को युग्मित करता है; खाली dx2−y2 वर्ग समतली को बढ़ावा देता है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Orbital orientation decides splitting.",
+        "hi": "कक्षक दिशा विपाटन तय करती है।"
+      },
+      "headings": [
+        {
+          "en": "Octahedral picture.",
+          "hi": "अष्टफलकीय चित्र।"
+        },
+        {
+          "en": "Tetrahedral picture.",
+          "hi": "चतुष्फलकीय चित्र।"
+        },
+        {
+          "en": "Why 4/9.",
+          "hi": "4/9 क्यों।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: tetrahedral high spin.",
+        "hi": "निष्कर्ष: चतुष्फलकीय उच्च स्पिन।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Ligand strength flips the spin state.",
+        "hi": "लिगैंड की ताक़त स्पिन अवस्था पलटती है।"
+      },
+      "headings": [
+        {
+          "en": "Fe(II) d6.",
+          "hi": "Fe(II) d6।"
+        },
+        {
+          "en": "CN− low spin.",
+          "hi": "CN− निम्न स्पिन।"
+        },
+        {
+          "en": "H2O high spin.",
+          "hi": "H2O उच्च स्पिन।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: CFSE and moments.",
+        "hi": "निष्कर्ष: CFSE और आघूर्ण।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Degeneracy drives distortion.",
+        "hi": "अपभ्रंशता विरूपण लाती है।"
+      },
+      "headings": [
+        {
+          "en": "Theorem.",
+          "hi": "प्रमेय।"
+        },
+        {
+          "en": "Cu(II) d9 eg.",
+          "hi": "Cu(II) d9 eg।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: tetragonal elongation.",
+        "hi": "निष्कर्ष: चतुष्कोणीय दीर्घीकरण।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Alfred Werner received the 1913 Nobel Prize in Chemistry for his work on the bonding of atoms in coordination compounds.",
+      "hi": "अल्फ़्रेड वर्नर को समन्वय यौगिकों में परमाणुओं के बंधन पर काम के लिए 1913 का रसायन नोबेल मिला।",
+      "source": "Nobel Prize in Chemistry 1913, nobelprize.org"
+    },
+    {
+      "en": "Cisplatin was approved by the US FDA in 1978 for testicular and ovarian cancer.",
+      "hi": "सिसप्लैटिन को अमेरिकी FDA ने 1978 में वृषण और अंडाशय कैंसर के लिए मंज़ूरी दी।",
+      "source": "FDA approval history, cisplatin"
+    },
+    {
+      "en": "EDTA titration with Eriochrome Black T is the standard Indian method for total water hardness under IS 3025.",
+      "hi": "एरियोक्रोम ब्लैक T के साथ EDTA अनुमापन IS 3025 के तहत कुल जल कठोरता की मानक भारतीय विधि है।",
+      "source": "IS 3025 (Part 21), Bureau of Indian Standards"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Alfred Werner",
+      "idea": {
+        "en": "Metals have a primary and a secondary valence, with ligands arranged in fixed geometry.",
+        "hi": "धातुओं की प्राथमिक और द्वितीयक संयोजकता होती है, और लिगैंड तय ज्यामिति में होते हैं।"
+      }
+    },
+    {
+      "name": "Hans Bethe",
+      "idea": {
+        "en": "Crystal fields split atomic d levels according to the symmetry of the surroundings.",
+        "hi": "क्रिस्टल क्षेत्र परिवेश की सममिति के अनुसार परमाण्विक d स्तरों को विपाटित करते हैं।"
+      }
+    }
+  ],
+  "links": [
+    "chemistry/chem-p1-17",
+    "chemistry/chem-p1-18",
+    "chemistry/chem-p1-15",
+    "chemistry/chem-p1-03"
+  ],
+  "diagram": {
+    "en": "Energy-level diagram: centre shows five degenerate d orbitals; left branch splits into eg above and t2g below with gap Δo for octahedral; right branch shows e below and t2 above with smaller gap Δt for tetrahedral.",
+    "hi": "ऊर्जा-स्तर आरेख: बीच में पाँच अपभ्रष्ट d कक्षक; बाईं शाखा अष्टफलकीय के लिए ऊपर eg और नीचे t2g में Δo अंतर के साथ बँटती; दाईं शाखा चतुष्फलकीय के लिए नीचे e और ऊपर t2 छोटे अंतर Δt के साथ।"
+  },
+  "factsToCheck": [
+    "IS 3025 Part 21 is the BIS method for total hardness by EDTA",
+    "Cisplatin FDA approval 1978"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

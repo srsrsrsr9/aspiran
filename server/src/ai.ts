@@ -8,7 +8,7 @@ import { ensureSchema, getSetting, llmControls, setSetting } from "./staff";
  * one row per call: purpose, model, status, time taken and tokens. Never the prompt or the output.
  */
 
-export type Purpose = "draft" | "guard" | "embed" | "author" | "chotu" | "evaluate" | "watch";
+export type Purpose = "draft" | "guard" | "embed" | "author" | "chotu" | "evaluate" | "watch" | "moderate";
 
 export class AiBlocked extends Error {}
 

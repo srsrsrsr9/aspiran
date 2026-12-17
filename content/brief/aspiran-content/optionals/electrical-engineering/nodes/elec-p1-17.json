@@ -1,0 +1,292 @@
+{
+  "id": "elec-p1-17",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "electrical-engineering",
+  "paper": 1,
+  "why": {
+    "en": "Three-phase induction motors drive most of India's industry, pumps and fans, and they are asked every year in Electrical Engineering Paper 1: rotating field, slip, equivalent circuit, torque-slip characteristics, starting methods and speed control. This note covers each idea with the formulas used in numericals and the practical points behind them.",
+    "hi": "त्रि-कला प्रेरण मोटर भारत के ज़्यादातर उद्योग, पंप और पंखे चलाती हैं, और इलेक्ट्रिकल इंजीनियरिंग पेपर 1 में हर साल पूछी जाती हैं: घूर्णी क्षेत्र, सर्पण, तुल्य परिपथ, बल-आघूर्ण-सर्पण अभिलक्षण, प्रवर्तन विधियाँ और गति नियंत्रण। यह नोट हर विचार को संख्यात्मक में उपयोग होने वाले सूत्रों और उनके पीछे के व्यावहारिक बिंदुओं के साथ देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Derive the torque equation of a three-phase induction motor and the condition for maximum torque. Sketch the torque-slip curve.",
+        "hi": "त्रि-कला प्रेरण मोटर का बल-आघूर्ण समीकरण और अधिकतम बल-आघूर्ण की शर्त निकालिए। बल-आघूर्ण-सर्पण वक्र बनाइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "Compare the methods of starting a squirrel-cage induction motor.",
+        "hi": "पिंजरी प्रेरण मोटर के प्रवर्तन की विधियों की तुलना कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Explain speed control of induction motors by V/f control and by slip power recovery.",
+        "hi": "V/f नियंत्रण और सर्पण शक्ति पुनर्प्राप्ति से प्रेरण मोटरों का गति नियंत्रण समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    }
+  ],
+  "note": {
+    "en": "1. Rotating field and slip\nThree windings displaced by 120 degrees in space, carrying currents 120 degrees apart in time, produce a magnetic field of constant magnitude rotating at synchronous speed Ns = 120f/P. This field cuts the rotor conductors, induces currents, and the interaction produces torque in the direction of rotation. The rotor cannot reach Ns, since then there would be no relative motion and no induced current. Slip s = (Ns − N)/Ns is typically 2 to 5 percent at full load, and rotor frequency is sf.\nWhy can an induction motor never run at synchronous speed?\n\n2. Equivalent circuit and power flow\nThe motor resembles a transformer with a rotating secondary. Referred to the stator, the rotor appears as R2'/s in series with X2'. Air-gap power Pag splits into rotor copper loss sPag and mechanical power (1 − s)Pag. So running at high slip wastes power as rotor heat. The no-load and blocked-rotor tests give the circuit parameters, much like open- and short-circuit tests on a transformer.\nWhy is efficiency poor at high slip?\n\n3. Torque-slip characteristic\nTorque T is proportional to sE2²R2/(R2² + (sX2)²). At small slip, torque rises almost linearly with s; at large slip, it falls as 1/s. Maximum torque occurs at slip sm = R2/X2 and is independent of rotor resistance, though rotor resistance shifts where it occurs. Torque varies as the square of supply voltage, so voltage dips sharply reduce available torque. Adding rotor resistance in a slip-ring motor raises starting torque.\nWhy is maximum torque independent of rotor resistance?\n\n4. Starting\nDirect-on-line starting draws five to seven times rated current, acceptable only for small motors. Star-delta starting cuts line current and torque to one third. Autotransformer starting reduces voltage by a chosen ratio. Slip-ring motors use rotor resistance starters, which give high torque with low current. Soft starters with thyristors ramp up voltage smoothly.\nWhy does star-delta starting reduce torque to one third?\n\n5. Speed control\nSpeed may be changed by pole changing, by supply frequency, by voltage, or by rotor resistance. Variable frequency drives with V/f kept constant hold flux steady and give wide, efficient speed control; vector control adds fast torque response. Slip power recovery in large slip-ring motors feeds rotor slip power back to the supply instead of wasting it in resistors. Variable speed drives on pumps and fans save much energy because power falls roughly with the cube of speed.\nWhy must V/f be kept constant in frequency control?",
+    "hi": "1. घूर्णी क्षेत्र और सर्पण\nस्थान में 120 डिग्री पर रखी तीन कुंडलियाँ, जिनमें समय में 120 डिग्री के अंतर पर धाराएँ हों, स्थिर परिमाण का चुंबकीय क्षेत्र बनाती हैं जो तुल्यकाली गति Ns = 120f/P से घूमता है। यह क्षेत्र घूर्णक चालकों को काटता है, धाराएँ प्रेरित करता है, और अन्योन्यक्रिया घूर्णन की दिशा में बल-आघूर्ण देती है। घूर्णक Ns तक नहीं पहुँच सकता, क्योंकि तब कोई सापेक्ष गति और प्रेरित धारा नहीं होगी। सर्पण s = (Ns − N)/Ns पूर्ण भार पर आमतौर पर 2 से 5 प्रतिशत है, और घूर्णक आवृत्ति sf है।\nप्रेरण मोटर कभी तुल्यकाली गति पर क्यों नहीं चल सकती?\n\n2. तुल्य परिपथ और शक्ति प्रवाह\nमोटर घूमते द्वितीयक वाले ट्रांसफ़ॉर्मर जैसी है। स्टेटर से संदर्भित करने पर घूर्णक X2' के साथ श्रेणी में R2'/s के रूप में दिखता है। वायु-अंतराल शक्ति Pag घूर्णक ताम्र हानि sPag और यांत्रिक शक्ति (1 − s)Pag में बँटती है। इसलिए ऊँचे सर्पण पर चलने से शक्ति घूर्णक की गर्मी के रूप में बर्बाद होती है। शून्य-भार और अवरुद्ध-घूर्णक परीक्षण परिपथ प्राचल देते हैं, लगभग ट्रांसफ़ॉर्मर के खुले और लघु परिपथ परीक्षणों की तरह।\nऊँचे सर्पण पर दक्षता कम क्यों होती है?\n\n3. बल-आघूर्ण-सर्पण अभिलक्षण\nबल-आघूर्ण T, sE2²R2/(R2² + (sX2)²) के अनुपाती है। कम सर्पण पर बल-आघूर्ण s के साथ लगभग रैखिक बढ़ता है; ऊँचे सर्पण पर 1/s की तरह घटता है। अधिकतम बल-आघूर्ण सर्पण sm = R2/X2 पर होता है और घूर्णक प्रतिरोध से स्वतंत्र है, हालाँकि घूर्णक प्रतिरोध उसकी जगह खिसकाता है। बल-आघूर्ण आपूर्ति वोल्टता के वर्ग के साथ बदलता है, इसलिए वोल्टता गिरने से उपलब्ध बल-आघूर्ण तेज़ी से घटता है। सर्पी-वलय मोटर में घूर्णक प्रतिरोध जोड़ने से प्रवर्तन बल-आघूर्ण बढ़ता है।\nअधिकतम बल-आघूर्ण घूर्णक प्रतिरोध से स्वतंत्र क्यों है?\n\n4. प्रवर्तन\nसीधे-लाइन प्रवर्तन निर्धारित धारा की पाँच से सात गुना धारा लेता है, जो केवल छोटी मोटरों के लिए ठीक है। स्टार-डेल्टा प्रवर्तन लाइन धारा और बल-आघूर्ण को एक तिहाई कर देता है। स्वपरिणामित्र प्रवर्तन चुने अनुपात से वोल्टता घटाता है। सर्पी-वलय मोटरें घूर्णक प्रतिरोध प्रवर्तक उपयोग करती हैं, जो कम धारा के साथ ऊँचा बल-आघूर्ण देते हैं। थायरिस्टर वाले मृदु प्रवर्तक वोल्टता को धीरे-धीरे बढ़ाते हैं।\nस्टार-डेल्टा प्रवर्तन बल-आघूर्ण को एक तिहाई क्यों कर देता है?\n\n5. गति नियंत्रण\nगति ध्रुव बदलकर, आपूर्ति आवृत्ति से, वोल्टता से, या घूर्णक प्रतिरोध से बदली जा सकती है। V/f स्थिर रखने वाले परिवर्ती आवृत्ति चालक फ़्लक्स स्थिर रखते हैं और चौड़ा, दक्ष गति नियंत्रण देते हैं; सदिश नियंत्रण तेज़ बल-आघूर्ण अनुक्रिया जोड़ता है। बड़ी सर्पी-वलय मोटरों में सर्पण शक्ति पुनर्प्राप्ति घूर्णक की सर्पण शक्ति को प्रतिरोधों में बर्बाद करने की जगह आपूर्ति में वापस भेजती है। पंपों और पंखों पर परिवर्ती गति चालक बहुत ऊर्जा बचाते हैं क्योंकि शक्ति लगभग गति के घन के साथ घटती है।\nआवृत्ति नियंत्रण में V/f स्थिर क्यों रखना चाहिए?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Rotating field; Ns = 120f/P; slip; rotor frequency sf.",
+      "Equivalent circuit; Pag split s : (1 − s).",
+      "Torque-slip; sm = R2/X2; T ∝ V².",
+      "DOL, star-delta (1/3), autotransformer, rotor resistance, soft start; V/f, slip power recovery."
+    ],
+    "hi": [
+      "घूर्णी क्षेत्र; Ns = 120f/P; सर्पण; घूर्णक आवृत्ति sf।",
+      "तुल्य परिपथ; Pag का s : (1 − s) बँटवारा।",
+      "बल-आघूर्ण-सर्पण; sm = R2/X2; T ∝ V²।",
+      "DOL, स्टार-डेल्टा (1/3), स्वपरिणामित्र, घूर्णक प्रतिरोध, मृदु प्रवर्तन; V/f, सर्पण शक्ति पुनर्प्राप्ति।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is slip?",
+        "hi": "सर्पण क्या है?"
+      },
+      "a": {
+        "en": "s = (Ns − N)/Ns, the fractional difference between synchronous and rotor speed.",
+        "hi": "s = (Ns − N)/Ns, तुल्यकाली और घूर्णक गति का भिन्नात्मक अंतर।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is air-gap power?",
+        "hi": "वायु-अंतराल शक्ति क्या है?"
+      },
+      "a": {
+        "en": "Power crossing the air gap from stator to rotor, equal to rotor input.",
+        "hi": "स्टेटर से घूर्णक तक वायु अंतराल पार करने वाली शक्ति, घूर्णक निवेश के बराबर।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a soft starter?",
+        "hi": "मृदु प्रवर्तक क्या है?"
+      },
+      "a": {
+        "en": "A thyristor controller that raises motor voltage gradually to limit starting current and torque shocks.",
+        "hi": "थायरिस्टर नियंत्रक जो प्रवर्तन धारा और बल-आघूर्ण झटके सीमित करने के लिए मोटर वोल्टता धीरे-धीरे बढ़ाता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare squirrel-cage and slip-ring motors.",
+        "hi": "पिंजरी और सर्पी-वलय मोटरों की तुलना करें।"
+      },
+      "a": {
+        "en": "Cage motors are rugged and cheap; slip-ring motors allow rotor resistance for high starting torque and speed control.",
+        "hi": "पिंजरी मोटरें मज़बूत और सस्ती; सर्पी-वलय मोटरें ऊँचे प्रवर्तन बल-आघूर्ण और गति नियंत्रण के लिए घूर्णक प्रतिरोध की सुविधा देती हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare DOL and star-delta starting.",
+        "hi": "DOL और स्टार-डेल्टा प्रवर्तन की तुलना करें।"
+      },
+      "a": {
+        "en": "DOL gives full torque with 5-7 times current; star-delta cuts both current and torque to one third.",
+        "hi": "DOL 5-7 गुना धारा के साथ पूरा बल-आघूर्ण देता है; स्टार-डेल्टा दोनों को एक तिहाई करता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give an application where VFDs save energy.",
+        "hi": "ऐसा उपयोग बताएँ जहाँ VFD ऊर्जा बचाते हैं।"
+      },
+      "a": {
+        "en": "Centrifugal pumps and fans in water supply and buildings.",
+        "hi": "जल आपूर्ति और इमारतों में अपकेंद्री पंप और पंखे।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a load needing high starting torque.",
+        "hi": "ऊँचे प्रवर्तन बल-आघूर्ण वाला भार बताएँ।"
+      },
+      "a": {
+        "en": "Cranes, hoists and loaded conveyors.",
+        "hi": "क्रेन, उत्थापक और लदे कन्वेयर।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "4-pole, 50 Hz motor runs at 1440 rpm. Find slip.",
+        "hi": "4-ध्रुव, 50 Hz मोटर 1440 rpm पर चलती है। सर्पण निकालें।"
+      },
+      "a": {
+        "en": "Ns = 1500; s = 60/1500 = 4%.",
+        "hi": "Ns = 1500; s = 60/1500 = 4%।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Rotor input 10 kW at 4% slip. Rotor copper loss and mechanical power?",
+        "hi": "4% सर्पण पर घूर्णक निवेश 10 kW। घूर्णक ताम्र हानि और यांत्रिक शक्ति?"
+      },
+      "a": {
+        "en": "0.4 kW and 9.6 kW.",
+        "hi": "0.4 kW और 9.6 kW।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Supply voltage falls 10%. Effect on torque at a given slip?",
+        "hi": "आपूर्ति वोल्टता 10% गिरे। दिए सर्पण पर बल-आघूर्ण पर असर?"
+      },
+      "a": {
+        "en": "Falls to about 81%.",
+        "hi": "लगभग 81% रह जाता है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Torque from rotor power over speed.",
+        "hi": "घूर्णक शक्ति बटा गति से बल-आघूर्ण।"
+      },
+      "headings": [
+        {
+          "en": "Rotor current.",
+          "hi": "घूर्णक धारा।"
+        },
+        {
+          "en": "Torque expression.",
+          "hi": "बल-आघूर्ण व्यंजक।"
+        },
+        {
+          "en": "Maximum torque.",
+          "hi": "अधिकतम बल-आघूर्ण।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: curve regions.",
+        "hi": "निष्कर्ष: वक्र के क्षेत्र।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Limit current, keep enough torque.",
+        "hi": "धारा सीमित करें, पर्याप्त बल-आघूर्ण रखें।"
+      },
+      "headings": [
+        {
+          "en": "DOL.",
+          "hi": "DOL।"
+        },
+        {
+          "en": "Star-delta.",
+          "hi": "स्टार-डेल्टा।"
+        },
+        {
+          "en": "Autotransformer and soft start.",
+          "hi": "स्वपरिणामित्र और मृदु प्रवर्तन।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: comparison table.",
+        "hi": "निष्कर्ष: तुलना सारणी।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Keep flux, vary frequency.",
+        "hi": "फ़्लक्स रखें, आवृत्ति बदलें।"
+      },
+      "headings": [
+        {
+          "en": "V/f principle.",
+          "hi": "V/f सिद्धांत।"
+        },
+        {
+          "en": "Drives.",
+          "hi": "चालक।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: slip power recovery.",
+        "hi": "निष्कर्ष: सर्पण शक्ति पुनर्प्राप्ति।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Nikola Tesla patented the polyphase induction motor in 1888.",
+      "hi": "निकोला टेस्ला ने 1888 में बहु-कला प्रेरण मोटर का पेटेंट लिया।",
+      "source": "US Patent 381,968, 1888"
+    },
+    {
+      "en": "India's Bureau of Energy Efficiency and BIS require IE2 or higher efficiency classes for new low-voltage induction motors under IS 12615.",
+      "hi": "भारत का ऊर्जा दक्षता ब्यूरो और BIS, IS 12615 के तहत नई निम्न-वोल्टता प्रेरण मोटरों के लिए IE2 या उससे ऊँचे दक्षता वर्ग माँगते हैं।",
+      "source": "IS 12615, Bureau of Indian Standards"
+    },
+    {
+      "en": "Indian Railways' three-phase electric locomotives, such as the WAG-9, use induction traction motors fed by IGBT inverters.",
+      "hi": "भारतीय रेल के WAG-9 जैसे त्रि-कला विद्युत इंजन IGBT इन्वर्टरों से चलने वाली प्रेरण कर्षण मोटरें उपयोग करते हैं।",
+      "source": "Chittaranjan Locomotive Works"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Nikola Tesla",
+      "idea": {
+        "en": "A rotating magnetic field from polyphase currents can drive a motor without a commutator.",
+        "hi": "बहु-कला धाराओं से बना घूर्णी चुंबकीय क्षेत्र दिक्परिवर्तक के बिना मोटर चला सकता है।"
+      }
+    },
+    {
+      "name": "Galileo Ferraris",
+      "idea": {
+        "en": "Two-phase currents in space-displaced coils create a rotating field.",
+        "hi": "स्थान में खिसकी कुंडलियों में द्वि-कला धाराएँ घूर्णी क्षेत्र बनाती हैं।"
+      }
+    }
+  ],
+  "links": [
+    "electrical-engineering/elec-p1-16",
+    "electrical-engineering/elec-p1-18",
+    "electrical-engineering/elec-p1-22",
+    "electrical-engineering/elec-p1-15"
+  ],
+  "diagram": {
+    "en": "A torque-slip curve with slip from 1 at left to 0 at right, rising to a peak labelled maximum torque at sm and falling to zero at synchronous speed; two extra curves show higher rotor resistance moving the peak toward starting.",
+    "hi": "बाईं ओर 1 से दाईं ओर 0 तक सर्पण वाला बल-आघूर्ण-सर्पण वक्र, sm पर अधिकतम बल-आघूर्ण लिखे शिखर तक उठता और तुल्यकाली गति पर शून्य तक गिरता; दो अतिरिक्त वक्र दिखाते कि ज़्यादा घूर्णक प्रतिरोध शिखर को प्रवर्तन की ओर खिसकाता है।"
+  },
+  "factsToCheck": [
+    "IS 12615 minimum efficiency class (IE2 vs IE3 mandate) as of December 2026"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

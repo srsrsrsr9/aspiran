@@ -1,0 +1,339 @@
+{
+  "id": "pa-p1-48",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "public-administration",
+  "paper": 1,
+  "why": {
+    "en": "Management aid tools help administrators plan projects and use information. UPSC asks about network analysis, PERT and CPM, their differences and steps, the critical path and float, management information systems and decision support systems, and how these tools are used in Indian project monitoring through platforms such as PRAGATI and PM Gati Shakti.",
+    "hi": "प्रबंधन सहायक औज़ार प्रशासकों को परियोजनाओं की योजना बनाने और जानकारी इस्तेमाल करने में मदद करते हैं। UPSC नेटवर्क विश्लेषण, PERT और CPM, उनके अंतर और कदम, क्रिटिकल पाथ और फ़्लोट, प्रबंधन सूचना प्रणाली और निर्णय सहायता प्रणाली, और PRAGATI और पीएम गति शक्ति जैसे मंचों से भारतीय परियोजना निगरानी में इनके उपयोग पूछता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Distinguish between PERT and CPM. How are they useful in public projects?",
+        "hi": "PERT और CPM में अंतर कीजिए। सार्वजनिक परियोजनाओं में ये कैसे उपयोगी हैं?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "What is a management information system? Discuss its role in administration.",
+        "hi": "प्रबंधन सूचना प्रणाली क्या है? प्रशासन में इसकी भूमिका की चर्चा कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    },
+    {
+      "q": {
+        "en": "What is the critical path in network analysis?",
+        "hi": "नेटवर्क विश्लेषण में क्रिटिकल पाथ क्या है?"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    },
+    {
+      "q": {
+        "en": "\"Delays in Indian infrastructure projects show that tools alone cannot ensure timely completion.\" Discuss.",
+        "hi": "\"भारतीय बुनियादी ढाँचा परियोजनाओं में देरी दिखाती है कि अकेले औज़ार समय पर काम पूरा होना पक्का नहीं कर सकते।\" चर्चा कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 20,
+      "words": 250
+    }
+  ],
+  "note": {
+    "en": "1. Network analysis\nNetwork analysis represents a project as a diagram of activities and events, showing which tasks must come first and which can run in parallel. It helps planners see the whole project, estimate total time, and focus on tasks that control completion. The two main techniques, PERT and CPM, were both developed in the late 1950s in the United States.\nWhy is a network diagram more useful than a simple list of tasks?\n\n2. PERT\nThe Programme Evaluation and Review Technique was developed in 1958 for the US Navy's Polaris missile programme. It suits projects where activity times are uncertain, such as research. For each activity it uses three estimates: optimistic, most likely and pessimistic, and calculates expected time as (optimistic + 4 x most likely + pessimistic) divided by 6. PERT is event-oriented and gives the probability of finishing by a given date.\nWhy does PERT use three time estimates?\n\n3. CPM\nThe Critical Path Method was developed in 1957 by DuPont and Remington Rand for plant maintenance and construction. It suits projects with known activity times and focuses on balancing time and cost. The critical path is the longest chain of dependent activities; any delay on it delays the whole project. Float or slack is the spare time on non-critical activities. Crashing means adding resources to shorten critical activities at extra cost.\nWhat happens if a critical activity is delayed?\n\n4. Management information systems\nA management information system, MIS, collects, processes and presents data so that managers can plan, control and decide. Good MIS is timely, accurate, relevant and concise, with different reports for different levels. Decision support systems add models and analysis for semi-structured choices, and geographic information systems add maps. In India, scheme MIS portals track physical and financial progress, PFMS tracks fund flows, and dashboards show district rankings.\nWhat makes an MIS useful rather than a burden?\n\n5. Use and limits in India\nPRAGATI, started in 2015, lets the Prime Minister review delayed projects and grievances with secretaries and chief secretaries by video conference. The Ministry of Statistics and Programme Implementation monitors central projects above set costs. PM Gati Shakti, 2021, uses a GIS-based national master plan to coordinate infrastructure across ministries. Yet delays and cost overruns continue because of land acquisition, clearances, contract disputes and poor coordination. Tools help only when data is reliable and when officers act on what the data shows.\nWhy do projects run late even when monitoring tools exist?",
+    "hi": "1. नेटवर्क विश्लेषण\nनेटवर्क विश्लेषण एक परियोजना को गतिविधियों और घटनाओं के चित्र के रूप में दिखाता है, जिससे पता चलता है कि कौन से काम पहले होने चाहिए और कौन से साथ-साथ चल सकते हैं। इससे योजनाकार पूरी परियोजना देख पाते हैं, कुल समय का अनुमान लगाते हैं, और उन कामों पर ध्यान देते हैं जो पूरा होना तय करते हैं। दोनों मुख्य तकनीकें, PERT और CPM, 1950 के दशक के आख़िर में अमेरिका में बनीं।\nनेटवर्क चित्र कामों की सादी सूची से ज़्यादा उपयोगी क्यों है?\n\n2. PERT\nकार्यक्रम मूल्यांकन और समीक्षा तकनीक 1958 में अमेरिकी नौसेना के पोलारिस मिसाइल कार्यक्रम के लिए बनी। यह उन परियोजनाओं के लिए ठीक है जहाँ कामों का समय अनिश्चित हो, जैसे शोध। हर काम के लिए यह तीन अनुमान लेती है: सबसे अच्छा, सबसे संभावित और सबसे बुरा, और अपेक्षित समय को (सबसे अच्छा + 4 x सबसे संभावित + सबसे बुरा) भाग 6 से निकालती है। PERT घटना पर केंद्रित है और तय तारीख़ तक पूरा होने की संभावना बताती है।\nPERT तीन समय अनुमान क्यों इस्तेमाल करती है?\n\n3. CPM\nक्रिटिकल पाथ विधि 1957 में ड्यूपॉन्ट और रेमिंगटन रैंड ने संयंत्र रखरखाव और निर्माण के लिए बनाई। यह उन परियोजनाओं के लिए ठीक है जहाँ कामों का समय पता हो और यह समय और लागत के संतुलन पर ध्यान देती है। क्रिटिकल पाथ आपस में जुड़े कामों की सबसे लंबी कड़ी है; इस पर कोई भी देरी पूरी परियोजना में देरी करती है। फ़्लोट या स्लैक गैर-क्रिटिकल कामों पर बचा हुआ समय है। क्रैशिंग का मतलब है अतिरिक्त लागत पर क्रिटिकल कामों को छोटा करने के लिए संसाधन जोड़ना।\nक्रिटिकल काम में देरी हो तो क्या होता है?\n\n4. प्रबंधन सूचना प्रणाली\nप्रबंधन सूचना प्रणाली, MIS, आँकड़े जुटाती, संसाधित करती और पेश करती है ताकि प्रबंधक योजना, नियंत्रण और फ़ैसले कर सकें। अच्छी MIS समय पर, सही, प्रासंगिक और संक्षिप्त होती है, अलग-अलग स्तरों के लिए अलग रिपोर्टों के साथ। निर्णय सहायता प्रणालियाँ अर्ध-संरचित चुनावों के लिए मॉडल और विश्लेषण जोड़ती हैं, और भौगोलिक सूचना प्रणालियाँ नक्शे जोड़ती हैं। भारत में योजनाओं के MIS पोर्टल भौतिक और वित्तीय प्रगति देखते हैं, PFMS पैसे का बहाव देखता है, और डैशबोर्ड ज़िलों की रैंकिंग दिखाते हैं।\nMIS बोझ के बजाय उपयोगी कैसे बनती है?\n\n5. भारत में उपयोग और सीमाएँ\n2015 में शुरू PRAGATI प्रधानमंत्री को वीडियो कॉन्फ़्रेंस से सचिवों और मुख्य सचिवों के साथ देर वाली परियोजनाओं और शिकायतों की समीक्षा करने देता है। सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय तय लागत से ऊपर की केंद्रीय परियोजनाओं पर नज़र रखता है। पीएम गति शक्ति, 2021, मंत्रालयों के बीच बुनियादी ढाँचे का तालमेल बिठाने के लिए GIS आधारित राष्ट्रीय मास्टर प्लान इस्तेमाल करता है। फिर भी ज़मीन अधिग्रहण, मंज़ूरियों, ठेके के विवादों और कमज़ोर तालमेल से देरी और लागत बढ़ना जारी है। औज़ार तभी मदद करते हैं जब आँकड़े भरोसेमंद हों और अधिकारी आँकड़ों के हिसाब से काम करें।\nनिगरानी के औज़ार होने पर भी परियोजनाएँ देर से क्यों चलती हैं?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Network analysis basics.",
+      "PERT: three estimates, probability.",
+      "CPM: critical path, float, crashing.",
+      "MIS, DSS; PRAGATI, Gati Shakti; limits."
+    ],
+    "hi": [
+      "नेटवर्क विश्लेषण की बुनियाद।",
+      "PERT: तीन अनुमान, संभावना।",
+      "CPM: क्रिटिकल पाथ, फ़्लोट, क्रैशिंग।",
+      "MIS, DSS; PRAGATI, गति शक्ति; सीमाएँ।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is the critical path?",
+        "hi": "क्रिटिकल पाथ क्या है?"
+      },
+      "a": {
+        "en": "The longest chain of dependent activities that sets project duration.",
+        "hi": "आपस में जुड़े कामों की सबसे लंबी कड़ी जो परियोजना की अवधि तय करती है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is float?",
+        "hi": "फ़्लोट क्या है?"
+      },
+      "a": {
+        "en": "Spare time on a non-critical activity.",
+        "hi": "गैर-क्रिटिकल काम पर बचा हुआ समय।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is crashing?",
+        "hi": "क्रैशिंग क्या है?"
+      },
+      "a": {
+        "en": "Adding resources to shorten critical activities at extra cost.",
+        "hi": "अतिरिक्त लागत पर क्रिटिकल कामों को छोटा करने के लिए संसाधन जोड़ना।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare PERT and CPM.",
+        "hi": "PERT और CPM की तुलना करें।"
+      },
+      "a": {
+        "en": "PERT handles uncertain times with three estimates; CPM uses known times and trades time against cost.",
+        "hi": "PERT तीन अनुमानों से अनिश्चित समय संभालती है; CPM पता समय इस्तेमाल करती है और समय और लागत में संतुलन करती है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare MIS and DSS.",
+        "hi": "MIS और DSS की तुलना करें।"
+      },
+      "a": {
+        "en": "MIS gives routine reports; DSS supports specific semi-structured decisions.",
+        "hi": "MIS रोज़ की रिपोर्टें देती है; DSS खास अर्ध-संरचित फ़ैसलों में मदद करती है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "For which programme was PERT developed?",
+        "hi": "PERT किस कार्यक्रम के लिए बनी?"
+      },
+      "a": {
+        "en": "The US Navy's Polaris missile programme, 1958.",
+        "hi": "अमेरिकी नौसेना का पोलारिस मिसाइल कार्यक्रम, 1958।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "What is PRAGATI?",
+        "hi": "PRAGATI क्या है?"
+      },
+      "a": {
+        "en": "A platform for the Prime Minister to review projects and grievances, from 2015.",
+        "hi": "प्रधानमंत्री के लिए परियोजनाओं और शिकायतों की समीक्षा का मंच, 2015 से।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Which plan uses GIS to coordinate infrastructure?",
+        "hi": "कौन सी योजना बुनियादी ढाँचे के तालमेल के लिए GIS इस्तेमाल करती है?"
+      },
+      "a": {
+        "en": "PM Gati Shakti, 2021.",
+        "hi": "पीएम गति शक्ति, 2021।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "A new vaccine research project has uncertain timelines. Which tool?",
+        "hi": "एक नई टीका शोध परियोजना की समयसीमा अनिश्चित है। कौन सा औज़ार?"
+      },
+      "a": {
+        "en": "PERT.",
+        "hi": "PERT।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Estimates for a task are 4, 6 and 14 days. What is the expected time?",
+        "hi": "एक काम के अनुमान 4, 6 और 14 दिन हैं। अपेक्षित समय क्या है?"
+      },
+      "a": {
+        "en": "(4 + 24 + 14) / 6 = 7 days.",
+        "hi": "(4 + 24 + 14) / 6 = 7 दिन।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "A bridge project must finish before monsoon, so extra crews are hired on critical tasks. Which concept?",
+        "hi": "एक पुल परियोजना मानसून से पहले पूरी होनी है, इसलिए क्रिटिकल कामों पर और दल लगाए जाते हैं। कौन सी अवधारणा?"
+      },
+      "a": {
+        "en": "Crashing.",
+        "hi": "क्रैशिंग।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Two planning tools.",
+        "hi": "योजना के दो औज़ार।"
+      },
+      "headings": [
+        {
+          "en": "Origins.",
+          "hi": "शुरुआत।"
+        },
+        {
+          "en": "PERT.",
+          "hi": "PERT।"
+        },
+        {
+          "en": "CPM.",
+          "hi": "CPM।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: public projects.",
+        "hi": "निष्कर्ष: सार्वजनिक परियोजनाएँ।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Information for decisions.",
+        "hi": "फ़ैसलों के लिए जानकारी।"
+      },
+      "headings": [
+        {
+          "en": "Meaning.",
+          "hi": "मतलब।"
+        },
+        {
+          "en": "Features.",
+          "hi": "ख़ूबियाँ।"
+        },
+        {
+          "en": "Indian use.",
+          "hi": "भारत में उपयोग।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: limits.",
+        "hi": "निष्कर्ष: सीमाएँ।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "The chain that sets the deadline.",
+        "hi": "वह कड़ी जो समय सीमा तय करती है।"
+      },
+      "headings": [
+        {
+          "en": "Meaning and float.",
+          "hi": "मतलब और फ़्लोट।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: example.",
+        "hi": "निष्कर्ष: उदाहरण।"
+      }
+    },
+    {
+      "for": 3,
+      "intro": {
+        "en": "Tools versus ground reality.",
+        "hi": "औज़ार बनाम ज़मीनी सच्चाई।"
+      },
+      "headings": [
+        {
+          "en": "Monitoring tools.",
+          "hi": "निगरानी औज़ार।"
+        },
+        {
+          "en": "Causes of delay.",
+          "hi": "देरी के कारण।"
+        },
+        {
+          "en": "Remedies.",
+          "hi": "उपाय।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: balance.",
+        "hi": "निष्कर्ष: संतुलन।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "PRAGATI, Pro-Active Governance and Timely Implementation, was launched on 25 March 2015 as a multi-purpose review platform.",
+      "hi": "PRAGATI, सक्रिय शासन और समय पर अमल, 25 मार्च 2015 को बहुउद्देशीय समीक्षा मंच के रूप में शुरू हुआ।",
+      "source": "PIB, March 2015"
+    },
+    {
+      "en": "PM Gati Shakti National Master Plan was launched on 13 October 2021 to integrate infrastructure planning across ministries.",
+      "hi": "पीएम गति शक्ति राष्ट्रीय मास्टर प्लान 13 अक्टूबर 2021 को मंत्रालयों के बीच बुनियादी ढाँचे की योजना जोड़ने के लिए शुरू हुआ।",
+      "source": "PIB, October 2021"
+    },
+    {
+      "en": "MoSPI's Infrastructure and Project Monitoring Division reports time and cost overruns on central projects costing 150 crore rupees or more.",
+      "hi": "MoSPI का बुनियादी ढाँचा और परियोजना निगरानी प्रभाग 150 करोड़ रुपये या ज़्यादा की केंद्रीय परियोजनाओं में समय और लागत बढ़ने की रिपोर्ट देता है।",
+      "source": "MoSPI, IPMD"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Booz Allen Hamilton and US Navy",
+      "idea": {
+        "en": "PERT, 1958.",
+        "hi": "PERT, 1958।"
+      }
+    },
+    {
+      "name": "DuPont and Remington Rand",
+      "idea": {
+        "en": "CPM, 1957.",
+        "hi": "CPM, 1957।"
+      }
+    },
+    {
+      "name": "Herbert Simon",
+      "idea": {
+        "en": "Information and decision-making.",
+        "hi": "जानकारी और फ़ैसले लेना।"
+      }
+    }
+  ],
+  "links": [
+    "public-administration/pa-p1-46",
+    "public-administration/pa-p1-47",
+    "public-administration/pa-p1-17"
+  ],
+  "diagram": {
+    "en": "A small network of circles for events and arrows for activities with durations marked, where the longest path from start to finish is drawn in a thicker line labelled critical path and shorter side paths show float.",
+    "hi": "घटनाओं के लिए गोलों और कामों के लिए तीरों का छोटा नेटवर्क जिन पर अवधि लिखी है, शुरू से अंत तक का सबसे लंबा रास्ता मोटी रेखा में क्रिटिकल पाथ के नाम से, और छोटे बगल के रास्ते फ़्लोट दिखाते हैं।"
+  },
+  "factsToCheck": [
+    "MoSPI project monitoring threshold (150 crore rupees) as of December 2026"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

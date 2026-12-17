@@ -1,0 +1,291 @@
+{
+  "id": "chem-p2-09",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "chemistry",
+  "paper": 2,
+  "why": {
+    "en": "Pericyclic reactions appear almost every year in Chemistry Paper 2: classify a reaction, predict conrotatory or disrotatory closure, decide whether a cycloaddition is allowed thermally or photochemically, and explain sigmatropic shifts. This note gives the three main classes, the Woodward-Hoffmann rules by frontier orbitals, and worked predictions.",
+    "hi": "परिचक्रीय अभिक्रियाएँ रसायन पेपर 2 में लगभग हर साल आती हैं: अभिक्रिया का वर्गीकरण, संघूर्णी या विघूर्णी वलय-बंद की भविष्यवाणी, साइक्लोयोजन तापीय या प्रकाशरासायनिक रूप से मान्य है या नहीं, और सिग्माट्रॉपिक विस्थापन समझाना। यह नोट तीन मुख्य वर्ग, सीमांत कक्षकों से वुडवर्ड-हॉफ़मैन नियम, और हल की गई भविष्यवाणियाँ देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Using frontier molecular orbitals, explain why the Diels-Alder reaction is thermally allowed while [2+2] cycloaddition of two alkenes is thermally forbidden.",
+        "hi": "सीमांत आण्विक कक्षकों से समझाइए कि डील्स-एल्डर अभिक्रिया तापीय रूप से मान्य क्यों है जबकि दो एल्कीनों का [2+2] साइक्लोयोजन तापीय रूप से वर्जित।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Predict the stereochemistry of thermal and photochemical ring closure of (2E,4Z,6E)-octatriene.",
+        "hi": "(2E,4Z,6E)-ऑक्टाट्राईन के तापीय और प्रकाशरासायनिक वलय-बंद की त्रिविम रसायन की भविष्यवाणी कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What are sigmatropic rearrangements? Explain the Cope and Claisen rearrangements.",
+        "hi": "सिग्माट्रॉपिक पुनर्विन्यास क्या हैं? कोप और क्लाइज़ेन पुनर्विन्यास समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. What makes a reaction pericyclic\nA pericyclic reaction proceeds in one step through a cyclic transition state, with bonds made and broken together. There are no intermediates, solvents and catalysts have little effect, and the stereochemistry is strictly controlled. Three classes matter most: electrocyclic reactions, in which a conjugated polyene closes to a ring or a ring opens; cycloadditions, in which two pi systems join to form a ring; and sigmatropic rearrangements, in which a sigma bond moves across a pi system.\nWhy are pericyclic reactions largely unaffected by solvent polarity?\n\n2. Woodward-Hoffmann rules and frontier orbitals\nWoodward and Hoffmann in 1965 showed that orbital symmetry decides whether a pericyclic path is allowed. Fukui's frontier orbital method gives the same answers: look at the HOMO of the reacting system and ask whether its ends can overlap in phase. Thermal reactions use the ground-state HOMO; photochemical reactions promote an electron, so the HOMO is the next orbital up, which has the opposite end-symmetry. This is why thermal and photochemical results are opposite.\nWhy does light reverse the outcome of a pericyclic reaction?\n\n3. Electrocyclic reactions\nFor 4n pi electrons the thermal closure is conrotatory, with both ends turning the same way; the photochemical closure is disrotatory. For 4n + 2 the reverse holds: thermal disrotatory, photochemical conrotatory. So (2E,4Z,6E)-octatriene, a 6-electron system, closes thermally by disrotation to cis-5,6-dimethylcyclohexa-1,3-diene, and photochemically by conrotation to the trans isomer. Butadiene to cyclobutene, a 4-electron case, is thermally conrotatory.\nWhy does the number of pi electrons decide the direction of rotation?\n\n4. Cycloadditions\nA [4+2] cycloaddition, the Diels-Alder reaction, combines the HOMO of the diene with the LUMO of the dienophile. Both ends match in phase for suprafacial approach, so it is thermally allowed. A [2+2] of two alkenes fails thermally because the HOMO-LUMO ends are out of phase, but works under light, as in the dimerisation of cinnamic acid. Diels-Alder is stereospecific, retains dienophile geometry and favours the endo product.\nWhy is the endo adduct usually favoured in Diels-Alder reactions?\n\n5. Sigmatropic rearrangements\nThese are labelled [i,j] by how far each end of the sigma bond moves. The Cope rearrangement is a [3,3] shift of a 1,5-diene through a chair-like transition state; the Claisen is the oxygen version, converting allyl vinyl ethers to gamma,delta-unsaturated carbonyls. Thermal [1,5] hydrogen shifts are suprafacial and allowed, while thermal [1,3] shifts of hydrogen are forbidden.\nWhy is a chair transition state preferred in the Cope rearrangement?",
+    "hi": "1. अभिक्रिया को परिचक्रीय क्या बनाता है\nपरिचक्रीय अभिक्रिया एक ही चरण में चक्रीय संक्रमण अवस्था से होती है, जिसमें बंध साथ-साथ बनते और टूटते हैं। कोई मध्यवर्ती नहीं होता, विलायक और उत्प्रेरक का असर कम होता है, और त्रिविम रसायन सख़्ती से नियंत्रित होता है। तीन वर्ग सबसे अहम हैं: इलेक्ट्रोसाइक्लिक अभिक्रियाएँ, जिनमें संयुग्मित पॉलीईन वलय में बंद होता है या वलय खुलता है; साइक्लोयोजन, जिनमें दो पाई तंत्र जुड़कर वलय बनाते हैं; और सिग्माट्रॉपिक पुनर्विन्यास, जिनमें एक सिग्मा बंध पाई तंत्र पर खिसकता है।\nपरिचक्रीय अभिक्रियाओं पर विलायक की ध्रुवता का असर क्यों कम होता है?\n\n2. वुडवर्ड-हॉफ़मैन नियम और सीमांत कक्षक\nवुडवर्ड और हॉफ़मैन ने 1965 में दिखाया कि कक्षक सममिति तय करती है कि परिचक्रीय पथ मान्य है या नहीं। फ़ुकुई की सीमांत कक्षक विधि यही उत्तर देती है: अभिक्रिया करने वाले तंत्र का HOMO देखें और पूछें कि क्या उसके सिरे समान कला में अतिव्यापन कर सकते हैं। तापीय अभिक्रियाएँ मूल अवस्था का HOMO लेती हैं; प्रकाशरासायनिक अभिक्रियाएँ एक इलेक्ट्रॉन ऊपर चढ़ाती हैं, इसलिए HOMO अगला ऊपर का कक्षक बन जाता है, जिसकी सिरों की सममिति उलटी है। इसीलिए तापीय और प्रकाशरासायनिक नतीजे उलटे होते हैं।\nप्रकाश परिचक्रीय अभिक्रिया का नतीजा क्यों उलट देता है?\n\n3. इलेक्ट्रोसाइक्लिक अभिक्रियाएँ\n4n पाई इलेक्ट्रॉनों के लिए तापीय वलय-बंद संघूर्णी है, जिसमें दोनों सिरे एक ही दिशा में घूमते हैं; प्रकाशरासायनिक वलय-बंद विघूर्णी है। 4n + 2 के लिए उलटा है: तापीय विघूर्णी, प्रकाशरासायनिक संघूर्णी। इसलिए (2E,4Z,6E)-ऑक्टाट्राईन, जो 6-इलेक्ट्रॉन तंत्र है, तापीय रूप से विघूर्णन से cis-5,6-डाइमेथिलसाइक्लोहेक्सा-1,3-डाईन में, और प्रकाशरासायनिक रूप से संघूर्णन से trans समावयवी में बंद होता है। ब्यूटाडाईन से साइक्लोब्यूटीन, 4-इलेक्ट्रॉन स्थिति, तापीय रूप से संघूर्णी है।\nपाई इलेक्ट्रॉनों की संख्या घूमने की दिशा क्यों तय करती है?\n\n4. साइक्लोयोजन\n[4+2] साइक्लोयोजन, यानी डील्स-एल्डर अभिक्रिया, डाईन के HOMO को डाईनोफ़ाइल के LUMO से जोड़ती है। सुप्राफ़ेशियल पहुँच में दोनों सिरे समान कला में मिलते हैं, इसलिए यह तापीय रूप से मान्य है। दो एल्कीनों का [2+2] तापीय रूप से विफल होता है क्योंकि HOMO-LUMO के सिरे विपरीत कला में हैं, पर प्रकाश में चलता है, जैसे सिनैमिक अम्ल के द्वितयन में। डील्स-एल्डर त्रिविम-विशिष्ट है, डाईनोफ़ाइल की ज्यामिति बनाए रखता है और endo उत्पाद को बढ़ावा देता है।\nडील्स-एल्डर में आमतौर पर endo उत्पाद क्यों बनता है?\n\n5. सिग्माट्रॉपिक पुनर्विन्यास\nइन्हें [i,j] से लिखा जाता है, इस आधार पर कि सिग्मा बंध का हर सिरा कितना खिसकता है। कोप पुनर्विन्यास 1,5-डाईन का [3,3] विस्थापन है, जो कुर्सी जैसी संक्रमण अवस्था से होता है; क्लाइज़ेन इसका ऑक्सीजन रूप है, जो ऐलिल वाइनिल ईथर को गामा,डेल्टा-असंतृप्त कार्बोनिल में बदलता है। तापीय [1,5] हाइड्रोजन विस्थापन सुप्राफ़ेशियल और मान्य हैं, जबकि हाइड्रोजन के तापीय [1,3] विस्थापन वर्जित हैं।\nकोप पुनर्विन्यास में कुर्सी संक्रमण अवस्था क्यों पसंद की जाती है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Pericyclic features; three classes.",
+      "W-H rules; FMO; thermal vs photochemical HOMO.",
+      "Electrocyclic: 4n con/dis; 4n+2 dis/con; octatriene.",
+      "Diels-Alder; [2+2] photochemical; Cope, Claisen, [1,5]-H."
+    ],
+    "hi": [
+      "परिचक्रीय विशेषताएँ; तीन वर्ग।",
+      "W-H नियम; FMO; तापीय बनाम प्रकाशरासायनिक HOMO।",
+      "इलेक्ट्रोसाइक्लिक: 4n संघूर्णी/विघूर्णी; 4n+2 विघूर्णी/संघूर्णी; ऑक्टाट्राईन।",
+      "डील्स-एल्डर; [2+2] प्रकाशरासायनिक; कोप, क्लाइज़ेन, [1,5]-H।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is a pericyclic reaction?",
+        "hi": "परिचक्रीय अभिक्रिया क्या है?"
+      },
+      "a": {
+        "en": "A one-step reaction through a cyclic transition state with concerted bond making and breaking.",
+        "hi": "चक्रीय संक्रमण अवस्था से एक चरण की अभिक्रिया, जिसमें बंध साथ-साथ बनते और टूटते हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a conrotatory motion?",
+        "hi": "संघूर्णी गति क्या है?"
+      },
+      "a": {
+        "en": "Both terminal groups rotate in the same direction during ring closure or opening.",
+        "hi": "वलय-बंद या खुलने में दोनों सिरे के समूह एक ही दिशा में घूमते हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What does [3,3] mean in a sigmatropic shift?",
+        "hi": "सिग्माट्रॉपिक विस्थापन में [3,3] का क्या अर्थ है?"
+      },
+      "a": {
+        "en": "Each end of the migrating sigma bond moves three atoms along its fragment.",
+        "hi": "खिसकते सिग्मा बंध का हर सिरा अपने खंड पर तीन परमाणु आगे जाता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare thermal and photochemical electrocyclic closure of a 4n system.",
+        "hi": "4n तंत्र के तापीय और प्रकाशरासायनिक इलेक्ट्रोसाइक्लिक वलय-बंद की तुलना करें।"
+      },
+      "a": {
+        "en": "Thermal is conrotatory; photochemical is disrotatory.",
+        "hi": "तापीय संघूर्णी है; प्रकाशरासायनिक विघूर्णी।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare Cope and Claisen rearrangements.",
+        "hi": "कोप और क्लाइज़ेन पुनर्विन्यास की तुलना करें।"
+      },
+      "a": {
+        "en": "Both are [3,3] shifts; Cope uses an all-carbon 1,5-diene, Claisen an allyl vinyl ether giving a carbonyl.",
+        "hi": "दोनों [3,3] विस्थापन हैं; कोप पूरी तरह कार्बन 1,5-डाईन, क्लाइज़ेन ऐलिल वाइनिल ईथर से कार्बोनिल देता है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a photochemical [2+2] cycloaddition.",
+        "hi": "प्रकाशरासायनिक [2+2] साइक्लोयोजन का उदाहरण दें।"
+      },
+      "a": {
+        "en": "Dimerisation of cinnamic acid in the solid state to truxillic acids.",
+        "hi": "ठोस अवस्था में सिनैमिक अम्ल का ट्रक्सिलिक अम्लों में द्वितयन।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a pericyclic reaction in the body.",
+        "hi": "शरीर में होने वाली परिचक्रीय अभिक्रिया बताएँ।"
+      },
+      "a": {
+        "en": "Sunlight opens a ring of 7-dehydrocholesterol in skin, leading to vitamin D3.",
+        "hi": "त्वचा में धूप 7-डिहाइड्रोकोलेस्ट्रॉल का वलय खोलती है, जिससे विटामिन D3 बनता है।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Is the thermal [4+2] of butadiene and ethene allowed?",
+        "hi": "क्या ब्यूटाडाईन और एथीन का तापीय [4+2] मान्य है?"
+      },
+      "a": {
+        "en": "Yes; HOMO-LUMO ends match in phase suprafacially.",
+        "hi": "हाँ; HOMO-LUMO के सिरे सुप्राफ़ेशियल रूप से समान कला में मिलते हैं।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Predict thermal closure of a hexatriene.",
+        "hi": "हेक्साट्राईन का तापीय वलय-बंद बताएँ।"
+      },
+      "a": {
+        "en": "6 electrons, 4n + 2, so disrotatory.",
+        "hi": "6 इलेक्ट्रॉन, 4n + 2, इसलिए विघूर्णी।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Is a thermal suprafacial [1,3]-H shift allowed?",
+        "hi": "क्या तापीय सुप्राफ़ेशियल [1,3]-H विस्थापन मान्य है?"
+      },
+      "a": {
+        "en": "No; it is symmetry-forbidden.",
+        "hi": "नहीं; यह सममिति-वर्जित है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Phase matching of HOMO and LUMO.",
+        "hi": "HOMO और LUMO की कला मिलान।"
+      },
+      "headings": [
+        {
+          "en": "Diene HOMO, dienophile LUMO.",
+          "hi": "डाईन HOMO, डाईनोफ़ाइल LUMO।"
+        },
+        {
+          "en": "In-phase ends.",
+          "hi": "समान कला सिरे।"
+        },
+        {
+          "en": "[2+2] mismatch.",
+          "hi": "[2+2] बेमेल।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: light fixes it.",
+        "hi": "निष्कर्ष: प्रकाश इसे ठीक करता है।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Six electrons set the rotation.",
+        "hi": "छह इलेक्ट्रॉन घूर्णन तय करते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Count electrons.",
+          "hi": "इलेक्ट्रॉन गिनें।"
+        },
+        {
+          "en": "Thermal disrotatory, cis.",
+          "hi": "तापीय विघूर्णी, cis।"
+        },
+        {
+          "en": "Photochemical conrotatory, trans.",
+          "hi": "प्रकाशरासायनिक संघूर्णी, trans।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: W-H table.",
+        "hi": "निष्कर्ष: W-H सारणी।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "A sigma bond walks along a pi system.",
+        "hi": "सिग्मा बंध पाई तंत्र पर चलता है।"
+      },
+      "headings": [
+        {
+          "en": "[i,j] notation.",
+          "hi": "[i,j] संकेत।"
+        },
+        {
+          "en": "Cope with chair.",
+          "hi": "कुर्सी के साथ कोप।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: Claisen to carbonyl.",
+        "hi": "निष्कर्ष: क्लाइज़ेन से कार्बोनिल।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Roald Hoffmann and Kenichi Fukui shared the 1981 Nobel Prize in Chemistry for theories of chemical reactions.",
+      "hi": "रोआल्ड हॉफ़मैन और केनिची फ़ुकुई ने रासायनिक अभिक्रियाओं के सिद्धांतों के लिए 1981 का रसायन नोबेल साझा किया।",
+      "source": "Nobel Prize in Chemistry 1981, nobelprize.org"
+    },
+    {
+      "en": "Diels and Alder reported their diene synthesis in 1928 and received the Nobel Prize in Chemistry in 1950.",
+      "hi": "डील्स और एल्डर ने 1928 में अपना डाईन संश्लेषण बताया और 1950 में रसायन नोबेल पाया।",
+      "source": "Nobel Prize in Chemistry 1950, nobelprize.org"
+    },
+    {
+      "en": "Vitamin D3 forms in skin when UVB light opens the B ring of 7-dehydrocholesterol, followed by a [1,7]-H shift.",
+      "hi": "त्वचा में विटामिन D3 तब बनता है जब UVB प्रकाश 7-डिहाइड्रोकोलेस्ट्रॉल का B वलय खोलता है, फिर [1,7]-H विस्थापन होता है।",
+      "source": "Standard biochemistry texts"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "R. B. Woodward",
+      "idea": {
+        "en": "Conservation of orbital symmetry decides which concerted reactions can occur.",
+        "hi": "कक्षक सममिति का संरक्षण तय करता है कि कौन-सी समन्वित अभिक्रियाएँ हो सकती हैं।"
+      }
+    },
+    {
+      "name": "Kenichi Fukui",
+      "idea": {
+        "en": "Reactions are controlled by the interaction of the HOMO and LUMO.",
+        "hi": "अभिक्रियाएँ HOMO और LUMO की अन्योन्यक्रिया से नियंत्रित होती हैं।"
+      }
+    }
+  ],
+  "links": [
+    "chemistry/chem-p2-12",
+    "chemistry/chem-p2-08",
+    "chemistry/chem-p2-01"
+  ],
+  "diagram": {
+    "en": "Three rows: a hexatriene with its HOMO lobes at the ends turning towards each other in disrotatory sense to form a ring; a diene HOMO above a dienophile LUMO with in-phase dashed overlap lines; a 1,5-diene in a chair shape with curved arrows showing a [3,3] shift.",
+    "hi": "तीन पंक्तियाँ: हेक्साट्राईन, सिरों पर HOMO पालियाँ विघूर्णी ढंग से एक-दूसरे की ओर घूमकर वलय बनातीं; डाईनोफ़ाइल LUMO के ऊपर डाईन HOMO, समान कला की बिंदुदार अतिव्यापन रेखाएँ; कुर्सी आकार में 1,5-डाईन, वक्र तीर [3,3] विस्थापन दिखाते।"
+  },
+  "factsToCheck": [
+    "Woodward-Hoffmann first papers 1965 (JACS)"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

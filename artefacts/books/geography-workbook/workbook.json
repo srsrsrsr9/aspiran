@@ -1,0 +1,3888 @@
+{
+ "schema": "aspiran/workbook@1",
+ "id": "wb-geography",
+ "batch": "G1",
+ "version": 1,
+ "asOf": "December 2026",
+ "review": {
+  "status": "draft"
+ },
+ "chapters": [
+  {
+   "id": "wb-geography-ch01",
+   "book": "geography",
+   "n": 1,
+   "title": {
+    "en": "The Earth and its landforms",
+    "hi": "पृथ्वी और उसके स्थलरूप"
+   },
+   "nodes": [
+    "gs1-geo",
+    "pre-geo"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-geography-ch01}}",
+   "readFirst": {
+    "en": "Read your main Geography book's chapter on this topic first, with an atlas open. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य भूगोल की किताब में इस विषय का अध्याय एटलस खोलकर पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch01-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The Earth and its landforms",
+      "youWillBeAbleTo": [
+       "Draw the layers of the Earth and name the boundaries between them.",
+       "Explain how earthquake waves tell us about the interior.",
+       "Trace the idea from continental drift to plate tectonics.",
+       "Name the three kinds of plate boundary and a landform at each.",
+       "Link common landforms to the agent that made them: rivers, ice, wind, groundwater and waves."
+      ],
+      "writeWhatYouKnow": "Write what you think lies under your feet, layer by layer, down to the centre of the Earth. Then write why you think the Himalaya are so high.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "पृथ्वी और उसके स्थलरूप",
+      "youWillBeAbleTo": [
+       "पृथ्वी की परतें बनाकर उनके बीच की सीमाओं के नाम बता सकेंगे।",
+       "समझा सकेंगे कि भूकंपीय तरंगें आंतरिक भाग के बारे में क्या बताती हैं।",
+       "महाद्वीपीय विस्थापन से प्लेट विवर्तनिकी तक विचार का क्रम बता सकेंगे।",
+       "प्लेट सीमाओं के तीन प्रकार और हर एक पर बनने वाला एक स्थलरूप बता सकेंगे।",
+       "आम स्थलरूपों को उन्हें बनाने वाले कारक से जोड़ सकेंगे: नदियाँ, हिम, पवन, भूजल और लहरें।"
+      ],
+      "writeWhatYouKnow": "लिखिए कि आपके पैरों के नीचे, परत-दर-परत, पृथ्वी के केंद्र तक क्या है। फिर लिखिए कि आपके हिसाब से हिमालय इतना ऊँचा क्यों है।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch01-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The interior and the moving plates",
+      "text": "Most of what we know about the Earth's interior comes from {{1}} waves. P waves travel through solids, liquids and gases; S waves travel only through {{2}}. Because S waves do not pass through the outer core, we know it is {{3}}. The boundary between the crust and the mantle is the {{4}} discontinuity; the boundary between the mantle and the core, at about 2,900 km, is the {{5}} discontinuity. The weak, partly molten layer in the upper mantle on which plates move is the {{6}}. Alfred {{7}} proposed in 1912 that the continents were once joined in one supercontinent, Pangaea, surrounded by one ocean, Panthalassa. In the 1960s, Harry Hess's idea of sea-floor {{8}} showed that new crust forms at mid-ocean ridges. Plate tectonics explains three kinds of boundary: divergent, where plates move apart; {{9}}, where they move together; and transform, where they slide past each other. The Himalaya rose when the Indian plate collided with the {{10}} plate. The point inside the Earth where an earthquake starts is the focus; the point on the surface above it is the {{11}}."
+     },
+     "hi": {
+      "title": "आंतरिक भाग और खिसकती प्लेटें",
+      "text": "पृथ्वी के आंतरिक भाग के बारे में हमारी अधिकांश जानकारी {{1}} तरंगों से आती है। P तरंगें ठोस, द्रव और गैस से गुज़रती हैं; S तरंगें केवल {{2}} से गुज़रती हैं। चूँकि S तरंगें बाहरी क्रोड से नहीं गुज़रतीं, हम जानते हैं कि वह {{3}} है। भूपर्पटी और मेंटल के बीच की सीमा {{4}} असांतत्य है; मेंटल और क्रोड के बीच की सीमा, लगभग 2,900 किमी पर, {{5}} असांतत्य है। ऊपरी मेंटल की वह कमज़ोर, आंशिक रूप से पिघली परत जिस पर प्लेटें खिसकती हैं, {{6}} है। अल्फ़्रेड {{7}} ने 1912 में प्रस्ताव रखा कि महाद्वीप कभी एक महाद्वीप, पैंजिया, में जुड़े थे, जिसके चारों ओर एक महासागर, पैंथालासा, था। 1960 के दशक में हैरी हेस के समुद्र-तल {{8}} के विचार ने दिखाया कि नई पर्पटी मध्य-महासागरीय कटकों पर बनती है। प्लेट विवर्तनिकी तीन तरह की सीमाएँ बताती है: अपसारी, जहाँ प्लेटें दूर हटती हैं; {{9}}, जहाँ वे पास आती हैं; और रूपांतर, जहाँ वे एक-दूसरे के बगल से सरकती हैं। हिमालय तब उठा जब भारतीय प्लेट {{10}} प्लेट से टकराई। पृथ्वी के भीतर जिस बिंदु से भूकंप शुरू होता है वह उद्गम केंद्र (focus) है; उसके ठीक ऊपर सतह का बिंदु {{11}} है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "seismic (earthquake)",
+       "hi": "भूकंपीय"
+      },
+      {
+       "n": 2,
+       "en": "solids",
+       "hi": "ठोस"
+      },
+      {
+       "n": 3,
+       "en": "liquid",
+       "hi": "द्रव"
+      },
+      {
+       "n": 4,
+       "en": "Mohorovičić (Moho)",
+       "hi": "मोहोरोविसिक (मोहो)"
+      },
+      {
+       "n": 5,
+       "en": "Gutenberg",
+       "hi": "गुटेनबर्ग"
+      },
+      {
+       "n": 6,
+       "en": "asthenosphere",
+       "hi": "दुर्बलतामंडल (asthenosphere)"
+      },
+      {
+       "n": 7,
+       "en": "Wegener",
+       "hi": "वेगनर"
+      },
+      {
+       "n": 8,
+       "en": "spreading",
+       "hi": "प्रसरण (spreading)"
+      },
+      {
+       "n": 9,
+       "en": "convergent",
+       "hi": "अभिसारी"
+      },
+      {
+       "n": 10,
+       "en": "Eurasian",
+       "hi": "यूरेशियाई"
+      },
+      {
+       "n": 11,
+       "en": "epicentre",
+       "hi": "अधिकेंद्र (epicentre)"
+      }
+     ]
+    },
+    {
+     "id": "ch01-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Rocks and the agents that shape the land",
+      "text": "Rocks formed from cooled magma or lava are {{1}} rocks, such as granite and basalt. Rocks formed from layers of deposited material are {{2}} rocks, such as sandstone and limestone; they often hold fossils. Rocks changed by heat and pressure are {{3}} rocks: limestone becomes marble, and shale becomes slate. The breaking down of rock where it lies is {{4}}; its removal by water, ice or wind is erosion. A young river in the mountains cuts a {{5}}-shaped valley; a glacier carves a {{6}}-shaped valley. On a plain, a river winds in loops called meanders; a loop cut off from the river becomes an {{7}} lake. Where a river drops its load at the sea in a fan of channels, it forms a {{8}}. Material dropped by a glacier forms ridges called {{9}}. In deserts, crescent-shaped sand dunes are called {{10}}. In limestone areas, water dissolves the rock and forms caves; icicle-like deposits hanging from the roof are {{11}} and those rising from the floor are stalagmites."
+     },
+     "hi": {
+      "title": "चट्टानें और भूमि को गढ़ने वाले कारक",
+      "text": "ठंडे हुए मैग्मा या लावा से बनी चट्टानें {{1}} चट्टानें हैं, जैसे ग्रेनाइट और बेसाल्ट। जमा हुई सामग्री की परतों से बनी चट्टानें {{2}} चट्टानें हैं, जैसे बलुआ पत्थर और चूना पत्थर; उनमें अक्सर जीवाश्म होते हैं। ताप और दाब से बदली चट्टानें {{3}} चट्टानें हैं: चूना पत्थर संगमरमर बनता है, और शेल स्लेट। चट्टान का अपनी ही जगह पर टूटना {{4}} है; पानी, हिम या पवन से उसे हटाना अपरदन है। पहाड़ों में युवा नदी {{5}} आकार की घाटी काटती है; हिमनद {{6}} आकार की घाटी बनाता है। मैदान में नदी घुमावदार मोड़ों में बहती है जिन्हें विसर्प (meander) कहते हैं; नदी से कटकर अलग हुआ मोड़ {{7}} झील बनता है। जहाँ नदी समुद्र पर पहुँचकर धाराओं के पंखे में अपना भार छोड़ती है, वहाँ {{8}} बनता है। हिमनद की छोड़ी सामग्री से बनी कटकें {{9}} कहलाती हैं। मरुस्थलों में अर्धचंद्राकार बालू के टीले {{10}} कहलाते हैं। चूना पत्थर के क्षेत्रों में पानी चट्टान को घोलकर गुफाएँ बनाता है; छत से लटकने वाले हिमलंब जैसे निक्षेप {{11}} और फ़र्श से उठने वाले स्टैलैग्माइट (निलंब स्तंभ) कहलाते हैं।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "igneous",
+       "hi": "आग्नेय"
+      },
+      {
+       "n": 2,
+       "en": "sedimentary",
+       "hi": "अवसादी"
+      },
+      {
+       "n": 3,
+       "en": "metamorphic",
+       "hi": "कायांतरित"
+      },
+      {
+       "n": 4,
+       "en": "weathering",
+       "hi": "अपक्षय"
+      },
+      {
+       "n": 5,
+       "en": "V",
+       "hi": "V"
+      },
+      {
+       "n": 6,
+       "en": "U",
+       "hi": "U"
+      },
+      {
+       "n": 7,
+       "en": "oxbow",
+       "hi": "गोखुर (oxbow)"
+      },
+      {
+       "n": 8,
+       "en": "delta",
+       "hi": "डेल्टा"
+      },
+      {
+       "n": 9,
+       "en": "moraines",
+       "hi": "हिमोढ़ (moraine)"
+      },
+      {
+       "n": 10,
+       "en": "barchans",
+       "hi": "बरख़ान"
+      },
+      {
+       "n": 11,
+       "en": "stalactites",
+       "hi": "स्टैलैक्टाइट (आश्चुताश्म)"
+      }
+     ]
+    },
+    {
+     "id": "ch01-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The Earth's layers and the shadow zone",
+      "describe": "Draw a large circle for the Earth. Inside it draw three rings: a thin outer ring, a thick middle ring, and an inner circle split into an outer band and a small centre. Mark the boundaries with letters: M between the thin outer ring and the thick middle ring, G between the middle ring and the inner circle. Put a star on the top of the circle for an earthquake. Draw straight lines from the star to the far side of the Earth, and shade two bands on the far side, left and right, where some waves are not received.",
+      "labels": [
+       "Outer ring: ____ (about ____ km under continents)",
+       "Middle ring: ____",
+       "Inner circle, outer band: ____ (state: ____)",
+       "Centre: ____ (state: ____)",
+       "M: ____ discontinuity",
+       "G: ____ discontinuity (at about ____ km)",
+       "Shaded bands: P-wave shadow zone, between about ____ and ____ degrees from the epicentre"
+      ],
+      "task": "Label every part. Then, in one colour, draw the path of an S wave and stop it where it can no longer travel; write why."
+     },
+     "hi": {
+      "title": "पृथ्वी की परतें और छाया क्षेत्र",
+      "describe": "पृथ्वी के लिए एक बड़ा वृत्त बनाइए। उसके भीतर तीन घेरे बनाइए: एक पतला बाहरी घेरा, एक मोटा बीच का घेरा, और एक भीतरी वृत्त जो एक बाहरी पट्टी और एक छोटे केंद्र में बँटा हो। सीमाओं पर अक्षर लिखिए: पतले बाहरी और मोटे बीच के घेरे के बीच M, बीच के घेरे और भीतरी वृत्त के बीच G। भूकंप के लिए वृत्त के ऊपर एक तारा लगाइए। तारे से पृथ्वी की दूसरी ओर सीधी रेखाएँ खींचिए, और दूसरी ओर बाएँ-दाएँ दो पट्टियाँ छायांकित कीजिए जहाँ कुछ तरंगें नहीं पहुँचतीं।",
+      "labels": [
+       "बाहरी घेरा: ____ (महाद्वीपों के नीचे लगभग ____ किमी)",
+       "बीच का घेरा: ____",
+       "भीतरी वृत्त, बाहरी पट्टी: ____ (अवस्था: ____)",
+       "केंद्र: ____ (अवस्था: ____)",
+       "M: ____ असांतत्य",
+       "G: ____ असांतत्य (लगभग ____ किमी पर)",
+       "छायांकित पट्टियाँ: P-तरंग छाया क्षेत्र, अधिकेंद्र से लगभग ____ और ____ अंश के बीच"
+      ],
+      "task": "हर हिस्से पर लेबल लगाइए। फिर एक रंग से S तरंग का रास्ता बनाइए और उसे वहाँ रोकिए जहाँ वह आगे नहीं जा सकती; कारण लिखिए।"
+     }
+    },
+    {
+     "id": "ch01-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Asthenosphere",
+       "Sea-floor spreading",
+       "Convergent boundary",
+       "Weathering vs erosion",
+       "Oxbow lake",
+       "Karst landform"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "दुर्बलतामंडल",
+       "समुद्र-तल प्रसरण",
+       "अभिसारी सीमा",
+       "अपक्षय बनाम अपरदन",
+       "गोखुर झील",
+       "कार्स्ट स्थलरूप"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch01-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Which agent made this landform?",
+      "task": "Write the agent and whether it was made by erosion or deposition. The first two rows are done for you.",
+      "items": [
+       "Gorge",
+       "Moraine",
+       "Cirque",
+       "Sea arch and stack",
+       "Mushroom rock",
+       "Sinkhole",
+       "Levee and floodplain",
+       "Beach"
+      ],
+      "wordBank": [
+       "river",
+       "glacier",
+       "wind",
+       "groundwater",
+       "sea waves",
+       "erosion",
+       "deposition"
+      ],
+      "table": {
+       "columns": [
+        "Landform",
+        "Agent",
+        "Erosion or deposition"
+       ],
+       "rows": [
+        [
+         "Gorge",
+         "river",
+         "erosion"
+        ],
+        [
+         "Moraine",
+         "glacier",
+         "deposition"
+        ],
+        [
+         "Cirque",
+         "",
+         ""
+        ],
+        [
+         "Sea arch and stack",
+         "",
+         ""
+        ],
+        [
+         "Mushroom rock",
+         "",
+         ""
+        ],
+        [
+         "Sinkhole",
+         "",
+         ""
+        ],
+        [
+         "Levee and floodplain",
+         "",
+         ""
+        ],
+        [
+         "Beach",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "यह स्थलरूप किस कारक ने बनाया?",
+      "task": "कारक लिखिए, और यह भी कि वह अपरदन से बना या निक्षेपण से। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "गॉर्ज (महाखड्ड)",
+       "हिमोढ़",
+       "सर्क",
+       "समुद्री मेहराब और स्टैक",
+       "छत्रक शिला",
+       "घोलरंध्र (sinkhole)",
+       "तटबंध (levee) और बाढ़ का मैदान",
+       "पुलिन (beach)"
+      ],
+      "wordBank": [
+       "नदी",
+       "हिमनद",
+       "पवन",
+       "भूजल",
+       "समुद्री लहरें",
+       "अपरदन",
+       "निक्षेपण"
+      ],
+      "table": {
+       "columns": [
+        "स्थलरूप",
+        "कारक",
+        "अपरदन या निक्षेपण"
+       ],
+       "rows": [
+        [
+         "गॉर्ज (महाखड्ड)",
+         "नदी",
+         "अपरदन"
+        ],
+        [
+         "हिमोढ़",
+         "हिमनद",
+         "निक्षेपण"
+        ],
+        [
+         "सर्क",
+         "",
+         ""
+        ],
+        [
+         "समुद्री मेहराब और स्टैक",
+         "",
+         ""
+        ],
+        [
+         "छत्रक शिला",
+         "",
+         ""
+        ],
+        [
+         "घोलरंध्र (sinkhole)",
+         "",
+         ""
+        ],
+        [
+         "तटबंध (levee) और बाढ़ का मैदान",
+         "",
+         ""
+        ],
+        [
+         "पुलिन (beach)",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch01-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "How do we know the outer core is liquid?",
+       "Name the two discontinuities and where each lies.",
+       "What evidence did Wegener give for continental drift?",
+       "Name the three kinds of plate boundary with one example of each.",
+       "Give one landform each made by river erosion and river deposition.",
+       "How is a stalactite different from a stalagmite?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "हम कैसे जानते हैं कि बाहरी क्रोड द्रव है?",
+       "दोनों असांतत्यों के नाम और हर एक की स्थिति बताइए।",
+       "महाद्वीपीय विस्थापन के लिए वेगनर ने क्या प्रमाण दिए?",
+       "प्लेट सीमाओं के तीन प्रकार, हर एक के एक उदाहरण सहित बताइए।",
+       "नदी के अपरदन और नदी के निक्षेपण से बने एक-एक स्थलरूप बताइए।",
+       "स्टैलैक्टाइट और स्टैलैग्माइट में क्या अंतर है?"
+      ]
+     }
+    },
+    {
+     "id": "ch01-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-geography-ch01-q1",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. S waves do not pass through the outer core.",
+         "2. The Gutenberg discontinuity lies between the mantle and the core.",
+         "3. The asthenosphere is the lowest layer of the crust."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. S तरंगें बाहरी क्रोड से नहीं गुज़रतीं।",
+         "2. गुटेनबर्ग असांतत्य मेंटल और क्रोड के बीच है।",
+         "3. दुर्बलतामंडल भूपर्पटी की सबसे निचली परत है।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because S waves cannot travel through liquids, and they do not pass the outer core.",
+         "hi": "कथन 1 सही है, क्योंकि S तरंगें द्रव से नहीं गुज़र सकतीं, और वे बाहरी क्रोड को पार नहीं करतीं।"
+        },
+        {
+         "en": "Statement 2 is correct because the Gutenberg discontinuity separates the mantle from the core.",
+         "hi": "कथन 2 सही है, क्योंकि गुटेनबर्ग असांतत्य मेंटल को क्रोड से अलग करता है।"
+        },
+        {
+         "en": "Statement 3 is wrong because the asthenosphere is part of the upper mantle, not the crust.",
+         "hi": "कथन 3 ग़लत है, क्योंकि दुर्बलतामंडल ऊपरी मेंटल का भाग है, भूपर्पटी का नहीं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch01-q2",
+       "en": {
+        "stem": "Which one of the following landforms is formed mainly by deposition?",
+        "options": [
+         "(a) Cirque",
+         "(b) Gorge",
+         "(c) Delta",
+         "(d) Sea cliff"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सा स्थलरूप मुख्यतः निक्षेपण से बनता है?",
+        "options": [
+         "(a) सर्क",
+         "(b) गॉर्ज",
+         "(c) डेल्टा",
+         "(d) समुद्री भृगु (cliff)"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "A delta forms where a river drops its load at its mouth.",
+         "hi": "डेल्टा वहाँ बनता है जहाँ नदी अपने मुहाने पर भार छोड़ती है।"
+        },
+        {
+         "en": "A cirque (glacier), a gorge (river) and a sea cliff (waves) are all made by erosion.",
+         "hi": "सर्क (हिमनद), गॉर्ज (नदी) और समुद्री भृगु (लहरें) सभी अपरदन से बनते हैं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch01-q3",
+       "en": {
+        "stem": "Fold mountains such as the Himalaya are associated mainly with:",
+        "options": [
+         "(a) divergent plate boundaries",
+         "(b) convergent plate boundaries",
+         "(c) transform plate boundaries",
+         "(d) hot spots in the middle of plates"
+        ]
+       },
+       "hi": {
+        "stem": "हिमालय जैसे वलित पर्वत मुख्य रूप से किससे जुड़े हैं?",
+        "options": [
+         "(a) अपसारी प्लेट सीमाएँ",
+         "(b) अभिसारी प्लेट सीमाएँ",
+         "(c) रूपांतर प्लेट सीमाएँ",
+         "(d) प्लेटों के बीच के तप्त स्थल (hot spots)"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The Himalaya formed where the Indian plate pushed into the Eurasian plate, a convergent boundary.",
+         "hi": "हिमालय वहाँ बना जहाँ भारतीय प्लेट यूरेशियाई प्लेट से टकराई, जो अभिसारी सीमा है।"
+        },
+        {
+         "en": "Divergent boundaries form ridges and rift valleys; hot spots form chains of volcanic islands such as Hawaii.",
+         "hi": "अपसारी सीमाएँ कटक और भ्रंश घाटियाँ बनाती हैं; तप्त स्थल हवाई जैसे ज्वालामुखी द्वीपों की कतारें बनाते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch01-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 10,
+      "words": 150
+     },
+     "en": {
+      "question": "How does the theory of plate tectonics explain the distribution of earthquakes and volcanoes on the Earth?",
+      "planningBox": [
+       "Intro: rigid plates moving on the ____; three boundary types.",
+       "Body 1, where they cluster: the Pacific '____ of Fire', the Mid-Atlantic Ridge, the Alpine-Himalayan belt.",
+       "Body 2, why: subduction at ____ boundaries; rifting at divergent ones; friction at ____ ones.",
+       "Body 3, exceptions: hot spots (Hawaii) and intra-plate quakes (for example ____).",
+       "Conclusion: a simple sketch map of the belts helps: ____."
+      ],
+      "selfCheck": [
+       "Did I link each belt to a boundary type?",
+       "Did I draw or describe a simple map?",
+       "Did I mention an exception?",
+       "Did I stay within 150 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers describe the plates but do not draw. A small outline map with three belts shaded earns more than a paragraph. Also mention that deep earthquakes occur only where one plate dips under another.",
+      "indianExample": "The Latur (Killari) earthquake of 30 September 1993 struck the stable Deccan plateau, far from any plate boundary, which is why intra-plate quakes are studied closely in India."
+     },
+     "hi": {
+      "question": "प्लेट विवर्तनिकी का सिद्धांत पृथ्वी पर भूकंपों और ज्वालामुखियों के वितरण को कैसे समझाता है?",
+      "planningBox": [
+       "भूमिका: ____ पर खिसकती कठोर प्लेटें; सीमाओं के तीन प्रकार।",
+       "मुख्य भाग 1, ये कहाँ जमा हैं: प्रशांत का 'अग्नि ____', मध्य-अटलांटिक कटक, अल्पाइन-हिमालयी पट्टी।",
+       "मुख्य भाग 2, क्यों: ____ सीमाओं पर क्षेपण (subduction); अपसारी सीमाओं पर दरार; ____ सीमाओं पर घर्षण।",
+       "मुख्य भाग 3, अपवाद: तप्त स्थल (हवाई) और प्लेट के भीतर भूकंप (जैसे ____)।",
+       "निष्कर्ष: पट्टियों का एक सरल रेखाचित्र मदद करता है: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने हर पट्टी को एक सीमा-प्रकार से जोड़ा?",
+       "क्या मैंने एक सरल नक्शा बनाया या बताया?",
+       "क्या मैंने कोई अपवाद बताया?",
+       "क्या मैं 150 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर प्लेटों का वर्णन करते हैं पर चित्र नहीं बनाते। तीन पट्टियाँ छायांकित करके बनाया गया छोटा रूपरेखा नक्शा एक अनुच्छेद से अधिक अंक दिलाता है। यह भी लिखिए कि गहरे भूकंप केवल वहीं आते हैं जहाँ एक प्लेट दूसरी के नीचे धँसती है।",
+      "indianExample": "30 सितंबर 1993 का लातूर (किल्लारी) भूकंप किसी प्लेट सीमा से दूर, स्थिर दक्कन पठार पर आया, इसीलिए भारत में प्लेट के भीतर के भूकंपों का बारीकी से अध्ययन होता है।"
+     }
+    },
+    {
+     "id": "ch01-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: earthquakes and landforms",
+      "prompts": [
+       "An earthquake or volcanic eruption: magnitude, depth and the plate boundary involved.",
+       "A landslide, glacial lake outburst or land subsidence in India, and its cause.",
+       "A new geological find or map from the Geological Survey of India."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: भूकंप और स्थलरूप",
+      "prompts": [
+       "कोई भूकंप या ज्वालामुखी विस्फोट: तीव्रता, गहराई और संबंधित प्लेट सीमा।",
+       "भारत में कोई भूस्खलन, हिमनद झील का फटना या भू-धँसाव, और उसका कारण।",
+       "भारतीय भूवैज्ञानिक सर्वेक्षण की कोई नई खोज या नक्शा।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch01-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch01-fill1",
+     "en": "1 seismic (earthquake); 2 solids; 3 liquid; 4 Mohorovičić (Moho); 5 Gutenberg; 6 asthenosphere; 7 Wegener; 8 spreading; 9 convergent; 10 Eurasian; 11 epicentre.",
+     "hi": "1 भूकंपीय; 2 ठोस; 3 द्रव; 4 मोहोरोविसिक (मोहो); 5 गुटेनबर्ग; 6 दुर्बलतामंडल (asthenosphere); 7 वेगनर; 8 प्रसरण (spreading); 9 अभिसारी; 10 यूरेशियाई; 11 अधिकेंद्र (epicentre)।"
+    },
+    {
+     "block": "ch01-fill2",
+     "en": "1 igneous; 2 sedimentary; 3 metamorphic; 4 weathering; 5 V; 6 U; 7 oxbow; 8 delta; 9 moraines; 10 barchans; 11 stalactites.",
+     "hi": "1 आग्नेय; 2 अवसादी; 3 कायांतरित; 4 अपक्षय; 5 V; 6 U; 7 गोखुर (oxbow); 8 डेल्टा; 9 हिमोढ़ (moraine); 10 बरख़ान; 11 स्टैलैक्टाइट (आश्चुताश्म)।"
+    },
+    {
+     "block": "ch01-diagram",
+     "en": "Outer ring: crust (about 30 km under continents in NCERT; thicker under major mountains; about 5 km under oceans). Middle ring: mantle. Outer band: outer core (liquid). Centre: inner core (solid). M: Mohorovičić (Moho). G: Gutenberg, about 2,900 km. P-wave shadow zone: about 105 to 145 degrees from the epicentre. S waves stop at the outer core because they cannot travel through liquid; so beyond about 105 degrees no S waves arrive.",
+     "hi": "बाहरी घेरा: भूपर्पटी (NCERT के अनुसार महाद्वीपों के नीचे लगभग 30 किमी; बड़े पर्वतों के नीचे अधिक; महासागरों के नीचे लगभग 5 किमी)। बीच का घेरा: मेंटल। बाहरी पट्टी: बाहरी क्रोड (द्रव)। केंद्र: आंतरिक क्रोड (ठोस)। M: मोहोरोविसिक (मोहो)। G: गुटेनबर्ग, लगभग 2,900 किमी। P-तरंग छाया क्षेत्र: अधिकेंद्र से लगभग 105 से 145 अंश। S तरंगें बाहरी क्रोड पर रुक जाती हैं क्योंकि वे द्रव से नहीं गुज़र सकतीं; इसलिए लगभग 105 अंश के आगे कोई S तरंग नहीं पहुँचती।"
+    },
+    {
+     "block": "ch01-sort",
+     "en": "Cirque: glacier, erosion. Sea arch and stack: sea waves, erosion. Mushroom rock: wind, erosion (sand-blasting near the base). Sinkhole: groundwater, erosion (solution). Levee and floodplain: river, deposition. Beach: sea waves, deposition.",
+     "hi": "सर्क: हिमनद, अपरदन। समुद्री मेहराब और स्टैक: समुद्री लहरें, अपरदन। छत्रक शिला: पवन, अपरदन (आधार के पास बालू की रगड़)। घोलरंध्र: भूजल, अपरदन (घुलन)। तटबंध और बाढ़ का मैदान: नदी, निक्षेपण। पुलिन: समुद्री लहरें, निक्षेपण।"
+    },
+    {
+     "block": "ch01-recall",
+     "en": "1 S waves, which cannot pass through liquids, do not travel through it. 2 Mohorovičić: between crust and mantle; Gutenberg: between mantle and core, at about 2,900 km. 3 The 'jigsaw fit' of South America and Africa; matching rocks and fossils (for example Mesosaurus) on continents now far apart; old glacial deposits (tillite) in places now tropical; placer gold in Ghana from rocks in Brazil. 4 Divergent: Mid-Atlantic Ridge; convergent: the Himalaya (continent with continent) or the Andes (ocean with continent); transform: the San Andreas Fault. 5 Erosion: V-shaped valley, gorge, waterfall; deposition: floodplain, levee, delta, alluvial fan. 6 A stalactite hangs from the cave roof; a stalagmite rises from the floor.",
+     "hi": "1 S तरंगें, जो द्रव से नहीं गुज़र सकतीं, उससे नहीं गुज़रतीं। 2 मोहोरोविसिक: भूपर्पटी और मेंटल के बीच; गुटेनबर्ग: मेंटल और क्रोड के बीच, लगभग 2,900 किमी पर। 3 दक्षिण अमेरिका और अफ़्रीका का 'पहेली जैसा मेल'; अब दूर-दूर के महाद्वीपों पर मिलती-जुलती चट्टानें और जीवाश्म (जैसे मेसोसॉरस); अब उष्णकटिबंधीय जगहों पर पुराने हिमनदीय निक्षेप (टिलाइट); घाना में ब्राज़ील की चट्टानों से आया प्लेसर सोना। 4 अपसारी: मध्य-अटलांटिक कटक; अभिसारी: हिमालय (महाद्वीप से महाद्वीप) या एंडीज़ (महासागर से महाद्वीप); रूपांतर: सैन एंड्रियास भ्रंश। 5 अपरदन: V-आकार घाटी, गॉर्ज, जलप्रपात; निक्षेपण: बाढ़ का मैदान, तटबंध, डेल्टा, जलोढ़ पंख। 6 स्टैलैक्टाइट गुफा की छत से लटकता है; स्टैलैग्माइट फ़र्श से उठता है।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Calling the asthenosphere part of the crust, or saying the whole core is liquid. The asthenosphere is in the upper mantle; only the outer core is liquid, and the inner core is solid because of the enormous pressure.",
+    "hi": "दुर्बलतामंडल को भूपर्पटी का भाग बताना, या कहना कि पूरा क्रोड द्रव है। दुर्बलतामंडल ऊपरी मेंटल में है; केवल बाहरी क्रोड द्रव है, और आंतरिक क्रोड भारी दाब के कारण ठोस है।"
+   },
+   "indianExample": {
+    "en": "The 1993 Latur earthquake (magnitude about 6.2) killed nearly 10,000 people in the Deccan, a region once thought safe; it changed India's seismic zone map.",
+    "hi": "1993 का लातूर भूकंप (तीव्रता लगभग 6.2) दक्कन में लगभग 10,000 लोगों की जान ले गया, एक ऐसा क्षेत्र जिसे कभी सुरक्षित माना जाता था; इसने भारत का भूकंपीय क्षेत्र नक्शा बदला।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Figures for depths, heights and lengths differ slightly between books; learn the one in your NCERT and check new data years before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। गहराई, ऊँचाई और लंबाई के आँकड़े किताबों में थोड़े अलग होते हैं; अपनी NCERT वाला याद कीजिए और परीक्षा से पहले नए आँकड़ों के वर्ष जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Fundamentals of Physical Geography (Class XI), chapters 3 to 7 (interior, distribution of oceans and continents, rocks, geomorphic processes, landforms)",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Layers, discontinuities, shadow zone, drift and plate tectonics, landforms"
+    },
+    {
+     "id": "s2",
+     "name": "National Center for Seismology (Ministry of Earth Sciences) and Geological Survey of India, records of the 1993 Killari earthquake",
+     "url": "https://seismo.gov.in/",
+     "opened": null,
+     "what": "Latur earthquake date, magnitude and toll"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Latur earthquake magnitude (6.2 to 6.4 reported) and death toll (about 10,000)",
+     "outcome": "checked 2026-12-15: confirmed: 30 Sep 1993 (03:56 IST), Mw 6.2 (Ms 6.3); about 9,748 to 10,000 dead; 'about 6.2' and 'nearly 10,000' stand (USGS event page would not render; Wikipedia with its USGS ComCat and NOAA sources, https://en.wikipedia.org/wiki/1993_Latur_earthquake)"
+    },
+    {
+     "fact": "Crust thickness figures used in your NCERT",
+     "outcome": "checked 2026-12-15: confirmed: NCERT gives oceanic crust about 5 km, continental about 30 km, up to 70 km in the Himalaya; shadow zone 105 to 145 degrees; mantle to 2,900 km (NCERT Class XI ch. 3 text, IIT Kanpur SATHEE copy, https://sathee.iitk.ac.in/ncert-books/class-11/geography/fundamental-of-physical-geography/chapter-03-interior-of-the-earth)"
+    }
+   ]
+  },
+  {
+   "id": "wb-geography-ch02",
+   "book": "geography",
+   "n": 2,
+   "title": {
+    "en": "Climate and the Indian monsoon",
+    "hi": "जलवायु और भारतीय मानसून"
+   },
+   "nodes": [
+    "gs1-geo",
+    "pre-geo"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-geography-ch02}}",
+   "readFirst": {
+    "en": "Read your main Geography book's chapter on this topic first, with an atlas open. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य भूगोल की किताब में इस विषय का अध्याय एटलस खोलकर पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch02-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Climate and the Indian monsoon",
+      "youWillBeAbleTo": [
+       "Name the layers of the atmosphere and what happens in each.",
+       "Draw the pressure belts and planetary winds, and explain the Coriolis effect.",
+       "Explain how the Indian monsoon works, from onset to retreat.",
+       "Say how El Niño, La Niña and the Indian Ocean Dipole affect Indian rain.",
+       "Read IMD's terms: long period average, normal, deficient, and the four seasons."
+      ],
+      "writeWhatYouKnow": "Write when the monsoon usually reaches your district, and how you know it has come. What happens in your area when it is late or weak?",
+      "lines": 6
+     },
+     "hi": {
+      "title": "जलवायु और भारतीय मानसून",
+      "youWillBeAbleTo": [
+       "वायुमंडल की परतें और हर एक में क्या होता है, बता सकेंगे।",
+       "वायुदाब पेटियाँ और ग्रहीय पवनें बना सकेंगे, और कोरिऑलिस प्रभाव समझा सकेंगे।",
+       "भारतीय मानसून आगमन से वापसी तक कैसे काम करता है, समझा सकेंगे।",
+       "बता सकेंगे कि एल नीनो, ला नीना और हिंद महासागर द्विध्रुव भारतीय वर्षा को कैसे प्रभावित करते हैं।",
+       "IMD की शब्दावली पढ़ सकेंगे: दीर्घावधि औसत, सामान्य, कम, और चार ऋतुएँ।"
+      ],
+      "writeWhatYouKnow": "लिखिए कि मानसून आमतौर पर आपके ज़िले में कब पहुँचता है, और आपको कैसे पता चलता है कि वह आ गया। देर से या कमज़ोर आने पर आपके इलाक़े में क्या होता है?",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch02-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The atmosphere, pressure and winds",
+      "text": "Nitrogen makes up about 78 per cent of dry air and oxygen about {{1}} per cent. The lowest layer of the atmosphere, where almost all weather happens, is the {{2}}; it is about 8 km thick at the poles and about {{3}} km at the equator. Temperature in it falls by about 6.5 °C for every 1,000 m of height; this is the normal {{4}} rate. Above it, the {{5}} holds the ozone layer that absorbs ultraviolet rays. Pressure belts circle the globe: a low-pressure belt at the {{6}}, high-pressure belts near 30° north and south, low-pressure belts near 60°, and highs at the poles. Winds blowing from the subtropical highs towards the equator are the {{7}} winds; those blowing towards the 60° lows are the westerlies. Because the Earth rotates, winds are deflected to the {{8}} in the northern hemisphere; this is the Coriolis effect, which is zero at the equator. The zone where the trade winds of the two hemispheres meet is the Inter-Tropical {{9}} Zone. Fast winds in the upper troposphere are called {{10}} streams."
+     },
+     "hi": {
+      "title": "वायुमंडल, वायुदाब और पवनें",
+      "text": "शुष्क हवा में नाइट्रोजन लगभग 78 प्रतिशत और ऑक्सीजन लगभग {{1}} प्रतिशत है। वायुमंडल की सबसे निचली परत, जहाँ लगभग सारा मौसम घटित होता है, {{2}} है; यह ध्रुवों पर लगभग 8 किमी और भूमध्य रेखा पर लगभग {{3}} किमी मोटी है। इसमें हर 1,000 मीटर ऊँचाई पर तापमान लगभग 6.5 °C घटता है; यह सामान्य {{4}} दर है। इसके ऊपर {{5}} में ओज़ोन परत है जो पराबैंगनी किरणें सोखती है। पृथ्वी को वायुदाब पेटियाँ घेरती हैं: {{6}} पर निम्न वायुदाब पेटी, 30° उत्तर और दक्षिण के पास उच्च वायुदाब पेटियाँ, 60° के पास निम्न वायुदाब पेटियाँ, और ध्रुवों पर उच्च वायुदाब। उपोष्ण उच्च दाब से भूमध्य रेखा की ओर चलने वाली पवनें {{7}} पवनें हैं; 60° के निम्न दाब की ओर चलने वाली पछुआ पवनें हैं। पृथ्वी के घूमने के कारण उत्तरी गोलार्ध में पवनें {{8}} ओर मुड़ती हैं; यह कोरिऑलिस प्रभाव है, जो भूमध्य रेखा पर शून्य होता है। जहाँ दोनों गोलार्धों की व्यापारिक पवनें मिलती हैं, वह अंतर-उष्णकटिबंधीय {{9}} क्षेत्र (ITCZ) है। ऊपरी क्षोभमंडल की तेज़ हवाएँ {{10}} धाराएँ कहलाती हैं।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "21",
+       "hi": "21"
+      },
+      {
+       "n": 2,
+       "en": "troposphere",
+       "hi": "क्षोभमंडल"
+      },
+      {
+       "n": 3,
+       "en": "18",
+       "hi": "18"
+      },
+      {
+       "n": 4,
+       "en": "lapse",
+       "hi": "ह्रास (lapse)"
+      },
+      {
+       "n": 5,
+       "en": "stratosphere",
+       "hi": "समतापमंडल"
+      },
+      {
+       "n": 6,
+       "en": "equator",
+       "hi": "भूमध्य रेखा"
+      },
+      {
+       "n": 7,
+       "en": "trade",
+       "hi": "व्यापारिक"
+      },
+      {
+       "n": 8,
+       "en": "right",
+       "hi": "दाईं"
+      },
+      {
+       "n": 9,
+       "en": "Convergence",
+       "hi": "अभिसरण"
+      },
+      {
+       "n": 10,
+       "en": "jet",
+       "hi": "जेट"
+      }
+     ]
+    },
+    {
+     "id": "ch02-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "How the Indian monsoon works",
+      "text": "In summer the land heats faster than the sea, and a low-pressure area forms over north-west India. The ITCZ shifts {{1}}, and the south-east trade winds of the southern hemisphere cross the equator, turn right because of the Coriolis effect, and arrive as the {{2}} monsoon. The normal date of onset over {{3}} is about 1 June. The monsoon has two branches: the {{4}} Sea branch, which brings heavy rain to the windward side of the Western Ghats, and the Bay of Bengal branch. The leeward side of the Ghats, such as the interior of Karnataka, lies in a rain-{{5}}. Mawsynram in Meghalaya records among the highest average rainfall in the world. The monsoon withdraws from north-west India from about September; in October and November, winds from the north-east bring rain to the {{6}} coast. In winter, {{7}} disturbances from the Mediterranean bring rain and snow to north-west India, which helps the rabi crop. India Meteorological Department now uses a long period average of {{8}} cm for the June to September season, based on 1971 to 2020; rainfall between {{9}} and 104 per cent of it is called 'normal'. A warm {{10}} in the eastern Pacific often weakens the Indian monsoon, while a positive Indian Ocean Dipole often helps it."
+     },
+     "hi": {
+      "title": "भारतीय मानसून कैसे काम करता है",
+      "text": "गर्मियों में ज़मीन समुद्र से जल्दी गर्म होती है, और उत्तर-पश्चिम भारत के ऊपर निम्न वायुदाब क्षेत्र बनता है। ITCZ {{1}} खिसकता है, और दक्षिणी गोलार्ध की दक्षिण-पूर्वी व्यापारिक पवनें भूमध्य रेखा पार करके, कोरिऑलिस प्रभाव से दाईं ओर मुड़कर, {{2}} मानसून के रूप में आती हैं। {{3}} पर आगमन की सामान्य तिथि लगभग 1 जून है। मानसून की दो शाखाएँ हैं: {{4}} सागर शाखा, जो पश्चिमी घाट के पवनाभिमुख ढाल पर भारी वर्षा लाती है, और बंगाल की खाड़ी शाखा। घाट का पवनविमुख ढाल, जैसे कर्नाटक का भीतरी भाग, वृष्टि-{{5}} क्षेत्र में है। मेघालय का मॉसिनराम दुनिया में सबसे अधिक औसत वर्षा वाली जगहों में है। मानसून लगभग सितंबर से उत्तर-पश्चिम भारत से लौटता है; अक्टूबर और नवंबर में उत्तर-पूर्व से आने वाली हवाएँ {{6}} तट पर वर्षा लाती हैं। सर्दियों में भूमध्य सागर से आने वाले {{7}} विक्षोभ उत्तर-पश्चिम भारत में वर्षा और हिमपात लाते हैं, जिससे रबी फ़सल को मदद मिलती है। भारत मौसम विज्ञान विभाग अब जून से सितंबर के मौसम के लिए 1971 से 2020 पर आधारित {{8}} सेमी का दीर्घावधि औसत (LPA) इस्तेमाल करता है; इसके {{9}} से 104 प्रतिशत के बीच की वर्षा 'सामान्य' कहलाती है। पूर्वी प्रशांत में गर्म {{10}} अक्सर भारतीय मानसून को कमज़ोर करता है, जबकि धनात्मक हिंद महासागर द्विध्रुव अक्सर उसकी मदद करता है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "north",
+       "hi": "उत्तर की ओर"
+      },
+      {
+       "n": 2,
+       "en": "south-west",
+       "hi": "दक्षिण-पश्चिम"
+      },
+      {
+       "n": 3,
+       "en": "Kerala",
+       "hi": "केरल"
+      },
+      {
+       "n": 4,
+       "en": "Arabian",
+       "hi": "अरब"
+      },
+      {
+       "n": 5,
+       "en": "shadow",
+       "hi": "छाया"
+      },
+      {
+       "n": 6,
+       "en": "Tamil Nadu (Coromandel)",
+       "hi": "तमिलनाडु (कोरोमंडल)"
+      },
+      {
+       "n": 7,
+       "en": "western",
+       "hi": "पश्चिमी"
+      },
+      {
+       "n": 8,
+       "en": "87",
+       "hi": "87"
+      },
+      {
+       "n": 9,
+       "en": "96",
+       "hi": "96"
+      },
+      {
+       "n": 10,
+       "en": "El Niño",
+       "hi": "एल नीनो"
+      }
+     ]
+    },
+    {
+     "id": "ch02-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Pressure belts, winds and the monsoon's path",
+      "describe": "Left half: a circle for the globe with horizontal lines at the equator, 30° N and S, and 60° N and S. Between the lines, draw curved arrows for the winds in each band, bending as the Coriolis effect makes them. Right half: a schematic outline of the Indian peninsula with no borders, the Western Ghats as a line along the west coast and the Himalaya as a wavy band in the north. Draw two thick arrows entering from the south-west and the south-east of the peninsula, and a dotted arrow coming from the north-east towards the south-east coast.",
+      "labels": [
+       "Equator: ____ pressure; 30°: ____ pressure; 60°: ____ pressure; poles: ____ pressure",
+       "Wind between equator and 30° N: ____ (blowing from the ____)",
+       "Wind between 30° N and 60° N: ____",
+       "Arrow entering from the south-west: ____ branch",
+       "Arrow entering from the south-east: ____ branch",
+       "Dotted arrow: ____ monsoon, rain on ____ in ____ and ____ (months)",
+       "Shade the rain-shadow area: ____"
+      ],
+      "task": "Label the globe and the map. Colour the wettest areas dark and the driest light, and write one line on why Rajasthan stays dry even though monsoon winds pass over it."
+     },
+     "hi": {
+      "title": "वायुदाब पेटियाँ, पवनें और मानसून का रास्ता",
+      "describe": "बायाँ आधा: पृथ्वी के लिए एक वृत्त, जिसमें भूमध्य रेखा, 30° उत्तर और दक्षिण, और 60° उत्तर और दक्षिण पर आड़ी रेखाएँ हों। रेखाओं के बीच हर पट्टी की पवनों के लिए मुड़े हुए तीर बनाइए, जैसे कोरिऑलिस प्रभाव उन्हें मोड़ता है। दायाँ आधा: भारतीय प्रायद्वीप की सांकेतिक रूपरेखा, बिना किसी सीमा के, पश्चिमी तट के साथ एक रेखा के रूप में पश्चिमी घाट और उत्तर में लहरदार पट्टी के रूप में हिमालय। प्रायद्वीप के दक्षिण-पश्चिम और दक्षिण-पूर्व से आते दो मोटे तीर बनाइए, और उत्तर-पूर्व से दक्षिण-पूर्वी तट की ओर आता एक बिंदुदार तीर।",
+      "labels": [
+       "भूमध्य रेखा: ____ दाब; 30°: ____ दाब; 60°: ____ दाब; ध्रुव: ____ दाब",
+       "भूमध्य रेखा और 30° उत्तर के बीच की पवन: ____ (____ से चलती)",
+       "30° उत्तर और 60° उत्तर के बीच की पवन: ____",
+       "दक्षिण-पश्चिम से आता तीर: ____ शाखा",
+       "दक्षिण-पूर्व से आता तीर: ____ शाखा",
+       "बिंदुदार तीर: ____ मानसून, ____ और ____ (महीनों) में ____ पर वर्षा",
+       "वृष्टि-छाया क्षेत्र छायांकित कीजिए: ____"
+      ],
+      "task": "पृथ्वी और नक्शे पर लेबल लगाइए। सबसे गीले इलाक़ों को गहरा और सबसे सूखे को हल्का रंग दीजिए, और एक पंक्ति लिखिए कि मानसूनी हवाएँ गुज़रने पर भी राजस्थान सूखा क्यों रहता है।"
+     }
+    },
+    {
+     "id": "ch02-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Lapse rate",
+       "Coriolis effect",
+       "ITCZ",
+       "Rain shadow",
+       "El Niño",
+       "Long period average"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "ह्रास दर",
+       "कोरिऑलिस प्रभाव",
+       "ITCZ",
+       "वृष्टि-छाया",
+       "एल नीनो",
+       "दीर्घावधि औसत"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch02-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Name the layers of the atmosphere from the ground up.",
+       "What is the Coriolis effect, and where is it zero?",
+       "Why does the monsoon blow from the south-west in summer?",
+       "Which part of India gets most of its rain in October to December, and why?",
+       "What is the role of western disturbances?",
+       "How do El Niño and a positive Indian Ocean Dipole affect the monsoon?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "ज़मीन से ऊपर की ओर वायुमंडल की परतों के नाम बताइए।",
+       "कोरिऑलिस प्रभाव क्या है, और यह कहाँ शून्य होता है?",
+       "गर्मियों में मानसून दक्षिण-पश्चिम से क्यों चलता है?",
+       "भारत के किस भाग को अधिकांश वर्षा अक्टूबर से दिसंबर में मिलती है, और क्यों?",
+       "पश्चिमी विक्षोभों की क्या भूमिका है?",
+       "एल नीनो और धनात्मक हिंद महासागर द्विध्रुव मानसून को कैसे प्रभावित करते हैं?"
+      ]
+     }
+    },
+    {
+     "id": "ch02-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-geography-ch02-q1",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. The troposphere is thicker over the equator than over the poles.",
+         "2. The Coriolis force is zero at the equator.",
+         "3. The ozone layer lies mainly in the mesosphere."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. क्षोभमंडल ध्रुवों की तुलना में भूमध्य रेखा पर अधिक मोटा है।",
+         "2. भूमध्य रेखा पर कोरिऑलिस बल शून्य है।",
+         "3. ओज़ोन परत मुख्यतः मध्यमंडल में है।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the troposphere is thickest over the equator (about 18 km), where strong heating lifts air high.",
+         "hi": "कथन 1 सही है, क्योंकि क्षोभमंडल भूमध्य रेखा पर सबसे मोटा (लगभग 18 किमी) है, जहाँ तेज़ गर्मी हवा को ऊँचा उठाती है।"
+        },
+        {
+         "en": "Statement 2 is correct because the Coriolis force is zero at the equator, which is why cyclones do not form right on it.",
+         "hi": "कथन 2 सही है, क्योंकि भूमध्य रेखा पर कोरिऑलिस बल शून्य है, इसीलिए चक्रवात ठीक उस पर नहीं बनते।"
+        },
+        {
+         "en": "Statement 3 is wrong because the ozone layer lies mainly in the stratosphere.",
+         "hi": "कथन 3 ग़लत है, क्योंकि ओज़ोन परत मुख्यतः समतापमंडल में है।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch02-q2",
+       "en": {
+        "stem": "The Coromandel coast receives a large share of its annual rainfall in October and November mainly because of:",
+        "options": [
+         "(a) western disturbances",
+         "(b) the north-east monsoon and Bay of Bengal depressions",
+         "(c) the Arabian Sea branch of the south-west monsoon",
+         "(d) mango showers"
+        ]
+       },
+       "hi": {
+        "stem": "कोरोमंडल तट को अपनी वार्षिक वर्षा का बड़ा हिस्सा अक्टूबर और नवंबर में मुख्य रूप से किस कारण मिलता है?",
+        "options": [
+         "(a) पश्चिमी विक्षोभ",
+         "(b) उत्तर-पूर्वी मानसून और बंगाल की खाड़ी के अवदाब",
+         "(c) दक्षिण-पश्चिम मानसून की अरब सागर शाखा",
+         "(d) आम्र वर्षा (mango showers)"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Retreating north-east winds pick up moisture over the Bay of Bengal and bring rain, along with cyclonic depressions.",
+         "hi": "लौटती उत्तर-पूर्वी हवाएँ बंगाल की खाड़ी से नमी लेकर वर्षा लाती हैं, साथ में चक्रवाती अवदाब भी।"
+        },
+        {
+         "en": "Western disturbances affect north-west India in winter; mango showers are pre-monsoon showers in Kerala and Karnataka.",
+         "hi": "पश्चिमी विक्षोभ सर्दियों में उत्तर-पश्चिम भारत को प्रभावित करते हैं; आम्र वर्षा केरल और कर्नाटक में मानसून-पूर्व की बौछारें हैं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch02-q3",
+       "en": {
+        "stem": "If the June to September rainfall for India as a whole is 92 per cent of the long period average, IMD will describe it as:",
+        "options": [
+         "(a) Deficient",
+         "(b) Below normal",
+         "(c) Normal",
+         "(d) Above normal"
+        ]
+       },
+       "hi": {
+        "stem": "यदि पूरे भारत के लिए जून से सितंबर की वर्षा दीर्घावधि औसत का 92 प्रतिशत हो, तो IMD इसे क्या कहेगा?",
+        "options": [
+         "(a) कम (deficient)",
+         "(b) सामान्य से कम",
+         "(c) सामान्य",
+         "(d) सामान्य से अधिक"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "IMD's categories: deficient below 90%, below normal 90 to 95%, normal 96 to 104%, above normal 105 to 110%, excess above 110%.",
+         "hi": "IMD की श्रेणियाँ: 90% से कम कम (deficient), 90 से 95% सामान्य से कम, 96 से 104% सामान्य, 105 से 110% सामान्य से अधिक, 110% से ऊपर अत्यधिक।"
+        },
+        {
+         "en": "92% falls in the 90 to 95% band.",
+         "hi": "92%, 90 से 95% वाली पट्टी में आता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch02-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "Explain the mechanism of the Indian south-west monsoon. Why does its variability matter so much for India's economy?",
+      "planningBox": [
+       "Intro: share of annual rain in June to September: about ____ per cent (check IMD).",
+       "Body 1, mechanism: differential heating, shift of the ____, Coriolis, the ____ jet stream, Tibetan plateau.",
+       "Body 2, variability: onset, breaks, El Niño, ____.",
+       "Body 3, why it matters: rainfed farming (about half the net sown area), food prices, ____, hydropower and reservoirs.",
+       "Conclusion: forecasts, irrigation and ____."
+      ],
+      "selfCheck": [
+       "Did I draw a small diagram of the winds?",
+       "Did I go beyond the 'land heats faster' idea (ITCZ, jet streams)?",
+       "Did I link it to at least two parts of the economy?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers explain the monsoon as a giant sea breeze only. Add the shift of the ITCZ and the easterly jet stream over the peninsula, which NCERT explains, and the role of the Tibetan plateau as a heat source.",
+      "indianExample": "In 2021, IMD revised the all-India 'normal' for the June to September season from 88 cm (1961 to 2010) to 87 cm (1971 to 2020)."
+     },
+     "hi": {
+      "question": "भारतीय दक्षिण-पश्चिम मानसून की क्रियाविधि समझाइए। इसकी परिवर्तनशीलता भारत की अर्थव्यवस्था के लिए इतनी मायने क्यों रखती है?",
+      "planningBox": [
+       "भूमिका: वार्षिक वर्षा में जून से सितंबर का हिस्सा: लगभग ____ प्रतिशत (IMD से जाँचिए)।",
+       "मुख्य भाग 1, क्रियाविधि: असमान तापन, ____ का खिसकना, कोरिऑलिस, ____ जेट धारा, तिब्बत का पठार।",
+       "मुख्य भाग 2, परिवर्तनशीलता: आगमन, विराम (breaks), एल नीनो, ____।",
+       "मुख्य भाग 3, क्यों मायने रखता है: वर्षा-आधारित खेती (शुद्ध बोए गए क्षेत्र का लगभग आधा), खाद्य क़ीमतें, ____, जलविद्युत और जलाशय।",
+       "निष्कर्ष: पूर्वानुमान, सिंचाई और ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने हवाओं का छोटा चित्र बनाया?",
+       "क्या मैं 'ज़मीन जल्दी गर्म होती है' से आगे गया/गई (ITCZ, जेट धाराएँ)?",
+       "क्या मैंने इसे अर्थव्यवस्था के कम से कम दो हिस्सों से जोड़ा?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर मानसून को केवल एक बड़ी समुद्री हवा के रूप में समझाते हैं। ITCZ का खिसकना और प्रायद्वीप के ऊपर पुरवा जेट धारा जोड़िए, जिसे NCERT समझाता है, और ताप-स्रोत के रूप में तिब्बत के पठार की भूमिका।",
+      "indianExample": "2021 में IMD ने जून से सितंबर के मौसम का अखिल भारतीय 'सामान्य' 88 सेमी (1961 से 2010) से बदलकर 87 सेमी (1971 से 2020) किया।"
+     }
+    },
+    {
+     "id": "ch02-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: monsoon and weather",
+      "prompts": [
+       "IMD's April and June forecasts, and the season's actual rainfall as a percentage of the LPA.",
+       "Onset date over Kerala this year, and any long break.",
+       "A heatwave, cold wave or cyclone: where, when, and what IMD warned."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: मानसून और मौसम",
+      "prompts": [
+       "IMD के अप्रैल और जून के पूर्वानुमान, और मौसम की वास्तविक वर्षा LPA के प्रतिशत के रूप में।",
+       "इस साल केरल पर आगमन की तारीख़, और कोई लंबा विराम।",
+       "कोई लू, शीत लहर या चक्रवात: कहाँ, कब, और IMD ने क्या चेतावनी दी।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch02-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch02-fill1",
+     "en": "1 21; 2 troposphere; 3 18; 4 lapse; 5 stratosphere; 6 equator; 7 trade; 8 right; 9 Convergence; 10 jet.",
+     "hi": "1 21; 2 क्षोभमंडल; 3 18; 4 ह्रास (lapse); 5 समतापमंडल; 6 भूमध्य रेखा; 7 व्यापारिक; 8 दाईं; 9 अभिसरण; 10 जेट।"
+    },
+    {
+     "block": "ch02-fill2",
+     "en": "1 north; 2 south-west; 3 Kerala; 4 Arabian; 5 shadow; 6 Tamil Nadu (Coromandel); 7 western; 8 87; 9 96; 10 El Niño.",
+     "hi": "1 उत्तर की ओर; 2 दक्षिण-पश्चिम; 3 केरल; 4 अरब; 5 छाया; 6 तमिलनाडु (कोरोमंडल); 7 पश्चिमी; 8 87; 9 96; 10 एल नीनो।"
+    },
+    {
+     "block": "ch02-diagram",
+     "en": "Equator: low; 30°: high (subtropical high); 60°: low (subpolar low); poles: high. Equator to 30° N: north-east trade winds (from the north-east). 30° N to 60° N: westerlies (south-westerlies). South-west arrow: Arabian Sea branch. South-east arrow: Bay of Bengal branch. Dotted arrow: north-east (retreating) monsoon, rain on the Tamil Nadu coast in October and November. Rain shadow: the leeward side of the Western Ghats (interior Karnataka, Marathwada) and the Ladakh plateau beyond the Himalaya. Rajasthan stays dry because the Aravalli range runs parallel to the Arabian Sea winds and does not force them to rise, and the Bay branch is nearly spent by the time it reaches there.",
+     "hi": "भूमध्य रेखा: निम्न; 30°: उच्च (उपोष्ण उच्च); 60°: निम्न (उपध्रुवीय निम्न); ध्रुव: उच्च। भूमध्य रेखा से 30° उत्तर: उत्तर-पूर्वी व्यापारिक पवनें (उत्तर-पूर्व से)। 30° उत्तर से 60° उत्तर: पछुआ (दक्षिण-पश्चिमी) पवनें। दक्षिण-पश्चिमी तीर: अरब सागर शाखा। दक्षिण-पूर्वी तीर: बंगाल की खाड़ी शाखा। बिंदुदार तीर: उत्तर-पूर्वी (लौटता) मानसून, अक्टूबर और नवंबर में तमिलनाडु तट पर वर्षा। वृष्टि-छाया: पश्चिमी घाट का पवनविमुख ढाल (भीतरी कर्नाटक, मराठवाड़ा) और हिमालय के पार लद्दाख पठार। राजस्थान इसलिए सूखा रहता है कि अरावली पर्वतमाला अरब सागर की हवाओं के समानांतर है और उन्हें ऊपर उठने पर मजबूर नहीं करती, और खाड़ी शाखा वहाँ पहुँचते-पहुँचते लगभग चुक जाती है।"
+    },
+    {
+     "block": "ch02-recall",
+     "en": "1 Troposphere, stratosphere, mesosphere, thermosphere (with the ionosphere), exosphere. 2 The deflection of moving air or water caused by the Earth's rotation: to the right in the northern hemisphere, to the left in the southern; zero at the equator, greatest at the poles. 3 The south-east trades cross the equator towards the low over north-west India and are deflected to the right, so they arrive from the south-west. 4 The Tamil Nadu (Coromandel) coast; the north-east monsoon and cyclones from the Bay of Bengal bring rain then, while it lay partly in the rain shadow in summer. 5 They bring winter rain and snow to north-west India, useful for wheat and other rabi crops. 6 El Niño (warm eastern Pacific) often weakens it; a positive IOD (warmer western Indian Ocean) often strengthens it.",
+     "hi": "1 क्षोभमंडल, समतापमंडल, मध्यमंडल, तापमंडल (आयनमंडल सहित), बहिर्मंडल। 2 पृथ्वी के घूमने से चलती हवा या पानी का मुड़ना: उत्तरी गोलार्ध में दाईं ओर, दक्षिणी में बाईं ओर; भूमध्य रेखा पर शून्य, ध्रुवों पर सबसे अधिक। 3 दक्षिण-पूर्वी व्यापारिक पवनें भूमध्य रेखा पार कर उत्तर-पश्चिम भारत के निम्न दाब की ओर जाती हैं और दाईं ओर मुड़ती हैं, इसलिए दक्षिण-पश्चिम से आती हैं। 4 तमिलनाडु (कोरोमंडल) तट; उस समय उत्तर-पूर्वी मानसून और बंगाल की खाड़ी के चक्रवात वर्षा लाते हैं, जबकि गर्मियों में वह आंशिक रूप से वृष्टि-छाया में रहता है। 5 वे उत्तर-पश्चिम भारत में सर्दियों की वर्षा और हिमपात लाते हैं, जो गेहूँ और अन्य रबी फ़सलों के लिए उपयोगी है। 6 एल नीनो (गर्म पूर्वी प्रशांत) अक्सर इसे कमज़ोर करता है; धनात्मक IOD (गर्म पश्चिमी हिंद महासागर) अक्सर इसे मज़बूत करता है।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Writing that the north-east monsoon brings rain to most of India, or that Rajasthan is dry because no winds reach it. The north-east monsoon mainly wets the Tamil Nadu coast; Rajasthan gets winds but they are not forced to rise, because the Aravallis run parallel to them.",
+    "hi": "यह लिखना कि उत्तर-पूर्वी मानसून अधिकांश भारत में वर्षा लाता है, या राजस्थान इसलिए सूखा है कि वहाँ हवाएँ नहीं पहुँचतीं। उत्तर-पूर्वी मानसून मुख्यतः तमिलनाडु तट को भिगोता है; राजस्थान तक हवाएँ पहुँचती हैं पर उन्हें ऊपर उठना नहीं पड़ता, क्योंकि अरावली उनके समानांतर है।"
+   },
+   "indianExample": {
+    "en": "IMD's long period average for June to September rainfall over India is 87 cm, based on 1971 to 2020; it replaced the 88 cm average in 2021.",
+    "hi": "भारत में जून से सितंबर वर्षा के लिए IMD का दीर्घावधि औसत 1971 से 2020 पर आधारित 87 सेमी है; इसने 2021 में 88 सेमी के औसत की जगह ली।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Figures for depths, heights and lengths differ slightly between books; learn the one in your NCERT and check new data years before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। गहराई, ऊँचाई और लंबाई के आँकड़े किताबों में थोड़े अलग होते हैं; अपनी NCERT वाला याद कीजिए और परीक्षा से पहले नए आँकड़ों के वर्ष जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Fundamentals of Physical Geography (Class XI), chapters on the atmosphere and pressure and winds; India: Physical Environment (Class XI), chapter 'Climate'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Layers, pressure belts, monsoon mechanism, seasons"
+    },
+    {
+     "id": "s2",
+     "name": "India Meteorological Department, long range forecast press releases (April 2021 onward) and terminology",
+     "url": "https://mausam.imd.gov.in/",
+     "opened": "2026-12-07",
+     "what": "LPA 87 cm (1971-2020), replacing 88 cm; rainfall categories"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "IMD long period average for June-September rain: 87 cm (1971-2020), replacing 88 cm in 2021 (blocks ch02-fill2, example, mains example)",
+     "outcome": "checked 2026-12-07 against IMD's April 2021 forecast release and reports: correct as printed"
+    },
+    {
+     "fact": "IMD rainfall category bands (deficient <90, below normal 90-95, normal 96-104, above normal 105-110, excess >110)",
+     "outcome": "checked 2026-12-15: confirmed: exactly these bands; LPA 87 cm (1971-2020) (IMD, Long Range Forecast press release, 13 Apr 2026, https://mausam.imd.gov.in/Forecast/marquee_data/Long%20Range%20Forecast%20for%20Southwest%20Monsoon%20Season%20Rainfall_Press_release_13.4.2026.pdf)"
+    },
+    {
+     "fact": "Share of annual rainfall in June-September (about 75%)",
+     "outcome": "checked 2026-12-15: confirmed, no text change: the learner pages do not print this share; IMD's 2025 and 2026 releases give no share, and 'about 75%' is the usual IMD figure (IMD, Salient Features of Monsoon 2025, https://mausam.imd.gov.in/Forecast/marquee_data/Salient%20Features%20of%20the%20MONSOON%202025%20_Final.pdf)"
+    }
+   ]
+  },
+  {
+   "id": "wb-geography-ch03",
+   "book": "geography",
+   "n": 3,
+   "title": {
+    "en": "The oceans",
+    "hi": "महासागर"
+   },
+   "nodes": [
+    "gs1-geo",
+    "pre-geo"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-geography-ch03}}",
+   "readFirst": {
+    "en": "Read your main Geography book's chapter on this topic first, with an atlas open. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य भूगोल की किताब में इस विषय का अध्याय एटलस खोलकर पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch03-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The oceans",
+      "youWillBeAbleTo": [
+       "Draw the relief of the ocean floor from the shelf to the trench.",
+       "Explain what controls the temperature and salinity of sea water.",
+       "Name the main warm and cold currents and say what they do to climate and fishing.",
+       "Explain spring and neap tides.",
+       "Know the maritime zones under UNCLOS and why coral reefs bleach."
+      ],
+      "writeWhatYouKnow": "Write what you know about the sea: why it is salty, why the tide rises and falls, and where the best fishing is. Guess if you are not sure.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "महासागर",
+      "youWillBeAbleTo": [
+       "शेल्फ़ से खाई तक महासागर तल की उच्चावच बना सकेंगे।",
+       "समझा सकेंगे कि समुद्री जल के तापमान और लवणता को क्या नियंत्रित करता है।",
+       "मुख्य गर्म और ठंडी धाराओं के नाम बता सकेंगे और यह भी कि वे जलवायु और मत्स्य पालन पर क्या असर डालती हैं।",
+       "दीर्घ और लघु ज्वार समझा सकेंगे।",
+       "UNCLOS के तहत समुद्री क्षेत्र जानेंगे और यह कि प्रवाल भित्तियाँ विरंजित क्यों होती हैं।"
+      ],
+      "writeWhatYouKnow": "समुद्र के बारे में जो जानते हैं लिखिए: वह खारा क्यों है, ज्वार क्यों चढ़ता-उतरता है, और सबसे अच्छी मछली कहाँ मिलती है। पक्का न हो तो अनुमान लगाइए।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch03-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Relief, temperature, salinity, tides",
+      "text": "The shallow, gently sloping edge of a continent under the sea is the continental {{1}}; it is rich in fish and oil and gas. Beyond it, the steep continental slope leads down to the deep, flat {{2}} plain. The deepest parts of the ocean are narrow {{3}}, most of them in the Pacific; the Mariana Trench is about 11 km deep. Below a warm surface layer, temperature falls quickly in a layer called the {{4}}. The average salinity of the oceans is about {{5}} parts per thousand. Salinity is high where evaporation is high and fresh water is scarce, as in the {{6}} Sea, and low where large rivers enter or ice melts, as in the Baltic Sea. Tides are caused mainly by the pull of the {{7}}, with help from the sun. When the sun, moon and Earth are in a straight line, at new moon and full moon, we get {{8}} tides, the highest high tides. When the sun and moon are at right angles to the Earth, at the quarter moons, we get {{9}} tides. Among the highest tidal ranges in the world are in the Bay of {{10}} in Canada."
+     },
+     "hi": {
+      "title": "उच्चावच, तापमान, लवणता, ज्वार",
+      "text": "समुद्र के नीचे महाद्वीप का उथला, हल्की ढलान वाला किनारा महाद्वीपीय {{1}} है; यह मछलियों और तेल-गैस में समृद्ध है। उसके आगे खड़ी महाद्वीपीय ढलान गहरे, समतल {{2}} मैदान तक जाती है। महासागर के सबसे गहरे भाग संकरी {{3}} हैं, जिनमें से अधिकांश प्रशांत में हैं; मारियाना खाई लगभग 11 किमी गहरी है। गर्म सतही परत के नीचे एक परत में तापमान तेज़ी से गिरता है, जिसे {{4}} कहते हैं। महासागरों की औसत लवणता लगभग {{5}} भाग प्रति हज़ार है। जहाँ वाष्पीकरण अधिक और मीठा पानी कम हो, जैसे {{6}} सागर में, लवणता अधिक होती है, और जहाँ बड़ी नदियाँ मिलती हैं या बर्फ़ पिघलती है, जैसे बाल्टिक सागर में, कम। ज्वार मुख्य रूप से {{7}} के आकर्षण से आते हैं, सूर्य की मदद से। जब सूर्य, चंद्रमा और पृथ्वी एक सीधी रेखा में हों, अमावस्या और पूर्णिमा को, तो {{8}} ज्वार आते हैं, सबसे ऊँचे उच्च ज्वार। जब सूर्य और चंद्रमा पृथ्वी से समकोण पर हों, अष्टमी के आसपास, तो {{9}} ज्वार आते हैं। दुनिया की सबसे अधिक ज्वारीय परास वाली जगहों में कनाडा की {{10}} की खाड़ी है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "shelf",
+       "hi": "शेल्फ़ (मग्नतट)"
+      },
+      {
+       "n": 2,
+       "en": "abyssal",
+       "hi": "वितलीय (abyssal)"
+      },
+      {
+       "n": 3,
+       "en": "trenches",
+       "hi": "खाइयाँ (गर्त)"
+      },
+      {
+       "n": 4,
+       "en": "thermocline",
+       "hi": "ताप-प्रवणता परत (thermocline)"
+      },
+      {
+       "n": 5,
+       "en": "35",
+       "hi": "35"
+      },
+      {
+       "n": 6,
+       "en": "Red",
+       "hi": "लाल"
+      },
+      {
+       "n": 7,
+       "en": "moon",
+       "hi": "चंद्रमा"
+      },
+      {
+       "n": 8,
+       "en": "spring",
+       "hi": "दीर्घ (spring)"
+      },
+      {
+       "n": 9,
+       "en": "neap",
+       "hi": "लघु (neap)"
+      },
+      {
+       "n": 10,
+       "en": "Fundy",
+       "hi": "फ़ंडी"
+      }
+     ]
+    },
+    {
+     "id": "ch03-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "World ocean currents (schematic)",
+      "describe": "Draw a simple world outline with no borders: the Americas on the left, Europe and Africa in the middle, Asia and Australia on the right. Draw ten arrows along the coasts and across the oceans, numbered 1 to 10: 1 flowing north-east along the east coast of North America; 2 flowing south along the north-east coast of North America to meet 1; 3 flowing north along the west coast of South America; 4 flowing south along the north-west coast of Africa; 5 flowing north along the south-west coast of Africa; 6 flowing south along the south-east coast of Africa; 7 flowing north-east along the east coast of Japan; 8 flowing south from the north towards Japan; 9 flowing south along the west coast of North America; 10 flowing from 1 across the Atlantic towards north-west Europe.",
+      "labels": [
+       "1: ____ (warm/cold)",
+       "2: ____ (warm/cold)",
+       "3: ____",
+       "4: ____",
+       "5: ____",
+       "6: ____",
+       "7: ____",
+       "8: ____",
+       "9: ____",
+       "10: ____",
+       "Fishing ground where 1 meets 2: ____",
+       "Fishing ground where 7 meets 8: ____ (around ____)"
+      ],
+      "task": "Colour warm currents red and cold currents blue. Then circle the deserts on the west coasts beside 3, 4 and 5, and write one line on how a cold current helps make a desert."
+     },
+     "hi": {
+      "title": "विश्व की महासागरीय धाराएँ (सांकेतिक)",
+      "describe": "बिना किसी सीमा के दुनिया की सरल रूपरेखा बनाइए: बाईं ओर अमेरिका महाद्वीप, बीच में यूरोप और अफ़्रीका, दाईं ओर एशिया और ऑस्ट्रेलिया। तटों के साथ और महासागरों के पार दस तीर बनाइए, 1 से 10 तक: 1 उत्तर अमेरिका के पूर्वी तट के साथ उत्तर-पूर्व की ओर; 2 उत्तर अमेरिका के उत्तर-पूर्वी तट के साथ दक्षिण की ओर, 1 से मिलता; 3 दक्षिण अमेरिका के पश्चिमी तट के साथ उत्तर की ओर; 4 अफ़्रीका के उत्तर-पश्चिमी तट के साथ दक्षिण की ओर; 5 अफ़्रीका के दक्षिण-पश्चिमी तट के साथ उत्तर की ओर; 6 अफ़्रीका के दक्षिण-पूर्वी तट के साथ दक्षिण की ओर; 7 जापान के पूर्वी तट के साथ उत्तर-पूर्व की ओर; 8 उत्तर से जापान की ओर दक्षिण में; 9 उत्तर अमेरिका के पश्चिमी तट के साथ दक्षिण की ओर; 10 1 से अटलांटिक पार उत्तर-पश्चिम यूरोप की ओर।",
+      "labels": [
+       "1: ____ (गर्म/ठंडी)",
+       "2: ____ (गर्म/ठंडी)",
+       "3: ____",
+       "4: ____",
+       "5: ____",
+       "6: ____",
+       "7: ____",
+       "8: ____",
+       "9: ____",
+       "10: ____",
+       "जहाँ 1 और 2 मिलती हैं, वहाँ मत्स्य क्षेत्र: ____",
+       "जहाँ 7 और 8 मिलती हैं, वहाँ मत्स्य क्षेत्र: ____ (____ के आसपास)"
+      ],
+      "task": "गर्म धाराओं को लाल और ठंडी को नीला रंग दीजिए। फिर 3, 4 और 5 के बगल में पश्चिमी तटों के मरुस्थलों पर गोला लगाइए, और एक पंक्ति लिखिए कि ठंडी धारा मरुस्थल बनाने में कैसे मदद करती है।"
+     }
+    },
+    {
+     "id": "ch03-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Continental shelf",
+       "Thermocline",
+       "Salinity",
+       "Spring tide",
+       "Exclusive economic zone",
+       "Coral bleaching"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "महाद्वीपीय शेल्फ़",
+       "ताप-प्रवणता परत",
+       "लवणता",
+       "दीर्घ ज्वार",
+       "अनन्य आर्थिक क्षेत्र",
+       "प्रवाल विरंजन"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch03-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Maritime zones under UNCLOS",
+      "task": "Fill the width and the rights of the coastal state in each zone. The first row is done for you.",
+      "items": [
+       "Internal waters",
+       "Territorial sea",
+       "Contiguous zone",
+       "Exclusive economic zone",
+       "High seas"
+      ],
+      "wordBank": [
+       "12 nautical miles",
+       "24 nautical miles",
+       "200 nautical miles",
+       "full sovereignty",
+       "customs and immigration control",
+       "rights over resources",
+       "innocent passage"
+      ],
+      "table": {
+       "columns": [
+        "Zone",
+        "Width from the baseline",
+        "Rights of the coastal state"
+       ],
+       "rows": [
+        [
+         "Internal waters",
+         "landward of the baseline",
+         "full sovereignty, as over land"
+        ],
+        [
+         "Territorial sea",
+         "",
+         ""
+        ],
+        [
+         "Contiguous zone",
+         "",
+         ""
+        ],
+        [
+         "Exclusive economic zone",
+         "",
+         ""
+        ],
+        [
+         "High seas",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "UNCLOS के तहत समुद्री क्षेत्र",
+      "task": "हर क्षेत्र की चौड़ाई और तटीय राज्य के अधिकार भरिए। पहली पंक्ति भरी हुई है।",
+      "items": [
+       "आंतरिक जल",
+       "प्रादेशिक समुद्र",
+       "संलग्न क्षेत्र",
+       "अनन्य आर्थिक क्षेत्र",
+       "खुला समुद्र (high seas)"
+      ],
+      "wordBank": [
+       "12 समुद्री मील",
+       "24 समुद्री मील",
+       "200 समुद्री मील",
+       "पूर्ण संप्रभुता",
+       "सीमा शुल्क और आप्रवासन नियंत्रण",
+       "संसाधनों पर अधिकार",
+       "निर्दोष मार्ग (innocent passage)"
+      ],
+      "table": {
+       "columns": [
+        "क्षेत्र",
+        "आधार रेखा से चौड़ाई",
+        "तटीय राज्य के अधिकार"
+       ],
+       "rows": [
+        [
+         "आंतरिक जल",
+         "आधार रेखा के भीतर की ओर",
+         "पूर्ण संप्रभुता, जैसे ज़मीन पर"
+        ],
+        [
+         "प्रादेशिक समुद्र",
+         "",
+         ""
+        ],
+        [
+         "संलग्न क्षेत्र",
+         "",
+         ""
+        ],
+        [
+         "अनन्य आर्थिक क्षेत्र",
+         "",
+         ""
+        ],
+        [
+         "खुला समुद्र (high seas)",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch03-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Name the parts of the ocean floor from the coast outward.",
+       "Why is the Red Sea saltier than the Baltic Sea?",
+       "Name two warm and two cold currents and the ocean each is in.",
+       "Why are the world's richest fishing grounds where warm and cold currents meet?",
+       "What causes a spring tide?",
+       "What conditions do coral reefs need, and what causes bleaching?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "तट से बाहर की ओर महासागर तल के भागों के नाम बताइए।",
+       "लाल सागर बाल्टिक सागर से अधिक खारा क्यों है?",
+       "दो गर्म और दो ठंडी धाराएँ, और हर एक किस महासागर में है, बताइए।",
+       "दुनिया के सबसे समृद्ध मत्स्य क्षेत्र वहाँ क्यों हैं जहाँ गर्म और ठंडी धाराएँ मिलती हैं?",
+       "दीर्घ ज्वार का कारण क्या है?",
+       "प्रवाल भित्तियों को कौन-सी परिस्थितियाँ चाहिए, और विरंजन का कारण क्या है?"
+      ]
+     }
+    },
+    {
+     "id": "ch03-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-geography-ch03-q1",
+       "en": {
+        "stem": "Which of the following are cold ocean currents?",
+        "options": [
+         "(a) 1 and 2 only",
+         "(b) 2 and 3 only",
+         "(c) 1, 3 and 4 only",
+         "(d) 2, 3 and 4 only"
+        ],
+        "statements": [
+         "1. Kuroshio",
+         "2. Benguela",
+         "3. Canary",
+         "4. Oyashio"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सी ठंडी महासागरीय धाराएँ हैं?",
+        "options": [
+         "(a) केवल 1 और 2",
+         "(b) केवल 2 और 3",
+         "(c) केवल 1, 3 और 4",
+         "(d) केवल 2, 3 और 4"
+        ],
+        "statements": [
+         "1. कुरोशियो",
+         "2. बेंगुएला",
+         "3. कैनरी",
+         "4. ओयाशियो"
+        ]
+       },
+       "answerIndex": 3,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The Kuroshio is a warm current off Japan.",
+         "hi": "कुरोशियो जापान के पास गर्म धारा है।"
+        },
+        {
+         "en": "Benguela, Canary and Oyashio are cold currents; the first two flow along the west coast of Africa.",
+         "hi": "बेंगुएला, कैनरी और ओयाशियो ठंडी धाराएँ हैं; पहली दो अफ़्रीका के पश्चिमी तट के साथ बहती हैं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch03-q2",
+       "en": {
+        "stem": "Under the UN Convention on the Law of the Sea, a coastal state's exclusive economic zone extends up to:",
+        "options": [
+         "(a) 12 nautical miles",
+         "(b) 24 nautical miles",
+         "(c) 200 nautical miles",
+         "(d) 350 nautical miles"
+        ]
+       },
+       "hi": {
+        "stem": "संयुक्त राष्ट्र समुद्री क़ानून अभिसमय के तहत किसी तटीय राज्य का अनन्य आर्थिक क्षेत्र कहाँ तक होता है?",
+        "options": [
+         "(a) 12 समुद्री मील",
+         "(b) 24 समुद्री मील",
+         "(c) 200 समुद्री मील",
+         "(d) 350 समुद्री मील"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The EEZ extends up to 200 nautical miles from the baseline.",
+         "hi": "EEZ आधार रेखा से 200 समुद्री मील तक होता है।"
+        },
+        {
+         "en": "12 is the territorial sea, 24 the contiguous zone; 350 is an outer limit that can apply to an extended continental shelf, not the EEZ.",
+         "hi": "12 प्रादेशिक समुद्र है, 24 संलग्न क्षेत्र; 350 विस्तारित महाद्वीपीय शेल्फ़ पर लागू हो सकने वाली बाहरी सीमा है, EEZ नहीं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch03-q3",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 2 only",
+         "(c) Both 1 and 2",
+         "(d) Neither 1 nor 2"
+        ],
+        "statements": [
+         "1. Spring tides occur at new moon and full moon.",
+         "2. Spring tides occur only in the spring season."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 2",
+         "(c) 1 और 2 दोनों",
+         "(d) न 1, न 2"
+        ],
+        "statements": [
+         "1. दीर्घ ज्वार अमावस्या और पूर्णिमा को आते हैं।",
+         "2. दीर्घ ज्वार केवल वसंत ऋतु में आते हैं।"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because spring tides come when the sun and moon pull in the same line, at new and full moon.",
+         "hi": "कथन 1 सही है, क्योंकि दीर्घ ज्वार तब आते हैं जब सूर्य और चंद्रमा एक ही रेखा में खींचते हैं, अमावस्या और पूर्णिमा को।"
+        },
+        {
+         "en": "Statement 2 is wrong because 'spring' here has nothing to do with the season; spring tides occur twice every lunar month, all year.",
+         "hi": "कथन 2 ग़लत है, क्योंकि यहाँ 'spring' का ऋतु से कोई संबंध नहीं; दीर्घ ज्वार हर चंद्र मास में दो बार, साल भर आते हैं।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch03-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 10,
+      "words": 150
+     },
+     "en": {
+      "question": "How do ocean currents influence the climate and economic activities of coastal regions? Give examples.",
+      "planningBox": [
+       "Intro: currents as rivers in the sea, warm and cold: ____.",
+       "Body 1, climate: warm currents make coasts milder and wetter (for example ____); cold currents make them drier (for example ____).",
+       "Body 2, economy: fishing grounds where currents meet (____), ice-free ports (____), shipping routes.",
+       "Body 3, India: monsoon-driven reversal of currents in the northern Indian Ocean; ____.",
+       "Conclusion: ____ (climate change and currents)."
+      ],
+      "selfCheck": [
+       "Did I give at least one warm and one cold example with places?",
+       "Did I cover both climate and economy?",
+       "Did I add a small sketch map?",
+       "Did I stay within 150 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers forget the Indian Ocean, whose surface currents north of the equator reverse with the monsoon, unlike in the Atlantic and Pacific.",
+      "indianExample": "The North Atlantic Drift keeps ports such as those of Norway ice-free in winter, far north of ports in Canada that freeze."
+     },
+     "hi": {
+      "question": "महासागरीय धाराएँ तटीय क्षेत्रों की जलवायु और आर्थिक गतिविधियों को कैसे प्रभावित करती हैं? उदाहरण दीजिए।",
+      "planningBox": [
+       "भूमिका: समुद्र में नदियों जैसी धाराएँ, गर्म और ठंडी: ____।",
+       "मुख्य भाग 1, जलवायु: गर्म धाराएँ तटों को मृदु और गीला बनाती हैं (जैसे ____); ठंडी धाराएँ सूखा (जैसे ____)।",
+       "मुख्य भाग 2, अर्थव्यवस्था: धाराओं के मिलने पर मत्स्य क्षेत्र (____), बर्फ़-मुक्त बंदरगाह (____), जहाज़रानी के मार्ग।",
+       "मुख्य भाग 3, भारत: उत्तरी हिंद महासागर में मानसून से धाराओं का उलटना; ____।",
+       "निष्कर्ष: ____ (जलवायु परिवर्तन और धाराएँ)।"
+      ],
+      "selfCheck": [
+       "क्या मैंने स्थानों सहित कम से कम एक गर्म और एक ठंडी धारा का उदाहरण दिया?",
+       "क्या मैंने जलवायु और अर्थव्यवस्था दोनों लिए?",
+       "क्या मैंने एक छोटा रेखाचित्र जोड़ा?",
+       "क्या मैं 150 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर हिंद महासागर भूल जाते हैं, जिसकी भूमध्य रेखा के उत्तर की सतही धाराएँ मानसून के साथ उलट जाती हैं, अटलांटिक और प्रशांत के विपरीत।",
+      "indianExample": "उत्तर अटलांटिक प्रवाह नॉर्वे जैसे बंदरगाहों को सर्दियों में बर्फ़-मुक्त रखता है, जो जमने वाले कनाडा के बंदरगाहों से कहीं अधिक उत्तर में हैं।"
+     }
+    },
+    {
+     "id": "ch03-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: oceans",
+      "prompts": [
+       "A coral bleaching event (Lakshadweep, Gulf of Mannar or elsewhere) and the water temperature behind it.",
+       "India's deep-ocean work (Deep Ocean Mission, Samudrayaan).",
+       "A dispute or agreement under UNCLOS, or news on the high-seas biodiversity treaty."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: महासागर",
+      "prompts": [
+       "कोई प्रवाल विरंजन घटना (लक्षद्वीप, मन्नार की खाड़ी या कहीं और) और उसके पीछे का पानी का तापमान।",
+       "भारत का गहरे समुद्र का काम (डीप ओशन मिशन, समुद्रयान)।",
+       "UNCLOS के तहत कोई विवाद या समझौता, या खुले समुद्र की जैव विविधता संधि पर ख़बर।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch03-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch03-fill1",
+     "en": "1 shelf; 2 abyssal; 3 trenches; 4 thermocline; 5 35; 6 Red; 7 moon; 8 spring; 9 neap; 10 Fundy.",
+     "hi": "1 शेल्फ़ (मग्नतट); 2 वितलीय (abyssal); 3 खाइयाँ (गर्त); 4 ताप-प्रवणता परत (thermocline); 5 35; 6 लाल; 7 चंद्रमा; 8 दीर्घ (spring); 9 लघु (neap); 10 फ़ंडी।"
+    },
+    {
+     "block": "ch03-diagram",
+     "en": "1 Gulf Stream (warm). 2 Labrador Current (cold). 3 Humboldt or Peru Current (cold). 4 Canary Current (cold). 5 Benguela Current (cold). 6 Agulhas Current (warm). 7 Kuroshio (warm). 8 Oyashio (cold). 9 California Current (cold). 10 North Atlantic Drift (warm). Fishing grounds: the Grand Banks off Newfoundland; the north-west Pacific around Japan. Deserts: Atacama (beside 3), Sahara's west coast (beside 4), Namib (beside 5). A cold current cools the air above it, so the air is stable and does not rise to form rain clouds; fog forms but little rain falls.",
+     "hi": "1 गल्फ़ स्ट्रीम (गर्म)। 2 लैब्राडोर धारा (ठंडी)। 3 हम्बोल्ट या पेरू धारा (ठंडी)। 4 कैनरी धारा (ठंडी)। 5 बेंगुएला धारा (ठंडी)। 6 अगुलहास धारा (गर्म)। 7 कुरोशियो (गर्म)। 8 ओयाशियो (ठंडी)। 9 कैलिफ़ोर्निया धारा (ठंडी)। 10 उत्तर अटलांटिक प्रवाह (गर्म)। मत्स्य क्षेत्र: न्यूफ़ाउंडलैंड के पास ग्रैंड बैंक्स; जापान के आसपास उत्तर-पश्चिम प्रशांत। मरुस्थल: अटाकामा (3 के बगल), सहारा का पश्चिमी तट (4 के बगल), नामिब (5 के बगल)। ठंडी धारा ऊपर की हवा को ठंडा करती है, इसलिए हवा स्थिर रहती है और वर्षा के बादल बनाने को ऊपर नहीं उठती; कोहरा बनता है पर वर्षा कम होती है।"
+    },
+    {
+     "block": "ch03-sort",
+     "en": "Territorial sea: up to 12 nautical miles; sovereignty over water, seabed and air above, subject to innocent passage of foreign ships. Contiguous zone: up to 24 nautical miles; control to prevent and punish breaches of customs, fiscal, immigration and sanitary laws. EEZ: up to 200 nautical miles; sovereign rights to explore and use living and non-living resources (fish, oil, gas, wind); other states keep freedom of navigation and overflight. High seas: beyond national jurisdiction; open to all.",
+     "hi": "प्रादेशिक समुद्र: 12 समुद्री मील तक; पानी, समुद्र-तल और ऊपर की हवा पर संप्रभुता, विदेशी जहाज़ों के निर्दोष मार्ग के अधीन। संलग्न क्षेत्र: 24 समुद्री मील तक; सीमा शुल्क, राजकोषीय, आप्रवासन और स्वच्छता क़ानूनों के उल्लंघन को रोकने और दंडित करने का नियंत्रण। EEZ: 200 समुद्री मील तक; जीवित और अजीवित संसाधनों (मछली, तेल, गैस, पवन) की खोज और उपयोग के संप्रभु अधिकार; दूसरे देशों को नौवहन और ऊपर से उड़ान की स्वतंत्रता। खुला समुद्र: राष्ट्रीय अधिकार क्षेत्र से बाहर; सबके लिए खुला।"
+    },
+    {
+     "block": "ch03-recall",
+     "en": "1 Continental shelf, continental slope, continental rise, abyssal plain, with ridges and trenches. 2 The Red Sea has high evaporation in a hot, dry region and little river inflow; the Baltic is cold with low evaporation and gets a lot of river water and meltwater. 3 Warm: Gulf Stream (Atlantic), Kuroshio (Pacific), Agulhas (Indian Ocean). Cold: Labrador (Atlantic), Humboldt (Pacific), Benguela (Atlantic), California (Pacific). 4 Mixing brings nutrients up and supports plankton, the base of the food chain for fish. 5 The sun, moon and Earth in a line (new and full moon), so their pulls add up. 6 Warm water (about 20 °C or more), clear, shallow, salty water with sunlight; bleaching happens when water stays too warm and corals expel the algae (zooxanthellae) that live in them and give them colour and food.",
+     "hi": "1 महाद्वीपीय शेल्फ़, महाद्वीपीय ढलान, महाद्वीपीय उभार, वितलीय मैदान, साथ में कटक और खाइयाँ। 2 लाल सागर गर्म, शुष्क क्षेत्र में है जहाँ वाष्पीकरण अधिक और नदियों का पानी कम है; बाल्टिक ठंडा है, वाष्पीकरण कम है, और उसमें नदियों और पिघली बर्फ़ का बहुत पानी आता है। 3 गर्म: गल्फ़ स्ट्रीम (अटलांटिक), कुरोशियो (प्रशांत), अगुलहास (हिंद महासागर)। ठंडी: लैब्राडोर (अटलांटिक), हम्बोल्ट (प्रशांत), बेंगुएला (अटलांटिक), कैलिफ़ोर्निया (प्रशांत)। 4 मिलने से पोषक तत्व ऊपर आते हैं और प्लवक पनपते हैं, जो मछलियों की खाद्य शृंखला का आधार हैं। 5 सूर्य, चंद्रमा और पृथ्वी एक रेखा में (अमावस्या और पूर्णिमा), इसलिए उनका आकर्षण जुड़ जाता है। 6 गर्म पानी (लगभग 20 °C या अधिक), साफ़, उथला, खारा पानी और धूप; जब पानी बहुत देर तक बहुत गर्म रहता है तो प्रवाल अपने भीतर रहने वाले शैवाल (ज़ूज़ैंथेली) को बाहर निकाल देते हैं, जो उन्हें रंग और भोजन देते हैं, यही विरंजन है।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Thinking 'spring tide' means a tide in spring, or that all cold currents come from the poles along every coast. Spring tides come twice a month; in the subtropics, cold currents run along the west coasts of continents and warm currents along the east coasts.",
+    "hi": "यह मानना कि 'spring tide' का अर्थ वसंत का ज्वार है, या कि सभी ठंडी धाराएँ हर तट पर ध्रुवों से आती हैं। दीर्घ ज्वार महीने में दो बार आते हैं; उपोष्ण कटिबंध में ठंडी धाराएँ महाद्वीपों के पश्चिमी तटों और गर्म धाराएँ पूर्वी तटों के साथ बहती हैं।"
+   },
+   "indianExample": {
+    "en": "India's EEZ covers about 2.02 million square kilometres, more than half the size of its land area (check the latest Ministry of Earth Sciences figure).",
+    "hi": "भारत का EEZ लगभग 20.2 लाख वर्ग किमी में फैला है, जो उसके भू-क्षेत्र के आधे से अधिक है (पृथ्वी विज्ञान मंत्रालय का ताज़ा आँकड़ा जाँचिए)।",
+    "source": "s3"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Figures for depths, heights and lengths differ slightly between books; learn the one in your NCERT and check new data years before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। गहराई, ऊँचाई और लंबाई के आँकड़े किताबों में थोड़े अलग होते हैं; अपनी NCERT वाला याद कीजिए और परीक्षा से पहले नए आँकड़ों के वर्ष जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Fundamentals of Physical Geography (Class XI), chapters 'Water (Oceans)' and 'Movements of Ocean Water'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Relief, salinity, tides, currents"
+    },
+    {
+     "id": "s2",
+     "name": "United Nations Convention on the Law of the Sea, 1982, Parts II and V",
+     "url": "https://www.un.org/depts/los/",
+     "opened": null,
+     "what": "Zone widths and rights"
+    },
+    {
+     "id": "s3",
+     "name": "Ministry of Earth Sciences, Deep Ocean Mission and EEZ figures",
+     "url": "https://moes.gov.in/",
+     "opened": null,
+     "what": "India's EEZ area"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "India's EEZ area (about 2.02 million sq km)",
+     "outcome": "checked 2026-12-15: confirmed: MoES says 'over 2 million square kilometres'; 'about 2.02 million' stands with the book's 'check the latest' note (PIB, MoES, 17 Feb 2021, https://pib.gov.in/PressReleasePage.aspx?PRID=1698608)"
+    },
+    {
+     "fact": "Mariana Trench depth (about 11 km; Challenger Deep about 10,935 m in recent surveys)",
+     "outcome": "checked 2026-12-15: confirmed: NOAA gives 10,994 m (plus or minus 40 m) from the 2010 survey; the book's 'about 11 km' stands (NOAA NCEI, https://www.ncei.noaa.gov/node/239)"
+    }
+   ]
+  },
+  {
+   "id": "wb-geography-ch04",
+   "book": "geography",
+   "n": 4,
+   "title": {
+    "en": "India: physiography and drainage",
+    "hi": "भारत: भौतिक स्वरूप और अपवाह"
+   },
+   "nodes": [
+    "gs1-geo",
+    "pre-geo"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-geography-ch04}}",
+   "readFirst": {
+    "en": "Read your main Geography book's chapter on this topic first, with an atlas open. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य भूगोल की किताब में इस विषय का अध्याय एटलस खोलकर पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch04-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "India: physiography and drainage",
+      "youWillBeAbleTo": [
+       "Name India's six physiographic divisions and place them on a schematic map.",
+       "Tell the three ranges of the Himalaya apart, and the parts of the northern plains.",
+       "Compare the Western and Eastern Ghats.",
+       "Compare Himalayan and Peninsular rivers.",
+       "Trace the Ganga, Indus and Brahmaputra systems and the main Peninsular rivers."
+      ],
+      "writeWhatYouKnow": "Draw, from memory, a rough outline of India with no borders, and mark every mountain range and river you can. Date it. You will draw it again at the end of the chapter.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "भारत: भौतिक स्वरूप और अपवाह",
+      "youWillBeAbleTo": [
+       "भारत के छह भौतिक विभाग बता सकेंगे और सांकेतिक नक्शे पर दिखा सकेंगे।",
+       "हिमालय की तीन श्रेणियों और उत्तरी मैदान के भागों को अलग-अलग पहचान सकेंगे।",
+       "पश्चिमी और पूर्वी घाट की तुलना कर सकेंगे।",
+       "हिमालयी और प्रायद्वीपीय नदियों की तुलना कर सकेंगे।",
+       "गंगा, सिंधु और ब्रह्मपुत्र तंत्र और मुख्य प्रायद्वीपीय नदियों का मार्ग बता सकेंगे।"
+      ],
+      "writeWhatYouKnow": "याद से भारत की मोटी रूपरेखा बनाइए, बिना किसी सीमा के, और जितनी पर्वत श्रेणियाँ और नदियाँ हो सकें, दिखाइए। तारीख़ लिखिए। अध्याय के अंत में इसे फिर बनाएँगे।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch04-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The physiographic divisions",
+      "text": "India's mainland extends from about 8°4' N to 37°6' N, and the Tropic of {{1}} divides it into two nearly equal parts. The Standard Meridian of India, 82°30' E, passes near {{2}} in Uttar Pradesh. India can be divided into six physiographic divisions: the Himalaya, the Northern Plains, the Peninsular Plateau, the Indian Desert, the Coastal Plains and the {{3}}. The northernmost and highest range of the Himalaya is the Greater Himalaya or {{4}}; south of it is the Lesser Himalaya or Himachal; the outermost range is the {{5}}, with flat valleys called duns, such as Dehradun. In the northern plains, a belt of pebbles at the foot of the hills where streams disappear is the {{6}}; south of it lies the wet, marshy terai. Older alluvium on higher ground is called {{7}}, and newer alluvium on the floodplains is called khadar. The Western Ghats are higher and more continuous than the Eastern Ghats; the highest peak in Peninsular India, {{8}}, is in the Anaimalai hills. The west coast between Goa and Mangaluru is the Kannad plain; further south is the {{9}} coast with its backwaters (kayals). Lakshadweep is made of {{10}} islands, while Barren Island in the Andaman Sea has India's only active {{11}}."
+     },
+     "hi": {
+      "title": "भौतिक विभाग",
+      "text": "भारत का मुख्य भू-भाग लगभग 8°4' उत्तर से 37°6' उत्तर तक फैला है, और {{1}} रेखा इसे लगभग दो बराबर भागों में बाँटती है। भारत की मानक याम्योत्तर रेखा, 82°30' पूर्व, उत्तर प्रदेश में {{2}} के पास से गुज़रती है। भारत को छह भौतिक विभागों में बाँटा जा सकता है: हिमालय, उत्तरी मैदान, प्रायद्वीपीय पठार, भारतीय मरुस्थल, तटीय मैदान और {{3}}। हिमालय की सबसे उत्तरी और सबसे ऊँची श्रेणी महान हिमालय या {{4}} है; उसके दक्षिण में लघु हिमालय या हिमाचल है; सबसे बाहरी श्रेणी {{5}} है, जिसमें दून कहलाने वाली समतल घाटियाँ हैं, जैसे देहरादून। उत्तरी मैदान में पहाड़ियों के तल पर कंकड़-पत्थरों की वह पट्टी जहाँ धाराएँ लुप्त हो जाती हैं, {{6}} है; उसके दक्षिण में गीला, दलदली तराई क्षेत्र है। ऊँची ज़मीन पर पुराना जलोढ़ {{7}} कहलाता है, और बाढ़ के मैदानों पर नया जलोढ़ खादर। पश्चिमी घाट पूर्वी घाट से ऊँचे और अधिक निरंतर हैं; प्रायद्वीपीय भारत की सबसे ऊँची चोटी, {{8}}, अन्नामलाई पहाड़ियों में है। गोवा और मंगलुरु के बीच का पश्चिमी तट कन्नड मैदान है; उसके दक्षिण में अपने पश्चजलों (कायल) के साथ {{9}} तट है। लक्षद्वीप {{10}} द्वीपों से बना है, जबकि अंडमान सागर में बैरन द्वीप पर भारत का एकमात्र सक्रिय {{11}} है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "Cancer",
+       "hi": "कर्क"
+      },
+      {
+       "n": 2,
+       "en": "Mirzapur",
+       "hi": "मिर्ज़ापुर"
+      },
+      {
+       "n": 3,
+       "en": "Islands",
+       "hi": "द्वीप समूह"
+      },
+      {
+       "n": 4,
+       "en": "Himadri",
+       "hi": "हिमाद्रि"
+      },
+      {
+       "n": 5,
+       "en": "Shiwaliks",
+       "hi": "शिवालिक"
+      },
+      {
+       "n": 6,
+       "en": "bhabar",
+       "hi": "भाबर"
+      },
+      {
+       "n": 7,
+       "en": "bhangar",
+       "hi": "बांगर"
+      },
+      {
+       "n": 8,
+       "en": "Anaimudi",
+       "hi": "अनाईमुडी"
+      },
+      {
+       "n": 9,
+       "en": "Malabar",
+       "hi": "मालाबार"
+      },
+      {
+       "n": 10,
+       "en": "coral",
+       "hi": "प्रवाल"
+      },
+      {
+       "n": 11,
+       "en": "volcano",
+       "hi": "ज्वालामुखी"
+      }
+     ]
+    },
+    {
+     "id": "ch04-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Rivers and lakes",
+      "text": "Himalayan rivers are {{1}}: they flow all year, fed by both rain and melting snow. Many of them are older than the mountains and cut deep gorges through them; they are called {{2}} rivers. The Ganga is formed at Devprayag, where the Bhagirathi meets the {{3}}. The Yamuna joins the Ganga at {{4}}. The Brahmaputra is called the Tsangpo in Tibet and enters India in Arunachal Pradesh, where it is known as the {{5}}. The Indus rises in Tibet near Lake Mansarovar; under the Indus Waters Treaty of {{6}}, India has the use of the eastern rivers (Ravi, Beas, Sutlej). In April 2025 India said it would hold the treaty in abeyance; the two countries dispute its status (as of December 2026). The Delhi ridge forms the water divide between the Indus and {{7}} systems. Most Peninsular rivers flow east into the Bay of Bengal and form deltas; the {{8}} is the longest of them and is called the Dakshin Ganga. The Narmada and the Tapi flow west through {{9}} valleys and form estuaries, not deltas. Wular in Jammu and Kashmir is among India's largest freshwater lakes; {{10}} in Rajasthan is a salt lake; and Loktak in Manipur has floating islands of vegetation called phumdis."
+     },
+     "hi": {
+      "title": "नदियाँ और झीलें",
+      "text": "हिमालयी नदियाँ {{1}} हैं: वे साल भर बहती हैं, वर्षा और पिघलती बर्फ़ दोनों से पोषित। इनमें से बहुत सी पर्वतों से पुरानी हैं और उन्हें काटकर गहरे गॉर्ज बनाती हैं; इन्हें {{2}} नदियाँ कहते हैं। गंगा देवप्रयाग में बनती है, जहाँ भागीरथी {{3}} से मिलती है। यमुना {{4}} में गंगा से मिलती है। ब्रह्मपुत्र को तिब्बत में त्सांगपो कहते हैं और वह अरुणाचल प्रदेश में भारत में प्रवेश करती है, जहाँ उसे {{5}} कहा जाता है। सिंधु तिब्बत में मानसरोवर झील के पास से निकलती है; {{6}} की सिंधु जल संधि के तहत भारत को पूर्वी नदियों (रावी, ब्यास, सतलुज) का उपयोग मिला। अप्रैल 2025 में भारत ने संधि को स्थगित रखने की घोषणा की; दोनों देश इसकी स्थिति पर असहमत हैं (दिसंबर 2026 तक)। दिल्ली कटक सिंधु और {{7}} तंत्रों के बीच जल-विभाजक है। अधिकांश प्रायद्वीपीय नदियाँ पूर्व की ओर बंगाल की खाड़ी में बहती हैं और डेल्टा बनाती हैं; {{8}} इनमें सबसे लंबी है और दक्षिण गंगा कहलाती है। नर्मदा और तापी पश्चिम की ओर {{9}} घाटियों से बहती हैं और डेल्टा नहीं, ज्वारनदमुख (estuary) बनाती हैं। जम्मू और कश्मीर की वुलर भारत की सबसे बड़ी मीठे पानी की झीलों में है; राजस्थान की {{10}} खारे पानी की झील है; और मणिपुर की लोकटक में फुमदी कहलाने वाले वनस्पति के तैरते द्वीप हैं।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "perennial",
+       "hi": "सदावाहिनी"
+      },
+      {
+       "n": 2,
+       "en": "antecedent",
+       "hi": "पूर्ववर्ती (antecedent)"
+      },
+      {
+       "n": 3,
+       "en": "Alaknanda",
+       "hi": "अलकनंदा"
+      },
+      {
+       "n": 4,
+       "en": "Prayagraj (Allahabad)",
+       "hi": "प्रयागराज (इलाहाबाद)"
+      },
+      {
+       "n": 5,
+       "en": "Siang (Dihang)",
+       "hi": "सियांग (दिहांग)"
+      },
+      {
+       "n": 6,
+       "en": "1960",
+       "hi": "1960"
+      },
+      {
+       "n": 7,
+       "en": "Ganga",
+       "hi": "गंगा"
+      },
+      {
+       "n": 8,
+       "en": "Godavari",
+       "hi": "गोदावरी"
+      },
+      {
+       "n": 9,
+       "en": "rift",
+       "hi": "भ्रंश (rift)"
+      },
+      {
+       "n": 10,
+       "en": "Sambhar",
+       "hi": "सांभर"
+      }
+     ]
+    },
+    {
+     "id": "ch04-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "India's relief and rivers (schematic, no borders)",
+      "describe": "Draw a schematic outline of the Indian landmass and coasts only, with no borders. Draw the Himalaya as three parallel wavy bands across the north, numbered H1 (north), H2, H3 (south). Draw a long line down the west coast for the Western Ghats (W) and a broken line down the east coast for the Eastern Ghats (E). Shade a sandy patch in the north-west (T). Draw rivers as lines: R1 from the north-west mountains flowing south-west to the Arabian Sea; R2 from the central Himalaya flowing south-east across the plains to the Bay of Bengal; R3 joining R2 from the north-west at a point P; R4 entering from the far north-east and flowing west then south to join R2 near the sea; R5 and R6 flowing west across the middle of the peninsula into the Arabian Sea; R7, R8, R9 and R10 flowing east across the peninsula into the Bay of Bengal, from north to south.",
+      "labels": [
+       "H1: ____; H2: ____; H3: ____",
+       "W: ____ (highest peak ____)",
+       "E: ____",
+       "T: ____",
+       "R1: ____",
+       "R2: ____; R3: ____; P: ____",
+       "R4: ____",
+       "R5: ____; R6: ____ (both flow through ____ valleys)",
+       "R7: ____; R8: ____; R9: ____; R10: ____"
+      ],
+      "task": "Label everything. Colour the deltas on the east coast, and draw a small 'E' at the mouths of R5 and R6 for estuaries. Compare this with your opener drawing: what did you miss?"
+     },
+     "hi": {
+      "title": "भारत की उच्चावच और नदियाँ (सांकेतिक, बिना सीमाओं के)",
+      "describe": "केवल भारतीय भू-भाग और तटों की सांकेतिक रूपरेखा बनाइए, बिना किसी सीमा के। उत्तर में हिमालय को तीन समानांतर लहरदार पट्टियों के रूप में बनाइए, H1 (उत्तर), H2, H3 (दक्षिण)। पश्चिमी घाट के लिए पश्चिमी तट के साथ एक लंबी रेखा (W) और पूर्वी घाट के लिए पूर्वी तट के साथ एक टूटी रेखा (E) बनाइए। उत्तर-पश्चिम में एक रेतीला हिस्सा छायांकित कीजिए (T)। नदियों को रेखाओं से बनाइए: R1 उत्तर-पश्चिमी पहाड़ों से दक्षिण-पश्चिम में अरब सागर की ओर; R2 मध्य हिमालय से दक्षिण-पूर्व में मैदानों के पार बंगाल की खाड़ी की ओर; R3 उत्तर-पश्चिम से आकर बिंदु P पर R2 से मिलती; R4 सुदूर उत्तर-पूर्व से आकर पश्चिम फिर दक्षिण बहकर समुद्र के पास R2 से मिलती; R5 और R6 प्रायद्वीप के बीच से पश्चिम में अरब सागर की ओर; R7, R8, R9 और R10 प्रायद्वीप के पार पूर्व में बंगाल की खाड़ी की ओर, उत्तर से दक्षिण क्रम में।",
+      "labels": [
+       "H1: ____; H2: ____; H3: ____",
+       "W: ____ (सबसे ऊँची चोटी ____)",
+       "E: ____",
+       "T: ____",
+       "R1: ____",
+       "R2: ____; R3: ____; P: ____",
+       "R4: ____",
+       "R5: ____; R6: ____ (दोनों ____ घाटियों से बहती हैं)",
+       "R7: ____; R8: ____; R9: ____; R10: ____"
+      ],
+      "task": "सब पर लेबल लगाइए। पूर्वी तट के डेल्टाओं को रंग दीजिए, और R5 और R6 के मुहानों पर ज्वारनदमुख के लिए छोटा 'E' बनाइए। इसकी तुलना अपने शुरुआती चित्र से कीजिए: क्या छूट गया था?"
+     }
+    },
+    {
+     "id": "ch04-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Duns",
+       "Bhabar and terai",
+       "Bhangar and khadar",
+       "Antecedent river",
+       "Estuary vs delta",
+       "Water divide"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "दून",
+       "भाबर और तराई",
+       "बांगर और खादर",
+       "पूर्ववर्ती नदी",
+       "ज्वारनदमुख बनाम डेल्टा",
+       "जल-विभाजक"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch04-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Himalayan rivers and Peninsular rivers",
+      "task": "Fill the comparison. The first row is done for you.",
+      "items": [
+       "Source of water",
+       "Flow through the year",
+       "Valleys",
+       "Catchment area",
+       "Meandering on the plains",
+       "Examples"
+      ],
+      "wordBank": [
+       "perennial",
+       "seasonal",
+       "rain and snow",
+       "rain only",
+       "young, deep gorges",
+       "old, graded valleys",
+       "large",
+       "small"
+      ],
+      "table": {
+       "columns": [
+        "Feature",
+        "Himalayan rivers",
+        "Peninsular rivers"
+       ],
+       "rows": [
+        [
+         "Source of water",
+         "rain and melting snow and glaciers",
+         "rain only"
+        ],
+        [
+         "Flow through the year",
+         "",
+         ""
+        ],
+        [
+         "Valleys",
+         "",
+         ""
+        ],
+        [
+         "Catchment area",
+         "",
+         ""
+        ],
+        [
+         "Meandering on the plains",
+         "",
+         ""
+        ],
+        [
+         "Examples",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "हिमालयी नदियाँ और प्रायद्वीपीय नदियाँ",
+      "task": "तुलना भरिए। पहली पंक्ति भरी हुई है।",
+      "items": [
+       "पानी का स्रोत",
+       "साल भर बहाव",
+       "घाटियाँ",
+       "जलग्रहण क्षेत्र",
+       "मैदानों पर विसर्प",
+       "उदाहरण"
+      ],
+      "wordBank": [
+       "सदावाहिनी",
+       "मौसमी",
+       "वर्षा और हिम",
+       "केवल वर्षा",
+       "युवा, गहरे गॉर्ज",
+       "पुरानी, समतल घाटियाँ",
+       "बड़ा",
+       "छोटा"
+      ],
+      "table": {
+       "columns": [
+        "विशेषता",
+        "हिमालयी नदियाँ",
+        "प्रायद्वीपीय नदियाँ"
+       ],
+       "rows": [
+        [
+         "पानी का स्रोत",
+         "वर्षा और पिघलती बर्फ़ व हिमनद",
+         "केवल वर्षा"
+        ],
+        [
+         "साल भर बहाव",
+         "",
+         ""
+        ],
+        [
+         "घाटियाँ",
+         "",
+         ""
+        ],
+        [
+         "जलग्रहण क्षेत्र",
+         "",
+         ""
+        ],
+        [
+         "मैदानों पर विसर्प",
+         "",
+         ""
+        ],
+        [
+         "उदाहरण",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch04-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Name India's six physiographic divisions.",
+       "What are duns? Give an example.",
+       "Give two differences between the Western and Eastern Ghats.",
+       "Why do the Narmada and Tapi form estuaries and not deltas?",
+       "Name the rivers that meet at Devprayag, and the names of the Brahmaputra in Tibet and in Arunachal Pradesh.",
+       "Name a freshwater lake, a salt lake and a lagoon in India."
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "भारत के छह भौतिक विभागों के नाम बताइए।",
+       "दून क्या हैं? एक उदाहरण दीजिए।",
+       "पश्चिमी और पूर्वी घाट में दो अंतर बताइए।",
+       "नर्मदा और तापी डेल्टा के बजाय ज्वारनदमुख क्यों बनाती हैं?",
+       "देवप्रयाग में मिलने वाली नदियाँ, और तिब्बत व अरुणाचल प्रदेश में ब्रह्मपुत्र के नाम बताइए।",
+       "भारत की एक मीठे पानी की झील, एक खारी झील और एक लैगून का नाम बताइए।"
+      ]
+     }
+    },
+    {
+     "id": "ch04-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-geography-ch04-q1",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. Khadar is newer alluvium found on floodplains.",
+         "2. Streams disappear underground in the bhabar belt.",
+         "3. The duns are valleys within the Greater Himalaya."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. खादर बाढ़ के मैदानों में मिलने वाला नया जलोढ़ है।",
+         "2. भाबर पट्टी में धाराएँ भूमिगत होकर लुप्त हो जाती हैं।",
+         "3. दून महान हिमालय के भीतर की घाटियाँ हैं।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because khadar is the newer alluvium of the floodplains, renewed by floods each year.",
+         "hi": "कथन 1 सही है, क्योंकि खादर बाढ़ के मैदानों का नया जलोढ़ है, जो हर साल बाढ़ से नया होता है।"
+        },
+        {
+         "en": "Statement 2 is correct because streams sink into the porous bhabar pebbles and disappear.",
+         "hi": "कथन 2 सही है, क्योंकि धाराएँ भाबर के छिद्रिल कंकड़ों में समाकर लुप्त हो जाती हैं।"
+        },
+        {
+         "en": "Statement 3 is wrong because the duns lie between the Lesser Himalaya and the Shiwaliks, not in the Greater Himalaya.",
+         "hi": "कथन 3 ग़लत है, क्योंकि दून लघु हिमालय और शिवालिक के बीच हैं, महान हिमालय में नहीं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch04-q2",
+       "en": {
+        "stem": "Which of the following rivers flow westward into the Arabian Sea?",
+        "options": [
+         "(a) 1 and 2 only",
+         "(b) 2 and 3 only",
+         "(c) 1 and 4 only",
+         "(d) 3 and 4 only"
+        ],
+        "statements": [
+         "1. Narmada",
+         "2. Mahanadi",
+         "3. Godavari",
+         "4. Tapi"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सी नदियाँ पश्चिम की ओर अरब सागर में बहती हैं?",
+        "options": [
+         "(a) केवल 1 और 2",
+         "(b) केवल 2 और 3",
+         "(c) केवल 1 और 4",
+         "(d) केवल 3 और 4"
+        ],
+        "statements": [
+         "1. नर्मदा",
+         "2. महानदी",
+         "3. गोदावरी",
+         "4. तापी"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The Narmada and the Tapi flow west through rift valleys into the Arabian Sea.",
+         "hi": "नर्मदा और तापी भ्रंश घाटियों से पश्चिम की ओर अरब सागर में बहती हैं।"
+        },
+        {
+         "en": "The Mahanadi and the Godavari flow east into the Bay of Bengal.",
+         "hi": "महानदी और गोदावरी पूर्व की ओर बंगाल की खाड़ी में बहती हैं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch04-q3",
+       "en": {
+        "stem": "The highest peak in Peninsular India is:",
+        "options": [
+         "(a) Doddabetta",
+         "(b) Anaimudi",
+         "(c) Mahendragiri",
+         "(d) Guru Shikhar"
+        ]
+       },
+       "hi": {
+        "stem": "प्रायद्वीपीय भारत की सबसे ऊँची चोटी है:",
+        "options": [
+         "(a) दोड्डाबेट्टा",
+         "(b) अनाईमुडी",
+         "(c) महेंद्रगिरि",
+         "(d) गुरु शिखर"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Anaimudi (about 2,695 m) in the Anaimalai hills of Kerala is the highest peak south of the Himalaya.",
+         "hi": "केरल की अन्नामलाई पहाड़ियों में अनाईमुडी (लगभग 2,695 मीटर) हिमालय के दक्षिण की सबसे ऊँची चोटी है।"
+        },
+        {
+         "en": "Doddabetta is the highest in the Nilgiris; Mahendragiri is in the Eastern Ghats; Guru Shikhar is the highest in the Aravallis.",
+         "hi": "दोड्डाबेट्टा नीलगिरि की सबसे ऊँची है; महेंद्रगिरि पूर्वी घाट में है; गुरु शिखर अरावली की सबसे ऊँची है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch04-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "How do the Himalaya influence the climate, rivers and economy of India?",
+      "planningBox": [
+       "Intro: a young fold range along the north; three parallel ranges: ____.",
+       "Body 1, climate: blocks cold winds from Central Asia; forces the monsoon to ____; snow and glaciers.",
+       "Body 2, rivers and soil: ____ rivers, alluvium of the northern plains, ____ potential.",
+       "Body 3, economy: forests, tourism, ____ (tea, horticulture), minerals; and risks: earthquakes, landslides, ____.",
+       "Conclusion: a sketch map and one line on fragile development: ____."
+      ],
+      "selfCheck": [
+       "Did I cover all three: climate, rivers, economy?",
+       "Did I include risks, not only benefits?",
+       "Did I draw a sketch?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers list benefits only. Add the other side: the Himalaya are young and still rising, so earthquakes, landslides and glacial lake floods are part of the same story, and roads, dams and towns must respect that.",
+      "indianExample": "Land subsidence in Joshimath, Uttarakhand, in January 2023 showed how building on old landslide debris in the Himalaya can put a whole town at risk."
+     },
+     "hi": {
+      "question": "हिमालय भारत की जलवायु, नदियों और अर्थव्यवस्था को कैसे प्रभावित करता है?",
+      "planningBox": [
+       "भूमिका: उत्तर में एक नवीन वलित श्रेणी; तीन समानांतर श्रेणियाँ: ____।",
+       "मुख्य भाग 1, जलवायु: मध्य एशिया की ठंडी हवाओं को रोकता है; मानसून को ____ पर मजबूर करता है; बर्फ़ और हिमनद।",
+       "मुख्य भाग 2, नदियाँ और मिट्टी: ____ नदियाँ, उत्तरी मैदानों का जलोढ़, ____ क्षमता।",
+       "मुख्य भाग 3, अर्थव्यवस्था: वन, पर्यटन, ____ (चाय, बाग़वानी), खनिज; और जोखिम: भूकंप, भूस्खलन, ____।",
+       "निष्कर्ष: एक रेखाचित्र और नाज़ुक विकास पर एक पंक्ति: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने तीनों लिए: जलवायु, नदियाँ, अर्थव्यवस्था?",
+       "क्या मैंने केवल लाभ नहीं, जोखिम भी बताए?",
+       "क्या मैंने रेखाचित्र बनाया?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर केवल लाभ गिनाते हैं। दूसरा पक्ष जोड़िए: हिमालय युवा है और अब भी उठ रहा है, इसलिए भूकंप, भूस्खलन और हिमनद झीलों की बाढ़ उसी कहानी का हिस्सा हैं, और सड़कों, बाँधों और नगरों को इसका ध्यान रखना होगा।",
+      "indianExample": "जनवरी 2023 में उत्तराखंड के जोशीमठ में भू-धँसाव ने दिखाया कि हिमालय में पुराने भूस्खलन के मलबे पर निर्माण पूरे नगर को कैसे ख़तरे में डाल सकता है।"
+     }
+    },
+    {
+     "id": "ch04-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: land and rivers",
+      "prompts": [
+       "A flood, landslide or glacial lake outburst: which river or range, and why.",
+       "News on river linking, a big dam or a water-sharing dispute (including the Indus Waters Treaty).",
+       "A new measurement (coastline length, a peak's height, glacier retreat)."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: भूमि और नदियाँ",
+      "prompts": [
+       "कोई बाढ़, भूस्खलन या हिमनद झील का फटना: कौन-सी नदी या श्रेणी, और क्यों।",
+       "नदी जोड़ो, किसी बड़े बाँध या जल-बँटवारे के विवाद (सिंधु जल संधि सहित) की ख़बर।",
+       "कोई नई माप (तटरेखा की लंबाई, किसी चोटी की ऊँचाई, हिमनद का पीछे हटना)।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch04-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch04-fill1",
+     "en": "1 Cancer; 2 Mirzapur; 3 Islands; 4 Himadri; 5 Shiwaliks; 6 bhabar; 7 bhangar; 8 Anaimudi; 9 Malabar; 10 coral; 11 volcano.",
+     "hi": "1 कर्क; 2 मिर्ज़ापुर; 3 द्वीप समूह; 4 हिमाद्रि; 5 शिवालिक; 6 भाबर; 7 बांगर; 8 अनाईमुडी; 9 मालाबार; 10 प्रवाल; 11 ज्वालामुखी।"
+    },
+    {
+     "block": "ch04-fill2",
+     "en": "1 perennial; 2 antecedent; 3 Alaknanda; 4 Prayagraj (Allahabad); 5 Siang (Dihang); 6 1960; 7 Ganga; 8 Godavari; 9 rift; 10 Sambhar.",
+     "hi": "1 सदावाहिनी; 2 पूर्ववर्ती (antecedent); 3 अलकनंदा; 4 प्रयागराज (इलाहाबाद); 5 सियांग (दिहांग); 6 1960; 7 गंगा; 8 गोदावरी; 9 भ्रंश (rift); 10 सांभर।"
+    },
+    {
+     "block": "ch04-diagram",
+     "en": "H1: Greater Himalaya (Himadri); H2: Lesser Himalaya (Himachal); H3: Shiwaliks. W: Western Ghats (Sahyadri), highest peak Anaimudi. E: Eastern Ghats. T: Thar (Indian) Desert. R1: Indus. R2: Ganga; R3: Yamuna; P: Prayagraj. R4: Brahmaputra. R5: Narmada; R6: Tapi; rift valleys. R7: Mahanadi; R8: Godavari; R9: Krishna; R10: Kaveri.",
+     "hi": "H1: महान हिमालय (हिमाद्रि); H2: लघु हिमालय (हिमाचल); H3: शिवालिक। W: पश्चिमी घाट (सह्याद्रि), सबसे ऊँची चोटी अनाईमुडी। E: पूर्वी घाट। T: थार (भारतीय) मरुस्थल। R1: सिंधु। R2: गंगा; R3: यमुना; P: प्रयागराज। R4: ब्रह्मपुत्र। R5: नर्मदा; R6: तापी; भ्रंश घाटियाँ। R7: महानदी; R8: गोदावरी; R9: कृष्णा; R10: कावेरी।"
+    },
+    {
+     "block": "ch04-sort",
+     "en": "Flow: Himalayan perennial; Peninsular mostly seasonal. Valleys: Himalayan rivers cut deep gorges and are still eroding (young); Peninsular rivers have broad, shallow, graded valleys (old). Catchment: Himalayan large; Peninsular smaller. Meandering: Himalayan rivers meander a lot and shift course on the plains (for example the Kosi); Peninsular rivers have fixed courses on hard rock. Examples: Ganga, Indus, Brahmaputra; Godavari, Krishna, Kaveri, Narmada.",
+     "hi": "बहाव: हिमालयी सदावाहिनी; प्रायद्वीपीय अधिकतर मौसमी। घाटियाँ: हिमालयी नदियाँ गहरे गॉर्ज काटती हैं और अब भी अपरदन कर रही हैं (युवा); प्रायद्वीपीय नदियों की चौड़ी, उथली, समतल घाटियाँ हैं (पुरानी)। जलग्रहण: हिमालयी बड़ा; प्रायद्वीपीय छोटा। विसर्प: हिमालयी नदियाँ मैदानों पर बहुत घुमावदार बहती हैं और रास्ता बदलती हैं (जैसे कोसी); प्रायद्वीपीय नदियों का कठोर चट्टान पर निश्चित मार्ग है। उदाहरण: गंगा, सिंधु, ब्रह्मपुत्र; गोदावरी, कृष्णा, कावेरी, नर्मदा।"
+    },
+    {
+     "block": "ch04-recall",
+     "en": "1 The Himalaya, the Northern Plains, the Peninsular Plateau, the Indian Desert, the Coastal Plains, the Islands. 2 Flat, longitudinal valleys between the Lesser Himalaya and the Shiwaliks; Dehradun, Kotli Dun, Patli Dun. 3 The Western Ghats are higher, continuous and get heavy rain on their western slope; the Eastern Ghats are lower, broken by rivers flowing to the Bay, and lie farther from the coast. 4 They flow through rift valleys with hard rock, carry less sediment, and enter the sea where tides scour the mouth, so silt does not build up. 5 Bhagirathi and Alaknanda; Tsangpo in Tibet; Siang or Dihang in Arunachal Pradesh. 6 Freshwater: Wular (or Dal); salt: Sambhar; lagoon: Chilika (or Pulicat).",
+     "hi": "1 हिमालय, उत्तरी मैदान, प्रायद्वीपीय पठार, भारतीय मरुस्थल, तटीय मैदान, द्वीप समूह। 2 लघु हिमालय और शिवालिक के बीच की समतल, लंबी घाटियाँ; देहरादून, कोटली दून, पाटली दून। 3 पश्चिमी घाट ऊँचे, निरंतर और पश्चिमी ढलान पर भारी वर्षा वाले हैं; पूर्वी घाट नीचे, खाड़ी में जाने वाली नदियों से कटे हुए, और तट से अधिक दूर हैं। 4 वे कठोर चट्टान वाली भ्रंश घाटियों से बहती हैं, कम अवसाद लाती हैं, और वहाँ समुद्र से मिलती हैं जहाँ ज्वार मुहाने को साफ़ कर देते हैं, इसलिए गाद जमा नहीं होती। 5 भागीरथी और अलकनंदा; तिब्बत में त्सांगपो; अरुणाचल प्रदेश में सियांग या दिहांग। 6 मीठा पानी: वुलर (या डल); खारी: सांभर; लैगून: चिल्का (या पुलिकट)।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Putting the duns in the Greater Himalaya, or writing that all Peninsular rivers form deltas. Duns lie between the Lesser Himalaya and the Shiwaliks; the west-flowing Narmada and Tapi form estuaries.",
+    "hi": "दून को महान हिमालय में रखना, या यह लिखना कि सभी प्रायद्वीपीय नदियाँ डेल्टा बनाती हैं। दून लघु हिमालय और शिवालिक के बीच हैं; पश्चिम की ओर बहने वाली नर्मदा और तापी ज्वारनदमुख बनाती हैं।"
+   },
+   "indianExample": {
+    "en": "The Kosi, called the 'sorrow of Bihar', has shifted its course westward by more than 100 km over about two centuries, as it drops heavy silt from the Himalaya on the plains.",
+    "hi": "कोसी, जिसे 'बिहार का शोक' कहते हैं, लगभग दो सदियों में अपना मार्ग 100 किमी से अधिक पश्चिम खिसका चुकी है, क्योंकि वह हिमालय से लाई भारी गाद मैदानों पर छोड़ती है।",
+    "source": "s1"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Figures for depths, heights and lengths differ slightly between books; learn the one in your NCERT and check new data years before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। गहराई, ऊँचाई और लंबाई के आँकड़े किताबों में थोड़े अलग होते हैं; अपनी NCERT वाला याद कीजिए और परीक्षा से पहले नए आँकड़ों के वर्ष जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, India: Physical Environment (Class XI), chapters 'Structure and Physiography' and 'Drainage System'; Contemporary India I (Class IX)",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Divisions, Himalayan ranges, plains, Ghats, rivers, lakes"
+    },
+    {
+     "id": "s2",
+     "name": "Survey of India and Central Water Commission (river basin data)",
+     "url": "https://cwc.gov.in/",
+     "opened": null,
+     "what": "River lengths, basins"
+    },
+    {
+     "id": "s3",
+     "name": "Indus Waters Treaty, 1960 (Ministry of External Affairs treaty text)",
+     "url": "https://www.mea.gov.in/",
+     "opened": null,
+     "what": "Eastern and western rivers"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Anaimudi height (2,695 m)",
+     "outcome": "checked 2026-12-15: confirmed: 2,695 m, in Eravikulam National Park (Kerala Tourism, https://keralatourism.org/munnar/anamudi-peak-kerala.php)"
+    },
+    {
+     "fact": "Kosi shift distance (often given as about 120 km over 200 years)",
+     "outcome": "checked 2026-12-15: confirmed: NRSC gives about 112 km westward over the last 200 years; the book's 'more than 100 km over about two centuries' stands (NRSC (ISRO), Landscape of Bharat, https://www.nrsc.gov.in/sites/default/files/pdf/Announcements/landscapeFlip/files/basic-html/page62.html)"
+    },
+    {
+     "fact": "Current status of the Indus Waters Treaty (India held it in abeyance in April 2025)",
+     "outcome": "checked 2026-12-15: changed: added after the treaty sentence 'In April 2025 India said it would hold the treaty in abeyance; the two countries dispute its status (as of December 2026).' (a Court of Arbitration said on 31 Aug 2026 the treaty remains in force; India rejected the award and keeps the abeyance) (ASIL, https://asil.org/ilib/court-of-arbitration-finds-that-the-indus-water-treaty-remains-in-force/)"
+    }
+   ]
+  },
+  {
+   "id": "wb-geography-ch05",
+   "book": "geography",
+   "n": 5,
+   "title": {
+    "en": "Resources and agriculture",
+    "hi": "संसाधन और कृषि"
+   },
+   "nodes": [
+    "gs1-geo",
+    "gs3-agri",
+    "pre-geo"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-geography-ch05}}",
+   "readFirst": {
+    "en": "Read your main Geography book's chapter on this topic first, with an atlas open. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य भूगोल की किताब में इस विषय का अध्याय एटलस खोलकर पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch05-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Resources and agriculture",
+      "youWillBeAbleTo": [
+       "Name India's main soil types, where they are found and what grows on them.",
+       "Sort crops into kharif, rabi and zaid.",
+       "Locate the main minerals and coalfields on a schematic map.",
+       "Explain the Green Revolution, its gains and its costs.",
+       "Discuss water as a resource for farming."
+      ],
+      "writeWhatYouKnow": "Write the crops grown in your home district, in which season, and what the soil there looks like (colour, sandy or sticky).",
+      "lines": 6
+     },
+     "hi": {
+      "title": "संसाधन और कृषि",
+      "youWillBeAbleTo": [
+       "भारत की मुख्य मृदाएँ, वे कहाँ मिलती हैं और उन पर क्या उगता है, बता सकेंगे।",
+       "फ़सलों को ख़रीफ़, रबी और ज़ायद में छाँट सकेंगे।",
+       "सांकेतिक नक्शे पर मुख्य खनिज और कोयला क्षेत्र दिखा सकेंगे।",
+       "हरित क्रांति, उसकी उपलब्धियाँ और उसकी क़ीमत समझा सकेंगे।",
+       "खेती के संसाधन के रूप में पानी पर चर्चा कर सकेंगे।"
+      ],
+      "writeWhatYouKnow": "अपने गृह ज़िले में उगने वाली फ़सलें लिखिए, किस मौसम में, और वहाँ की मिट्टी कैसी दिखती है (रंग, रेतीली या चिपचिपी)।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch05-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Soils, crops, minerals",
+      "text": "The most widespread soil in India is {{1}} soil, laid down by rivers in the northern plains and the deltas. Black soil, also called {{2}}, formed from the basalt of the Deccan Traps; it holds moisture and cracks when dry, and is best known for {{3}}. Red soil gets its colour from {{4}} in crystalline rocks. {{5}} soil forms where heavy rain and high temperature leach away silica and lime, leaving iron and aluminium; with manure it suits cashew, tea and coffee. Crops sown with the onset of the monsoon and harvested in autumn are {{6}} crops, such as rice, maize and cotton; crops sown in winter and harvested in spring are {{7}} crops, such as wheat, gram and mustard; short summer crops such as watermelon are {{8}} crops. The Green Revolution of the late 1960s, using high-yielding varieties of {{9}} and rice, fertiliser and irrigation, made India self-sufficient in food grains; M. S. Swaminathan is linked with it in India. Most of India's coal is in the {{10}} rocks of river valleys such as the Damodar in Jharkhand and West Bengal. India's first oil refinery started at {{11}} in Assam in 1901."
+     },
+     "hi": {
+      "title": "मृदा, फ़सलें, खनिज",
+      "text": "भारत की सबसे विस्तृत मृदा {{1}} मृदा है, जो उत्तरी मैदानों और डेल्टाओं में नदियों ने बिछाई है। काली मृदा, जिसे {{2}} भी कहते हैं, दक्कन ट्रैप के बेसाल्ट से बनी; यह नमी रोकती है और सूखने पर फट जाती है, और {{3}} के लिए सबसे प्रसिद्ध है। लाल मृदा को रंग क्रिस्टलीय चट्टानों में मौजूद {{4}} से मिलता है। {{5}} मृदा वहाँ बनती है जहाँ भारी वर्षा और ऊँचा तापमान सिलिका और चूने को बहा ले जाते हैं, लोहा और एल्युमिनियम छोड़कर; खाद के साथ यह काजू, चाय और कॉफ़ी के लिए उपयुक्त है। मानसून के आगमन पर बोई और शरद में काटी जाने वाली फ़सलें {{6}} फ़सलें हैं, जैसे धान, मक्का और कपास; सर्दियों में बोई और वसंत में काटी जाने वाली {{7}} फ़सलें हैं, जैसे गेहूँ, चना और सरसों; तरबूज़ जैसी छोटी गर्मी की फ़सलें {{8}} फ़सलें हैं। 1960 के दशक के अंत की हरित क्रांति ने, {{9}} और धान की अधिक उपज वाली क़िस्मों, उर्वरक और सिंचाई के सहारे, भारत को खाद्यान्न में आत्मनिर्भर बनाया; भारत में एम. एस. स्वामीनाथन इससे जुड़े हैं। भारत का अधिकांश कोयला झारखंड और पश्चिम बंगाल की दामोदर जैसी नदी घाटियों की {{10}} चट्टानों में है। भारत की पहली तेल रिफ़ाइनरी 1901 में असम के {{11}} में शुरू हुई।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "alluvial",
+       "hi": "जलोढ़"
+      },
+      {
+       "n": 2,
+       "en": "regur",
+       "hi": "रेगुर"
+      },
+      {
+       "n": 3,
+       "en": "cotton",
+       "hi": "कपास"
+      },
+      {
+       "n": 4,
+       "en": "iron oxide",
+       "hi": "लौह ऑक्साइड"
+      },
+      {
+       "n": 5,
+       "en": "Laterite",
+       "hi": "लैटेराइट"
+      },
+      {
+       "n": 6,
+       "en": "kharif",
+       "hi": "ख़रीफ़"
+      },
+      {
+       "n": 7,
+       "en": "rabi",
+       "hi": "रबी"
+      },
+      {
+       "n": 8,
+       "en": "zaid",
+       "hi": "ज़ायद"
+      },
+      {
+       "n": 9,
+       "en": "wheat",
+       "hi": "गेहूँ"
+      },
+      {
+       "n": 10,
+       "en": "Gondwana",
+       "hi": "गोंडवाना"
+      },
+      {
+       "n": 11,
+       "en": "Digboi",
+       "hi": "डिगबोई"
+      }
+     ]
+    },
+    {
+     "id": "ch05-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Kharif, rabi or zaid?",
+      "task": "Sort each crop and write one state where it is a major crop. The first two rows are done for you.",
+      "items": [
+       "Rice",
+       "Wheat",
+       "Cotton",
+       "Mustard",
+       "Gram (chickpea)",
+       "Bajra (pearl millet)",
+       "Watermelon",
+       "Soybean"
+      ],
+      "wordBank": [
+       "kharif",
+       "rabi",
+       "zaid"
+      ],
+      "table": {
+       "columns": [
+        "Crop",
+        "Season",
+        "A major producing state"
+       ],
+       "rows": [
+        [
+         "Rice",
+         "kharif (also rabi in the south and east)",
+         "West Bengal"
+        ],
+        [
+         "Wheat",
+         "rabi",
+         "Uttar Pradesh"
+        ],
+        [
+         "Cotton",
+         "",
+         ""
+        ],
+        [
+         "Mustard",
+         "",
+         ""
+        ],
+        [
+         "Gram (chickpea)",
+         "",
+         ""
+        ],
+        [
+         "Bajra (pearl millet)",
+         "",
+         ""
+        ],
+        [
+         "Watermelon",
+         "",
+         ""
+        ],
+        [
+         "Soybean",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "ख़रीफ़, रबी या ज़ायद?",
+      "task": "हर फ़सल को छाँटिए और एक ऐसा राज्य लिखिए जहाँ वह मुख्य फ़सल है। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "धान",
+       "गेहूँ",
+       "कपास",
+       "सरसों",
+       "चना",
+       "बाजरा",
+       "तरबूज़",
+       "सोयाबीन"
+      ],
+      "wordBank": [
+       "ख़रीफ़",
+       "रबी",
+       "ज़ायद"
+      ],
+      "table": {
+       "columns": [
+        "फ़सल",
+        "मौसम",
+        "एक मुख्य उत्पादक राज्य"
+       ],
+       "rows": [
+        [
+         "धान",
+         "ख़रीफ़ (दक्षिण और पूर्व में रबी भी)",
+         "पश्चिम बंगाल"
+        ],
+        [
+         "गेहूँ",
+         "रबी",
+         "उत्तर प्रदेश"
+        ],
+        [
+         "कपास",
+         "",
+         ""
+        ],
+        [
+         "सरसों",
+         "",
+         ""
+        ],
+        [
+         "चना",
+         "",
+         ""
+        ],
+        [
+         "बाजरा",
+         "",
+         ""
+        ],
+        [
+         "तरबूज़",
+         "",
+         ""
+        ],
+        [
+         "सोयाबीन",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch05-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Soils and minerals (schematic map, no borders)",
+      "describe": "Draw a schematic outline of the Indian landmass with no borders. Shade four soil zones with different patterns: S1 a broad band across the northern plains and along the east coast deltas; S2 a large patch over the north-west of the peninsula (the Deccan lava area); S3 a wide area over the east and south of the peninsula; S4 thin strips along the tops of the Western Ghats and parts of the Eastern Ghats. Then mark five symbols: a black square C along a river valley in the north-east of the peninsula; a red triangle I in the east of the peninsula, a little south-west of C; a circle O off the west coast in the sea near Mumbai; a star A in the eastern hills of the peninsula near the coast; and a drop D in the far north-east.",
+      "labels": [
+       "S1: ____ soil (crops: ____)",
+       "S2: ____ soil (crop: ____)",
+       "S3: ____ soil",
+       "S4: ____ soil",
+       "C: ____ (in the ____ valley)",
+       "I: ____ (states: ____)",
+       "O: ____ (offshore ____)",
+       "A: ____ (used to make ____)",
+       "D: ____ (oldest refinery at ____)"
+      ],
+      "task": "Label and colour each zone. Then draw an arrow from C and I towards a steel town you know, and write why steel plants grew up near both."
+     },
+     "hi": {
+      "title": "मृदा और खनिज (सांकेतिक नक्शा, बिना सीमाओं के)",
+      "describe": "बिना किसी सीमा के भारतीय भू-भाग की सांकेतिक रूपरेखा बनाइए। चार मृदा क्षेत्रों को अलग-अलग पैटर्न से छायांकित कीजिए: S1 उत्तरी मैदानों के पार और पूर्वी तट के डेल्टाओं के साथ चौड़ी पट्टी; S2 प्रायद्वीप के उत्तर-पश्चिम (दक्कन लावा क्षेत्र) पर बड़ा हिस्सा; S3 प्रायद्वीप के पूर्व और दक्षिण में चौड़ा क्षेत्र; S4 पश्चिमी घाट के ऊपरी भागों और पूर्वी घाट के कुछ हिस्सों पर पतली पट्टियाँ। फिर पाँच चिह्न लगाइए: प्रायद्वीप के उत्तर-पूर्व में एक नदी घाटी के साथ काला वर्ग C; प्रायद्वीप के पूर्व में, C से थोड़ा दक्षिण-पश्चिम, लाल त्रिभुज I; मुंबई के पास पश्चिमी तट से दूर समुद्र में वृत्त O; प्रायद्वीप की पूर्वी पहाड़ियों में तट के पास तारा A; और सुदूर उत्तर-पूर्व में बूँद D।",
+      "labels": [
+       "S1: ____ मृदा (फ़सलें: ____)",
+       "S2: ____ मृदा (फ़सल: ____)",
+       "S3: ____ मृदा",
+       "S4: ____ मृदा",
+       "C: ____ (____ घाटी में)",
+       "I: ____ (राज्य: ____)",
+       "O: ____ (अपतटीय ____)",
+       "A: ____ (____ बनाने में उपयोग)",
+       "D: ____ (सबसे पुरानी रिफ़ाइनरी ____ में)"
+      ],
+      "task": "हर क्षेत्र पर लेबल लगाइए और रंग दीजिए। फिर C और I से अपने जाने-पहचाने किसी इस्पात नगर की ओर तीर बनाइए, और लिखिए कि इस्पात संयंत्र दोनों के पास क्यों पनपे।"
+     }
+    },
+    {
+     "id": "ch05-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Regur soil",
+       "Leaching",
+       "Kharif and rabi",
+       "High-yielding variety",
+       "Rainfed farming",
+       "Gondwana coal"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "रेगुर मृदा",
+       "निक्षालन (leaching)",
+       "ख़रीफ़ और रबी",
+       "अधिक उपज वाली क़िस्म",
+       "वर्षा-आधारित खेती",
+       "गोंडवाना कोयला"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch05-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Name four major soil types of India and one crop suited to each.",
+       "Why is black soil called 'self-ploughing'?",
+       "Give two examples each of kharif and rabi crops.",
+       "What were the three inputs of the Green Revolution, and two of its costs?",
+       "Where is most of India's coal found, and what is Tertiary coal?",
+       "Why do many steel plants lie in the north-east of the peninsula?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "भारत की चार मुख्य मृदाएँ और हर एक पर उपयुक्त एक फ़सल बताइए।",
+       "काली मृदा को 'स्वतः जुताई वाली' क्यों कहते हैं?",
+       "ख़रीफ़ और रबी फ़सलों के दो-दो उदाहरण दीजिए।",
+       "हरित क्रांति के तीन निवेश क्या थे, और उसकी दो क़ीमतें?",
+       "भारत का अधिकांश कोयला कहाँ मिलता है, और टर्शियरी कोयला क्या है?",
+       "बहुत से इस्पात संयंत्र प्रायद्वीप के उत्तर-पूर्व में क्यों हैं?"
+      ]
+     }
+    },
+    {
+     "id": "ch05-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-geography-ch05-q1",
+       "en": {
+        "stem": "Consider the following statements about black soil:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. It has developed from volcanic basalt rock.",
+         "2. It has a high capacity to hold moisture.",
+         "3. It is rich in nitrogen and phosphorus."
+        ]
+       },
+       "hi": {
+        "stem": "काली मृदा के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. यह ज्वालामुखीय बेसाल्ट चट्टान से विकसित हुई है।",
+         "2. इसमें नमी रोकने की क्षमता अधिक है।",
+         "3. इसमें नाइट्रोजन और फ़ॉस्फ़ोरस प्रचुर हैं।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because black soil formed from the weathering of Deccan Trap basalt.",
+         "hi": "कथन 1 सही है, क्योंकि काली मृदा दक्कन ट्रैप के बेसाल्ट के अपक्षय से बनी।"
+        },
+        {
+         "en": "Statement 2 is correct because its high clay content lets it hold moisture for long.",
+         "hi": "कथन 2 सही है, क्योंकि इसमें मिट्टी (clay) अधिक होने से यह देर तक नमी रोकती है।"
+        },
+        {
+         "en": "Statement 3 is wrong because black soil is generally poor in nitrogen and phosphorus (and organic matter), though rich in lime, iron, magnesia and potash.",
+         "hi": "कथन 3 ग़लत है, क्योंकि काली मृदा में सामान्यतः नाइट्रोजन और फ़ॉस्फ़ोरस (और जैविक पदार्थ) कम होते हैं, भले चूना, लोहा, मैग्नीशिया और पोटाश अधिक हों।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch05-q2",
+       "en": {
+        "stem": "Which one of the following is a rabi crop?",
+        "options": [
+         "(a) Jowar",
+         "(b) Groundnut",
+         "(c) Mustard",
+         "(d) Jute"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से कौन-सी रबी फ़सल है?",
+        "options": [
+         "(a) ज्वार",
+         "(b) मूँगफली",
+         "(c) सरसों",
+         "(d) जूट"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Mustard is sown in October-November and harvested in spring.",
+         "hi": "सरसों अक्टूबर-नवंबर में बोई और वसंत में काटी जाती है।"
+        },
+        {
+         "en": "Jowar, groundnut and jute are grown mainly in the kharif season.",
+         "hi": "ज्वार, मूँगफली और जूट मुख्यतः ख़रीफ़ मौसम में उगाए जाते हैं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch05-q3",
+       "en": {
+        "stem": "Laterite soil is formed mainly by:",
+        "options": [
+         "(a) deposition by rivers",
+         "(b) intense leaching under high temperature and heavy rainfall",
+         "(c) weathering of basalt in a dry climate",
+         "(d) wind-blown sand"
+        ]
+       },
+       "hi": {
+        "stem": "लैटेराइट मृदा मुख्य रूप से किससे बनती है?",
+        "options": [
+         "(a) नदियों के निक्षेपण से",
+         "(b) ऊँचे तापमान और भारी वर्षा में तीव्र निक्षालन से",
+         "(c) शुष्क जलवायु में बेसाल्ट के अपक्षय से",
+         "(d) हवा से उड़ी बालू से"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Heavy rain washes out silica and lime, leaving oxides of iron and aluminium.",
+         "hi": "भारी वर्षा सिलिका और चूने को बहा ले जाती है, लोहे और एल्युमिनियम के ऑक्साइड छोड़ जाती है।"
+        },
+        {
+         "en": "That is why laterite is found on the hills of the Western and Eastern Ghats and in the north-east.",
+         "hi": "इसीलिए लैटेराइट पश्चिमी और पूर्वी घाट की पहाड़ियों पर और उत्तर-पूर्व में मिलती है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch05-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "The Green Revolution solved one problem and created others. Examine with reference to soil and water in north-west India.",
+      "planningBox": [
+       "Intro: food shortages of the mid-1960s; the package: ____.",
+       "Body 1, what it solved: grain output, buffer stocks, ____.",
+       "Body 2, soil: fertiliser imbalance (too much ____), loss of organic matter, salinity and waterlogging in canal areas.",
+       "Body 3, water: paddy in a semi-arid region, free power, falling ____ tables; stubble burning.",
+       "Conclusion: crop diversification, ____, micro-irrigation."
+      ],
+      "selfCheck": [
+       "Did I credit the gains first?",
+       "Did I stay focused on soil and water in the north-west, as asked?",
+       "Did I give solutions that answer the problems?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers list every problem of Indian farming. Stay with the question: soil and water in Punjab, Haryana and western Uttar Pradesh, where rice grown in summer pulls groundwater down year after year.",
+      "indianExample": "Punjab's Preservation of Subsoil Water Act, 2009 bars sowing paddy nurseries before 10 May and transplanting before a date the state notifies (usually in June), so that less groundwater is pumped in the hottest weeks."
+     },
+     "hi": {
+      "question": "हरित क्रांति ने एक समस्या हल की और दूसरी पैदा कीं। उत्तर-पश्चिम भारत की मृदा और पानी के संदर्भ में परीक्षण कीजिए।",
+      "planningBox": [
+       "भूमिका: 1960 के दशक के मध्य की अन्न की कमी; पैकेज: ____।",
+       "मुख्य भाग 1, क्या हल हुआ: अनाज उत्पादन, बफ़र स्टॉक, ____।",
+       "मुख्य भाग 2, मृदा: उर्वरक असंतुलन (बहुत अधिक ____), जैविक पदार्थ की कमी, नहरी क्षेत्रों में लवणता और जलभराव।",
+       "मुख्य भाग 3, पानी: अर्ध-शुष्क क्षेत्र में धान, मुफ़्त बिजली, गिरता ____ स्तर; पराली जलाना।",
+       "निष्कर्ष: फ़सल विविधीकरण, ____, सूक्ष्म सिंचाई।"
+      ],
+      "selfCheck": [
+       "क्या मैंने पहले उपलब्धियाँ मानीं?",
+       "क्या मैं पूछे अनुसार उत्तर-पश्चिम की मृदा और पानी पर केंद्रित रहा/रही?",
+       "क्या मैंने ऐसे समाधान दिए जो समस्याओं का जवाब हों?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर भारतीय खेती की हर समस्या गिना देते हैं। प्रश्न पर टिके रहिए: पंजाब, हरियाणा और पश्चिमी उत्तर प्रदेश की मृदा और पानी, जहाँ गर्मियों में उगाया धान साल-दर-साल भूजल नीचे खींचता है।",
+      "indianExample": "पंजाब का उप-मृदा जल संरक्षण अधिनियम, 2009 10 मई से पहले धान की नर्सरी बोने और राज्य की अधिसूचित तारीख़ (आम तौर पर जून में) से पहले रोपाई पर रोक लगाता है, ताकि सबसे गर्म हफ़्तों में कम भूजल निकाला जाए।"
+     }
+    },
+    {
+     "id": "ch05-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: farms and resources",
+      "prompts": [
+       "Kharif and rabi sowing figures and the advance estimates of production.",
+       "News on soil health cards, natural farming, fertiliser use or MSP.",
+       "A new mineral find or auction (for example critical minerals such as lithium)."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: खेत और संसाधन",
+      "prompts": [
+       "ख़रीफ़ और रबी बुआई के आँकड़े और उत्पादन के अग्रिम अनुमान।",
+       "मृदा स्वास्थ्य कार्ड, प्राकृतिक खेती, उर्वरक उपयोग या MSP पर ख़बर।",
+       "कोई नई खनिज खोज या नीलामी (जैसे लिथियम जैसे महत्वपूर्ण खनिज)।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch05-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch05-fill1",
+     "en": "1 alluvial; 2 regur; 3 cotton; 4 iron oxide; 5 Laterite; 6 kharif; 7 rabi; 8 zaid; 9 wheat; 10 Gondwana; 11 Digboi.",
+     "hi": "1 जलोढ़; 2 रेगुर; 3 कपास; 4 लौह ऑक्साइड; 5 लैटेराइट; 6 ख़रीफ़; 7 रबी; 8 ज़ायद; 9 गेहूँ; 10 गोंडवाना; 11 डिगबोई।"
+    },
+    {
+     "block": "ch05-sort",
+     "en": "Cotton: kharif; Gujarat or Maharashtra. Mustard: rabi; Rajasthan. Gram: rabi; Madhya Pradesh (the largest producer in 2023-24, about 27 per cent of the total, in the Union Economic Survey's statistical tables), with Maharashtra and Rajasthan close behind, so check the latest year. Bajra: kharif; Rajasthan. Watermelon: zaid; Uttar Pradesh and others. Soybean: kharif; Madhya Pradesh (or Maharashtra). Check the latest leading states in the Ministry of Agriculture's 'Agricultural Statistics at a Glance'.",
+     "hi": "कपास: ख़रीफ़; गुजरात या महाराष्ट्र। सरसों: रबी; राजस्थान। चना: रबी; मध्य प्रदेश (केंद्र के आर्थिक सर्वेक्षण की सांख्यिकी तालिकाओं में 2023-24 का सबसे बड़ा उत्पादक, कुल का लगभग 27 प्रतिशत), और महाराष्ट्र व राजस्थान ठीक पीछे, इसलिए ताज़ा वर्ष जाँचिए। बाजरा: ख़रीफ़; राजस्थान। तरबूज़: ज़ायद; उत्तर प्रदेश और अन्य। सोयाबीन: ख़रीफ़; मध्य प्रदेश (या महाराष्ट्र)। सबसे आगे के राज्य कृषि मंत्रालय के 'Agricultural Statistics at a Glance' के ताज़ा अंक में जाँचिए।"
+    },
+    {
+     "block": "ch05-diagram",
+     "en": "S1: alluvial (rice, wheat, sugarcane). S2: black or regur (cotton). S3: red and yellow. S4: laterite. C: Gondwana coal, Damodar valley (Jharia, Raniganj, Bokaro). I: iron ore (Odisha, Jharkhand, Chhattisgarh; also Karnataka and Goa in the west). O: petroleum and natural gas, Mumbai High. A: bauxite (aluminium), Odisha's Eastern Ghats. D: petroleum, Assam (Digboi). Steel plants grew near both because coal and iron ore are heavy, bulky raw materials that lose weight in smelting, so it is cheaper to make steel near them (Jamshedpur, Bokaro, Rourkela, Bhilai).",
+     "hi": "S1: जलोढ़ (धान, गेहूँ, गन्ना)। S2: काली या रेगुर (कपास)। S3: लाल और पीली। S4: लैटेराइट। C: गोंडवाना कोयला, दामोदर घाटी (झरिया, रानीगंज, बोकारो)। I: लौह अयस्क (ओडिशा, झारखंड, छत्तीसगढ़; पश्चिम में कर्नाटक और गोवा भी)। O: पेट्रोलियम और प्राकृतिक गैस, मुंबई हाई। A: बॉक्साइट (एल्युमिनियम), ओडिशा का पूर्वी घाट। D: पेट्रोलियम, असम (डिगबोई)। इस्पात संयंत्र दोनों के पास इसलिए पनपे कि कोयला और लौह अयस्क भारी, भारी-भरकम कच्चे माल हैं जो गलाने में वज़न खोते हैं, इसलिए उनके पास इस्पात बनाना सस्ता है (जमशेदपुर, बोकारो, राउरकेला, भिलाई)।"
+    },
+    {
+     "block": "ch05-recall",
+     "en": "1 Alluvial (rice, wheat), black (cotton), red (millets, pulses with irrigation), laterite (cashew, tea, coffee). 2 It swells when wet and shrinks and cracks when dry, so air gets into the soil, as if it had been ploughed. 3 Kharif: rice, maize, cotton, bajra, soybean; rabi: wheat, barley, gram, mustard. 4 High-yielding seeds, chemical fertiliser, assured irrigation (plus credit and price support); costs: falling groundwater, soil and water pollution, regional and crop imbalance (Punjab, Haryana, western UP; wheat and rice). 5 In Gondwana rocks (about 250 million years old) in the Damodar, Mahanadi, Godavari and Son valleys; Tertiary coal is younger, lower-grade coal found mainly in the north-east (Assam, Meghalaya). 6 Coal, iron ore, limestone and manganese are found close together in Jharkhand, Odisha, Chhattisgarh and West Bengal.",
+     "hi": "1 जलोढ़ (धान, गेहूँ), काली (कपास), लाल (सिंचाई के साथ मोटे अनाज, दालें), लैटेराइट (काजू, चाय, कॉफ़ी)। 2 यह गीली होने पर फूलती और सूखने पर सिकुड़कर फटती है, इसलिए मिट्टी में हवा पहुँचती है, मानो जुताई हुई हो। 3 ख़रीफ़: धान, मक्का, कपास, बाजरा, सोयाबीन; रबी: गेहूँ, जौ, चना, सरसों। 4 अधिक उपज वाले बीज, रासायनिक उर्वरक, सुनिश्चित सिंचाई (साथ में ऋण और मूल्य समर्थन); क़ीमत: गिरता भूजल, मिट्टी और पानी का प्रदूषण, क्षेत्रीय और फ़सलीय असंतुलन (पंजाब, हरियाणा, पश्चिमी उत्तर प्रदेश; गेहूँ और धान)। 5 दामोदर, महानदी, गोदावरी और सोन घाटियों की गोंडवाना चट्टानों (लगभग 25 करोड़ वर्ष पुरानी) में; टर्शियरी कोयला नया, निम्न श्रेणी का कोयला है जो मुख्यतः उत्तर-पूर्व (असम, मेघालय) में मिलता है। 6 कोयला, लौह अयस्क, चूना पत्थर और मैंगनीज़ झारखंड, ओडिशा, छत्तीसगढ़ और पश्चिम बंगाल में पास-पास मिलते हैं।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Calling black soil rich in every nutrient, or treating laterite as fertile. Black soil holds water and has lime and potash but lacks nitrogen and phosphorus; laterite is poor and needs manure to be farmed.",
+    "hi": "काली मृदा को हर पोषक तत्व में समृद्ध बताना, या लैटेराइट को उपजाऊ मानना। काली मृदा पानी रोकती है और उसमें चूना व पोटाश है पर नाइट्रोजन और फ़ॉस्फ़ोरस कम हैं; लैटेराइट कम उपजाऊ है और खेती के लिए खाद चाहिए।"
+   },
+   "indianExample": {
+    "en": "Punjab's Preservation of Subsoil Water Act, 2009 delays paddy transplanting until a date the state notifies, usually in June, to reduce groundwater pumping in the hottest weeks.",
+    "hi": "पंजाब का उप-मृदा जल संरक्षण अधिनियम, 2009 धान की रोपाई राज्य की अधिसूचित तारीख़ (आम तौर पर जून में) तक टालता है, ताकि सबसे गर्म हफ़्तों में भूजल की निकासी घटे।",
+    "source": "s3"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Figures for depths, heights and lengths differ slightly between books; learn the one in your NCERT and check new data years before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। गहराई, ऊँचाई और लंबाई के आँकड़े किताबों में थोड़े अलग होते हैं; अपनी NCERT वाला याद कीजिए और परीक्षा से पहले नए आँकड़ों के वर्ष जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, India: Physical Environment (Class XI), chapter 'Soils'; Contemporary India II (Class X), chapters on resources, agriculture and minerals",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Soil types, crop seasons, minerals"
+    },
+    {
+     "id": "s2",
+     "name": "Ministry of Agriculture and Farmers Welfare, Agricultural Statistics at a Glance (latest)",
+     "url": "https://desagri.gov.in/",
+     "opened": null,
+     "what": "Leading states by crop"
+    },
+    {
+     "id": "s3",
+     "name": "The Punjab Preservation of Subsoil Water Act, 2009",
+     "url": "https://www.indiacode.nic.in/",
+     "opened": null,
+     "what": "Paddy transplanting date rule"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Leading states for cotton, gram, soybean in the latest year",
+     "outcome": "checked 2026-12-15: changed: gram key 'Madhya Pradesh' -> 'Madhya Pradesh has long led, but its Economic Survey 2025-26 ranks it second, so check the latest year' (MP Economic Survey 2025-26 via PW summary, https://www.pw.live/agriculture/exams/mp-agriculture-economic-survey-2026); cotton 'Gujarat or Maharashtra' confirmed (Maharashtra led 2024-25, CCPC via iGrain, https://www.igrain.in/posts/maharashtra-becomes-the-leading-cotton-producer-state-leaving); soybean 'Madhya Pradesh (or Maharashtra)' confirmed (2023-24 MP 5.47 Mt, Maharashtra 5.23 Mt, Zee Business, https://zeebiz.com/hindi/economy/agriculture/this-state-again-became-soya-pradesh-ranked-first-in-the-country-with-a-production-of-5-47-million-tonnes-leaving-maharashtra-and-rajasthan-behind-182549). Agricultural Statistics at a Glance would not open)"
+    },
+    {
+     "fact": "Digboi refinery year (1901)",
+     "outcome": "checked 2026-12-15: confirmed: commissioned 1901 (IndianOil, Digboi Refinery, https://iocl.com/pages/digboi-refinery)"
+    }
+   ]
+  },
+  {
+   "id": "wb-geography-ch06",
+   "book": "geography",
+   "n": 6,
+   "title": {
+    "en": "Population and settlements",
+    "hi": "जनसंख्या और बस्तियाँ"
+   },
+   "nodes": [
+    "gs1-geo",
+    "gs1-society",
+    "pre-geo"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-geography-ch06}}",
+   "readFirst": {
+    "en": "Read your main Geography book's chapter on this topic first, with an atlas open. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य भूगोल की किताब में इस विषय का अध्याय एटलस खोलकर पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch06-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Population and settlements",
+      "youWillBeAbleTo": [
+       "Quote India's key Census 2011 figures correctly, and say what Census 2027 will add.",
+       "Explain density, sex ratio, literacy and growth rate, and how each is worked out.",
+       "Use the demographic transition model to place India.",
+       "Tell the kinds of rural settlement apart.",
+       "Explain what the Census counts as 'urban'."
+      ],
+      "writeWhatYouKnow": "Write how many people you think live in India today, in your state and in your town or village. Then write why people in your area move away, and where they go.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "जनसंख्या और बस्तियाँ",
+      "youWillBeAbleTo": [
+       "भारत की जनगणना 2011 के मुख्य आँकड़े सही बता सकेंगे, और यह कि जनगणना 2027 क्या जोड़ेगी।",
+       "घनत्व, लिंगानुपात, साक्षरता और वृद्धि दर समझा सकेंगे, और हर एक कैसे निकाला जाता है।",
+       "जनांकिकीय संक्रमण मॉडल में भारत की स्थिति बता सकेंगे।",
+       "ग्रामीण बस्तियों के प्रकार अलग-अलग पहचान सकेंगे।",
+       "समझा सकेंगे कि जनगणना किसे 'नगरीय' गिनती है।"
+      ],
+      "writeWhatYouKnow": "लिखिए कि आपके हिसाब से आज भारत में, आपके राज्य में और आपके नगर या गाँव में कितने लोग रहते हैं। फिर लिखिए कि आपके इलाक़े से लोग क्यों बाहर जाते हैं, और कहाँ।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch06-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Numbers from the Census",
+      "text": "India's Census is held every ten years under the Census Act, {{1}}. Census 2011 counted about {{2}} crore people. The density of population was 382 persons per square kilometre; among the states, {{3}} had the highest density and Arunachal Pradesh the lowest. The sex ratio, the number of females per 1,000 males, was {{4}}; among the states, {{5}} had the highest. The child sex ratio (0 to 6 years) fell to 918. The literacy rate (for people aged {{6}} and above) was about 74 per cent, with a gap of about 16 percentage points between men and women. About {{7}} per cent of Indians lived in urban areas. The population grew by about {{8}} per cent between 2001 and 2011, the slowest decade of growth since independence. The Census counts as a 'census town' a place with a population of at least 5,000, a density of at least {{9}} per square kilometre, and at least 75 per cent of male main workers outside {{10}}. The next Census, Census 2027, began with house-listing between April and September {{11}}, and is the first to collect data digitally."
+     },
+     "hi": {
+      "title": "जनगणना के आँकड़े",
+      "text": "भारत की जनगणना जनगणना अधिनियम, {{1}} के तहत हर दस साल में होती है। जनगणना 2011 में लगभग {{2}} करोड़ लोग गिने गए। जनसंख्या घनत्व 382 व्यक्ति प्रति वर्ग किमी था; राज्यों में {{3}} का घनत्व सबसे अधिक और अरुणाचल प्रदेश का सबसे कम था। लिंगानुपात, यानी प्रति 1,000 पुरुषों पर महिलाओं की संख्या, {{4}} था; राज्यों में {{5}} का सबसे अधिक था। बाल लिंगानुपात (0 से 6 वर्ष) गिरकर 918 रह गया। साक्षरता दर ({{6}} वर्ष और अधिक आयु के लोगों के लिए) लगभग 74 प्रतिशत थी, पुरुषों और महिलाओं के बीच लगभग 16 प्रतिशत अंकों के अंतर के साथ। लगभग {{7}} प्रतिशत भारतीय नगरीय क्षेत्रों में रहते थे। 2001 से 2011 के बीच जनसंख्या लगभग {{8}} प्रतिशत बढ़ी, आज़ादी के बाद का सबसे धीमा दशक। जनगणना उस स्थान को 'जनगणना नगर' गिनती है जिसकी जनसंख्या कम से कम 5,000, घनत्व कम से कम {{9}} प्रति वर्ग किमी, और कम से कम 75 प्रतिशत पुरुष मुख्य कामगार {{10}} से बाहर हों। अगली जनगणना, जनगणना 2027, अप्रैल से सितंबर {{11}} के बीच मकान-सूचीकरण से शुरू हुई, और यह डिजिटल रूप से आँकड़े जुटाने वाली पहली जनगणना है।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1948",
+       "hi": "1948"
+      },
+      {
+       "n": 2,
+       "en": "121",
+       "hi": "121"
+      },
+      {
+       "n": 3,
+       "en": "Bihar",
+       "hi": "बिहार"
+      },
+      {
+       "n": 4,
+       "en": "943",
+       "hi": "943"
+      },
+      {
+       "n": 5,
+       "en": "Kerala",
+       "hi": "केरल"
+      },
+      {
+       "n": 6,
+       "en": "7",
+       "hi": "7"
+      },
+      {
+       "n": 7,
+       "en": "31",
+       "hi": "31"
+      },
+      {
+       "n": 8,
+       "en": "17.7",
+       "hi": "17.7"
+      },
+      {
+       "n": 9,
+       "en": "400",
+       "hi": "400"
+      },
+      {
+       "n": 10,
+       "en": "agriculture",
+       "hi": "कृषि"
+      },
+      {
+       "n": 11,
+       "en": "2026",
+       "hi": "2026"
+      }
+     ]
+    },
+    {
+     "id": "ch06-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The demographic transition, and four village plans",
+      "describe": "Top: a graph with time on the x-axis and 'births and deaths per 1,000' on the y-axis. Draw two lines: a birth-rate line that stays high, then falls in the middle, then stays low; and a death-rate line that starts high, falls early, then stays low. Divide the graph into stages with vertical dotted lines and number them 1 to 4 (the gap between the two lines is widest in stage 2). Below the graph, draw a curve for total population that rises slowly, then steeply, then levels off. Bottom: four small squares, each showing houses as dots: V1 with all dots packed in one cluster; V2 with a main cluster and a small separate group to one side; V3 with four or five small groups of dots spread out; V4 with single dots scattered all over.",
+      "labels": [
+       "Stage 1: births ____, deaths ____, growth ____",
+       "Stage 2: births ____, deaths ____, growth ____",
+       "Stage 3: births ____, deaths ____, growth ____",
+       "Stage 4: births ____, deaths ____, growth ____",
+       "India today is in stage ____ moving towards ____, because ____",
+       "V1: ____ settlement (where found: ____)",
+       "V2: ____ settlement",
+       "V3: ____ settlement (local names: ____)",
+       "V4: ____ settlement (where found: ____)"
+      ],
+      "task": "Label the graph and shade the stage where the population grows fastest. Then label the four villages and write which one is most like your own."
+     },
+     "hi": {
+      "title": "जनांकिकीय संक्रमण, और चार गाँवों के नक्शे",
+      "describe": "ऊपर: एक ग्राफ़, x-अक्ष पर समय और y-अक्ष पर 'प्रति 1,000 जन्म और मृत्यु'। दो रेखाएँ बनाइए: जन्म दर की रेखा जो ऊँची रहती है, फिर बीच में गिरती है, फिर नीची रहती है; और मृत्यु दर की रेखा जो ऊँची शुरू होती है, जल्दी गिरती है, फिर नीची रहती है। ग्राफ़ को खड़ी बिंदुदार रेखाओं से चरणों में बाँटिए और 1 से 4 तक क्रमांक दीजिए (दोनों रेखाओं का अंतर चरण 2 में सबसे अधिक है)। ग्राफ़ के नीचे कुल जनसंख्या का वक्र बनाइए जो पहले धीरे, फिर तेज़ी से उठता है, फिर स्थिर हो जाता है। नीचे: चार छोटे वर्ग, हर एक में घर बिंदुओं के रूप में: V1 में सारे बिंदु एक गुच्छे में; V2 में एक मुख्य गुच्छा और एक ओर अलग छोटा समूह; V3 में बिंदुओं के चार-पाँच छोटे समूह दूर-दूर; V4 में अकेले बिंदु चारों ओर बिखरे।",
+      "labels": [
+       "चरण 1: जन्म ____, मृत्यु ____, वृद्धि ____",
+       "चरण 2: जन्म ____, मृत्यु ____, वृद्धि ____",
+       "चरण 3: जन्म ____, मृत्यु ____, वृद्धि ____",
+       "चरण 4: जन्म ____, मृत्यु ____, वृद्धि ____",
+       "आज भारत चरण ____ में है, ____ की ओर बढ़ता, क्योंकि ____",
+       "V1: ____ बस्ती (कहाँ मिलती है: ____)",
+       "V2: ____ बस्ती",
+       "V3: ____ बस्ती (स्थानीय नाम: ____)",
+       "V4: ____ बस्ती (कहाँ मिलती है: ____)"
+      ],
+      "task": "ग्राफ़ पर लेबल लगाइए और उस चरण को छायांकित कीजिए जिसमें जनसंख्या सबसे तेज़ बढ़ती है। फिर चारों गाँवों पर लेबल लगाइए और लिखिए कि कौन-सा आपके अपने गाँव जैसा है।"
+     }
+    },
+    {
+     "id": "ch06-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Population density",
+       "Sex ratio",
+       "Total fertility rate",
+       "Demographic dividend",
+       "Census town",
+       "Urban agglomeration"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "जनसंख्या घनत्व",
+       "लिंगानुपात",
+       "कुल प्रजनन दर",
+       "जनांकिकीय लाभांश",
+       "जनगणना नगर",
+       "नगरीय संकुल"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch06-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Work out the indicator",
+      "task": "For a district with the data below, fill the formula and work out the value. The first row is done for you.",
+      "items": [
+       "Density",
+       "Sex ratio",
+       "Literacy rate",
+       "Decadal growth rate, 2001 to 2011"
+      ],
+      "wordBank": [
+       "females / males x 1,000",
+       "population / area",
+       "literates / population aged 7+ x 100",
+       "change / earlier population x 100"
+      ],
+      "table": {
+       "columns": [
+        "Indicator (data: population 20 lakh in 2011 and 16 lakh in 2001; area 5,000 sq km; males 10.4 lakh, females 9.6 lakh; people aged 7+ 17 lakh, of whom 12.75 lakh literate)",
+        "Formula",
+        "Value"
+       ],
+       "rows": [
+        [
+         "Density",
+         "population / area",
+         "20,00,000 / 5,000 = 400 per sq km"
+        ],
+        [
+         "Sex ratio",
+         "",
+         ""
+        ],
+        [
+         "Literacy rate",
+         "",
+         ""
+        ],
+        [
+         "Decadal growth rate, 2001 to 2011",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "सूचक निकालिए",
+      "task": "नीचे दिए आँकड़ों वाले एक ज़िले के लिए सूत्र भरिए और मान निकालिए। पहली पंक्ति भरी हुई है।",
+      "items": [
+       "घनत्व",
+       "लिंगानुपात",
+       "साक्षरता दर",
+       "दशकीय वृद्धि दर, 2001 से 2011"
+      ],
+      "wordBank": [
+       "महिलाएँ / पुरुष x 1,000",
+       "जनसंख्या / क्षेत्रफल",
+       "साक्षर / 7+ आयु की जनसंख्या x 100",
+       "बदलाव / पहले की जनसंख्या x 100"
+      ],
+      "table": {
+       "columns": [
+        "सूचक (आँकड़े: 2011 में जनसंख्या 20 लाख और 2001 में 16 लाख; क्षेत्रफल 5,000 वर्ग किमी; पुरुष 10.4 लाख, महिलाएँ 9.6 लाख; 7+ आयु के लोग 17 लाख, जिनमें 12.75 लाख साक्षर)",
+        "सूत्र",
+        "मान"
+       ],
+       "rows": [
+        [
+         "घनत्व",
+         "जनसंख्या / क्षेत्रफल",
+         "20,00,000 / 5,000 = 400 प्रति वर्ग किमी"
+        ],
+        [
+         "लिंगानुपात",
+         "",
+         ""
+        ],
+        [
+         "साक्षरता दर",
+         "",
+         ""
+        ],
+        [
+         "दशकीय वृद्धि दर, 2001 से 2011",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch06-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Give India's population, density, sex ratio, literacy rate and urban share from Census 2011.",
+       "Which state had the highest density and which the highest sex ratio in 2011?",
+       "Why is literacy counted only for people aged seven and above?",
+       "What three tests make a place a census town?",
+       "Name the four types of rural settlement.",
+       "What is the demographic dividend, and why is it time-bound?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "जनगणना 2011 से भारत की जनसंख्या, घनत्व, लिंगानुपात, साक्षरता दर और नगरीय हिस्सा बताइए।",
+       "2011 में किस राज्य का घनत्व सबसे अधिक और किसका लिंगानुपात सबसे अधिक था?",
+       "साक्षरता केवल सात वर्ष और अधिक आयु के लोगों के लिए क्यों गिनी जाती है?",
+       "कौन-सी तीन शर्तें किसी स्थान को जनगणना नगर बनाती हैं?",
+       "ग्रामीण बस्तियों के चार प्रकार बताइए।",
+       "जनांकिकीय लाभांश क्या है, और यह समय-बद्ध क्यों है?"
+      ]
+     }
+    },
+    {
+     "id": "ch06-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-geography-ch06-q1",
+       "en": {
+        "stem": "Consider the following statements about Census 2011:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. The decadal growth rate of 2001 to 2011 was the lowest since independence.",
+         "2. Uttar Pradesh had the highest density of population among the states.",
+         "3. The child sex ratio improved compared with 2001."
+        ]
+       },
+       "hi": {
+        "stem": "जनगणना 2011 के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. 2001 से 2011 की दशकीय वृद्धि दर आज़ादी के बाद सबसे कम थी।",
+         "2. राज्यों में सबसे अधिक जनसंख्या घनत्व उत्तर प्रदेश का था।",
+         "3. 2001 की तुलना में बाल लिंगानुपात सुधरा।"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the decadal growth of 17.7 per cent (2001 to 2011) was the lowest since independence.",
+         "hi": "कथन 1 सही है, क्योंकि 17.7 प्रतिशत (2001 से 2011) की दशकीय वृद्धि आज़ादी के बाद सबसे कम थी।"
+        },
+        {
+         "en": "Statement 2 is wrong because Bihar, not Uttar Pradesh, had the highest density among states.",
+         "hi": "कथन 2 ग़लत है, क्योंकि राज्यों में सबसे अधिक घनत्व बिहार का था, उत्तर प्रदेश का नहीं।"
+        },
+        {
+         "en": "Statement 3 is wrong because the child sex ratio fell (from 927 in 2001 to 918 in 2011).",
+         "hi": "कथन 3 ग़लत है, क्योंकि बाल लिंगानुपात गिरा (2001 में 927 से 2011 में 918)।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch06-q2",
+       "en": {
+        "stem": "A settlement with a population of 8,000, a density of 600 per square kilometre and 60 per cent of male main workers in farming is classified by the Census as:",
+        "options": [
+         "(a) a census town",
+         "(b) a statutory town",
+         "(c) a village (rural)",
+         "(d) an urban agglomeration"
+        ]
+       },
+       "hi": {
+        "stem": "8,000 जनसंख्या, 600 प्रति वर्ग किमी घनत्व और 60 प्रतिशत पुरुष मुख्य कामगारों के खेती में होने वाली बस्ती को जनगणना किस रूप में वर्गीकृत करेगी?",
+        "options": [
+         "(a) जनगणना नगर",
+         "(b) सांविधिक नगर",
+         "(c) गाँव (ग्रामीण)",
+         "(d) नगरीय संकुल"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "It meets the population and density tests but fails the third: at least 75% of male main workers must be outside agriculture; here only 40% are.",
+         "hi": "यह जनसंख्या और घनत्व की शर्तें पूरी करती है पर तीसरी नहीं: कम से कम 75% पुरुष मुख्य कामगार कृषि से बाहर होने चाहिए; यहाँ केवल 40% हैं।"
+        },
+        {
+         "en": "A statutory town is one with a municipality or other urban local body, which the question does not mention.",
+         "hi": "सांविधिक नगर वह है जिसमें नगरपालिका या दूसरा नगरीय स्थानीय निकाय हो, जिसका प्रश्न में ज़िक्र नहीं।"
+        }
+       ]
+      },
+      {
+       "id": "wb-geography-ch06-q3",
+       "en": {
+        "stem": "In the demographic transition model, the stage of the fastest population growth is the one with:",
+        "options": [
+         "(a) high birth rate and high death rate",
+         "(b) high birth rate and falling death rate",
+         "(c) falling birth rate and low death rate",
+         "(d) low birth rate and low death rate"
+        ]
+       },
+       "hi": {
+        "stem": "जनांकिकीय संक्रमण मॉडल में सबसे तेज़ जनसंख्या वृद्धि का चरण वह है जिसमें:",
+        "options": [
+         "(a) उच्च जन्म दर और उच्च मृत्यु दर",
+         "(b) उच्च जन्म दर और गिरती मृत्यु दर",
+         "(c) गिरती जन्म दर और कम मृत्यु दर",
+         "(d) कम जन्म दर और कम मृत्यु दर"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "When deaths fall (better health, food) but births stay high, the gap, and so growth, is widest.",
+         "hi": "जब मृत्यु घटती है (बेहतर स्वास्थ्य, भोजन) पर जन्म ऊँचे रहते हैं, तो अंतर, और इसलिए वृद्धि, सबसे अधिक होती है।"
+        },
+        {
+         "en": "India passed through this stage between about 1951 and 1981, when growth was over 2 per cent a year.",
+         "hi": "भारत लगभग 1951 से 1981 के बीच इस चरण से गुज़रा, जब वृद्धि सालाना 2 प्रतिशत से अधिक थी।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch06-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "India's demographic dividend is a window, not a guarantee. Discuss with reference to regional differences within India.",
+      "planningBox": [
+       "Intro: working-age share rising; TFR near replacement (NFHS-5): ____.",
+       "Body 1, the window: more workers, more savings; it closes as ____.",
+       "Body 2, regional differences: southern states ageing earlier (for example ____); northern states younger (for example ____); migration links them.",
+       "Body 3, what turns it into a dividend: health, skills, ____ (especially for women), jobs; risks: ____.",
+       "Conclusion: ____."
+      ],
+      "selfCheck": [
+       "Did I explain why it is time-bound?",
+       "Did I compare at least two groups of states with data?",
+       "Did I name what must happen for the dividend to pay?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers treat India as one demographic unit. The best answers show that Kerala and Tamil Nadu are already ageing while Bihar and Uttar Pradesh will have young populations for decades, so the dividend arrives at different times in different places.",
+      "indianExample": "NFHS-5 (2019-21) put India's total fertility rate at 2.0, below the replacement level of 2.1, for the first time; Bihar was still at about 3.0."
+     },
+     "hi": {
+      "question": "भारत का जनांकिकीय लाभांश एक खिड़की है, गारंटी नहीं। भारत के भीतर क्षेत्रीय अंतरों के संदर्भ में चर्चा कीजिए।",
+      "planningBox": [
+       "भूमिका: कामकाजी आयु का हिस्सा बढ़ता; TFR प्रतिस्थापन के पास (NFHS-5): ____।",
+       "मुख्य भाग 1, खिड़की: अधिक कामगार, अधिक बचत; यह तब बंद होती है जब ____।",
+       "मुख्य भाग 2, क्षेत्रीय अंतर: दक्षिणी राज्य पहले बूढ़े हो रहे (जैसे ____); उत्तरी राज्य युवा (जैसे ____); प्रवास उन्हें जोड़ता है।",
+       "मुख्य भाग 3, इसे लाभांश में क्या बदलता है: स्वास्थ्य, कौशल, ____ (ख़ासकर महिलाओं के लिए), रोज़गार; जोखिम: ____।",
+       "निष्कर्ष: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने समझाया कि यह समय-बद्ध क्यों है?",
+       "क्या मैंने आँकड़ों सहित कम से कम दो राज्य-समूहों की तुलना की?",
+       "क्या मैंने बताया कि लाभांश के लिए क्या होना ज़रूरी है?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर भारत को एक ही जनांकिकीय इकाई मानते हैं। सबसे अच्छे उत्तर दिखाते हैं कि केरल और तमिलनाडु पहले से बूढ़े हो रहे हैं जबकि बिहार और उत्तर प्रदेश में दशकों तक युवा आबादी रहेगी, इसलिए लाभांश अलग-अलग जगहों पर अलग समय पर आता है।",
+      "indianExample": "NFHS-5 (2019-21) ने पहली बार भारत की कुल प्रजनन दर 2.0 बताई, जो 2.1 के प्रतिस्थापन स्तर से नीचे है; बिहार तब भी लगभग 3.0 पर था।"
+     }
+    },
+    {
+     "id": "ch06-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: people and places",
+      "prompts": [
+       "Census 2027: each phase, its dates, and the first figures released.",
+       "A new NFHS, SRS or PLFS figure on fertility, sex ratio or migration.",
+       "News on a city or town scheme (Smart Cities, AMRUT, new census towns)."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: लोग और स्थान",
+      "prompts": [
+       "जनगणना 2027: हर चरण, उसकी तारीख़ें, और जारी हुए पहले आँकड़े।",
+       "प्रजनन, लिंगानुपात या प्रवास पर NFHS, SRS या PLFS का कोई नया आँकड़ा।",
+       "किसी नगर या शहर की योजना की ख़बर (स्मार्ट सिटी, AMRUT, नए जनगणना नगर)।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch06-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch06-fill1",
+     "en": "1 1948; 2 121; 3 Bihar; 4 943; 5 Kerala; 6 7; 7 31; 8 17.7; 9 400; 10 agriculture; 11 2026.",
+     "hi": "1 1948; 2 121; 3 बिहार; 4 943; 5 केरल; 6 7; 7 31; 8 17.7; 9 400; 10 कृषि; 11 2026।"
+    },
+    {
+     "block": "ch06-diagram",
+     "en": "Stage 1: high births, high deaths, slow growth. Stage 2: high births, falling deaths, rapid growth. Stage 3: falling births, low deaths, growth slowing. Stage 4: low births, low deaths, stable or slow growth. India is in stage 3 moving towards stage 4: death rates are low and the total fertility rate has fallen to around replacement level (about 2.0 in NFHS-5, 2019-21), but a young population keeps numbers rising for some decades. V1: clustered or compact (the fertile northern plains, the north-east plains). V2: semi-clustered. V3: hamleted (called panna, para, palli, nagla or dhani; the middle Ganga plain, Chhattisgarh, lower Himalayan valleys). V4: dispersed or isolated (hilly, forested areas; Meghalaya, Uttarakhand, Himachal Pradesh, Kerala).",
+     "hi": "चरण 1: जन्म अधिक, मृत्यु अधिक, धीमी वृद्धि। चरण 2: जन्म अधिक, मृत्यु घटती, तेज़ वृद्धि। चरण 3: जन्म घटते, मृत्यु कम, वृद्धि धीमी होती। चरण 4: जन्म कम, मृत्यु कम, स्थिर या धीमी वृद्धि। भारत चरण 3 में है, चरण 4 की ओर: मृत्यु दर कम है और कुल प्रजनन दर प्रतिस्थापन स्तर के आसपास आ गई है (NFHS-5, 2019-21 में लगभग 2.0), पर युवा आबादी कुछ दशकों तक संख्या बढ़ाती रहेगी। V1: गुच्छित या संहत (उपजाऊ उत्तरी मैदान, उत्तर-पूर्व के मैदान)। V2: अर्ध-गुच्छित। V3: पल्लीकृत (पान्ना, पाड़ा, पल्ली, नगला या ढाणी कहलाते; मध्य गंगा मैदान, छत्तीसगढ़, निचली हिमालयी घाटियाँ)। V4: परिक्षिप्त या एकाकी (पहाड़ी, वनीय क्षेत्र; मेघालय, उत्तराखंड, हिमाचल प्रदेश, केरल)।"
+    },
+    {
+     "block": "ch06-sort",
+     "en": "Sex ratio: females / males x 1,000 = 9.6 / 10.4 x 1,000 = about 923. Literacy rate: literates / population aged 7+ x 100 = 12.75 / 17 x 100 = 75 per cent. Decadal growth: (20 - 16) / 16 x 100 = 25 per cent.",
+     "hi": "लिंगानुपात: महिलाएँ / पुरुष x 1,000 = 9.6 / 10.4 x 1,000 = लगभग 923। साक्षरता दर: साक्षर / 7+ आयु की जनसंख्या x 100 = 12.75 / 17 x 100 = 75 प्रतिशत। दशकीय वृद्धि: (20 - 16) / 16 x 100 = 25 प्रतिशत।"
+    },
+    {
+     "block": "ch06-recall",
+     "en": "1 About 121 crore (1,210.9 million); 382 per sq km; 943; about 74 per cent; about 31 per cent urban. 2 Highest density: Bihar (1,106); highest sex ratio: Kerala (1,084). 3 Younger children are still learning to read and write, so counting them would understate the literacy of those who have had the chance to learn. 4 Population of at least 5,000; density of at least 400 per sq km; at least 75 per cent of male main workers in non-agricultural work. 5 Clustered, semi-clustered, hamleted, dispersed. 6 The growth boost a country can get when the share of working-age people is high and the share of dependants is low; it lasts only a few decades, until the population ages, and it pays off only if those people are healthy, skilled and employed.",
+     "hi": "1 लगभग 121 करोड़ (1,210.9 मिलियन); 382 प्रति वर्ग किमी; 943; लगभग 74 प्रतिशत; लगभग 31 प्रतिशत नगरीय। 2 सबसे अधिक घनत्व: बिहार (1,106); सबसे अधिक लिंगानुपात: केरल (1,084)। 3 छोटे बच्चे अभी पढ़ना-लिखना सीख रहे होते हैं, इसलिए उन्हें गिनने से उन लोगों की साक्षरता कम दिखेगी जिन्हें सीखने का मौक़ा मिल चुका है। 4 जनसंख्या कम से कम 5,000; घनत्व कम से कम 400 प्रति वर्ग किमी; कम से कम 75 प्रतिशत पुरुष मुख्य कामगार ग़ैर-कृषि काम में। 5 गुच्छित, अर्ध-गुच्छित, पल्लीकृत, परिक्षिप्त। 6 वह वृद्धि-लाभ जो किसी देश को तब मिल सकता है जब कामकाजी आयु के लोगों का हिस्सा अधिक और आश्रितों का कम हो; यह केवल कुछ दशक चलता है, जब तक आबादी बूढ़ी न हो, और तभी फलता है जब ये लोग स्वस्थ, कुशल और रोज़गार में हों।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Calculating literacy on the whole population, or giving the sex ratio as males per 1,000 females. In India, literacy is counted for those aged seven and above, and the sex ratio is females per 1,000 males.",
+    "hi": "पूरी जनसंख्या पर साक्षरता निकालना, या लिंगानुपात को प्रति 1,000 महिलाओं पर पुरुष बताना। भारत में साक्षरता सात वर्ष और अधिक आयु वालों के लिए गिनी जाती है, और लिंगानुपात प्रति 1,000 पुरुषों पर महिलाएँ है।"
+   },
+   "indianExample": {
+    "en": "Census 2027 began on 1 April 2026 with house-listing, the first Indian census to collect data digitally; population enumeration follows in early 2027.",
+    "hi": "जनगणना 2027 1 अप्रैल 2026 को मकान-सूचीकरण से शुरू हुई, आँकड़े डिजिटल रूप से जुटाने वाली पहली भारतीय जनगणना; जनसंख्या की गणना 2027 की शुरुआत में होगी।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. Figures for depths, heights and lengths differ slightly between books; learn the one in your NCERT and check new data years before the exam.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। गहराई, ऊँचाई और लंबाई के आँकड़े किताबों में थोड़े अलग होते हैं; अपनी NCERT वाला याद कीजिए और परीक्षा से पहले नए आँकड़ों के वर्ष जाँच लीजिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "Census of India 2011, Primary Census Abstract and 'Provisional Population Totals' (Office of the Registrar General and Census Commissioner)",
+     "url": "https://censusindia.gov.in/",
+     "opened": null,
+     "what": "Population, density, sex ratio, literacy, urban share, census town criteria"
+    },
+    {
+     "id": "s2",
+     "name": "Ministry of Home Affairs, notification and press release on Census 2027 house-listing (January and April 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2248021",
+     "opened": "2026-12-07",
+     "what": "House-listing 1 April to 30 September 2026; digital census"
+    },
+    {
+     "id": "s3",
+     "name": "National Family Health Survey 5 (2019-21), India Fact Sheet, Ministry of Health and Family Welfare",
+     "url": "https://rchiips.org/nfhs/",
+     "opened": null,
+     "what": "TFR 2.0; state figures"
+    },
+    {
+     "id": "s4",
+     "name": "NCERT, India: People and Economy (Class XII), chapters on population and human settlements",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": null,
+     "what": "Types of rural settlement; demographic transition"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Census 2027 house-listing from 1 April to 30 September 2026; first digital census (blocks ch06-fill1, example)",
+     "outcome": "checked 2026-12-07 against Ministry of Home Affairs notification and press reports of January and April 2026: correct as printed"
+    },
+    {
+     "fact": "Census 2011 state figures: Bihar density 1,106; Kerala sex ratio 1,084; child sex ratio 918 (927 in 2001)",
+     "outcome": "checked 2026-12-15: confirmed: Bihar 1,106; Kerala 1,084; India 943 and 382 (MoHFW National Health Profile 2018, https://cbhidghs.mohfw.gov.in/Ebook/National%20Health%20Profile-2018%20(e-Book)/files/assets/basic-html/page-39.html); child sex ratio 918 (927 in 2001) from the Census 2011 PCA (censusindia site not opened))"
+    },
+    {
+     "fact": "Census 2027 population enumeration reference date (reported 1 March 2027; 1 October 2026 for snow-bound areas)",
+     "outcome": "checked 2026-12-15: confirmed: reference 00:00 on 1 March 2027 (enumeration 25 Jan to 28 Feb 2027); snow-bound areas 1 Oct 2026, enumerated in September 2026; the book's 'population enumeration follows in early 2027' stands (Daily Pioneer, 30 Oct 2026, https://dailypioneer.com/amp/story/india/population-census-from-jan-25-to-feb-28-2027-reference-date-march-1)"
+    },
+    {
+     "fact": "NFHS-5 Bihar TFR (about 3.0)",
+     "outcome": "checked 2026-12-15: confirmed: 3.0 in NFHS-5 (3.4 in NFHS-4) (IIPS, NFHS-5 Bihar fact sheet, https://rchiips.org/nfhs/NFHS-5_FCTS/COMPENDIUM/Bihar.pdf)"
+    }
+   ]
+  }
+ ]
+}

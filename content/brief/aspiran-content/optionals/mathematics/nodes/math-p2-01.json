@@ -1,0 +1,285 @@
+{
+  "id": "math-p2-01",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mathematics",
+  "paper": 2,
+  "why": {
+    "en": "Group theory opens Mathematics Paper 2 and is asked every year: proofs about subgroups and cyclic groups, Lagrange's theorem and its corollaries, and examples that test definitions. This note gives the definitions, the subgroup tests, the structure of cyclic groups and a clean proof of Lagrange's theorem with standard consequences.",
+    "hi": "समूह सिद्धांत गणित पेपर 2 की शुरुआत है और हर साल पूछा जाता है: उपसमूहों और चक्रीय समूहों पर प्रमाण, लग्रांज प्रमेय और उसके उपप्रमेय, और परिभाषाएँ परखने वाले उदाहरण। यह नोट परिभाषाएँ, उपसमूह परीक्षण, चक्रीय समूहों की संरचना और लग्रांज प्रमेय का साफ़ प्रमाण मानक नतीजों के साथ देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Prove that every subgroup of a cyclic group is cyclic.",
+        "hi": "सिद्ध कीजिए कि चक्रीय समूह का हर उपसमूह चक्रीय होता है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "State and prove Lagrange's theorem. Is its converse true?",
+        "hi": "लग्रांज प्रमेय बताइए और सिद्ध कीजिए। क्या इसका विलोम सत्य है?"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Show that a group of prime order is cyclic.",
+        "hi": "दिखाइए कि अभाज्य कोटि का समूह चक्रीय होता है।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Groups\nA group is a set G with a binary operation that is closed and associative, has an identity e, and gives every element an inverse. If the operation is commutative the group is abelian. Examples: the integers under addition, non-zero rationals under multiplication, integers modulo n under addition, and the symmetric group S_n of permutations, which is non-abelian for n at least 3. The order of a group is its number of elements; the order of an element a is the least positive m with a^m = e.\nWhy is the set of all integers under multiplication not a group?\n\n2. Subgroups\nA non-empty subset H of G is a subgroup if it is a group under the same operation. One-step test: H is a subgroup if for all a, b in H, ab^(−1) is in H. For finite H, closure alone is enough. The intersection of subgroups is a subgroup, but the union usually is not; the union of two subgroups is a subgroup only if one contains the other. The centre Z(G), the elements commuting with all of G, is always a subgroup.\nWhy is closure alone enough for a finite subset?\n\n3. Cyclic groups\nG is cyclic if G = ⟨a⟩ for some generator a. Every cyclic group is abelian. An infinite cyclic group is isomorphic to the integers; a finite cyclic group of order n is isomorphic to integers modulo n. Every subgroup of a cyclic group is cyclic: if H is a non-trivial subgroup of ⟨a⟩, take the least positive m with a^m in H; by division, every a^k in H has k a multiple of m, so H = ⟨a^m⟩. A cyclic group of order n has exactly one subgroup of each order dividing n, and phi(n) generators, where phi is Euler's function.\nHow many generators does a cyclic group of order 12 have?\n\n4. Cosets and Lagrange's theorem\nFor a subgroup H and element a, the left coset aH is the set of all ah. Any two left cosets are either equal or disjoint, and each has the same number of elements as H, since h maps to ah one to one. So the cosets partition G into equal parts. Lagrange's theorem: if G is finite and H a subgroup, then |H| divides |G|, and |G| = [G : H] |H|, where [G : H] is the index.\nWhy do cosets give a partition of G?\n\n5. Consequences\nThe order of any element divides |G|, since it equals the order of the cyclic subgroup it generates. Hence a^|G| = e. A group of prime order p is cyclic, because any non-identity element has order p. Fermat's little theorem follows from the group of non-zero residues modulo p, and Euler's theorem from the units modulo n. The converse of Lagrange fails: the alternating group A_4 has order 12 but no subgroup of order 6.\nHow does Fermat's little theorem follow from Lagrange's theorem?",
+    "hi": "1. समूह\nसमूह एक समुच्चय G है जिस पर ऐसी द्विआधारी संक्रिया हो जो संवृत और साहचर्य हो, जिसमें तत्समक e हो, और हर अवयव का प्रतिलोम हो। अगर संक्रिया क्रमविनिमेय हो तो समूह आबेली है। उदाहरण: योग के तहत पूर्णांक, गुणन के तहत शून्येतर परिमेय संख्याएँ, योग के तहत n मापांक पूर्णांक, और क्रमचयों का सममित समूह S_n, जो n कम से कम 3 के लिए अनाबेली है। समूह की कोटि उसके अवयवों की संख्या है; अवयव a की कोटि वह सबसे छोटा धनात्मक m है जिसके लिए a^m = e हो।\nगुणन के तहत सभी पूर्णांकों का समुच्चय समूह क्यों नहीं है?\n\n2. उपसमूह\nG का अरिक्त उपसमुच्चय H उपसमूह है अगर वह उसी संक्रिया के तहत समूह हो। एक-चरण परीक्षण: H उपसमूह है अगर H के सभी a, b के लिए ab^(−1), H में हो। परिमित H के लिए केवल संवृतता काफ़ी है। उपसमूहों का सर्वनिष्ठ उपसमूह होता है, पर संघ आमतौर पर नहीं; दो उपसमूहों का संघ तभी उपसमूह है जब एक दूसरे में निहित हो। केंद्र Z(G), यानी G के सभी अवयवों से क्रमविनिमेय अवयव, हमेशा उपसमूह है।\nपरिमित उपसमुच्चय के लिए केवल संवृतता क्यों काफ़ी है?\n\n3. चक्रीय समूह\nG चक्रीय है अगर किसी जनक a के लिए G = ⟨a⟩ हो। हर चक्रीय समूह आबेली है। अनंत चक्रीय समूह पूर्णांकों से तुल्याकारी है; n कोटि का परिमित चक्रीय समूह n मापांक पूर्णांकों से तुल्याकारी है। चक्रीय समूह का हर उपसमूह चक्रीय है: अगर H, ⟨a⟩ का अतुच्छ उपसमूह है, तो सबसे छोटा धनात्मक m लें जिसके लिए a^m, H में हो; विभाजन से H में हर a^k के लिए k, m का गुणज है, इसलिए H = ⟨a^m⟩। n कोटि के चक्रीय समूह में n के हर भाजक की कोटि का ठीक एक उपसमूह होता है, और phi(n) जनक होते हैं, जहाँ phi ऑयलर फलन है।\n12 कोटि के चक्रीय समूह के कितने जनक होते हैं?\n\n4. सहसमुच्चय और लग्रांज प्रमेय\nउपसमूह H और अवयव a के लिए बायाँ सहसमुच्चय aH सभी ah का समुच्चय है। कोई भी दो बाएँ सहसमुच्चय या तो बराबर होते हैं या असंयुक्त, और हर एक में H जितने अवयव होते हैं, क्योंकि h से ah एकैकी है। इसलिए सहसमुच्चय G को बराबर हिस्सों में बाँटते हैं। लग्रांज प्रमेय: अगर G परिमित है और H उपसमूह, तो |H|, |G| को विभाजित करता है, और |G| = [G : H] |H|, जहाँ [G : H] सूचकांक है।\nसहसमुच्चय G का विभाजन क्यों देते हैं?\n\n5. परिणाम\nकिसी भी अवयव की कोटि |G| को विभाजित करती है, क्योंकि वह उसके जनित चक्रीय उपसमूह की कोटि के बराबर है। इसलिए a^|G| = e। अभाज्य कोटि p का समूह चक्रीय है, क्योंकि हर गैर-तत्समक अवयव की कोटि p है। फ़र्मा का लघु प्रमेय p मापांक शून्येतर अवशेषों के समूह से, और ऑयलर का प्रमेय n मापांक इकाइयों से निकलता है। लग्रांज का विलोम सत्य नहीं: प्रत्यावर्ती समूह A_4 की कोटि 12 है पर उसमें 6 कोटि का कोई उपसमूह नहीं।\nफ़र्मा का लघु प्रमेय लग्रांज प्रमेय से कैसे निकलता है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Group axioms; abelian; order of group and element.",
+      "Subgroup tests; union and intersection; centre.",
+      "Cyclic groups: subgroups cyclic; phi(n) generators.",
+      "Cosets, Lagrange; prime order cyclic; Fermat; A_4."
+    ],
+    "hi": [
+      "समूह अभिगृहीत; आबेली; समूह और अवयव की कोटि।",
+      "उपसमूह परीक्षण; संघ और सर्वनिष्ठ; केंद्र।",
+      "चक्रीय समूह: उपसमूह चक्रीय; phi(n) जनक।",
+      "सहसमुच्चय, लग्रांज; अभाज्य कोटि चक्रीय; फ़र्मा; A_4।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is a cyclic group?",
+        "hi": "चक्रीय समूह क्या है?"
+      },
+      "a": {
+        "en": "A group generated by a single element a, so every element is a power of a.",
+        "hi": "एक अवयव a से जनित समूह, जिसमें हर अवयव a की कोई घात है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a left coset?",
+        "hi": "बायाँ सहसमुच्चय क्या है?"
+      },
+      "a": {
+        "en": "For subgroup H and a in G, the set aH = {ah : h in H}.",
+        "hi": "उपसमूह H और G के a के लिए समुच्चय aH = {ah : h, H में}।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the index of a subgroup?",
+        "hi": "उपसमूह का सूचकांक क्या है?"
+      },
+      "a": {
+        "en": "The number of distinct left cosets of H in G, |G| / |H| for finite G.",
+        "hi": "G में H के भिन्न बाएँ सहसमुच्चयों की संख्या, परिमित G के लिए |G| / |H|।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare abelian and cyclic groups.",
+        "hi": "आबेली और चक्रीय समूहों की तुलना करें।"
+      },
+      "a": {
+        "en": "Every cyclic group is abelian, but not every abelian group is cyclic, e.g. the Klein four-group.",
+        "hi": "हर चक्रीय समूह आबेली है, पर हर आबेली समूह चक्रीय नहीं, जैसे क्लाइन चतुर्-समूह।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare the union and intersection of subgroups.",
+        "hi": "उपसमूहों के संघ और सर्वनिष्ठ की तुलना करें।"
+      },
+      "a": {
+        "en": "The intersection is always a subgroup; the union is one only if one subgroup contains the other.",
+        "hi": "सर्वनिष्ठ हमेशा उपसमूह है; संघ तभी जब एक उपसमूह दूसरे में निहित हो।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a non-abelian group of order 6.",
+        "hi": "6 कोटि का अनाबेली समूह बताएँ।"
+      },
+      "a": {
+        "en": "S_3, the permutations of three symbols.",
+        "hi": "S_3, तीन प्रतीकों के क्रमचय।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "List the generators of Z_8.",
+        "hi": "Z_8 के जनक बताएँ।"
+      },
+      "a": {
+        "en": "1, 3, 5 and 7, the residues coprime to 8.",
+        "hi": "1, 3, 5 और 7, यानी 8 से सहअभाज्य अवशेष।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Can a group of order 15 have an element of order 4?",
+        "hi": "क्या 15 कोटि के समूह में 4 कोटि का अवयव हो सकता है?"
+      },
+      "a": {
+        "en": "No; by Lagrange, element orders must divide 15.",
+        "hi": "नहीं; लग्रांज के अनुसार अवयवों की कोटि 15 को विभाजित करनी चाहिए।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Compute 3^100 mod 7 using Lagrange.",
+        "hi": "लग्रांज से 3^100 mod 7 निकालें।"
+      },
+      "a": {
+        "en": "3^6 = 1 mod 7; 100 = 6 x 16 + 4, so 3^100 = 3^4 = 81 = 4 mod 7.",
+        "hi": "3^6 = 1 mod 7; 100 = 6 x 16 + 4, इसलिए 3^100 = 3^4 = 81 = 4 mod 7।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "How many subgroups does Z_12 have?",
+        "hi": "Z_12 के कितने उपसमूह हैं?"
+      },
+      "a": {
+        "en": "Six, one for each divisor 1, 2, 3, 4, 6, 12.",
+        "hi": "छह, हर भाजक 1, 2, 3, 4, 6, 12 के लिए एक।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "The least positive exponent in H generates H.",
+        "hi": "H में सबसे छोटा धनात्मक घातांक H को जनित करता है।"
+      },
+      "headings": [
+        {
+          "en": "Set-up and trivial case.",
+          "hi": "व्यवस्था और तुच्छ स्थिति।"
+        },
+        {
+          "en": "Choose least m.",
+          "hi": "सबसे छोटा m चुनें।"
+        },
+        {
+          "en": "Division algorithm argument.",
+          "hi": "विभाजन कलन विधि का तर्क।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: H = ⟨a^m⟩.",
+        "hi": "निष्कर्ष: H = ⟨a^m⟩।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Cosets split G into equal pieces.",
+        "hi": "सहसमुच्चय G को बराबर टुकड़ों में बाँटते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Cosets equal or disjoint.",
+          "hi": "सहसमुच्चय बराबर या असंयुक्त।"
+        },
+        {
+          "en": "Each coset has |H| elements.",
+          "hi": "हर सहसमुच्चय में |H| अवयव।"
+        },
+        {
+          "en": "Counting gives the theorem.",
+          "hi": "गिनती से प्रमेय।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: A_4 counterexample to converse.",
+        "hi": "निष्कर्ष: विलोम का प्रति-उदाहरण A_4।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Prime order forces a single generator.",
+        "hi": "अभाज्य कोटि एक ही जनक को मजबूर करती है।"
+      },
+      "headings": [
+        {
+          "en": "Pick a non-identity element.",
+          "hi": "गैर-तत्समक अवयव चुनें।"
+        },
+        {
+          "en": "Lagrange gives order p.",
+          "hi": "लग्रांज से कोटि p।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: G = ⟨a⟩.",
+        "hi": "निष्कर्ष: G = ⟨a⟩।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Lagrange's 1771 work on solving polynomial equations contained the germ of the theorem now named after him.",
+      "hi": "लग्रांज के 1771 के बहुपद समीकरण हल करने वाले काम में उस प्रमेय का बीज था जो अब उनके नाम पर है।",
+      "source": "Lagrange, Réflexions sur la résolution algébrique des équations, 1770-71"
+    },
+    {
+      "en": "Galois used groups of permutations in 1830-32 to decide which polynomial equations are solvable by radicals.",
+      "hi": "गैलवा ने 1830-32 में क्रमचयों के समूहों से तय किया कि कौन-से बहुपद समीकरण मूलकों से हल हो सकते हैं।",
+      "source": "Galois, collected papers, published 1846"
+    },
+    {
+      "en": "The Rubik's cube group has about 4.3 x 10^19 elements, and every move sequence has a finite order.",
+      "hi": "रूबिक्स क्यूब समूह में लगभग 4.3 x 10^19 अवयव हैं, और हर चाल क्रम की कोटि परिमित है।",
+      "source": "Standard group theory references"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Évariste Galois",
+      "idea": {
+        "en": "The symmetries of a polynomial's roots form a group that decides its solvability.",
+        "hi": "बहुपद के मूलों की सममितियाँ एक समूह बनाती हैं जो उसकी हल-योग्यता तय करता है।"
+      }
+    }
+  ],
+  "links": [
+    "mathematics/math-p2-02",
+    "mathematics/math-p2-03",
+    "mathematics/math-p2-04"
+  ],
+  "diagram": {
+    "en": "A rectangle representing G divided into equal vertical strips, each strip a coset labelled H, aH, bH, cH, with H shaded and containing e; beside it a circle of 12 dots for Z_12 with arrows showing the subgroup generated by 3.",
+    "hi": "G को दर्शाता आयत बराबर लंबवत पट्टियों में बँटा, हर पट्टी एक सहसमुच्चय H, aH, bH, cH लिखी, H छायांकित और उसमें e; बगल में Z_12 के लिए 12 बिंदुओं का वृत्त, तीर 3 से जनित उपसमूह दिखाते हुए।"
+  },
+  "factsToCheck": [
+    "Rubik's cube group order 43,252,003,274,489,856,000",
+    "Lagrange 1770-71 attribution for the theorem's origin"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,196 @@
+{
+ "n": 364,
+ "id": "pm-kisan",
+ "title": "PM-KISAN: Direct Income Support",
+ "format": "fast",
+ "syllabusNodes": [
+  "gs3-3",
+  "gs2-5"
+ ],
+ "gsPaper": [
+  "gs3",
+  "gs2"
+ ],
+ "tone": "NEUTRAL",
+ "voice": "auto",
+ "endcard": {
+  "from": 1,
+  "line": "Paintings and diagrams: Aspiran"
+ },
+ "segments": [
+  {
+   "anim": {
+    "type": "cards",
+    "title": "Straight to the account",
+    "items": [
+     "Not seed, fertiliser or loans",
+     "Direct cash",
+     "No conditions"
+    ]
+   },
+   "say": "Not seed, fertiliser or loans, but cash. PM-KISAN gives farmers unconditional income support straight into their bank accounts.",
+   "art": "A farmer in a green wheat field looking at a basic mobile phone, seen from behind, morning light, medium shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "The basics",
+    "items": [
+     "Announced: Interim Budget 2019",
+     "Ministry: Agriculture and Farmers Welfare",
+     "Central Sector Scheme: Centre pays all"
+    ]
+   },
+   "say": "It was announced in the twenty nineteen interim budget. It is a Central Sector Scheme: the Centre pays it all, and states only identify and verify beneficiaries.",
+   "numbers": [
+    {
+     "text": "2019",
+     "sub": "Announced in the Interim Budget",
+     "word": "nineteen"
+    }
+   ],
+   "art": "A ledger and a pen on a wooden desk in a rural office, with a window looking out on fields, soft light, close shot, no readable text"
+  },
+  {
+   "anim": {
+    "type": "flow",
+    "title": "How the money reaches",
+    "items": [
+     "Rs 6,000 a year",
+     "Three equal instalments of Rs 2,000",
+     "Direct benefit transfer (DBT)",
+     "Aadhaar-linked account, e-KYC"
+    ]
+   },
+   "say": "Each eligible farm family gets six thousand rupees a year in three instalments of two thousand, sent by direct benefit transfer to an Aadhaar-linked account.",
+   "numbers": [
+    {
+     "text": "₹6,000",
+     "sub": "Per family per year",
+     "word": "thousand"
+    }
+   ],
+   "art": "A small rural bank branch with a short queue outside on a sunny morning, people seen from behind, wide shot, no signs"
+  },
+  {
+   "anim": {
+    "type": "compare",
+    "title": "How eligibility changed",
+    "left": {
+     "title": "At first",
+     "items": [
+      "Only small and marginal farmers",
+      "Up to two hectares"
+     ]
+    },
+    "right": {
+     "title": "From the 31 May 2019 decision",
+     "items": [
+      "All landholding farm families",
+      "Land ceiling removed"
+     ]
+    }
+   },
+   "say": "At first only farmers with up to two hectares qualified. Within twenty nineteen, the limit was removed to cover all landholding farm families.",
+   "art": "Patchwork of small and large green fields divided by earthen bunds, seen from above, soft morning light, aerial view"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "Who is left out?",
+    "items": [
+     "Institutional landholders",
+     "Income tax payers",
+     "Constitutional post holders, ministers, MPs, MLAs",
+     "Professionals such as doctors, engineers, lawyers"
+    ]
+   },
+   "say": "Some are excluded: institutional landholders, income tax payers, holders of constitutional posts, and registered professionals like doctors, engineers and lawyers.",
+   "art": "An empty office with a lawyer's black coat hanging on a chair and law books on a shelf, soft window light, medium shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "The big gap",
+    "items": [
+     "Based on land records",
+     "Tenant farmers left out",
+     "Landless labourers left out"
+    ]
+   },
+   "say": "The big gap: it rests on land records. Tenant farmers and landless labourers, often the poorest, are left out.",
+   "art": "Farm workers bending to plant paddy seedlings in a flooded field at sunrise, seen from a distance, wide shot"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "Points of debate",
+    "items": [
+     "Direct cash: less leakage",
+     "Small amount, eroded by inflation",
+     "Digital land records needed"
+    ]
+   },
+   "say": "Supporters say direct cash cuts out middlemen. Critics say the amount is small. Both agree clean land records are the key to success.",
+   "art": "A clerk's desk with old cloth-bound land record registers beside a computer, soft light, close shot, no readable text"
+  },
+  {
+   "anim": {
+    "type": "cards",
+    "title": "For your answer",
+    "items": [
+     "Central Sector Scheme, DBT",
+     "Eligibility and exclusions",
+     "Question of tenant farmers"
+    ]
+   },
+   "say": "For GS Three and Two: Central Sector Scheme, direct benefit transfer, eligibility and exclusions, and the question of tenant farmers.",
+   "art": "Rows of crops beside an irrigation channel glowing in golden evening light, a lone tree in the distance, wide landscape shot"
+  },
+  {
+   "end": true
+  }
+ ],
+ "sources": [
+  "Interim Union Budget 2019-20, Budget Speech: announcement of PM-KISAN income support of Rs 6,000 a year in three instalments",
+  "Ministry of Agriculture and Farmers Welfare, PM-KISAN operational guidelines and pmkisan.gov.in: Central Sector Scheme, DBT in three instalments, exclusion criteria, state role in identifying beneficiaries",
+  "PIB, Cabinet decision of 31 May 2019: extension of PM-KISAN to all landholding farmer families irrespective of land size"
+ ],
+ "quiz": [
+  {
+   "q": "What type of scheme is PM-KISAN?",
+   "options": [
+    "A Centrally Sponsored Scheme with 60:40 sharing",
+    "A Central Sector Scheme, fully paid by the Centre",
+    "A state scheme",
+    "An insurance scheme"
+   ],
+   "answerIndex": 1,
+   "why": "PM-KISAN is a Central Sector Scheme; the Centre pays all, states identify and verify."
+  },
+  {
+   "q": "Who does not get PM-KISAN benefits?",
+   "options": [
+    "Farmers with less than two hectares",
+    "Women landholders",
+    "Income tax payers",
+    "Farmers in the North East"
+   ],
+   "answerIndex": 2,
+   "why": "Income tax payers are on the exclusion list."
+  },
+  {
+   "q": "What is seen as PM-KISAN's biggest structural gap?",
+   "options": [
+    "Money is given in cash by hand",
+    "It is based on land records, so tenant farmers are left out",
+    "States pay half the money",
+    "It is only for wheat farmers"
+   ],
+   "answerIndex": 1,
+   "why": "The scheme is based on landholding; tenant farmers and landless labourers are not eligible."
+  }
+ ],
+ "reviewNote": "English written fresh from the Hindi draft, December 2026. Check: announced in the Interim Budget 2019, Central Sector Scheme, Rs 6,000 a year in three instalments, DBT to Aadhaar-linked accounts with e-KYC, the 31 May 2019 decision removing the two-hectare limit, and the exclusion list. Moving facts: instalment count and beneficiary numbers are not given.",
+ "status": "draft"
+}

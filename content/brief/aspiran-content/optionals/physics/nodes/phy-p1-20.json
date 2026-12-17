@@ -1,0 +1,300 @@
+{
+  "id": "phy-p1-20",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "physics",
+  "paper": 1,
+  "why": {
+    "en": "Maxwell's equations sit at the centre of Paper 1 electromagnetism. Questions ask you to write them in differential and integral form, explain displacement current, derive the wave equation and the speed of light, and state the Poynting theorem. This note covers each step and the physical meaning examiners look for.",
+    "hi": "मैक्सवेल समीकरण पेपर 1 के विद्युत-चुंबकत्व के केंद्र में हैं। प्रश्न इन्हें अवकल और समाकल रूप में लिखने, विस्थापन धारा समझाने, तरंग समीकरण और प्रकाश की चाल निकालने, और पॉयंटिंग प्रमेय बताने को कहते हैं। यह नोट हर चरण और परीक्षक की अपेक्षित भौतिक व्याख्या देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Write Maxwell's equations in differential and integral forms and explain the physical meaning of each.",
+        "hi": "मैक्सवेल समीकरण अवकल और समाकल रूप में लिखिए और हर एक का भौतिक अर्थ समझाइए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "What is displacement current? Show why Maxwell needed it to make Ampère's law consistent with charge conservation.",
+        "hi": "विस्थापन धारा क्या है? दिखाइए कि एम्पियर नियम को आवेश संरक्षण से संगत बनाने के लिए मैक्सवेल को इसकी ज़रूरत क्यों पड़ी।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Derive the electromagnetic wave equation in free space and show that the speed of the waves equals 1/sqrt(μ0ε0).",
+        "hi": "मुक्त आकाश में विद्युत-चुंबकीय तरंग समीकरण निकालिए और दिखाइए कि तरंगों की चाल 1/sqrt(μ0ε0) है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 250
+    }
+  ],
+  "note": {
+    "en": "1. The four equations\nIn differential form: div E = ρ/ε0 (Gauss's law), div B = 0 (no magnetic monopoles), curl E = −∂B/∂t (Faraday's law), and curl B = μ0 J + μ0ε0 ∂E/∂t (Ampère-Maxwell law). By the divergence and Stokes theorems each has an integral form: the flux of E through a closed surface equals enclosed charge over ε0; the flux of B through a closed surface is zero; the line integral of E round a loop equals minus the rate of change of magnetic flux; and the line integral of B equals μ0 times conduction plus displacement current.\nWhat does div B = 0 say about magnetic field lines?\n\n2. Displacement current\nAmpère's original law curl B = μ0 J implies div J = 0, because the divergence of a curl is zero. But the continuity equation says div J = −∂ρ/∂t, which is non-zero when charge piles up, as on a charging capacitor. Maxwell added the term ε0 ∂E/∂t, the displacement current density. With Gauss's law, the divergence of J + ε0 ∂E/∂t is zero, so the law now agrees with charge conservation. Between capacitor plates there is no conduction current, yet a magnetic field exists, produced by the changing E.\nWhy did Ampère's original law fail for a charging capacitor?\n\n3. The wave equation\nIn free space ρ = 0 and J = 0. Take the curl of Faraday's law and use curl curl E = grad div E − ∇^2E with div E = 0. This gives ∇^2E = μ0ε0 ∂^2E/∂t^2, and B obeys the same equation. The wave speed is c = 1/sqrt(μ0ε0), close to 3 × 10^8 m/s, the measured speed of light. Maxwell concluded in the 1860s that light is an electromagnetic wave. E and B are perpendicular to each other and to the direction of travel, so the waves are transverse, and |E| = c|B|.\nHow did the value of 1/sqrt(μ0ε0) identify light as electromagnetic?\n\n4. Energy and the Poynting theorem\nThe energy density of the field is u = (ε0E^2 + B^2/μ0)/2. The Poynting vector S = (E × B)/μ0 gives the energy flow per unit area per second. Poynting's theorem says the rate of decrease of field energy in a volume equals the energy flowing out through its surface plus the work done on charges inside, J · E. For sunlight at Earth the average intensity is about 1.36 kW/m^2.\nWhat does the J · E term represent?\n\n5. Experimental confirmation and reach\nHertz produced and detected electromagnetic waves in 1887-88, showing reflection, refraction and polarisation like light. J. C. Bose in Kolkata worked with millimetre waves in the 1890s. The equations underlie radio, radar, optical fibres and mobile networks, and their Lorentz invariance led Einstein to special relativity.\nHow did Hertz's experiments confirm Maxwell's prediction?",
+    "hi": "1. चार समीकरण\nअवकल रूप में: div E = ρ/ε0 (गाउस नियम), div B = 0 (कोई चुंबकीय एकध्रुव नहीं), curl E = −∂B/∂t (फ़ैराडे नियम), और curl B = μ0 J + μ0ε0 ∂E/∂t (एम्पियर-मैक्सवेल नियम)। अपसरण और स्टोक्स प्रमेयों से हर एक का समाकल रूप है: बंद सतह से E का फ़्लक्स परिबद्ध आवेश बटा ε0 है; बंद सतह से B का फ़्लक्स शून्य है; लूप के चारों ओर E का रेखा समाकल चुंबकीय फ़्लक्स के परिवर्तन की दर का ऋणात्मक है; और B का रेखा समाकल μ0 गुणा चालन और विस्थापन धारा है।\ndiv B = 0 चुंबकीय क्षेत्र रेखाओं के बारे में क्या कहता है?\n\n2. विस्थापन धारा\nएम्पियर का मूल नियम curl B = μ0 J से div J = 0 निकलता है, क्योंकि कर्ल का अपसरण शून्य होता है। पर सांतत्य समीकरण कहता है div J = −∂ρ/∂t, जो आवेश जमा होने पर शून्य नहीं होता, जैसे आवेशित होते संधारित्र पर। मैक्सवेल ने ε0 ∂E/∂t पद जोड़ा, जो विस्थापन धारा घनत्व है। गाउस नियम के साथ J + ε0 ∂E/∂t का अपसरण शून्य है, इसलिए नियम अब आवेश संरक्षण से मेल खाता है। संधारित्र की प्लेटों के बीच कोई चालन धारा नहीं, फिर भी चुंबकीय क्षेत्र होता है, जो बदलते E से बनता है।\nआवेशित होते संधारित्र के लिए एम्पियर का मूल नियम क्यों विफल हुआ?\n\n3. तरंग समीकरण\nमुक्त आकाश में ρ = 0 और J = 0। फ़ैराडे नियम का कर्ल लें और div E = 0 के साथ curl curl E = grad div E − ∇^2E लगाएँ। इससे ∇^2E = μ0ε0 ∂^2E/∂t^2 मिलता है, और B भी यही समीकरण मानता है। तरंग की चाल c = 1/sqrt(μ0ε0) है, लगभग 3 × 10^8 m/s, जो प्रकाश की मापी गई चाल है। मैक्सवेल ने 1860 के दशक में निष्कर्ष निकाला कि प्रकाश विद्युत-चुंबकीय तरंग है। E और B एक-दूसरे और गति की दिशा के लंबवत हैं, इसलिए तरंगें अनुप्रस्थ हैं, और |E| = c|B|।\n1/sqrt(μ0ε0) के मान ने प्रकाश को विद्युत-चुंबकीय कैसे बताया?\n\n4. ऊर्जा और पॉयंटिंग प्रमेय\nक्षेत्र का ऊर्जा घनत्व u = (ε0E^2 + B^2/μ0)/2 है। पॉयंटिंग सदिश S = (E × B)/μ0 प्रति इकाई क्षेत्रफल प्रति सेकंड ऊर्जा प्रवाह देता है। पॉयंटिंग प्रमेय कहता है कि किसी आयतन में क्षेत्र ऊर्जा के घटने की दर उसकी सतह से बाहर जाती ऊर्जा और अंदर के आवेशों पर किए गए कार्य J · E के योग के बराबर है। पृथ्वी पर धूप की औसत तीव्रता लगभग 1.36 kW/m^2 है।\nJ · E पद क्या दर्शाता है?\n\n5. प्रायोगिक पुष्टि और पहुँच\nहर्ट्ज़ ने 1887-88 में विद्युत-चुंबकीय तरंगें बनाईं और पकड़ीं, और प्रकाश की तरह परावर्तन, अपवर्तन और ध्रुवण दिखाया। कोलकाता में जे. सी. बोस ने 1890 के दशक में मिलीमीटर तरंगों पर काम किया। ये समीकरण रेडियो, रडार, प्रकाशीय तंतु और मोबाइल नेटवर्क की नींव हैं, और इनकी लोरेंट्ज़ अपरिवर्तिता ने आइंस्टीन को विशेष सापेक्षता तक पहुँचाया।\nहर्ट्ज़ के प्रयोगों ने मैक्सवेल की भविष्यवाणी की पुष्टि कैसे की?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Four equations, differential and integral; meanings.",
+      "Displacement current; continuity equation; capacitor.",
+      "Wave equation; c = 1/sqrt(μ0ε0); transverse; |E| = c|B|.",
+      "Poynting vector and theorem; Hertz; Bose."
+    ],
+    "hi": [
+      "चार समीकरण, अवकल और समाकल; अर्थ।",
+      "विस्थापन धारा; सांतत्य समीकरण; संधारित्र।",
+      "तरंग समीकरण; c = 1/sqrt(μ0ε0); अनुप्रस्थ; |E| = c|B|।",
+      "पॉयंटिंग सदिश और प्रमेय; हर्ट्ज़; बोस।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is displacement current?",
+        "hi": "विस्थापन धारा क्या है?"
+      },
+      "a": {
+        "en": "The term ε0 ∂E/∂t, which acts like a current in producing B wherever E changes.",
+        "hi": "पद ε0 ∂E/∂t, जो जहाँ भी E बदलता है वहाँ B बनाने में धारा की तरह काम करता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the Poynting vector?",
+        "hi": "पॉयंटिंग सदिश क्या है?"
+      },
+      "a": {
+        "en": "S = (E × B)/μ0, the energy flow per unit area per unit time.",
+        "hi": "S = (E × B)/μ0, प्रति इकाई क्षेत्रफल प्रति इकाई समय ऊर्जा प्रवाह।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "State Faraday's law in differential form.",
+        "hi": "फ़ैराडे नियम अवकल रूप में बताएँ।"
+      },
+      "a": {
+        "en": "curl E = −∂B/∂t.",
+        "hi": "curl E = −∂B/∂t।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare Gauss's laws for E and B.",
+        "hi": "E और B के गाउस नियमों की तुलना करें।"
+      },
+      "a": {
+        "en": "E flux equals charge over ε0; B flux through any closed surface is zero, as no monopoles exist.",
+        "hi": "E फ़्लक्स आवेश बटा ε0 है; किसी भी बंद सतह से B फ़्लक्स शून्य है, क्योंकि एकध्रुव नहीं होते।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare conduction and displacement current.",
+        "hi": "चालन और विस्थापन धारा की तुलना करें।"
+      },
+      "a": {
+        "en": "Conduction is moving charge; displacement is a changing E field, yet both produce B.",
+        "hi": "चालन चलता आवेश है; विस्थापन बदलता E क्षेत्र, फिर भी दोनों B बनाते हैं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Who first generated radio waves in a laboratory?",
+        "hi": "प्रयोगशाला में पहली बार रेडियो तरंगें किसने बनाईं?"
+      },
+      "a": {
+        "en": "Heinrich Hertz, 1887-88.",
+        "hi": "हाइनरिख़ हर्ट्ज़, 1887-88।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give an Indian pioneer of microwave research.",
+        "hi": "माइक्रोवेव शोध के भारतीय अग्रदूत का नाम बताएँ।"
+      },
+      "a": {
+        "en": "J. C. Bose, who studied millimetre waves in the 1890s.",
+        "hi": "जे. सी. बोस, जिन्होंने 1890 के दशक में मिलीमीटर तरंगों पर काम किया।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "If E = 300 V/m in a wave, what is B?",
+        "hi": "तरंग में E = 300 V/m हो तो B क्या है?"
+      },
+      "a": {
+        "en": "B = E/c = 1 μT.",
+        "hi": "B = E/c = 1 μT।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Where is displacement current largest in an AC capacitor circuit?",
+        "hi": "AC संधारित्र परिपथ में विस्थापन धारा कहाँ सबसे ज़्यादा है?"
+      },
+      "a": {
+        "en": "Between the plates, where it equals the conduction current in the wires.",
+        "hi": "प्लेटों के बीच, जहाँ यह तारों की चालन धारा के बराबर है।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Why can't static charges radiate?",
+        "hi": "स्थिर आवेश विकिरण क्यों नहीं करते?"
+      },
+      "a": {
+        "en": "Radiation needs time-varying fields; only accelerated charges produce them.",
+        "hi": "विकिरण के लिए समय के साथ बदलते क्षेत्र चाहिए; केवल त्वरित आवेश ये बनाते हैं।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Four laws, two forms, one meaning each.",
+        "hi": "चार नियम, दो रूप, हर एक का एक अर्थ।"
+      },
+      "headings": [
+        {
+          "en": "Gauss for E.",
+          "hi": "E के लिए गाउस।"
+        },
+        {
+          "en": "Gauss for B.",
+          "hi": "B के लिए गाउस।"
+        },
+        {
+          "en": "Faraday.",
+          "hi": "फ़ैराडे।"
+        },
+        {
+          "en": "Ampère-Maxwell.",
+          "hi": "एम्पियर-मैक्सवेल।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: unify optics and electricity.",
+        "hi": "निष्कर्ष: प्रकाशिकी और विद्युत का एकीकरण।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Ampère's law clashes with continuity.",
+        "hi": "एम्पियर नियम सांतत्य से टकराता है।"
+      },
+      "headings": [
+        {
+          "en": "Divergence argument.",
+          "hi": "अपसरण तर्क।"
+        },
+        {
+          "en": "Capacitor paradox.",
+          "hi": "संधारित्र विरोधाभास।"
+        },
+        {
+          "en": "Maxwell's term.",
+          "hi": "मैक्सवेल का पद।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: predicts waves.",
+        "hi": "निष्कर्ष: तरंगों की भविष्यवाणी।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Curl of curl gives the wave equation.",
+        "hi": "कर्ल का कर्ल तरंग समीकरण देता है।"
+      },
+      "headings": [
+        {
+          "en": "Free-space equations.",
+          "hi": "मुक्त आकाश समीकरण।"
+        },
+        {
+          "en": "Vector identity.",
+          "hi": "सदिश सर्वसमिका।"
+        },
+        {
+          "en": "Wave equation and c.",
+          "hi": "तरंग समीकरण और c।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: transverse, |E| = c|B|.",
+        "hi": "निष्कर्ष: अनुप्रस्थ, |E| = c|B|।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Maxwell's 1865 paper 'A Dynamical Theory of the Electromagnetic Field' predicted waves moving at the speed of light.",
+      "hi": "मैक्सवेल के 1865 के शोधपत्र 'A Dynamical Theory of the Electromagnetic Field' ने प्रकाश की चाल से चलती तरंगों की भविष्यवाणी की।",
+      "source": "Philosophical Transactions of the Royal Society, 1865"
+    },
+    {
+      "en": "J. C. Bose demonstrated millimetre-wave signalling in Kolkata in 1895, using a horn antenna and a galena detector.",
+      "hi": "जे. सी. बोस ने 1895 में कोलकाता में हॉर्न एंटीना और गैलेना संसूचक से मिलीमीटर तरंग संकेतन दिखाया।",
+      "source": "IEEE milestone, J. C. Bose millimetre waves"
+    },
+    {
+      "en": "Solar panels are rated using the solar constant of about 1361 W/m^2 above the atmosphere, a Poynting flux.",
+      "hi": "सौर पैनलों का आकलन वायुमंडल के ऊपर लगभग 1361 W/m^2 के सौर स्थिरांक से होता है, जो एक पॉयंटिंग फ़्लक्स है।",
+      "source": "Kopp and Lean, Geophysical Research Letters, 2011"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "James Clerk Maxwell",
+      "idea": {
+        "en": "Electricity, magnetism and light are one field described by four equations.",
+        "hi": "विद्युत, चुंबकत्व और प्रकाश एक ही क्षेत्र हैं, जिसका वर्णन चार समीकरण करते हैं।"
+      }
+    },
+    {
+      "name": "Michael Faraday",
+      "idea": {
+        "en": "A changing magnetic field induces an electric field; fields are physical, not just bookkeeping.",
+        "hi": "बदलता चुंबकीय क्षेत्र विद्युत क्षेत्र प्रेरित करता है; क्षेत्र भौतिक हैं, केवल हिसाब नहीं।"
+      }
+    }
+  ],
+  "links": [
+    "physics/phy-p1-21",
+    "physics/phy-p1-16",
+    "physics/phy-p1-07"
+  ],
+  "diagram": {
+    "en": "A charging parallel-plate capacitor with wires carrying current I; between the plates arrows for changing E and circular B loops around; at right, a plane wave with E vertical, B horizontal and arrow of travel.",
+    "hi": "आवेशित होता समांतर प्लेट संधारित्र, तारों में धारा I; प्लेटों के बीच बदलते E के तीर और चारों ओर वृत्ताकार B लूप; दाईं ओर समतल तरंग, E ऊर्ध्वाधर, B क्षैतिज और गति का तीर।"
+  },
+  "factsToCheck": [
+    "Bose millimetre-wave demonstration year 1895 and IEEE milestone wording",
+    "Solar constant 1361 W/m^2 (Kopp and Lean 2011)"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

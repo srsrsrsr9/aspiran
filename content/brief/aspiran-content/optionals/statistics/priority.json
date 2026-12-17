@@ -1,0 +1,343 @@
+{
+  "id": "opt-statistics-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "statistics",
+  "scope": {
+    "en": "The 25 Statistics nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "सांख्यिकी के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "stat-p1-07",
+      "paper": 1,
+      "title": {
+        "en": "Properties of estimators: consistency, unbiasedness, efficiency, sufficiency, completeness; exponential family",
+        "hi": "आकलकों के गुण: संगति, अनभिनतता, दक्षता, पर्याप्तता, पूर्णता; चरघातांकी कुल"
+      },
+      "why": {
+        "en": "Properties of estimators are the base of inference questions.",
+        "hi": "आकलकों के गुण अनुमिति सवालों का आधार हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "stat-p1-11",
+      "paper": 1,
+      "title": {
+        "en": "Testing hypotheses: MP and UMP tests, Neyman-Pearson lemma, monotone likelihood ratio, UMPU tests",
+        "hi": "परिकल्पना परीक्षण: MP और UMP परीक्षण, नेमन-पियर्सन प्रमेयिका, एकदिष्ट संभाविता अनुपात, UMPU परीक्षण"
+      },
+      "why": {
+        "en": "The Neyman-Pearson lemma is asked almost every year.",
+        "hi": "नेमन-पियर्सन प्रमेयिका लगभग हर साल पूछी जाती है।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "stat-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Generating functions, characteristic function, inversion theorem and the central limit theorem",
+        "hi": "जनक फलन, अभिलक्षणिक फलन, प्रतिलोमन प्रमेय और केंद्रीय सीमा प्रमेय"
+      },
+      "why": {
+        "en": "The central limit theorem and generating functions are core probability.",
+        "hi": "केंद्रीय सीमा प्रमेय और जनक फलन प्रायिकता का केंद्र हैं।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "stat-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "Finite population sampling; simple random, stratified and systematic sampling",
+        "hi": "परिमित समष्टि प्रतिचयन; सरल यादृच्छिक, स्तरित और क्रमबद्ध प्रतिचयन"
+      },
+      "why": {
+        "en": "Stratified and systematic sampling are standard questions.",
+        "hi": "स्तरित और क्रमबद्ध प्रतिचयन मानक सवाल हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "stat-p1-23",
+      "paper": 1,
+      "title": {
+        "en": "Fixed, random and mixed effects models; CRD, RBD and LSD",
+        "hi": "स्थिर, यादृच्छिक और मिश्रित प्रभाव मॉडल; CRD, RBD और LSD"
+      },
+      "why": {
+        "en": "CRD, RBD and LSD analyses are reliable marks.",
+        "hi": "CRD, RBD और LSD विश्लेषण भरोसेमंद अंक देते हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "stat-p1-08",
+      "paper": 1,
+      "title": {
+        "en": "UMVU estimation: Rao-Blackwell, Lehmann-Scheffe and the Cramer-Rao inequality",
+        "hi": "UMVU आकलन: राव-ब्लैकवेल, लेहमन-शेफ़े और क्रैमर-राव असमिका"
+      },
+      "why": {
+        "en": "Rao-Blackwell and Cramer-Rao recur often.",
+        "hi": "राव-ब्लैकवेल और क्रैमर-राव अक्सर आते हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "stat-p2-01",
+      "paper": 2,
+      "title": {
+        "en": "Control charts for variables and attributes; cumulative sum chart",
+        "hi": "चरों और गुणों के लिए नियंत्रण चार्ट; संचयी योग चार्ट"
+      },
+      "why": {
+        "en": "Control charts open the industrial statistics section.",
+        "hi": "नियंत्रण चार्ट औद्योगिक सांख्यिकी भाग की शुरुआत हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "stat-p2-05",
+      "paper": 2,
+      "title": {
+        "en": "Linear programming: simplex, two-phase and big-M; duality and sensitivity; transportation and assignment",
+        "hi": "रैखिक प्रोग्रामन: सिम्प्लेक्स, द्विप्रावस्था और बिग-M; द्वैतता और संवेदनशीलता; परिवहन और नियतन"
+      },
+      "why": {
+        "en": "LP and duality are frequent optimisation questions.",
+        "hi": "LP और द्वैतता आम इष्टतमीकरण सवाल हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "stat-p2-11",
+      "paper": 2,
+      "title": {
+        "en": "Index numbers: Laspeyres, Paasche, Fisher, chain-base; WPI, CPI, agricultural and industrial production; tests",
+        "hi": "सूचकांक: लास्पेयर्स, पाशे, फ़िशर, शृंखला-आधार; थोक और उपभोक्ता मूल्य, कृषि और औद्योगिक उत्पादन सूचकांक; परीक्षण"
+      },
+      "why": {
+        "en": "Index numbers link to India's official statistics.",
+        "hi": "सूचकांक भारत की शासकीय सांख्यिकी से जुड़ते हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "stat-p2-16",
+      "paper": 2,
+      "title": {
+        "en": "Life tables: complete and abridged, construction and uses",
+        "hi": "जीवन सारणियाँ: पूर्ण और संक्षिप्त, निर्माण और उपयोग"
+      },
+      "why": {
+        "en": "Life tables are a classic demography question.",
+        "hi": "जीवन सारणियाँ जनांकिकी का प्रसिद्ध सवाल है।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "stat-p1-09",
+      "paper": 1,
+      "title": {
+        "en": "Methods of estimation: moments, maximum likelihood, least squares, minimum chi-square",
+        "hi": "आकलन की विधियाँ: आघूर्ण, अधिकतम संभाविता, न्यूनतम वर्ग, न्यूनतम काई-वर्ग"
+      },
+      "why": {
+        "en": "Maximum likelihood estimation is asked regularly.",
+        "hi": "अधिकतम संभाविता आकलन नियमित पूछा जाता है।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "stat-p2-08",
+      "paper": 2,
+      "title": {
+        "en": "Markov chains, Poisson process and queuing theory",
+        "hi": "मार्कोव शृंखलाएँ, प्वासों प्रक्रम और पंक्ति सिद्धांत"
+      },
+      "why": {
+        "en": "Markov chains and queues are steady Paper 2 questions.",
+        "hi": "मार्कोव शृंखलाएँ और पंक्तियाँ पेपर 2 के स्थायी सवाल हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "stat-p2-12",
+      "paper": 2,
+      "title": {
+        "en": "Econometrics: OLS and GLS; multicollinearity, autocorrelation and heteroscedasticity",
+        "hi": "अर्थमिति: OLS और GLS; बहुसंरेखता, स्वसहसंबंध और विषमविचालिता"
+      },
+      "why": {
+        "en": "Multicollinearity and autocorrelation are frequent.",
+        "hi": "बहुसंरेखता और स्वसहसंबंध अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "stat-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "India's official statistical system: agencies, methods, reliability and publications",
+        "hi": "भारत की शासकीय सांख्यिकी प्रणाली: एजेंसियाँ, विधियाँ, विश्वसनीयता और प्रकाशन"
+      },
+      "why": {
+        "en": "Official statistics in India is a direct, frequent question.",
+        "hi": "भारत की शासकीय सांख्यिकी सीधा, आम सवाल है।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "stat-p1-13",
+      "paper": 1,
+      "title": {
+        "en": "Non-parametric tests: Kolmogorov-Smirnov, sign, Wilcoxon, run, Mann-Whitney and median tests",
+        "hi": "अप्राचलिक परीक्षण: कोल्मोगोरोव-स्मिर्नोव, चिह्न, विलकॉक्सन, रन, मान-व्हिटनी और माध्यिका परीक्षण"
+      },
+      "why": {
+        "en": "Non-parametric tests are short, scoring questions.",
+        "hi": "अप्राचलिक परीक्षण छोटे, अंक देने वाले सवाल हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "stat-p1-04",
+      "paper": 1,
+      "title": {
+        "en": "Modes of convergence; Chebyshev's inequality; weak and strong laws of large numbers; Kolmogorov's theorems",
+        "hi": "अभिसरण के प्रकार; चेबीशेव असमिका; बड़ी संख्याओं के दुर्बल और प्रबल नियम; कोल्मोगोरोव प्रमेय"
+      },
+      "why": {
+        "en": "Laws of large numbers are standard probability theory.",
+        "hi": "बड़ी संख्याओं के नियम मानक प्रायिकता सिद्धांत हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "stat-p2-02",
+      "paper": 2,
+      "title": {
+        "en": "Acceptance sampling plans: OC, ASN, AOQ and ATI curves; AQL, LTPD, AOQL; Dodge-Romig tables",
+        "hi": "स्वीकृति प्रतिचयन योजनाएँ: OC, ASN, AOQ और ATI वक्र; AQL, LTPD, AOQL; डॉज-रोमिग सारणियाँ"
+      },
+      "why": {
+        "en": "OC curves and sampling plans are asked often.",
+        "hi": "OC वक्र और प्रतिचयन योजनाएँ अक्सर पूछी जाती हैं।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "stat-p1-15",
+      "paper": 1,
+      "title": {
+        "en": "Linear models, least squares and the Gauss-Markov theorem",
+        "hi": "रैखिक मॉडल, न्यूनतम वर्ग और गाउस-मार्कोव प्रमेय"
+      },
+      "why": {
+        "en": "Gauss-Markov theory is the base of linear inference.",
+        "hi": "गाउस-मार्कोव सिद्धांत रैखिक अनुमिति का आधार है।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "stat-p2-10",
+      "paper": 2,
+      "title": {
+        "en": "Time series: trend, seasonal and cyclical components; Box-Jenkins and ARIMA models; forecasting",
+        "hi": "काल श्रेणी: प्रवृत्ति, मौसमी और चक्रीय घटक; बॉक्स-जेनकिंस और ARIMA मॉडल; पूर्वानुमान"
+      },
+      "why": {
+        "en": "ARIMA and forecasting are rising topics.",
+        "hi": "ARIMA और पूर्वानुमान बढ़ते विषय हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "stat-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Demographic data sources; vital rates and ratios; measures of fertility, reproduction, morbidity and standardised death rates",
+        "hi": "जनांकिकीय आँकड़ों के स्रोत; जैव दरें और अनुपात; प्रजनन, पुनरुत्पादन, रुग्णता और मानकीकृत मृत्यु दर के माप"
+      },
+      "why": {
+        "en": "Fertility and mortality measures are frequent.",
+        "hi": "प्रजनन और मृत्यु माप आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "stat-p1-25",
+      "paper": 1,
+      "title": {
+        "en": "Factorial experiments, confounding, split-plot and lattice designs; transformations; Duncan's test",
+        "hi": "बहुउपादानी प्रयोग, संकरण, विभक्त भूखंड और जालक अभिकल्पनाएँ; रूपांतरण; डंकन परीक्षण"
+      },
+      "why": {
+        "en": "Factorial designs and confounding recur.",
+        "hi": "बहुउपादानी अभिकल्पना और संकरण बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "stat-p1-14",
+      "paper": 1,
+      "title": {
+        "en": "Wald's SPRT: OC and ASN functions and Wald's fundamental identity",
+        "hi": "वाल्ड का SPRT: OC और ASN फलन और वाल्ड की मूल सर्वसमिका"
+      },
+      "why": {
+        "en": "SPRT is a regular sequential analysis question.",
+        "hi": "SPRT नियमित अनुक्रमिक विश्लेषण सवाल है।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "stat-p2-03",
+      "paper": 2,
+      "title": {
+        "en": "Reliability: failure rate, series and parallel systems, renewal, failure models, life testing",
+        "hi": "विश्वसनीयता: विफलता दर, श्रेणी और समांतर तंत्र, नवीकरण, विफलता मॉडल, आयु परीक्षण"
+      },
+      "why": {
+        "en": "Reliability of systems is a common industrial question.",
+        "hi": "तंत्रों की विश्वसनीयता आम औद्योगिक सवाल है।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "stat-p1-18",
+      "paper": 1,
+      "title": {
+        "en": "Multivariate normal distribution; Mahalanobis D-squared and Hotelling T-squared",
+        "hi": "बहुचर प्रसामान्य बंटन; महालनोबिस D-वर्ग और होटलिंग T-वर्ग"
+      },
+      "why": {
+        "en": "Hotelling T-squared and Mahalanobis D-squared are asked often.",
+        "hi": "होटलिंग T-वर्ग और महालनोबिस D-वर्ग अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "stat-p2-18",
+      "paper": 2,
+      "title": {
+        "en": "Psychometry: standardising scales and tests, Z, T and percentile scores, IQ, validity, reliability, factor and path analysis",
+        "hi": "मनोमिति: मापनियों और परीक्षणों का मानकीकरण, Z, T और शततमक अंक, बुद्धि-लब्धि, वैधता, विश्वसनीयता, कारक और पथ विश्लेषण"
+      },
+      "why": {
+        "en": "Test standardisation and reliability are short, scoring questions.",
+        "hi": "परीक्षण मानकीकरण और विश्वसनीयता छोटे, अंक देने वाले सवाल हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

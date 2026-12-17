@@ -1,0 +1,343 @@
+{
+  "id": "opt-electrical-engineering-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "electrical-engineering",
+  "scope": {
+    "en": "The 25 Electrical Engineering nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "विद्युत इंजीनियरी के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "elec-p2-03",
+      "paper": 2,
+      "title": {
+        "en": "Stability: Routh-Hurwitz, root locus, Bode, polar and Nyquist",
+        "hi": "स्थायित्व: राउथ-हर्विट्ज़, मूल बिंदुपथ, बोडे, ध्रुवीय और नाइक्विस्ट"
+      },
+      "why": {
+        "en": "Stability analysis is asked every year.",
+        "hi": "स्थायित्व विश्लेषण हर साल पूछा जाता है।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "elec-p1-16",
+      "paper": 1,
+      "title": {
+        "en": "Transformers: operation, regulation, efficiency and three-phase transformers",
+        "hi": "ट्रांसफ़ॉर्मर: कार्य, नियमन, दक्षता और त्रि-कला ट्रांसफ़ॉर्मर"
+      },
+      "why": {
+        "en": "Transformers are a core machines question.",
+        "hi": "ट्रांसफ़ॉर्मर मशीनों का मुख्य सवाल है।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "elec-p1-17",
+      "paper": 1,
+      "title": {
+        "en": "Three-phase induction machines: performance and speed control",
+        "hi": "त्रि-कला प्रेरण मशीनें: निष्पादन और गति नियंत्रण"
+      },
+      "why": {
+        "en": "Induction motor performance recurs.",
+        "hi": "प्रेरण मोटर निष्पादन बार-बार आता है।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "elec-p1-01",
+      "paper": 1,
+      "title": {
+        "en": "Circuit components, network graphs, KCL, KVL, nodal and mesh analysis, network theorems",
+        "hi": "परिपथ घटक, नेटवर्क ग्राफ़, KCL, KVL, नोडल और मेश विश्लेषण, नेटवर्क प्रमेय"
+      },
+      "why": {
+        "en": "Network theorems open Paper 1.",
+        "hi": "नेटवर्क प्रमेय पेपर 1 की शुरुआत हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "elec-p2-13",
+      "paper": 2,
+      "title": {
+        "en": "Symmetrical components and fault analysis",
+        "hi": "सममित घटक और दोष विश्लेषण"
+      },
+      "why": {
+        "en": "Fault analysis is a standard power systems question.",
+        "hi": "दोष विश्लेषण मानक शक्ति तंत्र सवाल है।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "elec-p1-11",
+      "paper": 1,
+      "title": {
+        "en": "Op-amp circuits, filters, oscillators, wave-shaping, and linear and switching power supplies",
+        "hi": "ऑप-ऐम्प परिपथ, फ़िल्टर, दोलित्र, तरंग-आकारण, और रैखिक तथा स्विचन शक्ति आपूर्ति"
+      },
+      "why": {
+        "en": "Op-amp circuits are reliable marks.",
+        "hi": "ऑप-ऐम्प परिपथ भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "elec-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Fourier, Laplace and Z-transforms; transfer function",
+        "hi": "फ़ूरियर, लाप्लास और Z-रूपांतर; अंतरण फलन"
+      },
+      "why": {
+        "en": "Transforms underlie signals and control questions.",
+        "hi": "रूपांतर संकेत और नियंत्रण सवालों का आधार हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "elec-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "Phase-controlled rectifiers and bridge converters",
+        "hi": "कला-नियंत्रित दिष्टकारी और सेतु परिवर्तक"
+      },
+      "why": {
+        "en": "Converters are a frequent power electronics question.",
+        "hi": "परिवर्तक आम शक्ति इलेक्ट्रॉनिकी सवाल हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "elec-p1-13",
+      "paper": 1,
+      "title": {
+        "en": "Combinational and sequential circuits: arithmetic circuits, multiplexers, flip-flops, counters and registers",
+        "hi": "संयोजी और अनुक्रमिक परिपथ: अंकगणितीय परिपथ, बहुसंकेतक, फ़्लिप-फ़्लॉप, गणित्र और रजिस्टर"
+      },
+      "why": {
+        "en": "Flip-flops and counters are standard digital questions.",
+        "hi": "फ़्लिप-फ़्लॉप और गणित्र मानक अंकीय सवाल हैं।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "elec-p2-11",
+      "paper": 2,
+      "title": {
+        "en": "Bus admittance and impedance matrices; load flow",
+        "hi": "बस प्रवेश्यता और प्रतिबाधा आव्यूह; भार प्रवाह"
+      },
+      "why": {
+        "en": "Load flow is a regular question.",
+        "hi": "भार प्रवाह नियमित सवाल है।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "elec-p1-18",
+      "paper": 1,
+      "title": {
+        "en": "Synchronous machines: characteristics and performance",
+        "hi": "तुल्यकाली मशीनें: अभिलक्षण और निष्पादन"
+      },
+      "why": {
+        "en": "Synchronous machine performance is asked often.",
+        "hi": "तुल्यकाली मशीन निष्पादन अक्सर पूछा जाता है।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "elec-p1-24",
+      "paper": 1,
+      "title": {
+        "en": "Amplitude modulation: DSB, DSB-SC and SSB; modulators and demodulators",
+        "hi": "आयाम मॉडुलन: DSB, DSB-SC और SSB; मॉडुलक और विमॉडुलक"
+      },
+      "why": {
+        "en": "AM and its variants recur.",
+        "hi": "AM और उसके रूप बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "elec-p1-02",
+      "paper": 1,
+      "title": {
+        "en": "Transients in RL, RC and RLC circuits; sinusoidal steady state; resonance; coupled circuits",
+        "hi": "RL, RC और RLC परिपथों में क्षणिक; ज्यावक्रीय स्थायी अवस्था; अनुनाद; युग्मित परिपथ"
+      },
+      "why": {
+        "en": "Transient analysis is a frequent circuit problem.",
+        "hi": "क्षणिक विश्लेषण आम परिपथ समस्या है।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "elec-p2-15",
+      "paper": 2,
+      "title": {
+        "en": "Overcurrent, differential and distance protection; solid-state relays; circuit breakers",
+        "hi": "अतिधारा, अवकल और दूरी संरक्षण; ठोस-अवस्था रिले; परिपथ वियोजक"
+      },
+      "why": {
+        "en": "Protection schemes are frequent.",
+        "hi": "संरक्षण योजनाएँ आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "elec-p2-04",
+      "paper": 2,
+      "title": {
+        "en": "Compensators and controllers: lead-lag, P, PI and PID; state-variable analysis",
+        "hi": "प्रतिकारक और नियंत्रक: अग्र-पश्च, P, PI और PID; अवस्था-चर विश्लेषण"
+      },
+      "why": {
+        "en": "PID and compensators are asked often.",
+        "hi": "PID और प्रतिकारक अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "elec-p1-07",
+      "paper": 1,
+      "title": {
+        "en": "Maxwell's equations, wave propagation, boundary conditions, reflection and refraction of plane waves",
+        "hi": "मैक्सवेल समीकरण, तरंग संचरण, परिसीमा प्रतिबंध, समतल तरंगों का परावर्तन और अपवर्तन"
+      },
+      "why": {
+        "en": "Plane wave reflection is a standard EM question.",
+        "hi": "समतल तरंग परावर्तन मानक विद्युतचुंबकीय सवाल है।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "elec-p1-15",
+      "paper": 1,
+      "title": {
+        "en": "Electromechanical energy conversion; DC machines: characteristics, starting and speed control",
+        "hi": "विद्युतयांत्रिक ऊर्जा रूपांतरण; DC मशीनें: अभिलक्षण, प्रवर्तन और गति नियंत्रण"
+      },
+      "why": {
+        "en": "DC machine speed control recurs.",
+        "hi": "DC मशीन गति नियंत्रण बार-बार आता है।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "elec-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "Stability: swing curves and equal-area criterion; static VAR systems; HVDC basics",
+        "hi": "स्थायित्व: दोलन वक्र और सम-क्षेत्र मानदंड; स्थैतिक VAR तंत्र; HVDC की मूल बातें"
+      },
+      "why": {
+        "en": "Equal-area criterion is a classic question.",
+        "hi": "सम-क्षेत्र मानदंड प्रसिद्ध सवाल है।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "elec-p1-10",
+      "paper": 1,
+      "title": {
+        "en": "Amplifiers: single and multi-stage, differential, feedback and power; frequency response; current mirror",
+        "hi": "प्रवर्धक: एकल और बहु-चरणी, अवकल, पुनर्निवेश और शक्ति; आवृत्ति अनुक्रिया; धारा दर्पण"
+      },
+      "why": {
+        "en": "Amplifier frequency response is frequent.",
+        "hi": "प्रवर्धक आवृत्ति अनुक्रिया आम सवाल है।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "elec-p2-17",
+      "paper": 2,
+      "title": {
+        "en": "PCM, DPCM and delta modulation",
+        "hi": "PCM, DPCM और डेल्टा मॉडुलन"
+      },
+      "why": {
+        "en": "PCM and delta modulation are standard digital communication.",
+        "hi": "PCM और डेल्टा मॉडुलन मानक अंकीय संचार हैं।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "elec-p1-08",
+      "paper": 1,
+      "title": {
+        "en": "Transmission lines: travelling and standing waves, impedance matching and the Smith chart",
+        "hi": "संचरण लाइनें: प्रगामी और अप्रगामी तरंगें, प्रतिबाधा मिलान और स्मिथ चार्ट"
+      },
+      "why": {
+        "en": "Smith chart and matching are asked often.",
+        "hi": "स्मिथ चार्ट और मिलान अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "elec-p2-07",
+      "paper": 2,
+      "title": {
+        "en": "Error analysis; measurement of electrical quantities; bridges",
+        "hi": "त्रुटि विश्लेषण; विद्युत राशियों का मापन; सेतु"
+      },
+      "why": {
+        "en": "Bridges and measurement are reliable marks.",
+        "hi": "सेतु और मापन भरोसेमंद अंक हैं।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "elec-p1-21",
+      "paper": 1,
+      "title": {
+        "en": "Choppers, inverters, DC-DC converters and switch-mode inverters",
+        "hi": "चॉपर, इन्वर्टर, DC-DC परिवर्तक और स्विच-मोड इन्वर्टर"
+      },
+      "why": {
+        "en": "Inverters and choppers recur.",
+        "hi": "इन्वर्टर और चॉपर बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "elec-p1-25",
+      "paper": 1,
+      "title": {
+        "en": "Angle modulation: FM and PM, narrow-band FM, pre-emphasis and de-emphasis",
+        "hi": "कोण मॉडुलन: FM और PM, संकीर्ण-बैंड FM, पूर्व-प्रबलन और विप्रबलन"
+      },
+      "why": {
+        "en": "FM generation and detection are frequent.",
+        "hi": "FM उत्पादन और संसूचन आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "elec-p2-06",
+      "paper": 2,
+      "title": {
+        "en": "Interrupts, memory and I/O interfacing, programmable peripherals",
+        "hi": "व्यवधान, स्मृति और I/O अंतरापृष्ठन, प्रोग्रामनीय परिधीय"
+      },
+      "why": {
+        "en": "Microprocessor interfacing is a regular question.",
+        "hi": "माइक्रोप्रोसेसर अंतरापृष्ठन नियमित सवाल है।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

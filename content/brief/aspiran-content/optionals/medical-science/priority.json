@@ -1,0 +1,343 @@
+{
+  "id": "opt-medical-science-priority",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "medical-science",
+  "scope": {
+    "en": "The 25 Medical Science nodes to write first, most important first. The ranking is our judgement of how often a topic is asked and how much other topics depend on it.",
+    "hi": "चिकित्सा विज्ञान के वे 25 नोड जो सबसे पहले लिखे जाने हैं, सबसे ज़रूरी पहले। यह क्रम हमारा आकलन है कि कोई विषय कितनी बार पूछा जाता है और दूसरे विषय उस पर कितना टिके हैं।"
+  },
+  "nodes": [
+    {
+      "rank": 1,
+      "id": "med-p2-25",
+      "paper": 2,
+      "title": {
+        "en": "National programmes: malaria, kala-azar, filaria, tuberculosis, HIV/AIDS, STDs and dengue",
+        "hi": "राष्ट्रीय कार्यक्रम: मलेरिया, कालाज़ार, फ़ाइलेरिया, क्षयरोग, HIV/एड्स, यौन संचारित रोग और डेंगू"
+      },
+      "why": {
+        "en": "National health programmes are asked every year.",
+        "hi": "राष्ट्रीय स्वास्थ्य कार्यक्रम हर साल पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 2,
+      "id": "med-p2-22",
+      "paper": 2,
+      "title": {
+        "en": "Epidemiology: principles, methods and measurements",
+        "hi": "महामारी विज्ञान: सिद्धांत, विधियाँ और माप"
+      },
+      "why": {
+        "en": "Epidemiology is the base of community medicine.",
+        "hi": "महामारी विज्ञान सामुदायिक चिकित्सा का आधार है।"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "med-p2-01",
+      "paper": 2,
+      "title": {
+        "en": "Infections: typhoid, rabies, HIV/AIDS, dengue, kala-azar, Japanese encephalitis",
+        "hi": "संक्रमण: टाइफ़ॉइड, रेबीज़, HIV/एड्स, डेंगू, कालाज़ार, जापानी मस्तिष्कशोथ"
+      },
+      "why": {
+        "en": "Tropical infections are core general medicine.",
+        "hi": "उष्णकटिबंधीय संक्रमण सामान्य चिकित्सा का केंद्र हैं।"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "med-p2-08",
+      "paper": 2,
+      "title": {
+        "en": "Immunisation and baby-friendly hospitals; IMNCI; protein-energy malnutrition",
+        "hi": "प्रतिरक्षण और शिशु-हितैषी अस्पताल; IMNCI; प्रोटीन-ऊर्जा कुपोषण"
+      },
+      "why": {
+        "en": "Immunisation and IMNCI are frequent paediatrics questions.",
+        "hi": "प्रतिरक्षण और IMNCI आम बाल चिकित्सा सवाल हैं।"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "med-p2-27",
+      "paper": 2,
+      "title": {
+        "en": "Reproductive and child health, the National Health Mission and global goals; hospital and industrial waste",
+        "hi": "प्रजनन और बाल स्वास्थ्य, राष्ट्रीय स्वास्थ्य मिशन और वैश्विक लक्ष्य; अस्पताल और औद्योगिक अपशिष्ट"
+      },
+      "why": {
+        "en": "RCH and NHM link to policy questions.",
+        "hi": "RCH और NHM नीति सवालों से जुड़ते हैं।"
+      }
+    },
+    {
+      "rank": 6,
+      "id": "med-p2-23",
+      "paper": 2,
+      "title": {
+        "en": "Nutrition, nutritional disorders and nutrition programmes",
+        "hi": "पोषण, पोषण विकार और पोषण कार्यक्रम"
+      },
+      "why": {
+        "en": "Nutrition programmes are asked often.",
+        "hi": "पोषण कार्यक्रम अक्सर पूछे जाते हैं।"
+      }
+    },
+    {
+      "rank": 7,
+      "id": "med-p2-18",
+      "paper": 2,
+      "title": {
+        "en": "Diagnosis of pregnancy; labour and its complications; haemorrhage; newborn resuscitation; preterm care",
+        "hi": "गर्भावस्था का निदान; प्रसव और उसकी जटिलताएँ; रक्तस्राव; नवजात पुनर्जीवन; अपरिपक्व शिशु देखभाल"
+      },
+      "why": {
+        "en": "Labour and haemorrhage management recur.",
+        "hi": "प्रसव और रक्तस्राव प्रबंधन बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 8,
+      "id": "med-p2-02",
+      "paper": 2,
+      "title": {
+        "en": "Heart and lungs: ischaemic heart disease, pulmonary embolism, asthma, pleural effusion, tuberculosis",
+        "hi": "हृदय और फेफड़े: अरक्तताजन्य हृदय रोग, फुफ़्फ़ुसीय अंतःशल्यता, दमा, फुफ़्फ़ुसावरणी बहाव, क्षयरोग"
+      },
+      "why": {
+        "en": "Ischaemic heart disease and TB are standard.",
+        "hi": "अरक्तताजन्य हृदय रोग और क्षयरोग मानक हैं।"
+      }
+    },
+    {
+      "rank": 9,
+      "id": "med-p1-16",
+      "paper": 1,
+      "title": {
+        "en": "Humoral and cell-mediated immunity",
+        "hi": "तरल और कोशिका-मध्यस्थ प्रतिरक्षा"
+      },
+      "why": {
+        "en": "Immunity is a regular short question.",
+        "hi": "प्रतिरक्षा नियमित छोटा सवाल है।"
+      }
+    },
+    {
+      "rank": 10,
+      "id": "med-p2-20",
+      "paper": 2,
+      "title": {
+        "en": "Family planning and MTP: IUDs, pills, tubectomy, vasectomy and the law",
+        "hi": "परिवार नियोजन और गर्भ का चिकित्सीय समापन: IUD, गोलियाँ, नसबंदी और क़ानून"
+      },
+      "why": {
+        "en": "Contraception and the MTP law are frequent.",
+        "hi": "गर्भनिरोध और MTP क़ानून आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 11,
+      "id": "med-p1-12",
+      "paper": 1,
+      "title": {
+        "en": "Inflammation and repair; disturbances of growth; benign and malignant tumours",
+        "hi": "शोथ और मरम्मत; वृद्धि के विकार; सुदम्य और दुर्दम अर्बुद"
+      },
+      "why": {
+        "en": "Inflammation is the base of pathology.",
+        "hi": "शोथ विकृति विज्ञान का आधार है।"
+      }
+    },
+    {
+      "rank": 12,
+      "id": "med-p1-07",
+      "paper": 1,
+      "title": {
+        "en": "Endocrine system: hormone action; pancreas and pituitary",
+        "hi": "अंतःस्रावी तंत्र: हॉर्मोन क्रिया; अग्न्याशय और पीयूष ग्रंथि"
+      },
+      "why": {
+        "en": "Pancreas and pituitary physiology are asked often.",
+        "hi": "अग्न्याशय और पीयूष ग्रंथि की शरीरक्रिया अक्सर पूछी जाती है।"
+      }
+    },
+    {
+      "rank": 13,
+      "id": "med-p2-26",
+      "paper": 2,
+      "title": {
+        "en": "Health care delivery; health management and administration",
+        "hi": "स्वास्थ्य सेवा प्रदाय; स्वास्थ्य प्रबंधन और प्रशासन"
+      },
+      "why": {
+        "en": "Health care delivery in India is a steady question.",
+        "hi": "भारत में स्वास्थ्य सेवा प्रदाय स्थायी सवाल है।"
+      }
+    },
+    {
+      "rank": 14,
+      "id": "med-p2-09",
+      "paper": 2,
+      "title": {
+        "en": "Newborn and child conditions: cyanotic heart disease, respiratory distress, pneumonia, kernicterus, ARI and diarrhoea",
+        "hi": "नवजात और शिशु दशाएँ: श्यावता वाला हृदय रोग, श्वसन कष्ट, निमोनिया, केर्निक्टेरस, तीव्र श्वसन संक्रमण और दस्त"
+      },
+      "why": {
+        "en": "ARI and diarrhoea management are frequent.",
+        "hi": "तीव्र श्वसन संक्रमण और दस्त का प्रबंधन आम सवाल है।"
+      }
+    },
+    {
+      "rank": 15,
+      "id": "med-p2-03",
+      "paper": 2,
+      "title": {
+        "en": "Gut and liver: malabsorption, acid-peptic disease, viral hepatitis, cirrhosis",
+        "hi": "आँत और यकृत: कुअवशोषण, अम्ल-पेप्टिक रोग, विषाणुज यकृतशोथ, सिरोसिस"
+      },
+      "why": {
+        "en": "Viral hepatitis is a regular question.",
+        "hi": "विषाणुज यकृतशोथ नियमित सवाल है।"
+      }
+    },
+    {
+      "rank": 16,
+      "id": "med-p1-20",
+      "paper": 1,
+      "title": {
+        "en": "Antimalarials, anti-kala-azar, antidiabetic, antihypertensive and cardiovascular drugs",
+        "hi": "मलेरियारोधी, कालाज़ाररोधी, मधुमेहरोधी, उच्चरक्तचापरोधी और हृदवाहिका औषधियाँ"
+      },
+      "why": {
+        "en": "Antimalarial and antidiabetic drugs recur.",
+        "hi": "मलेरियारोधी और मधुमेहरोधी औषधियाँ बार-बार आती हैं।"
+      }
+    },
+    {
+      "rank": 17,
+      "id": "med-p1-14",
+      "paper": 1,
+      "title": {
+        "en": "Cancers: lung, breast, oral, cervix and leukaemia",
+        "hi": "कैंसर: फेफड़ा, स्तन, मुख, गर्भाशय ग्रीवा और श्वेतरक्तता"
+      },
+      "why": {
+        "en": "Common cancers are frequent pathology questions.",
+        "hi": "आम कैंसर अक्सर पूछे जाने वाले विकृति सवाल हैं।"
+      }
+    },
+    {
+      "rank": 18,
+      "id": "med-p1-17",
+      "paper": 1,
+      "title": {
+        "en": "Bacterial and viral diseases and their diagnosis: meningococcus, Salmonella, Shigella, herpes, dengue, polio, HIV",
+        "hi": "जीवाणु और विषाणु रोग और उनका निदान: मेनिंगोकोकस, साल्मोनेला, शिगेला, हर्पीज़, डेंगू, पोलियो, HIV"
+      },
+      "why": {
+        "en": "Laboratory diagnosis of infections is asked often.",
+        "hi": "संक्रमणों का प्रयोगशाला निदान अक्सर पूछा जाता है।"
+      }
+    },
+    {
+      "rank": 19,
+      "id": "med-p1-05",
+      "paper": 1,
+      "title": {
+        "en": "Nervous system: ventricles and CSF; sensory, auditory and visual pathways; cranial nerves; autonomic nervous system",
+        "hi": "तंत्रिका तंत्र: निलय और मस्तिष्कमेरु द्रव; संवेदी, श्रवण और दृष्टि मार्ग; कपाल तंत्रिकाएँ; स्वायत्त तंत्रिका तंत्र"
+      },
+      "why": {
+        "en": "Cranial nerves and pathways are standard anatomy.",
+        "hi": "कपाल तंत्रिकाएँ और मार्ग मानक शरीर रचना हैं।"
+      }
+    },
+    {
+      "rank": 20,
+      "id": "med-p2-21",
+      "paper": 2,
+      "title": {
+        "en": "Gynaecology: cervical cancer, leucorrhoea, pelvic pain, infertility, DUB, amenorrhoea, fibroid and prolapse",
+        "hi": "स्त्री रोग: गर्भाशय ग्रीवा कैंसर, श्वेत प्रदर, श्रोणि पीड़ा, बंध्यता, DUB, रजोरोध, फ़ाइब्रॉइड और भ्रंश"
+      },
+      "why": {
+        "en": "Cervical cancer screening is a frequent question.",
+        "hi": "गर्भाशय ग्रीवा कैंसर जाँच आम सवाल है।"
+      }
+    },
+    {
+      "rank": 21,
+      "id": "med-p2-04",
+      "paper": 2,
+      "title": {
+        "en": "Kidney: glomerulonephritis, pyelonephritis, renal failure, nephrotic syndrome, renovascular hypertension",
+        "hi": "वृक्क: गुच्छवृक्कशोथ, गोणिकावृक्कशोथ, वृक्क विफलता, वृक्कीय संलक्षण, वृक्कवाहिकीय उच्चरक्तचाप"
+      },
+      "why": {
+        "en": "Renal failure and nephrotic syndrome recur.",
+        "hi": "वृक्क विफलता और वृक्कीय संलक्षण बार-बार आते हैं।"
+      }
+    },
+    {
+      "rank": 22,
+      "id": "med-p1-22",
+      "paper": 1,
+      "title": {
+        "en": "Injuries and wounds; blood and seminal stains; DNA and fingerprints",
+        "hi": "चोटें और घाव; रक्त और वीर्य धब्बे; DNA और अँगुली छाप"
+      },
+      "why": {
+        "en": "Forensic injuries are short, scoring questions.",
+        "hi": "न्यायालयिक चोटें छोटे, अंक देने वाले सवाल हैं।"
+      }
+    },
+    {
+      "rank": 23,
+      "id": "med-p1-11",
+      "paper": 1,
+      "title": {
+        "en": "Molecular techniques: RFLP, PCR and radioimmunoassay",
+        "hi": "आणविक तकनीकें: RFLP, PCR और रेडियोइम्यूनोएसे"
+      },
+      "why": {
+        "en": "PCR and RFLP are short, scoring questions.",
+        "hi": "PCR और RFLP छोटे, अंक देने वाले सवाल हैं।"
+      }
+    },
+    {
+      "rank": 24,
+      "id": "med-p1-04",
+      "paper": 1,
+      "title": {
+        "en": "Embryology: placenta; development of heart, gut, kidney, uterus, ovary and testis; congenital anomalies",
+        "hi": "भ्रूण विज्ञान: अपरा; हृदय, आँत, वृक्क, गर्भाशय, अंडाशय और वृषण का विकास; जन्मजात विसंगतियाँ"
+      },
+      "why": {
+        "en": "Development of the heart and congenital anomalies are frequent.",
+        "hi": "हृदय का विकास और जन्मजात विसंगतियाँ आम सवाल हैं।"
+      }
+    },
+    {
+      "rank": 25,
+      "id": "med-p2-14",
+      "paper": 2,
+      "title": {
+        "en": "Gastrointestinal surgery: peptic ulcer bleeding, bowel tuberculosis, ulcerative colitis, stomach cancer, anorectal and biliary conditions",
+        "hi": "जठरांत्र शल्य: पेप्टिक व्रण रक्तस्राव, आँत का क्षयरोग, व्रणकारी बृहदांत्रशोथ, आमाशय कैंसर, गुदा-मलाशय और पित्त संबंधी दशाएँ"
+      },
+      "why": {
+        "en": "Peptic ulcer and GI surgery are standard surgery questions.",
+        "hi": "पेप्टिक व्रण और जठरांत्र शल्य मानक शल्य सवाल हैं।"
+      }
+    }
+  ],
+  "factsToCheck": [
+    "No past-paper years are named. Each 'often asked' is an editorial judgement; check it against the PYQ bank before the order is fixed."
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

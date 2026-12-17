@@ -1,0 +1,4217 @@
+{
+ "schema": "aspiran/workbook@1",
+ "id": "wb-history",
+ "batch": "H1",
+ "version": 1,
+ "asOf": "December 2026",
+ "review": {
+  "status": "draft"
+ },
+ "chapters": [
+  {
+   "id": "wb-history-ch01",
+   "book": "history",
+   "n": 1,
+   "title": {
+    "en": "1757 to 1857: how the Company took power",
+    "hi": "1757 से 1857: कंपनी ने सत्ता कैसे ली"
+   },
+   "nodes": [
+    "gs1-modern",
+    "pre-history"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-history-ch01}}",
+   "readFirst": {
+    "en": "Read your main Modern History book's chapter on this period first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य आधुनिक इतिहास की किताब में इस काल का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch01-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "How the Company took power",
+      "youWillBeAbleTo": [
+       "Put the battles and treaties from Plassey to the annexation of Awadh in order.",
+       "Explain how the Subsidiary Alliance and the Doctrine of Lapse added territory without war.",
+       "Compare the Permanent, Ryotwari and Mahalwari land settlements.",
+       "Explain the 'drain of wealth' argument and who made it.",
+       "Use the period's economic changes in a Mains answer."
+      ],
+      "writeWhatYouKnow": "Write what you already know about the East India Company: when it came, what it traded, and how a trading company came to rule. Two or three lines are enough.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "कंपनी ने सत्ता कैसे ली",
+      "youWillBeAbleTo": [
+       "प्लासी से अवध के विलय तक युद्धों और संधियों को क्रम में रख सकेंगे।",
+       "समझा सकेंगे कि सहायक संधि और व्यपगत का सिद्धांत बिना युद्ध के इलाक़ा कैसे जोड़ते थे।",
+       "स्थायी, रैयतवाड़ी और महालवाड़ी भू-बंदोबस्त की तुलना कर सकेंगे।",
+       "'धन की निकासी' (drain of wealth) का तर्क और उसे किसने दिया, समझा सकेंगे।",
+       "इस काल के आर्थिक बदलावों का Mains उत्तर में उपयोग कर सकेंगे।"
+      ],
+      "writeWhatYouKnow": "ईस्ट इंडिया कंपनी के बारे में जो जानते हैं लिखिए: वह कब आई, किसका व्यापार करती थी, और एक व्यापारिक कंपनी शासक कैसे बनी। दो-तीन पंक्तियाँ काफ़ी हैं।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch01-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Battles, treaties and annexations",
+      "text": "At Plassey on 23 June {{1}}, Robert Clive defeated Siraj-ud-Daulah, the Nawab of Bengal, helped by the betrayal of {{2}}, who was made Nawab. At {{3}} in 1764, the Company defeated the combined forces of Mir Qasim, Shuja-ud-Daula of Awadh and the Mughal emperor Shah Alam II. By the Treaty of {{4}} in 1765, the emperor granted the Company the {{5}} (the right to collect revenue) of Bengal, Bihar and Orissa. The four Anglo-Mysore wars ended in 1799, when Tipu Sultan died defending {{6}}. Lord Wellesley's {{7}} Alliance required an Indian ruler to keep a British force at his own cost and accept a British Resident; the Nizam of Hyderabad accepted it in 1798. The third Anglo-{{8}} War (1817 to 1818) ended the Peshwa's power. After two wars, the Punjab was annexed in {{9}}. Lord Dalhousie's Doctrine of {{10}} annexed states whose rulers died without a natural heir, such as Satara (1848), Jhansi and Nagpur. Awadh was annexed in {{11}} on the ground of misgovernment."
+     },
+     "hi": {
+      "title": "युद्ध, संधियाँ और विलय",
+      "text": "23 जून {{1}} को प्लासी में रॉबर्ट क्लाइव ने बंगाल के नवाब सिराजुद्दौला को हराया, {{2}} के विश्वासघात की मदद से, जिसे नवाब बनाया गया। 1764 में {{3}} में कंपनी ने मीर क़ासिम, अवध के शुजाउद्दौला और मुग़ल बादशाह शाह आलम द्वितीय की संयुक्त सेनाओं को हराया। 1765 की {{4}} की संधि से बादशाह ने कंपनी को बंगाल, बिहार और उड़ीसा की {{5}} (राजस्व वसूलने का अधिकार) दी। चारों आंग्ल-मैसूर युद्ध 1799 में ख़त्म हुए, जब टीपू सुल्तान {{6}} की रक्षा करते हुए मारे गए। लॉर्ड वेलेज़ली की {{7}} संधि में भारतीय शासक को अपने ख़र्च पर ब्रिटिश सेना रखनी होती थी और एक ब्रिटिश रेज़िडेंट स्वीकार करना होता था; हैदराबाद के निज़ाम ने इसे 1798 में माना। तीसरे आंग्ल-{{8}} युद्ध (1817 से 1818) से पेशवा की सत्ता ख़त्म हुई। दो युद्धों के बाद पंजाब का {{9}} में विलय हुआ। लॉर्ड डलहौज़ी के {{10}} के सिद्धांत से उन राज्यों का विलय हुआ जिनके शासक बिना प्राकृतिक उत्तराधिकारी के मरे, जैसे सतारा (1848), झाँसी और नागपुर। अवध का विलय {{11}} में कुशासन के आधार पर हुआ।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1757",
+       "hi": "1757"
+      },
+      {
+       "n": 2,
+       "en": "Mir Jafar",
+       "hi": "मीर जाफ़र"
+      },
+      {
+       "n": 3,
+       "en": "Buxar",
+       "hi": "बक्सर"
+      },
+      {
+       "n": 4,
+       "en": "Allahabad",
+       "hi": "इलाहाबाद"
+      },
+      {
+       "n": 5,
+       "en": "Diwani",
+       "hi": "दीवानी"
+      },
+      {
+       "n": 6,
+       "en": "Seringapatam (Srirangapatna)",
+       "hi": "श्रीरंगपट्टनम"
+      },
+      {
+       "n": 7,
+       "en": "Subsidiary",
+       "hi": "सहायक"
+      },
+      {
+       "n": 8,
+       "en": "Maratha",
+       "hi": "मराठा"
+      },
+      {
+       "n": 9,
+       "en": "1849",
+       "hi": "1849"
+      },
+      {
+       "n": 10,
+       "en": "Lapse",
+       "hi": "व्यपगत (Lapse)"
+      },
+      {
+       "n": 11,
+       "en": "1856",
+       "hi": "1856"
+      }
+     ]
+    },
+    {
+     "id": "ch01-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Land revenue and the economy",
+      "text": "The Permanent Settlement of {{1}}, made by Lord Cornwallis in Bengal and Bihar, fixed the revenue for ever and recognised the {{2}} as owners of the land. Under the 'sunset law', an estate was auctioned if the revenue was not paid by sunset on the due date. The {{3}} system, linked to Thomas Munro and Alexander Read and applied in much of Madras and Bombay, settled revenue directly with the cultivator. The {{4}} system, proposed by Holt Mackenzie in 1822 for the North-Western Provinces and later the Punjab, settled revenue with the village community as a whole. Cheap machine-made cloth from Britain hurt Indian {{5}}, a process historians call deindustrialisation. Dadabhai Naoroji argued in 'Poverty and {{6}} Rule in India' (1901) that India's wealth was being drained to Britain through home charges, salaries and pensions. In 1813 the Company lost its monopoly of trade with India, except in tea and trade with {{7}}."
+     },
+     "hi": {
+      "title": "भू-राजस्व और अर्थव्यवस्था",
+      "text": "{{1}} का स्थायी बंदोबस्त, जो लॉर्ड कॉर्नवालिस ने बंगाल और बिहार में किया, राजस्व हमेशा के लिए तय करता था और {{2}} को भूमि का स्वामी मानता था। 'सूर्यास्त क़ानून' के तहत तय तारीख़ को सूर्यास्त तक राजस्व न चुकाने पर जागीर नीलाम हो जाती थी। {{3}} व्यवस्था, जो थॉमस मुनरो और अलेक्ज़ेंडर रीड से जुड़ी है और मद्रास व बंबई के बड़े हिस्से में लागू हुई, राजस्व सीधे किसान से तय करती थी। {{4}} व्यवस्था, जिसे होल्ट मैकेंज़ी ने 1822 में उत्तर-पश्चिमी प्रांतों के लिए और बाद में पंजाब के लिए रखा, राजस्व पूरे ग्राम समुदाय से तय करती थी। ब्रिटेन के सस्ते मशीनी कपड़े ने भारतीय {{5}} को चोट पहुँचाई, जिसे इतिहासकार वि-औद्योगीकरण कहते हैं। दादाभाई नौरोजी ने 'पॉवर्टी एंड {{6}} रूल इन इंडिया' (1901) में तर्क दिया कि होम चार्जेज़, वेतन और पेंशन के ज़रिए भारत का धन ब्रिटेन जा रहा था। 1813 में कंपनी का भारत के साथ व्यापार का एकाधिकार ख़त्म हुआ, चाय और {{7}} के साथ व्यापार को छोड़कर।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1793",
+       "hi": "1793"
+      },
+      {
+       "n": 2,
+       "en": "zamindars",
+       "hi": "ज़मींदारों"
+      },
+      {
+       "n": 3,
+       "en": "Ryotwari",
+       "hi": "रैयतवाड़ी"
+      },
+      {
+       "n": 4,
+       "en": "Mahalwari",
+       "hi": "महालवाड़ी"
+      },
+      {
+       "n": 5,
+       "en": "handicrafts (weavers)",
+       "hi": "दस्तकारी (बुनकरों)"
+      },
+      {
+       "n": 6,
+       "en": "Un-British",
+       "hi": "अन-ब्रिटिश (Un-British)"
+      },
+      {
+       "n": 7,
+       "en": "China",
+       "hi": "चीन"
+      }
+     ]
+    },
+    {
+     "id": "ch01-timeline",
+     "type": "timeline",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Timeline: 1757 to 1856",
+      "task": "Place each event against its year, with one line on why it mattered. The first two rows are done for you.",
+      "items": [
+       "1757",
+       "1764",
+       "1765",
+       "1793",
+       "1799",
+       "1818",
+       "1849",
+       "1856"
+      ],
+      "wordBank": [
+       "Battle of Buxar",
+       "Treaty of Allahabad",
+       "Permanent Settlement",
+       "Fall of Seringapatam",
+       "End of the Peshwa",
+       "Punjab annexed",
+       "Awadh annexed"
+      ],
+      "table": {
+       "columns": [
+        "Year",
+        "Event",
+        "Why it mattered"
+       ],
+       "rows": [
+        [
+         "1757",
+         "Battle of Plassey",
+         "the Company became the king-maker in Bengal"
+        ],
+        [
+         "1764",
+         "Battle of Buxar",
+         "defeated an emperor and two nawabs together; a military victory, not a conspiracy"
+        ],
+        [
+         "1765",
+         "",
+         ""
+        ],
+        [
+         "1793",
+         "",
+         ""
+        ],
+        [
+         "1799",
+         "",
+         ""
+        ],
+        [
+         "1818",
+         "",
+         ""
+        ],
+        [
+         "1849",
+         "",
+         ""
+        ],
+        [
+         "1856",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "समयरेखा: 1757 से 1856",
+      "task": "हर घटना को उसके वर्ष के आगे रखिए, एक पंक्ति में कि वह क्यों अहम थी। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "1757",
+       "1764",
+       "1765",
+       "1793",
+       "1799",
+       "1818",
+       "1849",
+       "1856"
+      ],
+      "wordBank": [
+       "बक्सर का युद्ध",
+       "इलाहाबाद की संधि",
+       "स्थायी बंदोबस्त",
+       "श्रीरंगपट्टनम का पतन",
+       "पेशवा का अंत",
+       "पंजाब का विलय",
+       "अवध का विलय"
+      ],
+      "table": {
+       "columns": [
+        "वर्ष",
+        "घटना",
+        "क्यों अहम"
+       ],
+       "rows": [
+        [
+         "1757",
+         "प्लासी का युद्ध",
+         "कंपनी बंगाल में राजा बनाने वाली बनी"
+        ],
+        [
+         "1764",
+         "बक्सर का युद्ध",
+         "एक बादशाह और दो नवाबों को एक साथ हराया; साज़िश नहीं, सैन्य जीत"
+        ],
+        [
+         "1765",
+         "",
+         ""
+        ],
+        [
+         "1793",
+         "",
+         ""
+        ],
+        [
+         "1799",
+         "",
+         ""
+        ],
+        [
+         "1818",
+         "",
+         ""
+        ],
+        [
+         "1849",
+         "",
+         ""
+        ],
+        [
+         "1856",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch01-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Diwani",
+       "Dual government",
+       "Subsidiary Alliance",
+       "Doctrine of Lapse",
+       "Permanent Settlement",
+       "Drain of wealth"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "दीवानी",
+       "द्वैध शासन",
+       "सहायक संधि",
+       "व्यपगत का सिद्धांत",
+       "स्थायी बंदोबस्त",
+       "धन की निकासी"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch01-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Three land settlements side by side",
+      "task": "Fill each row for the three settlements. The first row is done for you.",
+      "items": [
+       "Year and main region",
+       "Linked to",
+       "Who paid the state",
+       "Was the demand fixed for ever?",
+       "Who lost most"
+      ],
+      "wordBank": [
+       "zamindar",
+       "ryot (cultivator)",
+       "village community (mahal)",
+       "Cornwallis",
+       "Munro and Read",
+       "Holt Mackenzie"
+      ],
+      "table": {
+       "columns": [
+        "Question",
+        "Permanent",
+        "Ryotwari / Mahalwari"
+       ],
+       "rows": [
+        [
+         "Year and main region",
+         "1793; Bengal, Bihar, Orissa",
+         "Ryotwari from 1820, Madras and Bombay; Mahalwari from 1822, North-Western Provinces, Punjab"
+        ],
+        [
+         "Linked to",
+         "",
+         ""
+        ],
+        [
+         "Who paid the state",
+         "",
+         ""
+        ],
+        [
+         "Was the demand fixed for ever?",
+         "",
+         ""
+        ],
+        [
+         "Who lost most",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "तीन भू-बंदोबस्त साथ-साथ",
+      "task": "तीनों बंदोबस्तों के लिए हर पंक्ति भरिए। पहली पंक्ति भरी हुई है।",
+      "items": [
+       "वर्ष और मुख्य क्षेत्र",
+       "किससे जुड़ा",
+       "राज्य को कौन चुकाता था",
+       "क्या माँग हमेशा के लिए तय थी?",
+       "सबसे अधिक नुक़सान किसका"
+      ],
+      "wordBank": [
+       "ज़मींदार",
+       "रैयत (किसान)",
+       "ग्राम समुदाय (महाल)",
+       "कॉर्नवालिस",
+       "मुनरो और रीड",
+       "होल्ट मैकेंज़ी"
+      ],
+      "table": {
+       "columns": [
+        "प्रश्न",
+        "स्थायी",
+        "रैयतवाड़ी / महालवाड़ी"
+       ],
+       "rows": [
+        [
+         "वर्ष और मुख्य क्षेत्र",
+         "1793; बंगाल, बिहार, उड़ीसा",
+         "रैयतवाड़ी 1820 से, मद्रास और बंबई; महालवाड़ी 1822 से, उत्तर-पश्चिमी प्रांत, पंजाब"
+        ],
+        [
+         "किससे जुड़ा",
+         "",
+         ""
+        ],
+        [
+         "राज्य को कौन चुकाता था",
+         "",
+         ""
+        ],
+        [
+         "क्या माँग हमेशा के लिए तय थी?",
+         "",
+         ""
+        ],
+        [
+         "सबसे अधिक नुक़सान किसका",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch01-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Why is Buxar often called more important than Plassey?",
+       "What did the Treaty of Allahabad (1765) give the Company?",
+       "Name the four obligations of a ruler under the Subsidiary Alliance.",
+       "Name three states annexed under the Doctrine of Lapse.",
+       "What was the 'sunset law'?",
+       "Name two channels of the 'drain of wealth'."
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "बक्सर को अक्सर प्लासी से अधिक अहम क्यों कहा जाता है?",
+       "इलाहाबाद की संधि (1765) ने कंपनी को क्या दिया?",
+       "सहायक संधि में शासक की चार बाध्यताएँ बताइए।",
+       "व्यपगत के सिद्धांत से विलय किए गए तीन राज्य बताइए।",
+       "'सूर्यास्त क़ानून' क्या था?",
+       "'धन की निकासी' के दो रास्ते बताइए।"
+      ]
+     }
+    },
+    {
+     "id": "ch01-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-history-ch01-q1",
+       "en": {
+        "stem": "Consider the following statements about the Permanent Settlement:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. Zamindars were recognised as owners of the land.",
+         "2. The revenue to be paid to the state was fixed permanently.",
+         "3. It gave security of tenure to the tenant cultivators."
+        ]
+       },
+       "hi": {
+        "stem": "स्थायी बंदोबस्त के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. ज़मींदारों को भूमि का स्वामी माना गया।",
+         "2. राज्य को दिया जाने वाला राजस्व स्थायी रूप से तय था।",
+         "3. इसने काश्तकार किसानों को काश्त की सुरक्षा दी।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the settlement was made with zamindars, who were recognised as proprietors.",
+         "hi": "कथन 1 सही है, क्योंकि बंदोबस्त ज़मींदारों से हुआ, जिन्हें स्वामी माना गया।"
+        },
+        {
+         "en": "Statement 2 is correct because the revenue demand was fixed in perpetuity.",
+         "hi": "कथन 2 सही है, क्योंकि राजस्व की माँग हमेशा के लिए तय थी।"
+        },
+        {
+         "en": "Statement 3 is wrong because it did not protect the tenants; their rights were left largely to the zamindars.",
+         "hi": "कथन 3 ग़लत है, क्योंकि इसने काश्तकारों की रक्षा नहीं की; उनके अधिकार बड़े पैमाने पर ज़मींदारों पर छोड़ दिए गए।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch01-q2",
+       "en": {
+        "stem": "Which one of the following states was annexed on the ground of 'misgovernment' and not under the Doctrine of Lapse?",
+        "options": [
+         "(a) Satara",
+         "(b) Jhansi",
+         "(c) Nagpur",
+         "(d) Awadh"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से किस राज्य का विलय व्यपगत के सिद्धांत से नहीं, 'कुशासन' के आधार पर हुआ?",
+        "options": [
+         "(a) सतारा",
+         "(b) झाँसी",
+         "(c) नागपुर",
+         "(d) अवध"
+        ]
+       },
+       "answerIndex": 3,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Awadh had a ruler and heirs; Dalhousie annexed it in 1856 citing misgovernment.",
+         "hi": "अवध के शासक और उत्तराधिकारी थे; डलहौज़ी ने 1856 में कुशासन का हवाला देकर उसका विलय किया।"
+        },
+        {
+         "en": "Satara, Jhansi and Nagpur were taken under the Doctrine of Lapse.",
+         "hi": "सतारा, झाँसी और नागपुर व्यपगत के सिद्धांत से लिए गए।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch01-q3",
+       "en": {
+        "stem": "Arrange the following in chronological order:",
+        "options": [
+         "(a) 2-1-3-4",
+         "(b) 1-2-4-3",
+         "(c) 2-1-4-3",
+         "(d) 1-2-3-4"
+        ],
+        "statements": [
+         "1. Treaty of Allahabad",
+         "2. Battle of Buxar",
+         "3. Permanent Settlement",
+         "4. Subsidiary Alliance with the Nizam of Hyderabad"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित को कालक्रम में रखिए:",
+        "options": [
+         "(a) 2-1-3-4",
+         "(b) 1-2-4-3",
+         "(c) 2-1-4-3",
+         "(d) 1-2-3-4"
+        ],
+        "statements": [
+         "1. इलाहाबाद की संधि",
+         "2. बक्सर का युद्ध",
+         "3. स्थायी बंदोबस्त",
+         "4. हैदराबाद के निज़ाम से सहायक संधि"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Battle of Buxar, 1764; Treaty of Allahabad, 1765; Permanent Settlement, 1793; Subsidiary Alliance with Hyderabad, 1798.",
+         "hi": "बक्सर का युद्ध, 1764; इलाहाबाद की संधि, 1765; स्थायी बंदोबस्त, 1793; हैदराबाद से सहायक संधि, 1798।"
+        },
+        {
+         "en": "A treaty cannot come before the battle that made it possible: Buxar comes before Allahabad.",
+         "hi": "जिस युद्ध से संधि संभव हुई, संधि उससे पहले नहीं आ सकती: बक्सर इलाहाबाद से पहले है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch01-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "How did British land revenue policies between 1793 and 1857 change rural India? Answer with reference to the three main settlements.",
+      "planningBox": [
+       "Intro: revenue as the Company's main income; the aim of each settlement: ____.",
+       "Body 1, Permanent (1793): fixed demand, zamindar as owner, ____ for tenants.",
+       "Body 2, Ryotwari and Mahalwari: direct or village settlement; high and ____ demand; rise of ____.",
+       "Body 3, common effects: land became a ____; commercial crops; debt; famines.",
+       "Conclusion: link to rural grievances in ____."
+      ],
+      "selfCheck": [
+       "Did I cover all three settlements, with years and names?",
+       "Did I say who gained and who lost under each?",
+       "Did I end with a link to later events?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers describe the settlements and stop. The question asks how rural India changed: land became a commodity that could be sold, the moneylender gained, and old village rights weakened.",
+      "indianExample": "The Deccan riots of 1875, when peasants in Poona and Ahmednagar districts attacked moneylenders, show the debt that followed the Ryotwari system."
+     },
+     "hi": {
+      "question": "1793 से 1857 के बीच ब्रिटिश भू-राजस्व नीतियों ने ग्रामीण भारत को कैसे बदला? तीन मुख्य बंदोबस्तों के संदर्भ में उत्तर दीजिए।",
+      "planningBox": [
+       "भूमिका: राजस्व कंपनी की मुख्य आय; हर बंदोबस्त का उद्देश्य: ____।",
+       "मुख्य भाग 1, स्थायी (1793): तय माँग, ज़मींदार स्वामी, काश्तकारों के लिए ____।",
+       "मुख्य भाग 2, रैयतवाड़ी और महालवाड़ी: सीधा या ग्राम बंदोबस्त; ऊँची और ____ माँग; ____ का उदय।",
+       "मुख्य भाग 3, साझा असर: भूमि ____ बनी; व्यावसायिक फ़सलें; कर्ज़; अकाल।",
+       "निष्कर्ष: ____ की ग्रामीण शिकायतों से जोड़िए।"
+      ],
+      "selfCheck": [
+       "क्या मैंने तीनों बंदोबस्त वर्ष और नामों सहित लिए?",
+       "क्या मैंने बताया कि हर एक में किसे फ़ायदा और किसे नुक़सान हुआ?",
+       "क्या मैंने अंत में बाद की घटनाओं से जोड़ा?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर बंदोबस्तों का वर्णन करके रुक जाते हैं। प्रश्न पूछता है कि ग्रामीण भारत कैसे बदला: भूमि बिकाऊ वस्तु बनी, साहूकार को लाभ हुआ, और पुराने ग्रामीण अधिकार कमज़ोर हुए।",
+      "indianExample": "1875 के दक्कन दंगे, जब पूना और अहमदनगर ज़िलों के किसानों ने साहूकारों पर हमला किया, रैयतवाड़ी व्यवस्था के बाद आए कर्ज़ को दिखाते हैं।"
+     }
+    },
+    {
+     "id": "ch01-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: history in the news",
+      "prompts": [
+       "An anniversary, excavation or museum exhibit tied to this period.",
+       "A debate on colonial-era economic loss (for example estimates of the 'drain').",
+       "A heritage site of this period (forts, battlefields) in the news."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: ख़बरों में इतिहास",
+      "prompts": [
+       "इस काल से जुड़ी कोई वर्षगाँठ, खुदाई या संग्रहालय प्रदर्शनी।",
+       "औपनिवेशिक काल के आर्थिक नुक़सान पर कोई बहस (जैसे 'निकासी' के अनुमान)।",
+       "इस काल का कोई धरोहर स्थल (क़िले, युद्धक्षेत्र) ख़बरों में।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch01-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch01-fill1",
+     "en": "1 1757; 2 Mir Jafar; 3 Buxar; 4 Allahabad; 5 Diwani; 6 Seringapatam (Srirangapatna); 7 Subsidiary; 8 Maratha; 9 1849; 10 Lapse; 11 1856.",
+     "hi": "1 1757; 2 मीर जाफ़र; 3 बक्सर; 4 इलाहाबाद; 5 दीवानी; 6 श्रीरंगपट्टनम; 7 सहायक; 8 मराठा; 9 1849; 10 व्यपगत (Lapse); 11 1856।"
+    },
+    {
+     "block": "ch01-fill2",
+     "en": "1 1793; 2 zamindars; 3 Ryotwari; 4 Mahalwari; 5 handicrafts (weavers); 6 Un-British; 7 China.",
+     "hi": "1 1793; 2 ज़मींदारों; 3 रैयतवाड़ी; 4 महालवाड़ी; 5 दस्तकारी (बुनकरों); 6 अन-ब्रिटिश (Un-British); 7 चीन।"
+    },
+    {
+     "block": "ch01-timeline",
+     "en": "1765: Treaty of Allahabad, Diwani of Bengal, Bihar and Orissa to the Company; 'dual government' in Bengal. 1793: Permanent Settlement, fixed revenue and a loyal zamindar class. 1799: fall of Seringapatam, end of Tipu Sultan and of Mysore as a power. 1818: end of the Peshwa after the third Anglo-Maratha war; the Company became the paramount power. 1849: Punjab annexed after the second Anglo-Sikh war. 1856: Awadh annexed for 'misgovernment'; a key grievance in 1857.",
+     "hi": "1765: इलाहाबाद की संधि, बंगाल, बिहार और उड़ीसा की दीवानी कंपनी को; बंगाल में 'द्वैध शासन'। 1793: स्थायी बंदोबस्त, तय राजस्व और एक वफ़ादार ज़मींदार वर्ग। 1799: श्रीरंगपट्टनम का पतन, टीपू सुल्तान और शक्ति के रूप में मैसूर का अंत। 1818: तीसरे आंग्ल-मराठा युद्ध के बाद पेशवा का अंत; कंपनी सर्वोच्च शक्ति बनी। 1849: दूसरे आंग्ल-सिख युद्ध के बाद पंजाब का विलय। 1856: 'कुशासन' के आधार पर अवध का विलय; 1857 की एक मुख्य शिकायत।"
+    },
+    {
+     "block": "ch01-sort",
+     "en": "Linked to: Permanent, Cornwallis; Ryotwari, Munro and Read; Mahalwari, Holt Mackenzie. Who paid: Permanent, the zamindar; Ryotwari, the ryot directly; Mahalwari, the village community (often through the headman). Fixed for ever: only the Permanent Settlement; the others were revised every 20 to 30 years, often upward. Who lost most: under the Permanent Settlement, the tenant cultivators, who had no protection from zamindars; under Ryotwari and Mahalwari, cultivators facing high, revisable demands and moneylenders.",
+     "hi": "किससे जुड़ा: स्थायी, कॉर्नवालिस; रैयतवाड़ी, मुनरो और रीड; महालवाड़ी, होल्ट मैकेंज़ी। कौन चुकाता था: स्थायी, ज़मींदार; रैयतवाड़ी, सीधे रैयत; महालवाड़ी, ग्राम समुदाय (अक्सर मुखिया के ज़रिए)। हमेशा के लिए तय: केवल स्थायी बंदोबस्त; बाक़ी हर 20 से 30 साल में संशोधित होते थे, अक्सर बढ़कर। सबसे अधिक नुक़सान: स्थायी बंदोबस्त में काश्तकार किसानों का, जिन्हें ज़मींदारों से कोई सुरक्षा नहीं थी; रैयतवाड़ी और महालवाड़ी में ऊँची, बदलती माँग और साहूकारों का सामना करने वाले किसानों का।"
+    },
+    {
+     "block": "ch01-recall",
+     "en": "1 Plassey was won largely through Mir Jafar's betrayal; at Buxar the Company defeated the Mughal emperor and two nawabs in open battle, and gained the Diwani soon after. 2 The Diwani (revenue rights) of Bengal, Bihar and Orissa. 3 Keep a British force on its territory and pay for it; accept a British Resident; employ no other Europeans without British approval; conduct no foreign relations or wars without the Company's consent. 4 Satara (1848), Nagpur (1853) and Jhansi (1854), as NCERT gives them (both rulers died in late 1853); also Sambalpur and Jaitpur. 5 Under the Permanent Settlement, an estate whose revenue was not paid by sunset on the due date could be sold by auction. 6 Home charges (interest on debt, pensions, India Office costs), salaries and savings of British officials sent home, profits of British firms.",
+     "hi": "1 प्लासी बड़े पैमाने पर मीर जाफ़र के विश्वासघात से जीता गया; बक्सर में कंपनी ने खुले युद्ध में मुग़ल बादशाह और दो नवाबों को हराया, और जल्द ही दीवानी पाई। 2 बंगाल, बिहार और उड़ीसा की दीवानी (राजस्व अधिकार)। 3 अपने क्षेत्र में ब्रिटिश सेना रखना और उसका ख़र्च देना; ब्रिटिश रेज़िडेंट स्वीकार करना; ब्रिटिश अनुमति के बिना किसी दूसरे यूरोपीय को नौकरी न देना; कंपनी की सहमति के बिना कोई विदेश संबंध या युद्ध न करना। 4 सतारा (1848), नागपुर (1853) और झाँसी (1854), जैसा NCERT देता है (दोनों शासकों की मृत्यु 1853 के अंत में हुई); साथ ही संबलपुर और जैतपुर। 5 स्थायी बंदोबस्त में, तय तारीख़ को सूर्यास्त तक राजस्व न चुकाने पर जागीर नीलामी से बेची जा सकती थी। 6 होम चार्जेज़ (ऋण पर ब्याज, पेंशन, इंडिया ऑफ़िस का ख़र्च), ब्रिटिश अधिकारियों के घर भेजे वेतन और बचत, ब्रिटिश फ़र्मों के मुनाफ़े।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Treating the Subsidiary Alliance and the Doctrine of Lapse as the same thing, or crediting both to Dalhousie. The Subsidiary Alliance was Wellesley's (from 1798); the Doctrine of Lapse was applied by Dalhousie (from 1848).",
+    "hi": "सहायक संधि और व्यपगत के सिद्धांत को एक ही मानना, या दोनों को डलहौज़ी का बताना। सहायक संधि वेलेज़ली की थी (1798 से); व्यपगत का सिद्धांत डलहौज़ी ने लागू किया (1848 से)।"
+   },
+   "indianExample": {
+    "en": "In 1765 the Mughal emperor Shah Alam II, at Allahabad, granted the Company the Diwani of Bengal, Bihar and Orissa, turning a trading company into a revenue collector for some of India's richest provinces.",
+    "hi": "1765 में इलाहाबाद में मुग़ल बादशाह शाह आलम द्वितीय ने कंपनी को बंगाल, बिहार और उड़ीसा की दीवानी दी, जिससे एक व्यापारिक कंपनी भारत के कुछ सबसे समृद्ध प्रांतों की राजस्व वसूलने वाली बन गई।",
+    "source": "s1"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. The history does not change, but dates in different books sometimes differ by a day or a year; when they do, go by the primary source.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। इतिहास नहीं बदलता, पर अलग-अलग किताबों में तारीख़ें कभी एक दिन या एक साल आगे-पीछे होती हैं; तब मूल स्रोत को मानिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Themes in Indian History Part III (Class XII), chapters 'Colonialism and the Countryside' and 'Rebels and the Raj'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Permanent Settlement, Ryotwari, Deccan riots"
+    },
+    {
+     "id": "s2",
+     "name": "NCERT, Our Pasts III (Class VIII), chapters 'From Trade to Territory' and 'Ruling the Countryside'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Plassey, Buxar, Diwani, Subsidiary Alliance, Doctrine of Lapse"
+    },
+    {
+     "id": "s3",
+     "name": "Dadabhai Naoroji, Poverty and Un-British Rule in India (London, 1901)",
+     "url": "https://archive.org/",
+     "opened": "2026-12-15",
+     "what": "Drain theory"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Mahalwari: 1822 Holt Mackenzie; Ryotwari introduction year (often given as 1820)",
+     "result": "confirmed: the Mahalwari settlement rests on Holt Mackenzie's 1819 plan, given legal force by Regulation VII of 1822; Ryotwari is linked to Thomas Munro, made Governor of Madras in 1820, and NCERT dates the first ryotwari settlement in the Bombay Deccan to the 1820s, so the timeline row 'Ryotwari from 1820; Mahalwari from 1822' stands",
+     "source": "Wikipedia, 'Mahalwari' and 'Ryotwari' (citing R. C. Dutt, 1902) https://en.wikipedia.org/wiki/Mahalwari and https://en.wikipedia.org/wiki/Ryotwari; NCERT, Themes in Indian History III, 'Colonialism and the Countryside' (archive.org copy, as ncert.nic.in did not answer) https://archive.org/details/ncert-lehs3",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Annexation years of Jhansi (1853) and Nagpur (1854)",
+     "result": "confirmed as written, but sources differ: the content keeps Jhansi (1853) and Nagpur (1854), as in most reference works; NCERT Our Pasts III ('From Trade to Territory') gives Nagpur (1853) and Jhansi (1854). No text change; flagged for the owner",
+     "source": "Wikipedia, 'Doctrine of lapse' https://en.wikipedia.org/wiki/Doctrine_of_lapse; NCERT, Our Pasts III, 'From Trade to Territory' (archive.org copy) https://archive.org/details/ncert-hess2",
+     "opened": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "wb-history-ch02",
+   "book": "history",
+   "n": 2,
+   "title": {
+    "en": "The revolt of 1857",
+    "hi": "1857 का विद्रोह"
+   },
+   "nodes": [
+    "gs1-modern",
+    "pre-history"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-history-ch02}}",
+   "readFirst": {
+    "en": "Read your main Modern History book's chapter on this period first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य आधुनिक इतिहास की किताब में इस काल का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch02-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The revolt of 1857",
+      "youWillBeAbleTo": [
+       "List the political, economic, social and military causes of the revolt.",
+       "Match each centre of the revolt with its leader and the British officer who suppressed it.",
+       "Mark the main centres on a schematic map of north India.",
+       "Explain why the revolt failed.",
+       "Say what changed after 1858, and weigh how historians have named the revolt."
+      ],
+      "writeWhatYouKnow": "Write the names of anyone you know who fought in 1857, and where. What do you think started it?",
+      "lines": 6
+     },
+     "hi": {
+      "title": "1857 का विद्रोह",
+      "youWillBeAbleTo": [
+       "विद्रोह के राजनीतिक, आर्थिक, सामाजिक और सैन्य कारण बता सकेंगे।",
+       "विद्रोह के हर केंद्र को उसके नेता और उसे दबाने वाले ब्रिटिश अधिकारी से मिला सकेंगे।",
+       "उत्तर भारत के सांकेतिक नक्शे पर मुख्य केंद्र दिखा सकेंगे।",
+       "समझा सकेंगे कि विद्रोह क्यों विफल हुआ।",
+       "1858 के बाद क्या बदला, बता सकेंगे, और इतिहासकारों ने विद्रोह को क्या नाम दिए, इसे तौल सकेंगे।"
+      ],
+      "writeWhatYouKnow": "1857 में लड़ने वाले जिन लोगों के नाम आप जानते हैं, और कहाँ, लिखिए। आपके हिसाब से इसकी शुरुआत किससे हुई?",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch02-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Causes, course and leaders",
+      "text": "On 29 March 1857, the sepoy {{1}} attacked his officers at Barrackpore. The revolt began on 10 May 1857 at {{2}}, and the sepoys marched to Delhi, where they proclaimed the Mughal emperor {{3}} as their leader. The immediate cause was the new {{4}} rifle, whose cartridges were said to be greased with cow and pig fat. Deeper causes included the annexation of {{5}} in 1856, the Doctrine of Lapse, heavy land revenue, and the General Service Enlistment Act of 1856, which required new recruits to serve overseas if ordered. At Kanpur the revolt was led by {{6}}, with Tantia Tope; at Lucknow by Begum {{7}}; at Jhansi by Rani {{8}}; in Bihar by {{9}} of Jagdishpur; and at Bareilly by Khan Bahadur Khan. Delhi was recaptured in {{10}} 1857. The revolt failed because it was limited in area, had no common plan, and many rulers and the educated middle class stayed away. V. D. Savarkar called it 'The Indian War of {{11}}' in a book published in 1909."
+     },
+     "hi": {
+      "title": "कारण, क्रम और नेता",
+      "text": "29 मार्च 1857 को सिपाही {{1}} ने बैरकपुर में अपने अधिकारियों पर हमला किया। विद्रोह 10 मई 1857 को {{2}} में शुरू हुआ, और सिपाही दिल्ली पहुँचे, जहाँ उन्होंने मुग़ल बादशाह {{3}} को अपना नेता घोषित किया। तात्कालिक कारण नई {{4}} राइफ़ल थी, जिसके कारतूसों पर गाय और सुअर की चर्बी लगी होने की बात फैली। गहरे कारणों में 1856 में {{5}} का विलय, व्यपगत का सिद्धांत, भारी भू-राजस्व, और 1856 का सामान्य सेवा भर्ती अधिनियम था, जिसके तहत नए रंगरूटों को आदेश मिलने पर समुद्र पार सेवा करनी होती थी। कानपुर में विद्रोह का नेतृत्व {{6}} ने तात्या टोपे के साथ किया; लखनऊ में बेगम {{7}} ने; झाँसी में रानी {{8}} ने; बिहार में जगदीशपुर के {{9}} ने; और बरेली में ख़ान बहादुर ख़ान ने। दिल्ली पर {{10}} 1857 में फिर क़ब्ज़ा हुआ। विद्रोह इसलिए विफल हुआ कि वह क्षेत्र में सीमित था, उसकी कोई साझा योजना नहीं थी, और बहुत से शासक व शिक्षित मध्य वर्ग अलग रहे। वी. डी. सावरकर ने 1909 में प्रकाशित एक किताब में इसे 'भारतीय स्वातंत्र्य {{11}}' (The Indian War of Independence) कहा।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "Mangal Pandey",
+       "hi": "मंगल पांडे"
+      },
+      {
+       "n": 2,
+       "en": "Meerut",
+       "hi": "मेरठ"
+      },
+      {
+       "n": 3,
+       "en": "Bahadur Shah II (Zafar)",
+       "hi": "बहादुर शाह द्वितीय (ज़फ़र)"
+      },
+      {
+       "n": 4,
+       "en": "Enfield",
+       "hi": "एनफ़ील्ड"
+      },
+      {
+       "n": 5,
+       "en": "Awadh",
+       "hi": "अवध"
+      },
+      {
+       "n": 6,
+       "en": "Nana Saheb",
+       "hi": "नाना साहब"
+      },
+      {
+       "n": 7,
+       "en": "Hazrat Mahal",
+       "hi": "हज़रत महल"
+      },
+      {
+       "n": 8,
+       "en": "Lakshmibai",
+       "hi": "लक्ष्मीबाई"
+      },
+      {
+       "n": 9,
+       "en": "Kunwar Singh",
+       "hi": "कुँवर सिंह"
+      },
+      {
+       "n": 10,
+       "en": "September",
+       "hi": "सितंबर"
+      },
+      {
+       "n": 11,
+       "en": "Independence",
+       "hi": "समर"
+      }
+     ]
+    },
+    {
+     "id": "ch02-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Centres of the revolt (schematic map)",
+      "describe": "Draw a schematic outline of north India with no borders: the Himalayan arc across the top, and two lines for the Ganga and the Yamuna flowing from the north-west and joining, then the Ganga running east to the sea. Mark eight dots: M north-east of Delhi on the Yamuna side; D on the Yamuna; K on the Ganga, upstream (west) of the joining point; L a little north of K, away from the river; A at the joining point of the two rivers; J south of K, in the plateau; G south-west of J; and B far east on the Ganga, near a town south of the river.",
+      "labels": [
+       "M: ____ (where it began, 10 May 1857)",
+       "D: ____ (leader: ____; recaptured by ____)",
+       "K: ____ (leader: ____)",
+       "L: ____ (leader: ____)",
+       "A: ____ (leader: Liaqat Ali)",
+       "J: ____ (leader: ____; British: ____)",
+       "G: ____ (where Rani Lakshmibai died fighting, June 1858)",
+       "B: Jagdishpur (leader: ____)"
+      ],
+      "task": "Label each dot. Draw arrows for the sepoys' march from M to D. Then shade, in one colour, the area most affected and write one line on why the south and the Punjab saw little revolt."
+     },
+     "hi": {
+      "title": "विद्रोह के केंद्र (सांकेतिक नक्शा)",
+      "describe": "उत्तर भारत की सांकेतिक रूपरेखा बनाइए, बिना किसी सीमा के: ऊपर हिमालय का चाप, और उत्तर-पश्चिम से आती गंगा और यमुना की दो रेखाएँ जो मिलती हैं, फिर गंगा पूर्व में समुद्र की ओर बहती है। आठ बिंदु लगाइए: दिल्ली के उत्तर-पूर्व में यमुना की ओर M; यमुना पर D; संगम से पश्चिम की ओर गंगा पर K; K से थोड़ा उत्तर, नदी से हटकर L; दोनों नदियों के संगम पर A; K के दक्षिण में पठार में J; J के दक्षिण-पश्चिम में G; और दूर पूर्व में गंगा के दक्षिण, एक नगर के पास B।",
+      "labels": [
+       "M: ____ (जहाँ शुरू हुआ, 10 मई 1857)",
+       "D: ____ (नेता: ____; फिर क़ब्ज़ा किया ____ ने)",
+       "K: ____ (नेता: ____)",
+       "L: ____ (नेता: ____)",
+       "A: ____ (नेता: लियाक़त अली)",
+       "J: ____ (नेता: ____; ब्रिटिश: ____)",
+       "G: ____ (जहाँ रानी लक्ष्मीबाई लड़ते हुए शहीद हुईं, जून 1858)",
+       "B: जगदीशपुर (नेता: ____)"
+      ],
+      "task": "हर बिंदु पर लेबल लगाइए। M से D तक सिपाहियों के कूच के तीर बनाइए। फिर सबसे अधिक प्रभावित क्षेत्र को एक रंग से भरिए और एक पंक्ति लिखिए कि दक्षिण और पंजाब में विद्रोह कम क्यों हुआ।"
+     }
+    },
+    {
+     "id": "ch02-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Enfield cartridges",
+       "General Service Enlistment Act",
+       "Queen's Proclamation",
+       "Sepoy mutiny vs first war of independence",
+       "Policy of 'divide and rule' after 1858",
+       "Taluqdars of Awadh"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "एनफ़ील्ड कारतूस",
+       "सामान्य सेवा भर्ती अधिनियम",
+       "महारानी की घोषणा",
+       "सिपाही विद्रोह बनाम प्रथम स्वतंत्रता संग्राम",
+       "1858 के बाद 'फूट डालो और राज करो' की नीति",
+       "अवध के तालुक़दार"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch02-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Before and after 1858",
+      "task": "For each area, write what changed after the revolt. The first row is done for you.",
+      "items": [
+       "Who ruled",
+       "Minister in London",
+       "Head in India",
+       "Princely states",
+       "The army",
+       "Indians in law-making"
+      ],
+      "wordBank": [
+       "Secretary of State",
+       "Viceroy",
+       "end of annexations",
+       "ratio of British troops",
+       "Doctrine of Lapse given up",
+       "Indian Councils Act 1861"
+      ],
+      "table": {
+       "columns": [
+        "Area",
+        "Before 1858",
+        "After 1858"
+       ],
+       "rows": [
+        [
+         "Who ruled",
+         "the East India Company, under the Board of Control",
+         "the Crown; Government of India Act 1858"
+        ],
+        [
+         "Minister in London",
+         "",
+         ""
+        ],
+        [
+         "Head in India",
+         "",
+         ""
+        ],
+        [
+         "Princely states",
+         "",
+         ""
+        ],
+        [
+         "The army",
+         "",
+         ""
+        ],
+        [
+         "Indians in law-making",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "1858 से पहले और बाद",
+      "task": "हर क्षेत्र के लिए लिखिए कि विद्रोह के बाद क्या बदला। पहली पंक्ति भरी हुई है।",
+      "items": [
+       "शासन किसका",
+       "लंदन में मंत्री",
+       "भारत में प्रमुख",
+       "रियासतें",
+       "सेना",
+       "क़ानून बनाने में भारतीय"
+      ],
+      "wordBank": [
+       "भारत सचिव",
+       "वायसराय",
+       "विलय का अंत",
+       "ब्रिटिश सैनिकों का अनुपात",
+       "व्यपगत का सिद्धांत छोड़ा",
+       "भारतीय परिषद अधिनियम 1861"
+      ],
+      "table": {
+       "columns": [
+        "क्षेत्र",
+        "1858 से पहले",
+        "1858 के बाद"
+       ],
+       "rows": [
+        [
+         "शासन किसका",
+         "ईस्ट इंडिया कंपनी, बोर्ड ऑफ़ कंट्रोल के अधीन",
+         "ब्रिटिश ताज; भारत सरकार अधिनियम 1858"
+        ],
+        [
+         "लंदन में मंत्री",
+         "",
+         ""
+        ],
+        [
+         "भारत में प्रमुख",
+         "",
+         ""
+        ],
+        [
+         "रियासतें",
+         "",
+         ""
+        ],
+        [
+         "सेना",
+         "",
+         ""
+        ],
+        [
+         "क़ानून बनाने में भारतीय",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch02-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Give one political, one economic, one social and one military cause of the revolt.",
+       "Where and when did the revolt begin?",
+       "Name the leaders at Kanpur, Lucknow, Jhansi and Jagdishpur.",
+       "Give three reasons why the revolt failed.",
+       "What did the Queen's Proclamation of 1858 promise?",
+       "Name two different ways historians have described the revolt."
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "विद्रोह का एक राजनीतिक, एक आर्थिक, एक सामाजिक और एक सैन्य कारण बताइए।",
+       "विद्रोह कहाँ और कब शुरू हुआ?",
+       "कानपुर, लखनऊ, झाँसी और जगदीशपुर के नेता बताइए।",
+       "विद्रोह के विफल होने के तीन कारण बताइए।",
+       "1858 की महारानी की घोषणा ने क्या वादा किया?",
+       "इतिहासकारों ने विद्रोह का वर्णन जिन दो अलग तरीक़ों से किया, बताइए।"
+      ]
+     }
+    },
+    {
+     "id": "ch02-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-history-ch02-q1",
+       "en": {
+        "stem": "Which of the following pairs of centre of the revolt of 1857 and its leader are correctly matched?",
+        "options": [
+         "(a) 1 and 2 only",
+         "(b) 2 and 3 only",
+         "(c) 1 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. Lucknow : Begum Hazrat Mahal",
+         "2. Bareilly : Kunwar Singh",
+         "3. Kanpur : Nana Saheb"
+        ]
+       },
+       "hi": {
+        "stem": "1857 के विद्रोह के केंद्र और उसके नेता के निम्नलिखित में से कौन-से युग्म सही सुमेलित हैं?",
+        "options": [
+         "(a) केवल 1 और 2",
+         "(b) केवल 2 और 3",
+         "(c) केवल 1 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. लखनऊ : बेगम हज़रत महल",
+         "2. बरेली : कुँवर सिंह",
+         "3. कानपुर : नाना साहब"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Pair 1 is correct: Begum Hazrat Mahal led the revolt at Lucknow.",
+         "hi": "युग्म 1 सही है: लखनऊ में बेगम हज़रत महल ने नेतृत्व किया।"
+        },
+        {
+         "en": "Pair 2 is wrong: Bareilly was led by Khan Bahadur Khan; Kunwar Singh led in Bihar (Jagdishpur).",
+         "hi": "युग्म 2 ग़लत है: बरेली में ख़ान बहादुर ख़ान ने नेतृत्व किया; कुँवर सिंह ने बिहार (जगदीशपुर) में।"
+        },
+        {
+         "en": "Pair 3 is correct: Nana Saheb led the revolt at Kanpur.",
+         "hi": "युग्म 3 सही है: कानपुर में नाना साहब ने नेतृत्व किया।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch02-q2",
+       "en": {
+        "stem": "The Government of India Act, 1858:",
+        "options": [
+         "(a) introduced dyarchy in the provinces",
+         "(b) transferred the government of India from the Company to the Crown",
+         "(c) created a Federal Court",
+         "(d) introduced separate electorates"
+        ]
+       },
+       "hi": {
+        "stem": "भारत सरकार अधिनियम, 1858:",
+        "options": [
+         "(a) ने प्रांतों में द्वैध शासन शुरू किया",
+         "(b) ने भारत का शासन कंपनी से ब्रिटिश ताज को सौंपा",
+         "(c) ने एक संघीय न्यायालय बनाया",
+         "(d) ने पृथक निर्वाचन शुरू किया"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The 1858 Act ended Company rule and created the post of Secretary of State for India.",
+         "hi": "1858 के अधिनियम ने कंपनी का शासन ख़त्म किया और भारत सचिव का पद बनाया।"
+        },
+        {
+         "en": "Dyarchy in provinces came in 1919, the Federal Court with the 1935 Act, and separate electorates in 1909.",
+         "hi": "प्रांतों में द्वैध शासन 1919 में, संघीय न्यायालय 1935 के अधिनियम से, और पृथक निर्वाचन 1909 में आया।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch02-q3",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 2 only",
+         "(c) Both 1 and 2",
+         "(d) Neither 1 nor 2"
+        ],
+        "statements": [
+         "1. The Queen's Proclamation was announced at a durbar in Allahabad in November 1858.",
+         "2. The Proclamation said the Doctrine of Lapse would continue."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 2",
+         "(c) 1 और 2 दोनों",
+         "(d) न 1, न 2"
+        ],
+        "statements": [
+         "1. महारानी की घोषणा नवंबर 1858 में इलाहाबाद के एक दरबार में की गई।",
+         "2. घोषणा ने कहा कि व्यपगत का सिद्धांत जारी रहेगा।"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Queen's Proclamation of 1 November 1858 was read out at Allahabad by Lord Canning.",
+         "hi": "कथन 1 सही है, क्योंकि 1 नवंबर 1858 की महारानी की घोषणा लॉर्ड कैनिंग ने इलाहाबाद में पढ़ी।"
+        },
+        {
+         "en": "Statement 2 is wrong because the Proclamation said the Crown would make no further annexations.",
+         "hi": "कथन 2 ग़लत है, क्योंकि घोषणा ने कहा कि ताज आगे कोई विलय नहीं करेगा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch02-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "Was the revolt of 1857 merely a sepoy mutiny? Discuss, with reference to the people who joined it.",
+      "planningBox": [
+       "Intro: began as a sepoy rising at Meerut, 10 May 1857: ____.",
+       "Body 1, the case for 'mutiny': began in the army; limited area; ____.",
+       "Body 2, the case for more: peasants and taluqdars of Awadh, artisans, rulers such as ____, religious leaders such as ____.",
+       "Body 3, limits: much of India stayed away; no shared vision of the future; ____.",
+       "Conclusion: more than a mutiny, less than a national war; it shaped ____."
+      ],
+      "selfCheck": [
+       "Did I give both sides with evidence?",
+       "Did I name at least three groups beyond the sepoys?",
+       "Did I reach a clear judgement in the conclusion?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers list leaders only. Show who else joined: peasants and taluqdars in Awadh, where the revolt was close to a popular rising, and the role of rumours and proclamations in spreading it.",
+      "indianExample": "The Azamgarh Proclamation of 1857, issued in the name of the Mughal emperor, appealed to zamindars, merchants, officials, artisans and religious leaders, which shows the rebels tried to reach beyond the army."
+     },
+     "hi": {
+      "question": "क्या 1857 का विद्रोह केवल एक सिपाही विद्रोह था? इसमें शामिल लोगों के संदर्भ में चर्चा कीजिए।",
+      "planningBox": [
+       "भूमिका: मेरठ में सिपाहियों के उठान के रूप में शुरू, 10 मई 1857: ____।",
+       "मुख्य भाग 1, 'सिपाही विद्रोह' के पक्ष में: सेना में शुरू; सीमित क्षेत्र; ____।",
+       "मुख्य भाग 2, उससे अधिक होने के पक्ष में: अवध के किसान और तालुक़दार, कारीगर, ____ जैसे शासक, ____ जैसे धार्मिक नेता।",
+       "मुख्य भाग 3, सीमाएँ: भारत का बड़ा हिस्सा अलग रहा; भविष्य की कोई साझा दृष्टि नहीं; ____।",
+       "निष्कर्ष: सिपाही विद्रोह से अधिक, राष्ट्रीय युद्ध से कम; इसने ____ को आकार दिया।"
+      ],
+      "selfCheck": [
+       "क्या मैंने दोनों पक्ष प्रमाण सहित रखे?",
+       "क्या मैंने सिपाहियों के अलावा कम से कम तीन समूह बताए?",
+       "क्या मैंने निष्कर्ष में स्पष्ट निर्णय दिया?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर केवल नेताओं की सूची देते हैं। दिखाइए कि और कौन शामिल हुए: अवध के किसान और तालुक़दार, जहाँ विद्रोह लगभग जन-उठान था, और उसे फैलाने में अफ़वाहों और घोषणाओं की भूमिका।",
+      "indianExample": "1857 की आज़मगढ़ घोषणा, जो मुग़ल बादशाह के नाम से जारी हुई, ज़मींदारों, व्यापारियों, कर्मचारियों, कारीगरों और धार्मिक नेताओं से अपील करती है, जिससे पता चलता है कि विद्रोहियों ने सेना से आगे पहुँचने की कोशिश की।"
+     }
+    },
+    {
+     "id": "ch02-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: 1857 in the news",
+      "prompts": [
+       "Anniversaries (10 May; Rani Lakshmibai's birth or death anniversary) and how they were marked.",
+       "A newly found letter, record or site connected with the revolt.",
+       "A debate about how 1857 is taught or named."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: ख़बरों में 1857",
+      "prompts": [
+       "वर्षगाँठें (10 मई; रानी लक्ष्मीबाई की जयंती या पुण्यतिथि) और उन्हें कैसे मनाया गया।",
+       "विद्रोह से जुड़ा कोई नया मिला पत्र, अभिलेख या स्थल।",
+       "1857 को कैसे पढ़ाया या कहा जाए, इस पर कोई बहस।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch02-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch02-fill1",
+     "en": "1 Mangal Pandey; 2 Meerut; 3 Bahadur Shah II (Zafar); 4 Enfield; 5 Awadh; 6 Nana Saheb; 7 Hazrat Mahal; 8 Lakshmibai; 9 Kunwar Singh; 10 September; 11 Independence.",
+     "hi": "1 मंगल पांडे; 2 मेरठ; 3 बहादुर शाह द्वितीय (ज़फ़र); 4 एनफ़ील्ड; 5 अवध; 6 नाना साहब; 7 हज़रत महल; 8 लक्ष्मीबाई; 9 कुँवर सिंह; 10 सितंबर; 11 समर।"
+    },
+    {
+     "block": "ch02-diagram",
+     "en": "M: Meerut. D: Delhi (Bahadur Shah II in name, Bakht Khan in command; recaptured by John Nicholson, with Hodson capturing the emperor). K: Kanpur (Nana Saheb, with Tantia Tope; British: Colin Campbell). L: Lucknow (Begum Hazrat Mahal; British: Havelock, Outram, Colin Campbell). A: Allahabad. J: Jhansi (Rani Lakshmibai; British: Hugh Rose). G: Gwalior. B: Jagdishpur (Kunwar Singh). The south and the Punjab saw little revolt because many rulers stayed loyal, the Sikh and Gurkha troops were used against it, and the grievances of Awadh did not apply there.",
+     "hi": "M: मेरठ। D: दिल्ली (नाम से बहादुर शाह द्वितीय, कमान बख़्त ख़ान की; जॉन निकोलसन ने फिर क़ब्ज़ा किया, हडसन ने बादशाह को पकड़ा)। K: कानपुर (नाना साहब, तात्या टोपे के साथ; ब्रिटिश: कॉलिन कैंपबेल)। L: लखनऊ (बेगम हज़रत महल; ब्रिटिश: हैवलॉक, आउट्रम, कॉलिन कैंपबेल)। A: इलाहाबाद। J: झाँसी (रानी लक्ष्मीबाई; ब्रिटिश: ह्यू रोज़)। G: ग्वालियर। B: जगदीशपुर (कुँवर सिंह)। दक्षिण और पंजाब में विद्रोह कम हुआ क्योंकि बहुत से शासक वफ़ादार रहे, सिख और गोरखा सैनिकों को इसके विरुद्ध लगाया गया, और अवध की शिकायतें वहाँ लागू नहीं होती थीं।"
+    },
+    {
+     "block": "ch02-sort",
+     "en": "Minister: before, the President of the Board of Control; after, a Secretary of State for India with a Council of India of 15 members. Head: before, the Governor-General; after, the Governor-General also called the Viceroy (Canning first). Princely states: before, annexation by lapse and conquest; after, the Queen's Proclamation promised to respect rulers' rights and adoption, and annexations stopped. Army: the share of British soldiers was raised, artillery kept in British hands, and recruitment shifted towards groups seen as loyal. Law-making: a few Indians were nominated to the legislative council under the Indian Councils Act, 1861.",
+     "hi": "मंत्री: पहले बोर्ड ऑफ़ कंट्रोल का अध्यक्ष; बाद में 15 सदस्यों की भारत परिषद के साथ भारत सचिव। प्रमुख: पहले गवर्नर-जनरल; बाद में गवर्नर-जनरल जिसे वायसराय भी कहा गया (पहले कैनिंग)। रियासतें: पहले व्यपगत और विजय से विलय; बाद में महारानी की घोषणा ने शासकों के अधिकारों और गोद लेने के सम्मान का वादा किया, और विलय रुके। सेना: ब्रिटिश सैनिकों का हिस्सा बढ़ाया गया, तोपख़ाना ब्रिटिश हाथों में रखा गया, और भर्ती उन समूहों की ओर मोड़ी गई जिन्हें वफ़ादार माना गया। क़ानून: भारतीय परिषद अधिनियम, 1861 के तहत कुछ भारतीयों को विधान परिषद में नामित किया गया।"
+    },
+    {
+     "block": "ch02-recall",
+     "en": "1 Political: Doctrine of Lapse, annexation of Awadh. Economic: heavy revenue, ruin of artisans, loss of land by taluqdars. Social: fear of conversion, laws seen as interfering with religion. Military: low pay and promotion for Indian sepoys, the 1856 overseas service rule, the greased cartridges. 2 Meerut, 10 May 1857. 3 Nana Saheb (with Tantia Tope); Begum Hazrat Mahal; Rani Lakshmibai; Kunwar Singh. 4 Limited to parts of north and central India; no common leadership or plan; many princes, zamindars and the educated class stayed loyal; the British had better arms, money and communications (telegraph). 5 No further annexations; respect for the rights, dignity and honour of native princes; religious non-interference; equal eligibility for office; a general pardon (except those who killed British subjects). 6 For example 'Sepoy Mutiny' (many British officials of the time) and 'First War of Independence' (Savarkar, 1909).",
+     "hi": "1 राजनीतिक: व्यपगत का सिद्धांत, अवध का विलय। आर्थिक: भारी राजस्व, कारीगरों की बर्बादी, तालुक़दारों की ज़मीन छिनना। सामाजिक: धर्म-परिवर्तन का डर, धर्म में दख़ल माने गए क़ानून। सैन्य: भारतीय सिपाहियों के कम वेतन और पदोन्नति, 1856 का समुद्र-पार सेवा नियम, चर्बी वाले कारतूस। 2 मेरठ, 10 मई 1857। 3 नाना साहब (तात्या टोपे के साथ); बेगम हज़रत महल; रानी लक्ष्मीबाई; कुँवर सिंह। 4 उत्तर और मध्य भारत के कुछ हिस्सों तक सीमित; कोई साझा नेतृत्व या योजना नहीं; बहुत से राजा, ज़मींदार और शिक्षित वर्ग वफ़ादार रहे; अंग्रेज़ों के पास बेहतर हथियार, पैसा और संचार (टेलीग्राफ़) था। 5 आगे कोई विलय नहीं; देशी राजाओं के अधिकारों, गरिमा और सम्मान का आदर; धर्म में दख़ल नहीं; पदों के लिए समान पात्रता; आम माफ़ी (ब्रिटिश प्रजा की हत्या करने वालों को छोड़कर)। 6 जैसे 'सिपाही विद्रोह' (उस समय के बहुत से ब्रिटिश अधिकारी) और 'प्रथम स्वतंत्रता संग्राम' (सावरकर, 1909)।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Writing that the revolt began at Barrackpore. Mangal Pandey's attack at Barrackpore (29 March 1857) came first, but the revolt as a general rising began at Meerut on 10 May 1857.",
+    "hi": "यह लिखना कि विद्रोह बैरकपुर में शुरू हुआ। बैरकपुर में मंगल पांडे का हमला (29 मार्च 1857) पहले हुआ, पर आम उठान के रूप में विद्रोह 10 मई 1857 को मेरठ में शुरू हुआ।"
+   },
+   "indianExample": {
+    "en": "After the fall of Delhi, the emperor Bahadur Shah II was tried by the British and exiled to Rangoon, where he died in 1862.",
+    "hi": "दिल्ली के पतन के बाद अंग्रेज़ों ने बादशाह बहादुर शाह द्वितीय पर मुक़दमा चलाया और उन्हें रंगून निर्वासित किया, जहाँ 1862 में उनकी मृत्यु हुई।",
+    "source": "s1"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. The history does not change, but dates in different books sometimes differ by a day or a year; when they do, go by the primary source.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। इतिहास नहीं बदलता, पर अलग-अलग किताबों में तारीख़ें कभी एक दिन या एक साल आगे-पीछे होती हैं; तब मूल स्रोत को मानिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Themes in Indian History Part III (Class XII), 'Rebels and the Raj: The Revolt of 1857 and its Representations'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Course, leaders, Awadh, Azamgarh Proclamation"
+    },
+    {
+     "id": "s2",
+     "name": "Queen Victoria's Proclamation, 1 November 1858 (text)",
+     "url": "https://www.bl.uk/",
+     "opened": "2026-12-15",
+     "what": "Promises to princes and people"
+    },
+    {
+     "id": "s3",
+     "name": "Government of India Act, 1858 (21 & 22 Vict. c. 106)",
+     "url": "https://www.legislation.gov.uk/",
+     "opened": "2026-12-15",
+     "what": "Transfer to the Crown; Secretary of State; Council of India"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Date of Delhi's recapture (September 1857; often 20 September)",
+     "result": "confirmed: NCERT says Delhi was recaptured from the rebels in September 1857; Hodson took Bahadur Shah into custody on 20 September. The content says September 1857",
+     "source": "NCERT, Our Pasts III, 'When People Rebel' (archive.org copy) https://archive.org/details/ncert-hess2; Wikipedia, 'Siege of Delhi (1857)' https://en.wikipedia.org/wiki/Siege_of_Delhi_(1857)",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Date Rani Lakshmibai died (June 1858, Gwalior)",
+     "result": "confirmed: NCERT says she was defeated and killed in June 1858; she died fighting near Gwalior",
+     "source": "NCERT, Our Pasts III, 'When People Rebel' (archive.org copy) https://archive.org/details/ncert-hess2; National Geographic, 'India's warrior queen' https://www.nationalgeographic.com/history/history-magazine/article/india-warrior-queen-lakshmi-bai-fought-british-rule",
+     "opened": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "wb-history-ch03",
+   "book": "history",
+   "n": 3,
+   "title": {
+    "en": "Reform and early nationalism, 1828 to 1916",
+    "hi": "सुधार और आरंभिक राष्ट्रवाद, 1828 से 1916"
+   },
+   "nodes": [
+    "gs1-modern",
+    "pre-history"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-history-ch03}}",
+   "readFirst": {
+    "en": "Read your main Modern History book's chapter on this period first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य आधुनिक इतिहास की किताब में इस काल का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch03-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Reform and early nationalism",
+      "youWillBeAbleTo": [
+       "Match the main reform movements with their founders and years.",
+       "Explain why the Indian National Congress was formed and what the Moderates asked for.",
+       "Describe the Swadeshi movement against the Partition of Bengal.",
+       "Explain the Surat split and the rise of the Extremists.",
+       "Place the Morley-Minto reforms, the Lucknow Pact and the Home Rule Leagues in order."
+      ],
+      "writeWhatYouKnow": "Write the names of reformers you know from the nineteenth century, and one thing each changed. Then write what 'Swadeshi' means to you.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "सुधार और आरंभिक राष्ट्रवाद",
+      "youWillBeAbleTo": [
+       "मुख्य सुधार आंदोलनों को उनके संस्थापकों और वर्षों से मिला सकेंगे।",
+       "समझा सकेंगे कि भारतीय राष्ट्रीय कांग्रेस क्यों बनी और नरमपंथियों ने क्या माँगा।",
+       "बंगाल विभाजन के विरुद्ध स्वदेशी आंदोलन का वर्णन कर सकेंगे।",
+       "सूरत फूट और गरमपंथियों के उदय को समझा सकेंगे।",
+       "मॉर्ले-मिंटो सुधार, लखनऊ समझौता और होम रूल लीगों को क्रम में रख सकेंगे।"
+      ],
+      "writeWhatYouKnow": "उन्नीसवीं सदी के जिन सुधारकों को आप जानते हैं, उनके नाम लिखिए और हर एक ने एक क्या बदला। फिर लिखिए कि आपके लिए 'स्वदेशी' का क्या अर्थ है।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch03-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Social and religious reform",
+      "text": "Raja Ram Mohan Roy founded the Brahmo Sabha, later the Brahmo Samaj, in {{1}}. Sati was declared illegal by Regulation XVII of 1829 under Governor-General Lord William {{2}}. Ishwar Chandra {{3}} campaigned for the Hindu Widows' Remarriage Act of 1856. Swami {{4}} founded the Arya Samaj in Bombay in 1875 and wrote the 'Satyarth Prakash'. Jyotirao Phule founded the {{5}} Samaj in 1873 to fight caste oppression; with Savitribai Phule he had opened a school for girls in Pune in 1848. Sayyid Ahmad Khan founded the Muhammadan Anglo-Oriental College at {{6}} in 1875. Swami Vivekananda founded the {{7}} Mission in 1897. The Theosophical Society, founded in New York in 1875, moved its headquarters to {{8}}, near Madras, in 1882. In Kerala, Sree Narayana Guru founded the SNDP Yogam in 1903 for the {{9}} community. The Age of Consent Act of {{10}} raised the age of consent for girls to twelve."
+     },
+     "hi": {
+      "title": "सामाजिक और धार्मिक सुधार",
+      "text": "राजा राममोहन राय ने {{1}} में ब्रह्म सभा की स्थापना की, जो बाद में ब्रह्म समाज बनी। गवर्नर-जनरल लॉर्ड विलियम {{2}} के समय 1829 के विनियम XVII से सती अवैध घोषित हुई। ईश्वरचंद्र {{3}} ने 1856 के हिंदू विधवा पुनर्विवाह अधिनियम के लिए अभियान चलाया। स्वामी {{4}} ने 1875 में बंबई में आर्य समाज की स्थापना की और 'सत्यार्थ प्रकाश' लिखा। ज्योतिराव फुले ने जातिगत उत्पीड़न से लड़ने के लिए 1873 में {{5}} समाज बनाया; सावित्रीबाई फुले के साथ उन्होंने 1848 में पुणे में लड़कियों का स्कूल खोला था। सैयद अहमद ख़ान ने 1875 में {{6}} में मुहम्मडन एंग्लो-ओरिएंटल कॉलेज स्थापित किया। स्वामी विवेकानंद ने 1897 में {{7}} मिशन की स्थापना की। थियोसॉफ़िकल सोसाइटी, जो 1875 में न्यूयॉर्क में बनी, 1882 में अपना मुख्यालय मद्रास के पास {{8}} ले आई। केरल में श्री नारायण गुरु ने {{9}} समुदाय के लिए 1903 में SNDP योगम बनाया। {{10}} के सहमति आयु अधिनियम ने लड़कियों की सहमति की आयु बढ़ाकर बारह की।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1828",
+       "hi": "1828"
+      },
+      {
+       "n": 2,
+       "en": "Bentinck",
+       "hi": "बेंटिंक"
+      },
+      {
+       "n": 3,
+       "en": "Vidyasagar",
+       "hi": "विद्यासागर"
+      },
+      {
+       "n": 4,
+       "en": "Dayananda Saraswati",
+       "hi": "दयानंद सरस्वती"
+      },
+      {
+       "n": 5,
+       "en": "Satyashodhak",
+       "hi": "सत्यशोधक"
+      },
+      {
+       "n": 6,
+       "en": "Aligarh",
+       "hi": "अलीगढ़"
+      },
+      {
+       "n": 7,
+       "en": "Ramakrishna",
+       "hi": "रामकृष्ण"
+      },
+      {
+       "n": 8,
+       "en": "Adyar",
+       "hi": "अड्यार"
+      },
+      {
+       "n": 9,
+       "en": "Ezhava",
+       "hi": "एझवा"
+      },
+      {
+       "n": 10,
+       "en": "1891",
+       "hi": "1891"
+      }
+     ]
+    },
+    {
+     "id": "ch03-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The Congress and the Swadeshi years",
+      "text": "The Indian National Congress held its first session in Bombay in December {{1}}, presided over by W. C. {{2}}, with 72 delegates; A. O. Hume, a retired civil servant, helped to found it. The early leaders, called the {{3}}, such as Dadabhai Naoroji, Pherozeshah Mehta and Gopal Krishna Gokhale, used petitions and speeches. Lord {{4}} announced the Partition of Bengal, which came into force on 16 October {{5}}. The Swadeshi movement that followed called for boycott of British goods and for national education. At the Calcutta session of 1906, presided over by Dadabhai Naoroji, the Congress adopted {{6}} as its goal. The All-India Muslim League was founded at {{7}} in December 1906. At the {{8}} session of 1907 the Congress split between Moderates and Extremists, the latter led by Lal, Bal and Pal. The Indian Councils Act of 1909, the Morley-Minto reforms, introduced separate {{9}} for Muslims. The Partition of Bengal was annulled in {{10}}, when the capital was also moved to Delhi. In 1916 Tilak and Annie {{11}} started Home Rule Leagues, and the Congress and the League signed the {{12}} Pact."
+     },
+     "hi": {
+      "title": "कांग्रेस और स्वदेशी के वर्ष",
+      "text": "भारतीय राष्ट्रीय कांग्रेस का पहला अधिवेशन दिसंबर {{1}} में बंबई में हुआ, जिसकी अध्यक्षता डब्ल्यू. सी. {{2}} ने की, और 72 प्रतिनिधि थे; सेवानिवृत्त सिविल सेवक ए. ओ. ह्यूम ने इसकी स्थापना में मदद की। शुरुआती नेता, जिन्हें {{3}} कहा गया, जैसे दादाभाई नौरोजी, फ़िरोज़शाह मेहता और गोपाल कृष्ण गोखले, याचिकाओं और भाषणों का सहारा लेते थे। लॉर्ड {{4}} ने बंगाल विभाजन की घोषणा की, जो 16 अक्टूबर {{5}} को लागू हुआ। उसके बाद के स्वदेशी आंदोलन ने ब्रिटिश सामान के बहिष्कार और राष्ट्रीय शिक्षा का आह्वान किया। 1906 के कलकत्ता अधिवेशन में, दादाभाई नौरोजी की अध्यक्षता में, कांग्रेस ने {{6}} को अपना लक्ष्य बनाया। अखिल भारतीय मुस्लिम लीग दिसंबर 1906 में {{7}} में बनी। 1907 के {{8}} अधिवेशन में कांग्रेस नरमपंथियों और गरमपंथियों में बँट गई, गरमपंथियों का नेतृत्व लाल, बाल और पाल कर रहे थे। 1909 के भारतीय परिषद अधिनियम, यानी मॉर्ले-मिंटो सुधारों, ने मुसलमानों के लिए पृथक {{9}} शुरू किया। बंगाल विभाजन {{10}} में रद्द हुआ, जब राजधानी भी दिल्ली ले जाई गई। 1916 में तिलक और एनी {{11}} ने होम रूल लीग शुरू कीं, और कांग्रेस व लीग ने {{12}} समझौते पर हस्ताक्षर किए।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1885",
+       "hi": "1885"
+      },
+      {
+       "n": 2,
+       "en": "Bonnerjee",
+       "hi": "बनर्जी"
+      },
+      {
+       "n": 3,
+       "en": "Moderates",
+       "hi": "नरमपंथी"
+      },
+      {
+       "n": 4,
+       "en": "Curzon",
+       "hi": "कर्ज़न"
+      },
+      {
+       "n": 5,
+       "en": "1905",
+       "hi": "1905"
+      },
+      {
+       "n": 6,
+       "en": "Swaraj",
+       "hi": "स्वराज"
+      },
+      {
+       "n": 7,
+       "en": "Dacca (Dhaka)",
+       "hi": "ढाका"
+      },
+      {
+       "n": 8,
+       "en": "Surat",
+       "hi": "सूरत"
+      },
+      {
+       "n": 9,
+       "en": "electorates",
+       "hi": "निर्वाचन"
+      },
+      {
+       "n": 10,
+       "en": "1911",
+       "hi": "1911"
+      },
+      {
+       "n": 11,
+       "en": "Besant",
+       "hi": "बेसेंट"
+      },
+      {
+       "n": 12,
+       "en": "Lucknow",
+       "hi": "लखनऊ"
+      }
+     ]
+    },
+    {
+     "id": "ch03-sort",
+     "type": "sort",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Who founded what, and when?",
+      "task": "Fill the founder and year. The first two rows are done for you. Then mark with a star the ones that worked mainly against caste.",
+      "items": [
+       "Brahmo Sabha",
+       "Prarthana Samaj",
+       "Arya Samaj",
+       "Satyashodhak Samaj",
+       "Muhammadan Anglo-Oriental College",
+       "Ramakrishna Mission",
+       "SNDP Yogam",
+       "Ghadar Party (San Francisco)"
+      ],
+      "wordBank": [
+       "Dayananda Saraswati",
+       "Jyotirao Phule",
+       "Sayyid Ahmad Khan",
+       "Vivekananda",
+       "Sree Narayana Guru",
+       "Ghadar leaders (Lala Har Dayal and others)",
+       "1875",
+       "1873",
+       "1897",
+       "1903",
+       "1913"
+      ],
+      "table": {
+       "columns": [
+        "Organisation",
+        "Founder",
+        "Year"
+       ],
+       "rows": [
+        [
+         "Brahmo Sabha",
+         "Raja Ram Mohan Roy",
+         "1828"
+        ],
+        [
+         "Prarthana Samaj",
+         "Atmaram Pandurang (with M. G. Ranade later)",
+         "1867"
+        ],
+        [
+         "Arya Samaj",
+         "",
+         ""
+        ],
+        [
+         "Satyashodhak Samaj",
+         "",
+         ""
+        ],
+        [
+         "Muhammadan Anglo-Oriental College",
+         "",
+         ""
+        ],
+        [
+         "Ramakrishna Mission",
+         "",
+         ""
+        ],
+        [
+         "SNDP Yogam",
+         "",
+         ""
+        ],
+        [
+         "Ghadar Party (San Francisco)",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "किसने क्या स्थापित किया, और कब?",
+      "task": "संस्थापक और वर्ष भरिए। पहली दो पंक्तियाँ भरी हुई हैं। फिर उन पर तारा लगाइए जिन्होंने मुख्य रूप से जाति के विरुद्ध काम किया।",
+      "items": [
+       "ब्रह्म सभा",
+       "प्रार्थना समाज",
+       "आर्य समाज",
+       "सत्यशोधक समाज",
+       "मुहम्मडन एंग्लो-ओरिएंटल कॉलेज",
+       "रामकृष्ण मिशन",
+       "SNDP योगम",
+       "ग़दर पार्टी (सैन फ़्रांसिस्को)"
+      ],
+      "wordBank": [
+       "दयानंद सरस्वती",
+       "ज्योतिराव फुले",
+       "सैयद अहमद ख़ान",
+       "विवेकानंद",
+       "श्री नारायण गुरु",
+       "ग़दर नेता (लाला हरदयाल और अन्य)",
+       "1875",
+       "1873",
+       "1897",
+       "1903",
+       "1913"
+      ],
+      "table": {
+       "columns": [
+        "संगठन",
+        "संस्थापक",
+        "वर्ष"
+       ],
+       "rows": [
+        [
+         "ब्रह्म सभा",
+         "राजा राममोहन राय",
+         "1828"
+        ],
+        [
+         "प्रार्थना समाज",
+         "आत्माराम पांडुरंग (बाद में एम. जी. रानडे के साथ)",
+         "1867"
+        ],
+        [
+         "आर्य समाज",
+         "",
+         ""
+        ],
+        [
+         "सत्यशोधक समाज",
+         "",
+         ""
+        ],
+        [
+         "मुहम्मडन एंग्लो-ओरिएंटल कॉलेज",
+         "",
+         ""
+        ],
+        [
+         "रामकृष्ण मिशन",
+         "",
+         ""
+        ],
+        [
+         "SNDP योगम",
+         "",
+         ""
+        ],
+        [
+         "ग़दर पार्टी (सैन फ़्रांसिस्को)",
+         "",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch03-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Moderates",
+       "Extremists",
+       "Swadeshi and boycott",
+       "Separate electorates",
+       "Home Rule",
+       "Drain theory"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "नरमपंथी",
+       "गरमपंथी",
+       "स्वदेशी और बहिष्कार",
+       "पृथक निर्वाचन",
+       "होम रूल",
+       "निकासी सिद्धांत"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch03-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "When and where was the first Congress session, and who presided?",
+       "Name three demands of the Moderates.",
+       "Why did Curzon partition Bengal, and how did people respond?",
+       "What happened at Surat in 1907?",
+       "What did the Morley-Minto reforms introduce?",
+       "What did the Lucknow Pact of 1916 agree?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "कांग्रेस का पहला अधिवेशन कब और कहाँ हुआ, और अध्यक्ष कौन थे?",
+       "नरमपंथियों की तीन माँगें बताइए।",
+       "कर्ज़न ने बंगाल का विभाजन क्यों किया, और लोगों ने कैसे जवाब दिया?",
+       "1907 में सूरत में क्या हुआ?",
+       "मॉर्ले-मिंटो सुधारों ने क्या शुरू किया?",
+       "1916 के लखनऊ समझौते में क्या तय हुआ?"
+      ]
+     }
+    },
+    {
+     "id": "ch03-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-history-ch03-q1",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. The Partition of Bengal came into force in October 1905.",
+         "2. The Congress adopted Swaraj as its goal at its Calcutta session of 1906.",
+         "3. The Partition was annulled by the Indian Councils Act of 1909."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. बंगाल विभाजन अक्टूबर 1905 में लागू हुआ।",
+         "2. कांग्रेस ने 1906 के अपने कलकत्ता अधिवेशन में स्वराज को लक्ष्य बनाया।",
+         "3. विभाजन 1909 के भारतीय परिषद अधिनियम से रद्द हुआ।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Partition of Bengal came into effect on 16 October 1905.",
+         "hi": "कथन 1 सही है, क्योंकि बंगाल विभाजन 16 अक्टूबर 1905 को लागू हुआ।"
+        },
+        {
+         "en": "Statement 2 is correct because the Calcutta session of 1906, under Dadabhai Naoroji, declared Swaraj the goal.",
+         "hi": "कथन 2 सही है, क्योंकि 1906 के कलकत्ता अधिवेशन ने, दादाभाई नौरोजी की अध्यक्षता में, स्वराज को लक्ष्य घोषित किया।"
+        },
+        {
+         "en": "Statement 3 is wrong because the partition was annulled in 1911, not 1909.",
+         "hi": "कथन 3 ग़लत है, क्योंकि विभाजन 1909 में नहीं, 1911 में रद्द हुआ।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch03-q2",
+       "en": {
+        "stem": "Who among the following founded the Satyashodhak Samaj?",
+        "options": [
+         "(a) Gopal Hari Deshmukh",
+         "(b) Jyotirao Phule",
+         "(c) M. G. Ranade",
+         "(d) B. R. Ambedkar"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित में से किसने सत्यशोधक समाज की स्थापना की?",
+        "options": [
+         "(a) गोपाल हरि देशमुख",
+         "(b) ज्योतिराव फुले",
+         "(c) एम. जी. रानडे",
+         "(d) बी. आर. आंबेडकर"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Jyotirao Phule founded the Satyashodhak Samaj in 1873.",
+         "hi": "ज्योतिराव फुले ने 1873 में सत्यशोधक समाज बनाया।"
+        },
+        {
+         "en": "Ranade is linked to the Prarthana Samaj; Ambedkar's work came later, in the twentieth century.",
+         "hi": "रानडे प्रार्थना समाज से जुड़े हैं; आंबेडकर का काम बाद में, बीसवीं सदी में आया।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch03-q3",
+       "en": {
+        "stem": "The Lucknow Pact of 1916 is important because:",
+        "options": [
+         "(a) it reunited the Moderates and Extremists and brought the Congress and the Muslim League together",
+         "(b) it ended separate electorates",
+         "(c) it launched the Non-Cooperation Movement",
+         "(d) it set up the Home Rule League"
+        ]
+       },
+       "hi": {
+        "stem": "1916 का लखनऊ समझौता इसलिए अहम है क्योंकि:",
+        "options": [
+         "(a) इसने नरमपंथियों और गरमपंथियों को फिर जोड़ा और कांग्रेस व मुस्लिम लीग को साथ लाया",
+         "(b) इसने पृथक निर्वाचन ख़त्म किया",
+         "(c) इसने असहयोग आंदोलन शुरू किया",
+         "(d) इसने होम रूल लीग स्थापित की"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "At Lucknow in 1916 the Extremists returned to the Congress and the Congress-League pact was signed.",
+         "hi": "1916 में लखनऊ में गरमपंथी कांग्रेस में लौटे और कांग्रेस-लीग समझौता हुआ।"
+        },
+        {
+         "en": "The Pact accepted separate electorates rather than ending them.",
+         "hi": "समझौते ने पृथक निर्वाचन ख़त्म नहीं किया, स्वीकार किया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch03-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 10,
+      "words": 150
+     },
+     "en": {
+      "question": "How did the nineteenth-century reform movements prepare the ground for Indian nationalism?",
+      "planningBox": [
+       "Intro: reform as a response to colonial rule and Western ideas: ____.",
+       "Body 1, reason and self-respect: questioning sati, caste, ____.",
+       "Body 2, new public life: newspapers, associations, ____, education.",
+       "Body 3, limits: mostly upper caste and urban; some stressed ____ identities.",
+       "Conclusion: the confidence and networks that the Congress later used: ____."
+      ],
+      "selfCheck": [
+       "Did I name at least three movements with founders?",
+       "Did I show a link to nationalism, not just describe reform?",
+       "Did I note a limit?",
+       "Did I stay within 150 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers list movements one after another. Pick a thread, such as self-respect, a shared public sphere, or pride in the past, and show how it fed into the Congress.",
+      "indianExample": "Phule dedicated his book 'Gulamgiri' (1873) to the people of the United States who fought to end slavery, linking caste in India to a wider idea of freedom."
+     },
+     "hi": {
+      "question": "उन्नीसवीं सदी के सुधार आंदोलनों ने भारतीय राष्ट्रवाद की ज़मीन कैसे तैयार की?",
+      "planningBox": [
+       "भूमिका: औपनिवेशिक शासन और पश्चिमी विचारों के जवाब में सुधार: ____।",
+       "मुख्य भाग 1, तर्क और आत्मसम्मान: सती, जाति, ____ पर प्रश्न।",
+       "मुख्य भाग 2, नया सार्वजनिक जीवन: अख़बार, संगठन, ____, शिक्षा।",
+       "मुख्य भाग 3, सीमाएँ: अधिकतर ऊँची जातियाँ और शहर; कुछ ने ____ पहचानों पर ज़ोर दिया।",
+       "निष्कर्ष: वह आत्मविश्वास और नेटवर्क जिनका कांग्रेस ने बाद में उपयोग किया: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने कम से कम तीन आंदोलन संस्थापकों सहित बताए?",
+       "क्या मैंने राष्ट्रवाद से संबंध दिखाया, केवल सुधार का वर्णन नहीं किया?",
+       "क्या मैंने कोई सीमा बताई?",
+       "क्या मैं 150 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर आंदोलनों को एक के बाद एक गिनाते हैं। एक सूत्र चुनिए, जैसे आत्मसम्मान, साझा सार्वजनिक क्षेत्र, या अतीत पर गर्व, और दिखाइए कि वह कांग्रेस तक कैसे पहुँचा।",
+      "indianExample": "फुले ने अपनी किताब 'गुलामगिरी' (1873) अमेरिका के उन लोगों को समर्पित की जिन्होंने दासता ख़त्म करने के लिए संघर्ष किया, और भारत में जाति को आज़ादी के बड़े विचार से जोड़ा।"
+     }
+    },
+    {
+     "id": "ch03-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: reformers in the news",
+      "prompts": [
+       "Birth anniversaries of reformers (Phule, Savitribai Phule, Vidyasagar, Sree Narayana Guru) and how they were marked.",
+       "A current debate on caste, women's rights or education that echoes this period.",
+       "A heritage building or institution from this period in the news."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: ख़बरों में सुधारक",
+      "prompts": [
+       "सुधारकों की जयंतियाँ (फुले, सावित्रीबाई फुले, विद्यासागर, श्री नारायण गुरु) और उन्हें कैसे मनाया गया।",
+       "जाति, महिलाओं के अधिकार या शिक्षा पर आज की कोई बहस जो इस काल की याद दिलाए।",
+       "इस काल का कोई धरोहर भवन या संस्था ख़बरों में।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch03-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch03-fill1",
+     "en": "1 1828; 2 Bentinck; 3 Vidyasagar; 4 Dayananda Saraswati; 5 Satyashodhak; 6 Aligarh; 7 Ramakrishna; 8 Adyar; 9 Ezhava; 10 1891.",
+     "hi": "1 1828; 2 बेंटिंक; 3 विद्यासागर; 4 दयानंद सरस्वती; 5 सत्यशोधक; 6 अलीगढ़; 7 रामकृष्ण; 8 अड्यार; 9 एझवा; 10 1891।"
+    },
+    {
+     "block": "ch03-fill2",
+     "en": "1 1885; 2 Bonnerjee; 3 Moderates; 4 Curzon; 5 1905; 6 Swaraj; 7 Dacca (Dhaka); 8 Surat; 9 electorates; 10 1911; 11 Besant; 12 Lucknow.",
+     "hi": "1 1885; 2 बनर्जी; 3 नरमपंथी; 4 कर्ज़न; 5 1905; 6 स्वराज; 7 ढाका; 8 सूरत; 9 निर्वाचन; 10 1911; 11 बेसेंट; 12 लखनऊ।"
+    },
+    {
+     "block": "ch03-sort",
+     "en": "Arya Samaj: Dayananda Saraswati, 1875. Satyashodhak Samaj: Jyotirao Phule, 1873 (star). MAO College: Sayyid Ahmad Khan, 1875. Ramakrishna Mission: Vivekananda, 1897. SNDP Yogam: Sree Narayana Guru (with Dr. Palpu and others), 1903 (star). Ghadar Party: Lala Har Dayal, Sohan Singh Bhakna and others, 1913.",
+     "hi": "आर्य समाज: दयानंद सरस्वती, 1875। सत्यशोधक समाज: ज्योतिराव फुले, 1873 (तारा)। MAO कॉलेज: सैयद अहमद ख़ान, 1875। रामकृष्ण मिशन: विवेकानंद, 1897। SNDP योगम: श्री नारायण गुरु (डॉ. पल्पु और अन्य के साथ), 1903 (तारा)। ग़दर पार्टी: लाला हरदयाल, सोहन सिंह भकना और अन्य, 1913।"
+    },
+    {
+     "block": "ch03-recall",
+     "en": "1 December 1885, Bombay (Gokuldas Tejpal Sanskrit College); W. C. Bonnerjee. 2 For example: expansion of legislative councils with elected Indians; simultaneous ICS exams in India and England; cut in military spending and home charges; separation of judiciary from executive. 3 Officially for easier administration; in effect to weaken Bengali nationalism by dividing Hindus and Muslims; the response was the Swadeshi movement: boycott, bonfires of foreign cloth, national schools, samitis. 4 The Congress split between Moderates and Extremists over the pace and methods of the movement. 5 Separate electorates for Muslims, larger legislative councils, and the first Indian (S. P. Sinha) on the Viceroy's Executive Council. 6 The Congress accepted separate electorates for Muslims, and the two bodies made joint demands for self-government.",
+     "hi": "1 दिसंबर 1885, बंबई (गोकुलदास तेजपाल संस्कृत कॉलेज); डब्ल्यू. सी. बनर्जी। 2 जैसे: निर्वाचित भारतीयों के साथ विधान परिषदों का विस्तार; भारत और इंग्लैंड में ICS की परीक्षा एक साथ; सैन्य ख़र्च और होम चार्जेज़ में कटौती; न्यायपालिका को कार्यपालिका से अलग करना। 3 आधिकारिक रूप से बेहतर प्रशासन के लिए; असल में हिंदुओं और मुसलमानों को बाँटकर बंगाली राष्ट्रवाद को कमज़ोर करने के लिए; जवाब स्वदेशी आंदोलन था: बहिष्कार, विदेशी कपड़ों की होली, राष्ट्रीय स्कूल, समितियाँ। 4 आंदोलन की गति और तरीक़ों पर कांग्रेस नरमपंथियों और गरमपंथियों में बँट गई। 5 मुसलमानों के लिए पृथक निर्वाचन, बड़ी विधान परिषदें, और वायसराय की कार्यकारी परिषद में पहले भारतीय (एस. पी. सिन्हा)। 6 कांग्रेस ने मुसलमानों के लिए पृथक निर्वाचन स्वीकार किया, और दोनों ने स्वशासन की संयुक्त माँगें रखीं।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Writing that the Partition of Bengal was annulled by the Morley-Minto reforms, or in 1909. It was annulled in 1911, announced at the Delhi Durbar, when the capital moved to Delhi.",
+    "hi": "यह लिखना कि बंगाल विभाजन मॉर्ले-मिंटो सुधारों से, या 1909 में, रद्द हुआ। यह 1911 में रद्द हुआ, दिल्ली दरबार में घोषित, जब राजधानी दिल्ली गई।"
+   },
+   "indianExample": {
+    "en": "On 16 October 1905, the day the Partition came into force, Rabindranath Tagore called for Raksha Bandhan, with Hindus and Muslims tying rakhis on each other as a sign of unity.",
+    "hi": "16 अक्टूबर 1905 को, जिस दिन विभाजन लागू हुआ, रवींद्रनाथ टैगोर ने रक्षा बंधन का आह्वान किया, जिसमें हिंदुओं और मुसलमानों ने एकता के प्रतीक के रूप में एक-दूसरे को राखी बाँधी।",
+    "source": "s1"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. The history does not change, but dates in different books sometimes differ by a day or a year; when they do, go by the primary source.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। इतिहास नहीं बदलता, पर अलग-अलग किताबों में तारीख़ें कभी एक दिन या एक साल आगे-पीछे होती हैं; तब मूल स्रोत को मानिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "NCERT, Our Pasts III (Class VIII), chapters 'Women, Caste and Reform' and 'The Making of the National Movement: 1870s-1947'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Reformers, Swadeshi, Congress founding"
+    },
+    {
+     "id": "s2",
+     "name": "Indian National Congress, list of sessions and presidents (official site)",
+     "url": "https://www.inc.in/",
+     "opened": "2026-12-15",
+     "what": "1885, 1906, 1907, 1916 sessions"
+    },
+    {
+     "id": "s3",
+     "name": "Indian Councils Act, 1909 (9 Edw. 7 c. 4)",
+     "url": "https://www.legislation.gov.uk/",
+     "opened": "2026-12-15",
+     "what": "Morley-Minto reforms"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Founding year of the Brahmo Sabha (20 August 1828)",
+     "result": "confirmed: Ram Mohan Roy set up the Brahma Sabha in August 1828; the content gives 1828",
+     "source": "Banglapedia, 'Brahma Sabha' https://en.banglapedia.org/index.php/Brahma_Sabha",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Age of Consent Act year (1891)",
+     "result": "confirmed: Act X of 1891, enacted 19 March 1891, raised the age of consent for girls to twelve",
+     "source": "Wikipedia, 'Age of Consent Act, 1891' https://en.wikipedia.org/wiki/Age_of_Consent_Act,_1891",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "SNDP Yogam founding (1903)",
+     "result": "confirmed: the SNDP Yogam was registered in 1903",
+     "source": "Kerala Tourism (Government of Kerala), 'SNDP Yogam' https://www.keralatourism.org/sreenarayanaguru/social-reform/sndp-yogam",
+     "opened": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "wb-history-ch04",
+   "book": "history",
+   "n": 4,
+   "title": {
+    "en": "The Gandhian phase, 1917 to 1934",
+    "hi": "गांधी युग, 1917 से 1934"
+   },
+   "nodes": [
+    "gs1-modern",
+    "pre-history"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-history-ch04}}",
+   "readFirst": {
+    "en": "Read your main Modern History book's chapter on this period first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य आधुनिक इतिहास की किताब में इस काल का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch04-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The Gandhian phase",
+      "youWillBeAbleTo": [
+       "Explain what Gandhi's first three struggles in India (Champaran, Ahmedabad, Kheda) were about.",
+       "Trace the Non-Cooperation and Khilafat movements from Rowlatt to Chauri Chaura.",
+       "Describe the Civil Disobedience Movement and the Dandi March.",
+       "Explain the Round Table Conferences, the Gandhi-Irwin Pact, the Communal Award and the Poona Pact.",
+       "Place the revolutionaries of this period alongside the mass movements."
+      ],
+      "writeWhatYouKnow": "Write what you know about satyagraha in your own words. Then list any event between 1917 and 1934 you remember, with a year if you can.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "गांधी युग",
+      "youWillBeAbleTo": [
+       "समझा सकेंगे कि भारत में गांधीजी के पहले तीन संघर्ष (चंपारण, अहमदाबाद, खेड़ा) किस बारे में थे।",
+       "रॉलेट से चौरी चौरा तक असहयोग और ख़िलाफ़त आंदोलनों का क्रम बता सकेंगे।",
+       "सविनय अवज्ञा आंदोलन और दांडी मार्च का वर्णन कर सकेंगे।",
+       "गोलमेज़ सम्मेलन, गांधी-इरविन समझौता, सांप्रदायिक पंचाट और पूना समझौता समझा सकेंगे।",
+       "इस काल के क्रांतिकारियों को जन-आंदोलनों के साथ रख सकेंगे।"
+      ],
+      "writeWhatYouKnow": "अपने शब्दों में लिखिए कि सत्याग्रह के बारे में आप क्या जानते हैं। फिर 1917 से 1934 के बीच की कोई भी घटना जो याद हो, हो सके तो वर्ष सहित लिखिए।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch04-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "From Champaran to Chauri Chaura",
+      "text": "Gandhi's first satyagraha in India was at {{1}} in Bihar in 1917, for indigo farmers forced to grow indigo under the tinkathia system. In 1918 he led a strike of mill workers in {{2}} and a no-revenue campaign for peasants in {{3}}, whose crops had failed. The {{4}} Act of March 1919 allowed detention without trial. On 13 April 1919, troops under General {{5}} fired on an unarmed crowd at Jallianwala Bagh in Amritsar; Rabindranath Tagore gave up his knighthood in protest. The Khilafat movement, led by the {{6}} brothers, protested the treatment of the Ottoman Sultan. The Non-Cooperation Movement was launched on 1 August {{7}}; a special Congress session at Calcutta in September 1920 approved it and the {{8}} session in December 1920 confirmed it. People returned titles, boycotted schools, courts, councils and foreign cloth. After a crowd set fire to a police station at {{9}} on 5 February 1922, killing policemen, Gandhi called the movement off. C. R. Das and Motilal Nehru then formed the {{10}} Party in 1923 to contest council elections."
+     },
+     "hi": {
+      "title": "चंपारण से चौरी चौरा तक",
+      "text": "भारत में गांधीजी का पहला सत्याग्रह 1917 में बिहार के {{1}} में था, उन नील किसानों के लिए जिन्हें तिनकठिया प्रथा में नील उगाने को मजबूर किया जाता था। 1918 में उन्होंने {{2}} में मिल मज़दूरों की हड़ताल और {{3}} में उन किसानों के लिए लगान-बंदी अभियान चलाया जिनकी फ़सलें नष्ट हो गई थीं। मार्च 1919 के {{4}} अधिनियम ने बिना मुक़दमे के नज़रबंदी की अनुमति दी। 13 अप्रैल 1919 को जनरल {{5}} के अधीन सैनिकों ने अमृतसर के जलियाँवाला बाग़ में निहत्थी भीड़ पर गोली चलाई; रवींद्रनाथ टैगोर ने विरोध में अपनी 'नाइट' की उपाधि लौटा दी। ख़िलाफ़त आंदोलन, जिसका नेतृत्व {{6}} बंधुओं ने किया, उस्मानी सुल्तान के साथ हुए व्यवहार का विरोध था। असहयोग आंदोलन 1 अगस्त {{7}} को शुरू हुआ; सितंबर 1920 में कलकत्ता के विशेष कांग्रेस अधिवेशन ने इसे मंज़ूरी दी और दिसंबर 1920 के {{8}} अधिवेशन ने इसकी पुष्टि की। लोगों ने उपाधियाँ लौटाईं, स्कूलों, अदालतों, परिषदों और विदेशी कपड़े का बहिष्कार किया। 5 फ़रवरी 1922 को {{9}} में भीड़ के ज़रिए थाने में आग लगाने और पुलिसकर्मियों के मारे जाने के बाद गांधीजी ने आंदोलन वापस ले लिया। फिर सी. आर. दास और मोतीलाल नेहरू ने परिषद चुनाव लड़ने के लिए 1923 में {{10}} पार्टी बनाई।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "Champaran",
+       "hi": "चंपारण"
+      },
+      {
+       "n": 2,
+       "en": "Ahmedabad",
+       "hi": "अहमदाबाद"
+      },
+      {
+       "n": 3,
+       "en": "Kheda",
+       "hi": "खेड़ा"
+      },
+      {
+       "n": 4,
+       "en": "Rowlatt",
+       "hi": "रॉलेट"
+      },
+      {
+       "n": 5,
+       "en": "Dyer",
+       "hi": "डायर"
+      },
+      {
+       "n": 6,
+       "en": "Ali",
+       "hi": "अली"
+      },
+      {
+       "n": 7,
+       "en": "1920",
+       "hi": "1920"
+      },
+      {
+       "n": 8,
+       "en": "Nagpur",
+       "hi": "नागपुर"
+      },
+      {
+       "n": 9,
+       "en": "Chauri Chaura",
+       "hi": "चौरी चौरा"
+      },
+      {
+       "n": 10,
+       "en": "Swaraj",
+       "hi": "स्वराज"
+      }
+     ]
+    },
+    {
+     "id": "ch04-fill2",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "From Simon to Poona",
+      "text": "The Simon Commission, appointed in 1927, had no Indian member, and was met with 'Simon, go back'; during a protest in Lahore, Lala {{1}} was injured in a police lathi charge and died weeks later. The {{2}} Report of 1928 was an Indian answer: a draft constitution asking for dominion status. At its {{3}} session in December 1929, presided over by Jawaharlal Nehru, the Congress declared Purna Swaraj (complete independence) its goal, and 26 January 1930 was observed as Independence Day. Gandhi began the Dandi March on 12 March {{4}} from Sabarmati and broke the salt law at Dandi on 6 April. In the North-West Frontier, Khan Abdul Ghaffar Khan's {{5}} (Servants of God) joined the movement. The first Round Table Conference in London (1930 to 1931) was boycotted by the Congress. The Gandhi-{{6}} Pact of March 1931 suspended civil disobedience, and Gandhi attended the {{7}} Round Table Conference. The Karachi session of 1931 passed a resolution on Fundamental Rights and economic policy. Ramsay MacDonald's Communal Award of 1932 gave separate electorates to the Depressed Classes; Gandhi fasted, and the {{8}} Pact of September 1932 replaced them with seats reserved for the Depressed Classes within joint electorates. Bhagat Singh, Sukhdev and Rajguru were hanged on 23 March {{9}}."
+     },
+     "hi": {
+      "title": "साइमन से पूना तक",
+      "text": "1927 में नियुक्त साइमन कमीशन में कोई भारतीय सदस्य नहीं था, और उसका स्वागत 'साइमन, वापस जाओ' से हुआ; लाहौर में एक विरोध के दौरान लाला {{1}} पुलिस लाठीचार्ज में घायल हुए और कुछ हफ़्तों बाद उनकी मृत्यु हो गई। 1928 की {{2}} रिपोर्ट भारतीयों का जवाब थी: डोमिनियन दर्जे की माँग करने वाला संविधान का एक प्रारूप। दिसंबर 1929 के अपने {{3}} अधिवेशन में, जवाहरलाल नेहरू की अध्यक्षता में, कांग्रेस ने पूर्ण स्वराज को लक्ष्य घोषित किया, और 26 जनवरी 1930 को स्वतंत्रता दिवस मनाया गया। गांधीजी ने 12 मार्च {{4}} को साबरमती से दांडी मार्च शुरू किया और 6 अप्रैल को दांडी में नमक क़ानून तोड़ा। पश्चिमोत्तर सीमांत में ख़ान अब्दुल ग़फ़्फ़ार ख़ान के {{5}} (ख़ुदा के सेवक) आंदोलन में शामिल हुए। लंदन में पहले गोलमेज़ सम्मेलन (1930 से 1931) का कांग्रेस ने बहिष्कार किया। मार्च 1931 के गांधी-{{6}} समझौते ने सविनय अवज्ञा स्थगित की, और गांधीजी {{7}} गोलमेज़ सम्मेलन में गए। 1931 के कराची अधिवेशन ने मौलिक अधिकारों और आर्थिक नीति पर प्रस्ताव पारित किया। 1932 के रैमज़े मैकडोनल्ड के सांप्रदायिक पंचाट ने दलित वर्गों को पृथक निर्वाचन दिया; गांधीजी ने अनशन किया, और सितंबर 1932 के {{8}} समझौते ने इसकी जगह संयुक्त निर्वाचन के भीतर दलित वर्गों के लिए आरक्षित सीटें रखीं। भगत सिंह, सुखदेव और राजगुरु को 23 मार्च {{9}} को फाँसी दी गई।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "Lajpat Rai",
+       "hi": "लाजपत राय"
+      },
+      {
+       "n": 2,
+       "en": "Nehru",
+       "hi": "नेहरू"
+      },
+      {
+       "n": 3,
+       "en": "Lahore",
+       "hi": "लाहौर"
+      },
+      {
+       "n": 4,
+       "en": "1930",
+       "hi": "1930"
+      },
+      {
+       "n": 5,
+       "en": "Khudai Khidmatgars",
+       "hi": "ख़ुदाई ख़िदमतगार"
+      },
+      {
+       "n": 6,
+       "en": "Irwin",
+       "hi": "इरविन"
+      },
+      {
+       "n": 7,
+       "en": "second",
+       "hi": "दूसरे"
+      },
+      {
+       "n": 8,
+       "en": "Poona",
+       "hi": "पूना"
+      },
+      {
+       "n": 9,
+       "en": "1931",
+       "hi": "1931"
+      }
+     ]
+    },
+    {
+     "id": "ch04-timeline",
+     "type": "timeline",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Timeline: 1917 to 1934",
+      "task": "Write the year against each event and one line on why it mattered. The first two rows are done for you.",
+      "items": [
+       "1917",
+       "1919",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1919",
+       "1920",
+       "1922",
+       "1928",
+       "1929",
+       "1930",
+       "1931",
+       "1932"
+      ],
+      "table": {
+       "columns": [
+        "Year",
+        "Event",
+        "Why it mattered"
+       ],
+       "rows": [
+        [
+         "1917",
+         "Champaran satyagraha",
+         "first test of satyagraha in India; brought Gandhi to the peasants"
+        ],
+        [
+         "1919",
+         "Rowlatt Act; Jallianwala Bagh",
+         "turned many loyal Indians against British rule"
+        ],
+        [
+         "",
+         "Non-Cooperation launched",
+         ""
+        ],
+        [
+         "",
+         "Chauri Chaura; movement withdrawn",
+         ""
+        ],
+        [
+         "",
+         "Nehru Report; Simon boycott",
+         ""
+        ],
+        [
+         "",
+         "Lahore session: Purna Swaraj",
+         ""
+        ],
+        [
+         "",
+         "Dandi March",
+         ""
+        ],
+        [
+         "",
+         "Gandhi-Irwin Pact; Karachi session",
+         ""
+        ],
+        [
+         "",
+         "Communal Award; Poona Pact",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "समयरेखा: 1917 से 1934",
+      "task": "हर घटना के आगे वर्ष लिखिए और एक पंक्ति में बताइए कि वह क्यों अहम थी। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "1917",
+       "1919",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1919",
+       "1920",
+       "1922",
+       "1928",
+       "1929",
+       "1930",
+       "1931",
+       "1932"
+      ],
+      "table": {
+       "columns": [
+        "वर्ष",
+        "घटना",
+        "क्यों अहम"
+       ],
+       "rows": [
+        [
+         "1917",
+         "चंपारण सत्याग्रह",
+         "भारत में सत्याग्रह की पहली परीक्षा; गांधीजी को किसानों तक लाया"
+        ],
+        [
+         "1919",
+         "रॉलेट अधिनियम; जलियाँवाला बाग़",
+         "बहुत से वफ़ादार भारतीयों को ब्रिटिश शासन के विरुद्ध कर दिया"
+        ],
+        [
+         "",
+         "असहयोग शुरू",
+         ""
+        ],
+        [
+         "",
+         "चौरी चौरा; आंदोलन वापस",
+         ""
+        ],
+        [
+         "",
+         "नेहरू रिपोर्ट; साइमन बहिष्कार",
+         ""
+        ],
+        [
+         "",
+         "लाहौर अधिवेशन: पूर्ण स्वराज",
+         ""
+        ],
+        [
+         "",
+         "दांडी मार्च",
+         ""
+        ],
+        [
+         "",
+         "गांधी-इरविन समझौता; कराची अधिवेशन",
+         ""
+        ],
+        [
+         "",
+         "सांप्रदायिक पंचाट; पूना समझौता",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch04-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Satyagraha",
+       "Non-cooperation",
+       "Civil disobedience",
+       "Purna Swaraj",
+       "Communal Award",
+       "Poona Pact"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "सत्याग्रह",
+       "असहयोग",
+       "सविनय अवज्ञा",
+       "पूर्ण स्वराज",
+       "सांप्रदायिक पंचाट",
+       "पूना समझौता"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch04-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "What were Gandhi's three struggles of 1917 to 1918, and what was each about?",
+       "Why did the Rowlatt Act anger Indians?",
+       "List four items in the Non-Cooperation programme.",
+       "Why did Gandhi choose salt for the 1930 movement?",
+       "What did the Gandhi-Irwin Pact give each side?",
+       "How did the Poona Pact differ from the Communal Award?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "1917 से 1918 के गांधीजी के तीन संघर्ष कौन-से थे, और हर एक किस बारे में था?",
+       "रॉलेट अधिनियम से भारतीय नाराज़ क्यों हुए?",
+       "असहयोग कार्यक्रम की चार बातें बताइए।",
+       "1930 के आंदोलन के लिए गांधीजी ने नमक क्यों चुना?",
+       "गांधी-इरविन समझौते से हर पक्ष को क्या मिला?",
+       "पूना समझौता सांप्रदायिक पंचाट से कैसे अलग था?"
+      ]
+     }
+    },
+    {
+     "id": "ch04-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-history-ch04-q1",
+       "en": {
+        "stem": "Arrange the following events in chronological order:",
+        "options": [
+         "(a) 1-2-3-4",
+         "(b) 2-1-4-3",
+         "(c) 1-2-4-3",
+         "(d) 2-1-3-4"
+        ],
+        "statements": [
+         "1. Nehru Report",
+         "2. Lahore session of the Congress",
+         "3. Poona Pact",
+         "4. Gandhi-Irwin Pact"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित घटनाओं को कालक्रम में रखिए:",
+        "options": [
+         "(a) 1-2-3-4",
+         "(b) 2-1-4-3",
+         "(c) 1-2-4-3",
+         "(d) 2-1-3-4"
+        ],
+        "statements": [
+         "1. नेहरू रिपोर्ट",
+         "2. कांग्रेस का लाहौर अधिवेशन",
+         "3. पूना समझौता",
+         "4. गांधी-इरविन समझौता"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Nehru Report, 1928; Lahore session, December 1929; Gandhi-Irwin Pact, March 1931; Poona Pact, September 1932.",
+         "hi": "नेहरू रिपोर्ट, 1928; लाहौर अधिवेशन, दिसंबर 1929; गांधी-इरविन समझौता, मार्च 1931; पूना समझौता, सितंबर 1932।"
+        },
+        {
+         "en": "A memory hook: the report came first, then the goal (Purna Swaraj), then the truce, then the pact on representation.",
+         "hi": "याद रखने का सूत्र: पहले रिपोर्ट, फिर लक्ष्य (पूर्ण स्वराज), फिर युद्धविराम, फिर प्रतिनिधित्व पर समझौता।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch04-q2",
+       "en": {
+        "stem": "Consider the following statements:",
+        "options": [
+         "(a) 1 only",
+         "(b) 2 only",
+         "(c) Both 1 and 2",
+         "(d) Neither 1 nor 2"
+        ],
+        "statements": [
+         "1. The Congress passed a resolution on Fundamental Rights at its Karachi session.",
+         "2. Gandhi represented the Congress at all three Round Table Conferences."
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 2",
+         "(c) 1 और 2 दोनों",
+         "(d) न 1, न 2"
+        ],
+        "statements": [
+         "1. कांग्रेस ने अपने कराची अधिवेशन में मौलिक अधिकारों पर प्रस्ताव पारित किया।",
+         "2. गांधीजी ने तीनों गोलमेज़ सम्मेलनों में कांग्रेस का प्रतिनिधित्व किया।"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Karachi session of 1931 passed the resolution on Fundamental Rights and Economic Policy.",
+         "hi": "कथन 1 सही है, क्योंकि 1931 के कराची अधिवेशन ने मौलिक अधिकारों और आर्थिक नीति पर प्रस्ताव पारित किया।"
+        },
+        {
+         "en": "Statement 2 is wrong because the Congress boycotted the first Round Table Conference; Gandhi attended only the second.",
+         "hi": "कथन 2 ग़लत है, क्योंकि कांग्रेस ने पहले गोलमेज़ सम्मेलन का बहिष्कार किया; गांधीजी केवल दूसरे में गए।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch04-q3",
+       "en": {
+        "stem": "The tinkathia system, against which Gandhi led a satyagraha, was connected with:",
+        "options": [
+         "(a) cotton mill workers in Ahmedabad",
+         "(b) indigo cultivation in Champaran",
+         "(c) land revenue in Kheda",
+         "(d) salt manufacture in Gujarat"
+        ]
+       },
+       "hi": {
+        "stem": "तिनकठिया प्रथा, जिसके विरुद्ध गांधीजी ने सत्याग्रह किया, किससे जुड़ी थी?",
+        "options": [
+         "(a) अहमदाबाद के सूती मिल मज़दूर",
+         "(b) चंपारण में नील की खेती",
+         "(c) खेड़ा में भू-राजस्व",
+         "(d) गुजरात में नमक बनाना"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Under tinkathia, tenants had to grow indigo on 3 kathas out of every 20 (about three-twentieths) of their land.",
+         "hi": "तिनकठिया में काश्तकारों को अपनी ज़मीन के हर 20 कट्ठे में 3 कट्ठे (लगभग बीस में तीन हिस्से) पर नील उगाना पड़ता था।"
+        },
+        {
+         "en": "Ahmedabad was about wages and Kheda about revenue remission.",
+         "hi": "अहमदाबाद मज़दूरी के बारे में था और खेड़ा लगान में छूट के बारे में।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch04-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "Why did Gandhi's methods succeed in turning the national movement into a mass movement between 1917 and 1934?",
+      "planningBox": [
+       "Intro: before 1917, a movement of the educated few: ____.",
+       "Body 1, local struggles first: Champaran, Kheda, ____; issues people lived with.",
+       "Body 2, simple, open methods: boycott, khadi, ____ (salt); roles for women, peasants, ____.",
+       "Body 3, organisation and limits: Congress reorganised (1920); withdrawal after ____; communal and caste divides.",
+       "Conclusion: ____."
+      ],
+      "selfCheck": [
+       "Did I explain 'why', not just list movements?",
+       "Did I mention who joined (women, peasants, workers, regions)?",
+       "Did I include a limit for balance?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers retell the movements. The question is about method: local issues first, open and non-violent action anyone could join, constructive work (khadi, schools), and a Congress reorganised on linguistic provinces in 1920.",
+      "indianExample": "During the salt satyagraha, Sarojini Naidu led volunteers in the raid on the Dharasana salt works in May 1930, after Gandhi's arrest."
+     },
+     "hi": {
+      "question": "1917 से 1934 के बीच गांधीजी के तरीक़े राष्ट्रीय आंदोलन को जन-आंदोलन बनाने में क्यों सफल रहे?",
+      "planningBox": [
+       "भूमिका: 1917 से पहले, कुछ शिक्षितों का आंदोलन: ____।",
+       "मुख्य भाग 1, पहले स्थानीय संघर्ष: चंपारण, खेड़ा, ____; वे मुद्दे जिनके साथ लोग जीते थे।",
+       "मुख्य भाग 2, सरल, खुले तरीक़े: बहिष्कार, खादी, ____ (नमक); महिलाओं, किसानों, ____ के लिए भूमिका।",
+       "मुख्य भाग 3, संगठन और सीमाएँ: कांग्रेस का पुनर्गठन (1920); ____ के बाद वापसी; सांप्रदायिक और जातीय विभाजन।",
+       "निष्कर्ष: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने 'क्यों' समझाया, केवल आंदोलनों की सूची नहीं दी?",
+       "क्या मैंने बताया कि कौन जुड़े (महिलाएँ, किसान, मज़दूर, क्षेत्र)?",
+       "क्या संतुलन के लिए एक सीमा बताई?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर आंदोलनों को फिर से सुनाते हैं। प्रश्न तरीक़े के बारे में है: पहले स्थानीय मुद्दे, खुली और अहिंसक कार्रवाई जिसमें कोई भी जुड़ सके, रचनात्मक कार्य (खादी, स्कूल), और 1920 में भाषाई प्रांतों पर पुनर्गठित कांग्रेस।",
+      "indianExample": "नमक सत्याग्रह के दौरान, गांधीजी की गिरफ़्तारी के बाद, मई 1930 में धरसाना नमक कारख़ाने पर धावे में सरोजिनी नायडू ने स्वयंसेवकों का नेतृत्व किया।"
+     }
+    },
+    {
+     "id": "ch04-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: the Gandhian years in the news",
+      "prompts": [
+       "Anniversaries (Champaran, Jallianwala Bagh, Dandi) and how they were marked.",
+       "A new archive, letter or film about the period.",
+       "A present-day protest or debate that uses Gandhian language or methods."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: ख़बरों में गांधी युग",
+      "prompts": [
+       "वर्षगाँठें (चंपारण, जलियाँवाला बाग़, दांडी) और उन्हें कैसे मनाया गया।",
+       "इस काल पर कोई नया अभिलेखागार, पत्र या फ़िल्म।",
+       "आज का कोई विरोध या बहस जो गांधीवादी भाषा या तरीक़ों का उपयोग करे।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch04-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch04-fill1",
+     "en": "1 Champaran; 2 Ahmedabad; 3 Kheda; 4 Rowlatt; 5 Dyer; 6 Ali; 7 1920; 8 Nagpur; 9 Chauri Chaura; 10 Swaraj.",
+     "hi": "1 चंपारण; 2 अहमदाबाद; 3 खेड़ा; 4 रॉलेट; 5 डायर; 6 अली; 7 1920; 8 नागपुर; 9 चौरी चौरा; 10 स्वराज।"
+    },
+    {
+     "block": "ch04-fill2",
+     "en": "1 Lajpat Rai; 2 Nehru; 3 Lahore; 4 1930; 5 Khudai Khidmatgars; 6 Irwin; 7 second; 8 Poona; 9 1931.",
+     "hi": "1 लाजपत राय; 2 नेहरू; 3 लाहौर; 4 1930; 5 ख़ुदाई ख़िदमतगार; 6 इरविन; 7 दूसरे; 8 पूना; 9 1931।"
+    },
+    {
+     "block": "ch04-timeline",
+     "en": "1920: Non-Cooperation, the first all-India mass movement, joined with Khilafat. 1922: Chauri Chaura; Gandhi withdrew because the movement had turned violent. 1928: Nehru Report, an Indian draft constitution; Simon Commission boycotted. 1929: Lahore, Purna Swaraj; 26 January 1930 observed as Independence Day. 1930: Dandi March and Civil Disobedience; salt as a symbol that touched everyone. 1931: Gandhi-Irwin Pact suspended the movement; Karachi resolution on Fundamental Rights. 1932: Communal Award; Poona Pact, reserved seats within joint electorates.",
+     "hi": "1920: असहयोग, पहला अखिल भारतीय जन-आंदोलन, ख़िलाफ़त के साथ। 1922: चौरी चौरा; आंदोलन हिंसक होने पर गांधीजी ने वापस लिया। 1928: नेहरू रिपोर्ट, भारतीयों का संविधान प्रारूप; साइमन कमीशन का बहिष्कार। 1929: लाहौर, पूर्ण स्वराज; 26 जनवरी 1930 को स्वतंत्रता दिवस मनाया गया। 1930: दांडी मार्च और सविनय अवज्ञा; नमक, एक प्रतीक जो सबको छूता था। 1931: गांधी-इरविन समझौते ने आंदोलन स्थगित किया; मौलिक अधिकारों पर कराची प्रस्ताव। 1932: सांप्रदायिक पंचाट; पूना समझौता, संयुक्त निर्वाचन में आरक्षित सीटें।"
+    },
+    {
+     "block": "ch04-recall",
+     "en": "1 Champaran (1917), indigo farmers under the tinkathia system; Ahmedabad (1918), mill workers' wages; Kheda (1918), remission of revenue after crop failure. 2 It allowed arrest and detention without trial, which seemed a betrayal after Indian help in the First World War. 3 Surrender of titles; boycott of government schools, law courts and councils; boycott of foreign cloth and use of khadi; and later, non-payment of taxes. 4 Everyone, rich or poor, needed salt; the salt tax hit the poorest; breaking the law was simple and open to all. 5 Government: release of prisoners not charged with violence, return of confiscated land not yet sold, people near the coast allowed to make salt for their own use; Congress: suspend civil disobedience and attend the second Round Table Conference. 6 The Award gave the Depressed Classes separate electorates; the Pact kept joint electorates with more seats reserved for them.",
+     "hi": "1 चंपारण (1917), तिनकठिया प्रथा में नील किसान; अहमदाबाद (1918), मिल मज़दूरों की मज़दूरी; खेड़ा (1918), फ़सल नष्ट होने पर लगान में छूट। 2 इसने बिना मुक़दमे के गिरफ़्तारी और नज़रबंदी की अनुमति दी, जो प्रथम विश्वयुद्ध में भारतीय मदद के बाद विश्वासघात जैसा लगा। 3 उपाधियाँ लौटाना; सरकारी स्कूलों, अदालतों और परिषदों का बहिष्कार; विदेशी कपड़े का बहिष्कार और खादी; और बाद में कर न देना। 4 अमीर या ग़रीब, सबको नमक चाहिए; नमक कर सबसे ग़रीब पर पड़ता था; क़ानून तोड़ना आसान और सबके लिए खुला था। 5 सरकार: हिंसा के आरोप से मुक्त क़ैदियों की रिहाई, ज़ब्त पर न बिकी ज़मीन की वापसी, तट के पास लोगों को अपने उपयोग के लिए नमक बनाने की छूट; कांग्रेस: सविनय अवज्ञा स्थगित करना और दूसरे गोलमेज़ सम्मेलन में जाना। 6 पंचाट ने दलित वर्गों को पृथक निर्वाचन दिया; समझौते ने संयुक्त निर्वाचन रखा और उनके लिए अधिक सीटें आरक्षित कीं।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Mixing up the Communal Award and the Poona Pact, or writing that the Pact created separate electorates. The Award (August 1932) gave separate electorates to the Depressed Classes; the Pact (September 1932) replaced them with reserved seats in joint electorates.",
+    "hi": "सांप्रदायिक पंचाट और पूना समझौते को मिला देना, या लिखना कि समझौते ने पृथक निर्वाचन बनाया। पंचाट (अगस्त 1932) ने दलित वर्गों को पृथक निर्वाचन दिया; समझौते (सितंबर 1932) ने उनकी जगह संयुक्त निर्वाचन में आरक्षित सीटें रखीं।"
+   },
+   "indianExample": {
+    "en": "On 26 January 1930, people across India read out the Purna Swaraj pledge; twenty years later, the Constitution came into force on 26 January 1950 to keep that date.",
+    "hi": "26 जनवरी 1930 को पूरे भारत में लोगों ने पूर्ण स्वराज की प्रतिज्ञा पढ़ी; बीस साल बाद उसी तारीख़ को बनाए रखने के लिए संविधान 26 जनवरी 1950 को लागू हुआ।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. The history does not change, but dates in different books sometimes differ by a day or a year; when they do, go by the primary source.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। इतिहास नहीं बदलता, पर अलग-अलग किताबों में तारीख़ें कभी एक दिन या एक साल आगे-पीछे होती हैं; तब मूल स्रोत को मानिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "M. K. Gandhi, An Autobiography or The Story of My Experiments with Truth (Navajivan), Part V",
+     "url": "https://www.mkgandhi.org/",
+     "opened": "2026-12-15",
+     "what": "Champaran, Kheda, Ahmedabad"
+    },
+    {
+     "id": "s2",
+     "name": "NCERT, Themes in Indian History Part III (Class XII), 'Mahatma Gandhi and the Nationalist Movement'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Non-cooperation, Dandi, Round Table Conferences"
+    },
+    {
+     "id": "s3",
+     "name": "Text of the Poona Pact, 24 September 1932",
+     "url": "https://www.mea.gov.in/",
+     "opened": "2026-12-15",
+     "what": "Reserved seats in joint electorates"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Date Non-Cooperation formally began (1 August 1920)",
+     "result": "confirmed: the movement was formally launched on 1 August 1920, after Gandhi's notice to the Viceroy expired",
+     "source": "Banglapedia, 'Non-Cooperation Movement' https://en.banglapedia.org/index.php/Non-Cooperation_Movement",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Date of Gandhi-Irwin Pact (5 March 1931)",
+     "result": "confirmed: Gandhi and Irwin signed the provisional settlement at the Viceroy's House on 5 March 1931",
+     "source": "Gandhi Heritage Portal, 'Gandhi Irwin Pact' chronology https://gandhiheritageportal.org/gandhi-irwin-pact",
+     "opened": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "wb-history-ch05",
+   "book": "history",
+   "n": 5,
+   "title": {
+    "en": "The road to freedom, 1935 to 1947",
+    "hi": "आज़ादी की राह, 1935 से 1947"
+   },
+   "nodes": [
+    "gs1-modern",
+    "pre-history"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-history-ch05}}",
+   "readFirst": {
+    "en": "Read your main Modern History book's chapter on this period first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य आधुनिक इतिहास की किताब में इस काल का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch05-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The road to freedom",
+      "youWillBeAbleTo": [
+       "Explain what the 1937 elections and the Congress ministries showed.",
+       "Put the war-time offers and movements (August Offer, Cripps, Quit India) in order.",
+       "Describe the role of Subhas Chandra Bose and the INA.",
+       "Explain the Cabinet Mission plan and why it broke down.",
+       "Trace the last steps: Attlee's statement, the Mountbatten Plan and the Indian Independence Act."
+      ],
+      "writeWhatYouKnow": "Write what 'Quit India' and 'Do or Die' mean to you. Then write anything you know about how and why the country was partitioned.",
+      "lines": 6
+     },
+     "hi": {
+      "title": "आज़ादी की राह",
+      "youWillBeAbleTo": [
+       "समझा सकेंगे कि 1937 के चुनावों और कांग्रेस मंत्रिमंडलों ने क्या दिखाया।",
+       "युद्धकालीन प्रस्तावों और आंदोलनों (अगस्त प्रस्ताव, क्रिप्स, भारत छोड़ो) को क्रम में रख सकेंगे।",
+       "सुभाष चंद्र बोस और आज़ाद हिंद फ़ौज (INA) की भूमिका का वर्णन कर सकेंगे।",
+       "कैबिनेट मिशन योजना और वह क्यों टूटी, समझा सकेंगे।",
+       "आख़िरी क़दम बता सकेंगे: एटली का वक्तव्य, माउंटबेटन योजना और भारतीय स्वतंत्रता अधिनियम।"
+      ],
+      "writeWhatYouKnow": "लिखिए कि 'भारत छोड़ो' और 'करो या मरो' का आपके लिए क्या अर्थ है। फिर देश के विभाजन के बारे में, कैसे और क्यों, जो कुछ जानते हैं लिखिए।",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch05-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "From the 1937 elections to 15 August 1947",
+      "text": "In the provincial elections of {{1}} under the Government of India Act, 1935, the Congress formed ministries in most provinces. They resigned in October-November 1939 because the Viceroy had declared India at war without consulting Indians. In March {{2}}, the Muslim League's Lahore session passed a resolution for independent states in Muslim-majority areas. The {{3}} Offer of 1940 promised dominion status as the goal and a constitution-making body after the war. The Congress answered with individual satyagraha; the first satyagrahi was Vinoba {{4}}. The Cripps Mission of March {{5}} offered dominion status after the war, with a right for provinces to stay out; Gandhi is said to have called it a 'post-dated cheque'. The Quit India resolution was passed in Bombay on 8 August 1942, with the call '{{6}}'. Subhas Chandra Bose set up the Provisional Government of Free India at {{7}} on 21 October 1943; the trials of INA officers at the Red Fort in 1945 stirred the country. In February 1946, ratings of the Royal Indian {{8}} mutinied in Bombay. The Cabinet Mission of 1946 proposed a union with three groups of provinces. After the League's '{{9}} Action Day' on 16 August 1946, violence spread. Prime Minister Attlee announced on 20 February 1947 that the British would leave by June {{10}}. The Mountbatten Plan of 3 June 1947 accepted partition, and India became independent on 15 August 1947 under the Indian {{11}} Act, 1947."
+     },
+     "hi": {
+      "title": "1937 के चुनावों से 15 अगस्त 1947 तक",
+      "text": "भारत सरकार अधिनियम, 1935 के तहत {{1}} के प्रांतीय चुनावों में कांग्रेस ने अधिकांश प्रांतों में मंत्रिमंडल बनाए। उन्होंने अक्टूबर-नवंबर 1939 में इस्तीफ़ा दिया, क्योंकि वायसराय ने भारतीयों से पूछे बिना भारत को युद्ध में शामिल घोषित कर दिया था। मार्च {{2}} में मुस्लिम लीग के लाहौर अधिवेशन ने मुस्लिम-बहुल क्षेत्रों में स्वतंत्र राज्यों का प्रस्ताव पारित किया। 1940 के {{3}} प्रस्ताव ने डोमिनियन दर्जे को लक्ष्य बताया और युद्ध के बाद संविधान बनाने वाली संस्था का वादा किया। कांग्रेस ने व्यक्तिगत सत्याग्रह से जवाब दिया; पहले सत्याग्रही विनोबा {{4}} थे। मार्च {{5}} के क्रिप्स मिशन ने युद्ध के बाद डोमिनियन दर्जा और प्रांतों को अलग रहने का अधिकार प्रस्तावित किया; कहा जाता है कि गांधीजी ने इसे 'आगे की तारीख़ का चेक' कहा। भारत छोड़ो प्रस्ताव 8 अगस्त 1942 को बंबई में पारित हुआ, '{{6}}' के आह्वान के साथ। सुभाष चंद्र बोस ने 21 अक्टूबर 1943 को {{7}} में आज़ाद हिंद की अस्थायी सरकार बनाई; 1945 में लाल क़िले में INA अधिकारियों के मुक़दमों ने देश को झकझोर दिया। फ़रवरी 1946 में रॉयल इंडियन {{8}} के नाविकों ने बंबई में विद्रोह किया। 1946 के कैबिनेट मिशन ने प्रांतों के तीन समूहों वाला संघ प्रस्तावित किया। 16 अगस्त 1946 को लीग के '{{9}} कार्रवाई दिवस' के बाद हिंसा फैली। प्रधानमंत्री एटली ने 20 फ़रवरी 1947 को घोषणा की कि अंग्रेज़ जून {{10}} तक चले जाएँगे। 3 जून 1947 की माउंटबेटन योजना ने विभाजन स्वीकार किया, और भारतीय {{11}} अधिनियम, 1947 के तहत भारत 15 अगस्त 1947 को स्वतंत्र हुआ।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1937",
+       "hi": "1937"
+      },
+      {
+       "n": 2,
+       "en": "1940",
+       "hi": "1940"
+      },
+      {
+       "n": 3,
+       "en": "August",
+       "hi": "अगस्त"
+      },
+      {
+       "n": 4,
+       "en": "Bhave",
+       "hi": "भावे"
+      },
+      {
+       "n": 5,
+       "en": "1942",
+       "hi": "1942"
+      },
+      {
+       "n": 6,
+       "en": "Do or Die",
+       "hi": "करो या मरो"
+      },
+      {
+       "n": 7,
+       "en": "Singapore",
+       "hi": "सिंगापुर"
+      },
+      {
+       "n": 8,
+       "en": "Navy",
+       "hi": "नौसेना"
+      },
+      {
+       "n": 9,
+       "en": "Direct",
+       "hi": "सीधी (Direct)"
+      },
+      {
+       "n": 10,
+       "en": "1948",
+       "hi": "1948"
+      },
+      {
+       "n": 11,
+       "en": "Independence",
+       "hi": "स्वतंत्रता"
+      }
+     ]
+    },
+    {
+     "id": "ch05-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "The Cabinet Mission plan as a chart",
+      "describe": "Draw a large box at the top labelled 'Union of India'. Under it, three boxes side by side labelled Group A, Group B and Group C, each joined to the Union box by a line. Under each group box, draw small boxes for the provinces in it. Down the left side, draw a separate tall box labelled 'Princely states', joined to the Union box by a dotted line. At the bottom, draw a long box labelled 'Constituent Assembly', with three arrows rising from it into the three group boxes.",
+      "labels": [
+       "Union subjects: ____, ____, ____",
+       "Group A provinces: ____ (Hindu-majority provinces)",
+       "Group B provinces: ____, ____, ____ (north-west)",
+       "Group C provinces: ____, ____ (east)",
+       "Residual powers lay with ____",
+       "Constituent Assembly members were elected by the ____",
+       "The plan broke down because ____"
+      ],
+      "task": "Fill the boxes and labels. Then draw a red cross on the line that the Congress and the League disagreed about most, and write one line on why."
+     },
+     "hi": {
+      "title": "कैबिनेट मिशन योजना, चार्ट के रूप में",
+      "describe": "सबसे ऊपर 'भारत संघ' नाम का एक बड़ा डिब्बा बनाइए। उसके नीचे अगल-बगल तीन डिब्बे, समूह A, समूह B और समूह C, हर एक संघ वाले डिब्बे से एक रेखा से जुड़ा। हर समूह के नीचे उसमें आने वाले प्रांतों के छोटे डिब्बे बनाइए। बाईं ओर 'रियासतें' नाम का एक अलग लंबा डिब्बा बनाइए, जो संघ वाले डिब्बे से बिंदुदार रेखा से जुड़ा हो। सबसे नीचे 'संविधान सभा' नाम का एक लंबा डिब्बा बनाइए, जिससे तीन तीर ऊपर तीनों समूहों तक जाएँ।",
+      "labels": [
+       "संघ के विषय: ____, ____, ____",
+       "समूह A के प्रांत: ____ (हिंदू-बहुल प्रांत)",
+       "समूह B के प्रांत: ____, ____, ____ (उत्तर-पश्चिम)",
+       "समूह C के प्रांत: ____, ____ (पूर्व)",
+       "अवशिष्ट शक्तियाँ ____ के पास थीं",
+       "संविधान सभा के सदस्य ____ के ज़रिए चुने गए",
+       "योजना इसलिए टूटी क्योंकि ____"
+      ],
+      "task": "डिब्बे और लेबल भरिए। फिर उस रेखा पर लाल क्रॉस लगाइए जिस पर कांग्रेस और लीग सबसे ज़्यादा असहमत थे, और एक पंक्ति में लिखिए क्यों।"
+     }
+    },
+    {
+     "id": "ch05-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "August Offer",
+       "Individual satyagraha",
+       "Cripps proposals",
+       "Quit India",
+       "Interim Government",
+       "Mountbatten Plan"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "अगस्त प्रस्ताव",
+       "व्यक्तिगत सत्याग्रह",
+       "क्रिप्स प्रस्ताव",
+       "भारत छोड़ो",
+       "अंतरिम सरकार",
+       "माउंटबेटन योजना"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch05-timeline",
+     "type": "timeline",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Timeline: 1937 to 1947",
+      "task": "Write the month and year, and one line on the outcome. The first two rows are done for you.",
+      "items": [
+       "1937",
+       "October-November 1939",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "March 1940",
+       "August 1940",
+       "March 1942",
+       "August 1942",
+       "October 1943",
+       "June 1945",
+       "September 1946",
+       "June 1947"
+      ],
+      "table": {
+       "columns": [
+        "When",
+        "Event",
+        "Outcome"
+       ],
+       "rows": [
+        [
+         "1937",
+         "Provincial elections",
+         "Congress ministries in most provinces"
+        ],
+        [
+         "October-November 1939",
+         "Congress ministries resign",
+         "protest at India being declared at war without consent"
+        ],
+        [
+         "",
+         "Lahore Resolution of the League",
+         ""
+        ],
+        [
+         "",
+         "Cripps Mission",
+         ""
+        ],
+        [
+         "",
+         "Quit India resolution",
+         ""
+        ],
+        [
+         "",
+         "Provisional Government of Free India",
+         ""
+        ],
+        [
+         "",
+         "Shimla Conference (Wavell Plan)",
+         ""
+        ],
+        [
+         "",
+         "Interim Government sworn in",
+         ""
+        ],
+        [
+         "",
+         "Mountbatten Plan",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "समयरेखा: 1937 से 1947",
+      "task": "महीना और वर्ष लिखिए, और एक पंक्ति में परिणाम। पहली दो पंक्तियाँ भरी हुई हैं।",
+      "items": [
+       "1937",
+       "अक्टूबर-नवंबर 1939",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "मार्च 1940",
+       "अगस्त 1940",
+       "मार्च 1942",
+       "अगस्त 1942",
+       "अक्टूबर 1943",
+       "जून 1945",
+       "सितंबर 1946",
+       "जून 1947"
+      ],
+      "table": {
+       "columns": [
+        "कब",
+        "घटना",
+        "परिणाम"
+       ],
+       "rows": [
+        [
+         "1937",
+         "प्रांतीय चुनाव",
+         "अधिकांश प्रांतों में कांग्रेस मंत्रिमंडल"
+        ],
+        [
+         "अक्टूबर-नवंबर 1939",
+         "कांग्रेस मंत्रिमंडलों का इस्तीफ़ा",
+         "बिना सहमति भारत को युद्ध में घोषित करने का विरोध"
+        ],
+        [
+         "",
+         "लीग का लाहौर प्रस्ताव",
+         ""
+        ],
+        [
+         "",
+         "क्रिप्स मिशन",
+         ""
+        ],
+        [
+         "",
+         "भारत छोड़ो प्रस्ताव",
+         ""
+        ],
+        [
+         "",
+         "आज़ाद हिंद की अस्थायी सरकार",
+         ""
+        ],
+        [
+         "",
+         "शिमला सम्मेलन (वेवेल योजना)",
+         ""
+        ],
+        [
+         "",
+         "अंतरिम सरकार का शपथ ग्रहण",
+         ""
+        ],
+        [
+         "",
+         "माउंटबेटन योजना",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch05-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Why did the Congress ministries resign in 1939?",
+       "What did the Cripps Mission offer, and why did both the Congress and the League reject it?",
+       "Name two places where parallel governments were set up during Quit India.",
+       "Why did the INA trials matter, even though the INA lost militarily?",
+       "Name the three members of the Cabinet Mission.",
+       "What did the Indian Independence Act, 1947 provide?"
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "1939 में कांग्रेस मंत्रिमंडलों ने इस्तीफ़ा क्यों दिया?",
+       "क्रिप्स मिशन ने क्या प्रस्ताव दिया, और कांग्रेस व लीग दोनों ने उसे क्यों ठुकराया?",
+       "भारत छोड़ो के दौरान जहाँ समानांतर सरकारें बनीं, ऐसी दो जगहें बताइए।",
+       "सैन्य रूप से हारने पर भी INA मुक़दमे क्यों अहम थे?",
+       "कैबिनेट मिशन के तीन सदस्यों के नाम बताइए।",
+       "भारतीय स्वतंत्रता अधिनियम, 1947 ने क्या प्रावधान किया?"
+      ]
+     }
+    },
+    {
+     "id": "ch05-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-history-ch05-q1",
+       "en": {
+        "stem": "Consider the following statements about the Cripps Mission (1942):",
+        "options": [
+         "(a) 1 only",
+         "(b) 2 only",
+         "(c) Both 1 and 2",
+         "(d) Neither 1 nor 2"
+        ],
+        "statements": [
+         "1. It proposed that provinces could stay out of the future Indian union.",
+         "2. The Congress accepted its proposals on Gandhi's advice."
+        ]
+       },
+       "hi": {
+        "stem": "क्रिप्स मिशन (1942) के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 2",
+         "(c) 1 और 2 दोनों",
+         "(d) न 1, न 2"
+        ],
+        "statements": [
+         "1. इसने प्रस्ताव दिया कि प्रांत भविष्य के भारतीय संघ से बाहर रह सकते हैं।",
+         "2. गांधीजी की सलाह पर कांग्रेस ने इसके प्रस्ताव स्वीकार किए।"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the proposals allowed any province not willing to join the new union to stay out.",
+         "hi": "कथन 1 सही है, क्योंकि प्रस्तावों में कोई भी प्रांत जो नए संघ में शामिल न होना चाहे, अलग रह सकता था।"
+        },
+        {
+         "en": "Statement 2 is wrong because the Congress rejected the proposals; Gandhi did not accept them.",
+         "hi": "कथन 2 ग़लत है, क्योंकि कांग्रेस ने प्रस्ताव ठुकरा दिए; गांधीजी ने उन्हें स्वीकार नहीं किया।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch05-q2",
+       "en": {
+        "stem": "The Provisional Government of Free India (Azad Hind) was proclaimed by Subhas Chandra Bose at:",
+        "options": [
+         "(a) Rangoon",
+         "(b) Tokyo",
+         "(c) Singapore",
+         "(d) Berlin"
+        ]
+       },
+       "hi": {
+        "stem": "आज़ाद हिंद की अस्थायी सरकार की घोषणा सुभाष चंद्र बोस ने कहाँ की?",
+        "options": [
+         "(a) रंगून",
+         "(b) टोक्यो",
+         "(c) सिंगापुर",
+         "(d) बर्लिन"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "It was proclaimed at Singapore on 21 October 1943.",
+         "hi": "इसकी घोषणा 21 अक्टूबर 1943 को सिंगापुर में हुई।"
+        },
+        {
+         "en": "Rangoon later became the INA's base for the Burma campaign; Berlin is where Bose had earlier set up the Free India Centre.",
+         "hi": "रंगून बाद में बर्मा अभियान के लिए INA का अड्डा बना; बर्लिन में बोस ने पहले 'फ़्री इंडिया सेंटर' बनाया था।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch05-q3",
+       "en": {
+        "stem": "Arrange the following in chronological order:",
+        "options": [
+         "(a) 1-2-3-4",
+         "(b) 2-1-4-3",
+         "(c) 1-3-2-4",
+         "(d) 2-1-3-4"
+        ],
+        "statements": [
+         "1. Royal Indian Navy mutiny",
+         "2. Cabinet Mission plan announced",
+         "3. Direct Action Day",
+         "4. Attlee's statement on leaving India"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित को कालक्रम में रखिए:",
+        "options": [
+         "(a) 1-2-3-4",
+         "(b) 2-1-4-3",
+         "(c) 1-3-2-4",
+         "(d) 2-1-3-4"
+        ],
+        "statements": [
+         "1. रॉयल इंडियन नेवी विद्रोह",
+         "2. कैबिनेट मिशन योजना की घोषणा",
+         "3. सीधी कार्रवाई दिवस",
+         "4. भारत छोड़ने पर एटली का वक्तव्य"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "RIN mutiny, February 1946; Cabinet Mission plan, May 1946; Direct Action Day, August 1946; Attlee's statement, February 1947.",
+         "hi": "नौसेना विद्रोह, फ़रवरी 1946; कैबिनेट मिशन योजना, मई 1946; सीधी कार्रवाई दिवस, अगस्त 1946; एटली का वक्तव्य, फ़रवरी 1947।"
+        },
+        {
+         "en": "All four fall within a year; the mutiny came before the Mission arrived in March 1946.",
+         "hi": "चारों एक साल के भीतर हैं; विद्रोह मार्च 1946 में मिशन के आने से पहले हुआ।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch05-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "Why did the British decide to leave India in 1947 and not earlier? Discuss the role of Indian pressure and of wider circumstances.",
+      "planningBox": [
+       "Intro: the decision announced on 20 February 1947: ____.",
+       "Body 1, Indian pressure: Quit India, INA trials, ____ mutiny, strikes.",
+       "Body 2, Britain after the war: exhausted economy, a Labour government, ____ pressure.",
+       "Body 3, why haste and partition: communal violence after ____; failure of the Cabinet Mission.",
+       "Conclusion: ____."
+      ],
+      "selfCheck": [
+       "Did I give both Indian and international factors?",
+       "Did I use at least three specific events with dates?",
+       "Did I explain why the end came quickly and with partition?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers credit only the national movement or only the Second World War. The strongest answers show how the two worked together: after 1945 the British could no longer rely on the Indian army and police to hold India.",
+      "indianExample": "At the Red Fort trial in late 1945, Shah Nawaz Khan, Prem Sahgal and Gurbaksh Singh Dhillon were defended by a team that included Bhulabhai Desai and Jawaharlal Nehru."
+     },
+     "hi": {
+      "question": "अंग्रेज़ों ने भारत छोड़ने का फ़ैसला 1947 में क्यों किया, पहले क्यों नहीं? भारतीय दबाव और व्यापक परिस्थितियों की भूमिका पर चर्चा कीजिए।",
+      "planningBox": [
+       "भूमिका: 20 फ़रवरी 1947 को घोषित निर्णय: ____।",
+       "मुख्य भाग 1, भारतीय दबाव: भारत छोड़ो, INA मुक़दमे, ____ विद्रोह, हड़तालें।",
+       "मुख्य भाग 2, युद्ध के बाद ब्रिटेन: थकी अर्थव्यवस्था, लेबर सरकार, ____ दबाव।",
+       "मुख्य भाग 3, जल्दबाज़ी और विभाजन क्यों: ____ के बाद सांप्रदायिक हिंसा; कैबिनेट मिशन की विफलता।",
+       "निष्कर्ष: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने भारतीय और अंतरराष्ट्रीय दोनों कारण दिए?",
+       "क्या मैंने तारीख़ों सहित कम से कम तीन विशिष्ट घटनाएँ दीं?",
+       "क्या मैंने समझाया कि अंत जल्दी और विभाजन के साथ क्यों आया?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर या तो केवल राष्ट्रीय आंदोलन को श्रेय देते हैं या केवल द्वितीय विश्वयुद्ध को। सबसे अच्छे उत्तर दिखाते हैं कि दोनों साथ कैसे काम कर रहे थे: 1945 के बाद अंग्रेज़ भारत को सँभालने के लिए भारतीय सेना और पुलिस पर भरोसा नहीं कर सकते थे।",
+      "indianExample": "1945 के अंत में लाल क़िले के मुक़दमे में शाहनवाज़ ख़ान, प्रेम सहगल और गुरबख़्श सिंह ढिल्लों का बचाव करने वाली टीम में भूलाभाई देसाई और जवाहरलाल नेहरू थे।"
+     }
+    },
+    {
+     "id": "ch05-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: the freedom years in the news",
+      "prompts": [
+       "Anniversaries (8 August, 21 October, 15 August) and how they were marked.",
+       "Newly released files or records on Bose, the INA or Partition.",
+       "Oral histories or museums of Partition (for example the Partition Museum in Amritsar)."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: ख़बरों में आज़ादी के वर्ष",
+      "prompts": [
+       "वर्षगाँठें (8 अगस्त, 21 अक्टूबर, 15 अगस्त) और उन्हें कैसे मनाया गया।",
+       "बोस, INA या विभाजन पर नई जारी फ़ाइलें या अभिलेख।",
+       "विभाजन की मौखिक गवाहियाँ या संग्रहालय (जैसे अमृतसर का विभाजन संग्रहालय)।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch05-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch05-fill1",
+     "en": "1 1937; 2 1940; 3 August; 4 Bhave; 5 1942; 6 Do or Die; 7 Singapore; 8 Navy; 9 Direct; 10 1948; 11 Independence.",
+     "hi": "1 1937; 2 1940; 3 अगस्त; 4 भावे; 5 1942; 6 करो या मरो; 7 सिंगापुर; 8 नौसेना; 9 सीधी (Direct); 10 1948; 11 स्वतंत्रता।"
+    },
+    {
+     "block": "ch05-diagram",
+     "en": "Union subjects: defence, foreign affairs, communications (with the power to raise finance for them). Group A: Madras, Bombay, the Central Provinces, the United Provinces, Bihar and Orissa. Group B: the Punjab, the North-West Frontier Province, Sind. Group C: Bengal, Assam. Residual powers: the provinces. Constituent Assembly: elected by the provincial legislative assemblies (by proportional representation, by community), with seats for the princely states. It broke down over grouping: the League wanted compulsory grouping as a step to Pakistan; the Congress held that provinces could choose, and later spoke of the Assembly as sovereign; the League withdrew its acceptance in July 1946.",
+     "hi": "संघ के विषय: रक्षा, विदेश मामले, संचार (उनके लिए धन जुटाने की शक्ति सहित)। समूह A: मद्रास, बंबई, मध्य प्रांत, संयुक्त प्रांत, बिहार और उड़ीसा। समूह B: पंजाब, पश्चिमोत्तर सीमा प्रांत, सिंध। समूह C: बंगाल, असम। अवशिष्ट शक्तियाँ: प्रांत। संविधान सभा: प्रांतीय विधान सभाओं के ज़रिए चुनी गई (समुदाय के अनुसार आनुपातिक प्रतिनिधित्व से), रियासतों के लिए सीटों सहित। यह समूह-व्यवस्था पर टूटी: लीग अनिवार्य समूह को पाकिस्तान की ओर क़दम मानती थी; कांग्रेस का मत था कि प्रांत चुन सकते हैं, और बाद में उसने सभा को संप्रभु बताया; लीग ने जुलाई 1946 में अपनी स्वीकृति वापस ले ली।"
+    },
+    {
+     "block": "ch05-timeline",
+     "en": "Lahore Resolution: March 1940; demand for separate states in Muslim-majority areas. Cripps: March 1942; dominion status after the war with a right for provinces to opt out; rejected by both. Quit India: August 1942; mass rising, leaders arrested at once, underground networks and parallel governments (Ballia, Satara, Tamluk). Azad Hind government: October 1943, Singapore; INA campaign towards Imphal and Kohima in 1944. Shimla Conference: June-July 1945; failed over the League's claim to name all Muslim members. Interim Government: 2 September 1946, headed by Nehru; the League joined in October. Mountbatten Plan: 3 June 1947; partition and transfer of power, brought forward to 15 August 1947.",
+     "hi": "लाहौर प्रस्ताव: मार्च 1940; मुस्लिम-बहुल क्षेत्रों में अलग राज्यों की माँग। क्रिप्स: मार्च 1942; युद्ध के बाद डोमिनियन दर्जा और प्रांतों को अलग होने का अधिकार; दोनों ने अस्वीकार किया। भारत छोड़ो: अगस्त 1942; जन-उठान, नेता तुरंत गिरफ़्तार, भूमिगत नेटवर्क और समानांतर सरकारें (बलिया, सतारा, तामलुक)। आज़ाद हिंद सरकार: अक्टूबर 1943, सिंगापुर; 1944 में इंफाल और कोहिमा की ओर INA अभियान। शिमला सम्मेलन: जून-जुलाई 1945; सभी मुस्लिम सदस्यों को नामित करने के लीग के दावे पर विफल। अंतरिम सरकार: 2 सितंबर 1946, नेहरू के नेतृत्व में; लीग अक्टूबर में शामिल हुई। माउंटबेटन योजना: 3 जून 1947; विभाजन और सत्ता हस्तांतरण, जिसे आगे खिसकाकर 15 अगस्त 1947 किया गया।"
+    },
+    {
+     "block": "ch05-recall",
+     "en": "1 The Viceroy declared India a party to the Second World War without consulting Indian leaders, and would not promise independence after the war. 2 Dominion status after the war, a constitution-making body, and the right of provinces to stay out; the Congress wanted real power at once and opposed the opt-out clause, and the League wanted Pakistan clearly accepted. 3 Ballia (eastern UP), Tamluk (Midnapore, Bengal), Satara (Maharashtra). 4 They united opinion across communities (a Hindu, a Muslim and a Sikh officer were tried together) and showed the British they could no longer count on Indian soldiers. 5 Lord Pethick-Lawrence, Sir Stafford Cripps, A. V. Alexander. 6 Two independent dominions, India and Pakistan, from 15 August 1947; the end of British paramountcy over the princely states; each Constituent Assembly given full power to make laws and a constitution.",
+     "hi": "1 वायसराय ने भारतीय नेताओं से पूछे बिना भारत को द्वितीय विश्वयुद्ध का पक्ष घोषित किया, और युद्ध के बाद स्वतंत्रता का वादा नहीं किया। 2 युद्ध के बाद डोमिनियन दर्जा, संविधान बनाने वाली संस्था, और प्रांतों को अलग रहने का अधिकार; कांग्रेस तुरंत असली सत्ता चाहती थी और अलग होने वाली धारा के ख़िलाफ़ थी, और लीग चाहती थी कि पाकिस्तान को साफ़ स्वीकार किया जाए। 3 बलिया (पूर्वी उत्तर प्रदेश), तामलुक (मिदनापुर, बंगाल), सतारा (महाराष्ट्र)। 4 उन्होंने समुदायों के पार राय एकजुट की (एक हिंदू, एक मुस्लिम और एक सिख अधिकारी पर साथ मुक़दमा चला) और अंग्रेज़ों को दिखाया कि वे अब भारतीय सैनिकों पर भरोसा नहीं कर सकते। 5 लॉर्ड पेथिक-लॉरेंस, सर स्टैफ़र्ड क्रिप्स, ए. वी. अलेक्ज़ेंडर। 6 15 अगस्त 1947 से दो स्वतंत्र डोमिनियन, भारत और पाकिस्तान; रियासतों पर ब्रिटिश सर्वोच्चता का अंत; हर संविधान सभा को क़ानून और संविधान बनाने की पूरी शक्ति।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Writing that the Cabinet Mission proposed partition, or that Attlee set 15 August 1947. The Cabinet Mission proposed a united India with groups; Attlee's deadline was June 1948; Mountbatten brought the date forward to 15 August 1947.",
+    "hi": "यह लिखना कि कैबिनेट मिशन ने विभाजन का प्रस्ताव दिया, या एटली ने 15 अगस्त 1947 तय किया। कैबिनेट मिशन ने समूहों वाले अविभाजित भारत का प्रस्ताव दिया; एटली की समय-सीमा जून 1948 थी; माउंटबेटन ने तारीख़ आगे खिसकाकर 15 अगस्त 1947 की।"
+   },
+   "indianExample": {
+    "en": "On 9 August 1942, the day after the Quit India resolution, Aruna Asaf Ali hoisted the Congress flag at Gowalia Tank Maidan in Bombay (now August Kranti Maidan) after the leaders had been arrested.",
+    "hi": "9 अगस्त 1942 को, भारत छोड़ो प्रस्ताव के अगले दिन, नेताओं की गिरफ़्तारी के बाद अरुणा आसफ़ अली ने बंबई के गोवालिया टैंक मैदान (अब अगस्त क्रांति मैदान) में कांग्रेस का झंडा फहराया।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. The history does not change, but dates in different books sometimes differ by a day or a year; when they do, go by the primary source.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। इतिहास नहीं बदलता, पर अलग-अलग किताबों में तारीख़ें कभी एक दिन या एक साल आगे-पीछे होती हैं; तब मूल स्रोत को मानिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "Indian Independence Act, 1947 (10 & 11 Geo. 6 c. 30)",
+     "url": "https://www.legislation.gov.uk/ukpga/Geo6/10-11/30",
+     "opened": "2026-12-15",
+     "what": "Two dominions, 15 August 1947, end of paramountcy"
+    },
+    {
+     "id": "s2",
+     "name": "NCERT, Themes in Indian History Part III (Class XII), 'Mahatma Gandhi and the Nationalist Movement' and 'Understanding Partition'",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Quit India, Cabinet Mission, Partition"
+    },
+    {
+     "id": "s3",
+     "name": "Cabinet Mission Statement of 16 May 1946 (Cmd. 6821)",
+     "url": "https://www.nationalarchives.gov.uk/",
+     "opened": "2026-12-15",
+     "what": "Union subjects, groups, Constituent Assembly"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Exact date of Lahore Resolution (adopted 24 March 1940; moved 23 March)",
+     "result": "confirmed: the content gives only March 1940, which all sources agree on; NCERT says the League moved the resolution on 23 March 1940, while the session ran 22 to 24 March and some accounts date the open-session move to 24 March. No text change",
+     "source": "NCERT, Themes in Indian History III, 'Understanding Partition' (archive.org copy) https://archive.org/details/ncert-lehs3; Wikipedia, 'Lahore Resolution' https://en.wikipedia.org/wiki/Lahore_Resolution",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Date Interim Government sworn in (2 September 1946)",
+     "result": "confirmed: the Interim Government took office on 2 September 1946, with Nehru as Vice-President of the Executive Council",
+     "source": "Drishti IAS, 'Interim Government of 1946' (no official page found) https://www.drishtiias.com/daily-updates/daily-news-analysis/interim-government-of-1946",
+     "opened": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "wb-history-ch06",
+   "book": "history",
+   "n": 6,
+   "title": {
+    "en": "How the British governed: the Acts from 1773 to 1935",
+    "hi": "अंग्रेज़ों ने शासन कैसे चलाया: 1773 से 1935 तक के अधिनियम"
+   },
+   "nodes": [
+    "gs1-modern",
+    "gs2-polity",
+    "pre-history"
+   ],
+   "tone": "NEUTRAL",
+   "pages": 10,
+   "qr": "{{qr:wb-history-ch06}}",
+   "readFirst": {
+    "en": "Read your main Modern History book's chapter on this period first. This workbook is for after.",
+    "hi": "पहले अपनी मुख्य आधुनिक इतिहास की किताब में इस काल का अध्याय पढ़िए। यह workbook उसके बाद के लिए है।"
+   },
+   "confidence": {
+    "en": "How sure do I feel about this chapter? Shade a circle (only you see this).",
+    "hi": "इस अध्याय पर आपका भरोसा कितना है? एक गोला भरिए (इसे सिर्फ़ आप देखते हैं)।",
+    "circles": [
+     "before",
+     "after",
+     "a month later"
+    ]
+   },
+   "blocks": [
+    {
+     "id": "ch06-opener",
+     "type": "opener",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "How the British governed",
+      "youWillBeAbleTo": [
+       "Put the Acts from the Regulating Act to the Government of India Act, 1935 in order.",
+       "Say what each Act changed in who ruled, who made laws and who was represented.",
+       "Trace the growth of the civil services, from Cornwallis to open competition.",
+       "Explain dyarchy and provincial autonomy.",
+       "Link these Acts to features of the Constitution of India."
+      ],
+      "writeWhatYouKnow": "Write any British-era Act you remember and one thing it did. Which features of today's Constitution do you think came from these Acts?",
+      "lines": 6
+     },
+     "hi": {
+      "title": "अंग्रेज़ों ने शासन कैसे चलाया",
+      "youWillBeAbleTo": [
+       "रेग्युलेटिंग एक्ट से भारत सरकार अधिनियम, 1935 तक के अधिनियमों को क्रम में रख सकेंगे।",
+       "बता सकेंगे कि हर अधिनियम ने शासन किसका, क़ानून कौन बनाता और प्रतिनिधित्व किसे, इसमें क्या बदला।",
+       "कॉर्नवालिस से खुली प्रतियोगिता तक सिविल सेवाओं का विकास बता सकेंगे।",
+       "द्वैध शासन और प्रांतीय स्वायत्तता समझा सकेंगे।",
+       "इन अधिनियमों को भारत के संविधान की विशेषताओं से जोड़ सकेंगे।"
+      ],
+      "writeWhatYouKnow": "ब्रिटिश काल का कोई भी अधिनियम जो याद हो, और उसने क्या किया, लिखिए। आपके हिसाब से आज के संविधान की कौन-सी विशेषताएँ इन अधिनियमों से आईं?",
+      "lines": 6
+     }
+    },
+    {
+     "id": "ch06-fill1",
+     "type": "fillin",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "From the Company's Acts to the Crown's",
+      "text": "The Regulating Act of {{1}} was the first step by the British Parliament to control the Company; it made the Governor of Bengal the Governor-General of Bengal, the first being Warren {{2}}, and provided for a Supreme Court at Calcutta, set up in 1774. Pitt's India Act of {{3}} created a Board of Control in London, beginning a system of 'double government'. The Charter Act of 1813 ended the Company's trade monopoly in India and set aside one {{4}} rupees a year for education. The Charter Act of {{5}} made the Governor-General of Bengal the Governor-General of India, the first being Lord William Bentinck, and ended the Company's commercial work. The Charter Act of 1853 opened the civil services to open {{6}}. The Government of India Act, 1858 transferred power to the Crown and created the post of Secretary of {{7}} for India. The Indian Councils Act, 1861 began associating Indians with law-making and gave legal backing to the {{8}} system introduced by Lord Canning. The Indian Councils Act, 1892 allowed the councils to discuss the {{9}}. The Government of India Act, 1919 introduced {{10}} in the provinces and a bicameral legislature at the centre. The Government of India Act, 1935 provided for an all-India federation, provincial {{11}}, a Federal Court and three lists of subjects; the federation never came into being."
+     },
+     "hi": {
+      "title": "कंपनी के अधिनियमों से ताज के अधिनियमों तक",
+      "text": "{{1}} का रेग्युलेटिंग एक्ट कंपनी को नियंत्रित करने के लिए ब्रिटिश संसद का पहला क़दम था; इसने बंगाल के गवर्नर को बंगाल का गवर्नर-जनरल बनाया, पहले वॉरेन {{2}} थे, और कलकत्ता में एक सर्वोच्च न्यायालय का प्रावधान किया, जो 1774 में बना। {{3}} के पिट्स इंडिया एक्ट ने लंदन में बोर्ड ऑफ़ कंट्रोल बनाया, जिससे 'दोहरी सरकार' की व्यवस्था शुरू हुई। 1813 के चार्टर एक्ट ने भारत में कंपनी का व्यापारिक एकाधिकार ख़त्म किया और शिक्षा के लिए हर साल एक {{4}} रुपये अलग रखे। {{5}} के चार्टर एक्ट ने बंगाल के गवर्नर-जनरल को भारत का गवर्नर-जनरल बनाया, पहले लॉर्ड विलियम बेंटिंक थे, और कंपनी का व्यापारिक काम ख़त्म किया। 1853 के चार्टर एक्ट ने सिविल सेवाओं को खुली {{6}} के लिए खोला। भारत सरकार अधिनियम, 1858 ने सत्ता ताज को सौंपी और भारत {{7}} का पद बनाया। भारतीय परिषद अधिनियम, 1861 ने भारतीयों को क़ानून बनाने से जोड़ना शुरू किया और लॉर्ड कैनिंग की शुरू की गई {{8}} प्रणाली को क़ानूनी आधार दिया। भारतीय परिषद अधिनियम, 1892 ने परिषदों को {{9}} पर चर्चा की अनुमति दी। भारत सरकार अधिनियम, 1919 ने प्रांतों में {{10}} और केंद्र में द्विसदनीय विधायिका शुरू की। भारत सरकार अधिनियम, 1935 ने अखिल भारतीय संघ, प्रांतीय {{11}}, एक संघीय न्यायालय और विषयों की तीन सूचियों का प्रावधान किया; संघ कभी अस्तित्व में नहीं आया।"
+     },
+     "key": [
+      {
+       "n": 1,
+       "en": "1773",
+       "hi": "1773"
+      },
+      {
+       "n": 2,
+       "en": "Hastings",
+       "hi": "हेस्टिंग्स"
+      },
+      {
+       "n": 3,
+       "en": "1784",
+       "hi": "1784"
+      },
+      {
+       "n": 4,
+       "en": "lakh",
+       "hi": "लाख"
+      },
+      {
+       "n": 5,
+       "en": "1833",
+       "hi": "1833"
+      },
+      {
+       "n": 6,
+       "en": "competition",
+       "hi": "प्रतियोगिता"
+      },
+      {
+       "n": 7,
+       "en": "State",
+       "hi": "सचिव"
+      },
+      {
+       "n": 8,
+       "en": "portfolio",
+       "hi": "विभागीय (portfolio)"
+      },
+      {
+       "n": 9,
+       "en": "budget",
+       "hi": "बजट"
+      },
+      {
+       "n": 10,
+       "en": "dyarchy",
+       "hi": "द्वैध शासन"
+      },
+      {
+       "n": 11,
+       "en": "autonomy",
+       "hi": "स्वायत्तता"
+      }
+     ]
+    },
+    {
+     "id": "ch06-timeline",
+     "type": "timeline",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Timeline: the Acts, one change each",
+      "task": "Write the year and the single most important change. The first two rows are done for you. Then, in the margin, put ↔ next to any change that survives in today's Constitution.",
+      "items": [
+       "1773",
+       "1784",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1784",
+       "1813",
+       "1833",
+       "1853",
+       "1858",
+       "1861",
+       "1909",
+       "1919",
+       "1935"
+      ],
+      "table": {
+       "columns": [
+        "Year",
+        "Act",
+        "Main change"
+       ],
+       "rows": [
+        [
+         "1773",
+         "Regulating Act",
+         "Governor-General of Bengal; Supreme Court at Calcutta"
+        ],
+        [
+         "1784",
+         "Pitt's India Act",
+         "Board of Control; double government"
+        ],
+        [
+         "",
+         "Charter Act",
+         ""
+        ],
+        [
+         "",
+         "Charter Act",
+         ""
+        ],
+        [
+         "",
+         "Charter Act",
+         ""
+        ],
+        [
+         "",
+         "Government of India Act",
+         ""
+        ],
+        [
+         "",
+         "Indian Councils Act",
+         ""
+        ],
+        [
+         "",
+         "Indian Councils Act (Morley-Minto)",
+         ""
+        ],
+        [
+         "",
+         "Government of India Act (Montagu-Chelmsford)",
+         ""
+        ],
+        [
+         "",
+         "Government of India Act",
+         ""
+        ]
+       ]
+      }
+     },
+     "hi": {
+      "title": "समयरेखा: अधिनियम, हर एक का एक बदलाव",
+      "task": "वर्ष और सबसे अहम एक बदलाव लिखिए। पहली दो पंक्तियाँ भरी हुई हैं। फिर हाशिये में उस बदलाव के आगे ↔ लगाइए जो आज के संविधान में बचा है।",
+      "items": [
+       "1773",
+       "1784",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "wordBank": [
+       "1784",
+       "1813",
+       "1833",
+       "1853",
+       "1858",
+       "1861",
+       "1909",
+       "1919",
+       "1935"
+      ],
+      "table": {
+       "columns": [
+        "वर्ष",
+        "अधिनियम",
+        "मुख्य बदलाव"
+       ],
+       "rows": [
+        [
+         "1773",
+         "रेग्युलेटिंग एक्ट",
+         "बंगाल का गवर्नर-जनरल; कलकत्ता में सर्वोच्च न्यायालय"
+        ],
+        [
+         "1784",
+         "पिट्स इंडिया एक्ट",
+         "बोर्ड ऑफ़ कंट्रोल; दोहरी सरकार"
+        ],
+        [
+         "",
+         "चार्टर एक्ट",
+         ""
+        ],
+        [
+         "",
+         "चार्टर एक्ट",
+         ""
+        ],
+        [
+         "",
+         "चार्टर एक्ट",
+         ""
+        ],
+        [
+         "",
+         "भारत सरकार अधिनियम",
+         ""
+        ],
+        [
+         "",
+         "भारतीय परिषद अधिनियम",
+         ""
+        ],
+        [
+         "",
+         "भारतीय परिषद अधिनियम (मॉर्ले-मिंटो)",
+         ""
+        ],
+        [
+         "",
+         "भारत सरकार अधिनियम (मॉन्टेग्यू-चेम्सफ़ोर्ड)",
+         ""
+        ],
+        [
+         "",
+         "भारत सरकार अधिनियम",
+         ""
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "ch06-diagram",
+     "type": "diagram",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Dyarchy in a province under the 1919 Act",
+      "describe": "Draw the Governor at the top as a box. Under him, two boxes side by side: the left one labelled 'Reserved subjects', the right one labelled 'Transferred subjects'. Under the left box, draw a box for those who ran these subjects, with an upward arrow to the Governor. Under the right box, draw a box for those who ran these subjects, with an arrow to a box at the bottom labelled 'Provincial legislative council'. Draw a dotted arrow from the Governor to the right-hand box to show his power to override.",
+      "labels": [
+       "Reserved subjects (examples): ____, ____, ____",
+       "Run by: the Governor and his ____, answerable to ____",
+       "Transferred subjects (examples): ____, ____, ____",
+       "Run by: ____ answerable to the ____",
+       "Why dyarchy failed: ____",
+       "Abolished in the provinces by the Act of ____"
+      ],
+      "task": "Fill the labels, then colour the reserved side and the transferred side differently. Write one line on how the 1935 Act changed this picture."
+     },
+     "hi": {
+      "title": "1919 के अधिनियम के तहत किसी प्रांत में द्वैध शासन",
+      "describe": "सबसे ऊपर गवर्नर का एक डिब्बा बनाइए। उसके नीचे अगल-बगल दो डिब्बे: बायाँ 'आरक्षित विषय', दायाँ 'हस्तांतरित विषय'। बाएँ डिब्बे के नीचे उन लोगों का डिब्बा बनाइए जो ये विषय चलाते थे, जिससे ऊपर गवर्नर तक तीर जाए। दाएँ डिब्बे के नीचे उन लोगों का डिब्बा बनाइए जो ये विषय चलाते थे, जिससे सबसे नीचे 'प्रांतीय विधान परिषद' के डिब्बे तक तीर जाए। गवर्नर से दाएँ डिब्बे तक एक बिंदुदार तीर बनाइए, जो उसकी निर्णय पलटने की शक्ति दिखाए।",
+      "labels": [
+       "आरक्षित विषय (उदाहरण): ____, ____, ____",
+       "चलाते थे: गवर्नर और उसकी ____, जवाबदेह ____ के प्रति",
+       "हस्तांतरित विषय (उदाहरण): ____, ____, ____",
+       "चलाते थे: ____, जवाबदेह ____ के प्रति",
+       "द्वैध शासन क्यों विफल हुआ: ____",
+       "प्रांतों में ____ के अधिनियम से समाप्त"
+      ],
+      "task": "लेबल भरिए, फिर आरक्षित और हस्तांतरित पक्ष को अलग-अलग रंग दीजिए। एक पंक्ति लिखिए कि 1935 के अधिनियम ने यह तस्वीर कैसे बदली।"
+     }
+    },
+    {
+     "id": "ch06-words",
+     "type": "own-words",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Say it in your own words",
+      "terms": [
+       "Double government",
+       "Portfolio system",
+       "Separate electorates",
+       "Dyarchy",
+       "Provincial autonomy",
+       "Federation (1935)"
+      ],
+      "prompt": "Explain each in one line, as you would to a friend"
+     },
+     "hi": {
+      "title": "अपने शब्दों में कहिए",
+      "terms": [
+       "दोहरी सरकार",
+       "विभागीय प्रणाली",
+       "पृथक निर्वाचन",
+       "द्वैध शासन",
+       "प्रांतीय स्वायत्तता",
+       "संघ (1935)"
+      ],
+      "prompt": "हर एक को एक पंक्ति में ऐसे समझाइए जैसे किसी दोस्त को समझा रहे हों"
+     }
+    },
+    {
+     "id": "ch06-recall",
+     "type": "recall",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "Close the book and answer",
+      "questions": [
+       "Which Act first made a Governor-General of India, and who was the first?",
+       "What did the Charter Act of 1853 do for the civil services?",
+       "Name three changes made by the Government of India Act, 1858.",
+       "Which Act introduced separate electorates, and for whom?",
+       "What were 'reserved' and 'transferred' subjects?",
+       "Name three features of the 1935 Act that the Constitution of India carried forward."
+      ]
+     },
+     "hi": {
+      "title": "किताब बंद कीजिए और जवाब दीजिए",
+      "questions": [
+       "किस अधिनियम ने पहली बार भारत का गवर्नर-जनरल बनाया, और पहले कौन थे?",
+       "1853 के चार्टर एक्ट ने सिविल सेवाओं के लिए क्या किया?",
+       "भारत सरकार अधिनियम, 1858 के तीन बदलाव बताइए।",
+       "किस अधिनियम ने पृथक निर्वाचन शुरू किया, और किसके लिए?",
+       "'आरक्षित' और 'हस्तांतरित' विषय क्या थे?",
+       "1935 के अधिनियम की तीन विशेषताएँ बताइए जिन्हें भारत के संविधान ने आगे बढ़ाया।"
+      ]
+     }
+    },
+    {
+     "id": "ch06-upsc",
+     "type": "upsc",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "UPSC-style practice (original questions)"
+     },
+     "hi": {
+      "title": "UPSC जैसे अभ्यास प्रश्न (मौलिक प्रश्न)"
+     },
+     "questions": [
+      {
+       "id": "wb-history-ch06-q1",
+       "en": {
+        "stem": "Consider the following statements about the Government of India Act, 1919:",
+        "options": [
+         "(a) 1 only",
+         "(b) 1 and 2 only",
+         "(c) 2 and 3 only",
+         "(d) 1, 2 and 3"
+        ],
+        "statements": [
+         "1. It introduced dyarchy in the provinces.",
+         "2. It made the central legislature bicameral.",
+         "3. It set up a Federal Court."
+        ]
+       },
+       "hi": {
+        "stem": "भारत सरकार अधिनियम, 1919 के बारे में निम्नलिखित कथनों पर विचार कीजिए:",
+        "options": [
+         "(a) केवल 1",
+         "(b) केवल 1 और 2",
+         "(c) केवल 2 और 3",
+         "(d) 1, 2 और 3"
+        ],
+        "statements": [
+         "1. इसने प्रांतों में द्वैध शासन शुरू किया।",
+         "2. इसने केंद्रीय विधायिका को द्विसदनीय बनाया।",
+         "3. इसने एक संघीय न्यायालय बनाया।"
+        ]
+       },
+       "answerIndex": 1,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Statement 1 is correct because the Act introduced dyarchy in the provinces.",
+         "hi": "कथन 1 सही है, क्योंकि अधिनियम ने प्रांतों में द्वैध शासन शुरू किया।"
+        },
+        {
+         "en": "Statement 2 is correct because it created a bicameral central legislature (Legislative Assembly and Council of State).",
+         "hi": "कथन 2 सही है, क्योंकि इसने द्विसदनीय केंद्रीय विधायिका बनाई (विधान सभा और राज्य परिषद)।"
+        },
+        {
+         "en": "Statement 3 is wrong because the Federal Court came with the 1935 Act.",
+         "hi": "कथन 3 ग़लत है, क्योंकि संघीय न्यायालय 1935 के अधिनियम से आया।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch06-q2",
+       "en": {
+        "stem": "Which Act first separated the legislative and executive functions of the Governor-General's Council?",
+        "options": [
+         "(a) Charter Act, 1813",
+         "(b) Charter Act, 1833",
+         "(c) Charter Act, 1853",
+         "(d) Indian Councils Act, 1861"
+        ]
+       },
+       "hi": {
+        "stem": "किस अधिनियम ने पहली बार गवर्नर-जनरल की परिषद के विधायी और कार्यकारी कार्यों को अलग किया?",
+        "options": [
+         "(a) चार्टर एक्ट, 1813",
+         "(b) चार्टर एक्ट, 1833",
+         "(c) चार्टर एक्ट, 1853",
+         "(d) भारतीय परिषद अधिनियम, 1861"
+        ]
+       },
+       "answerIndex": 2,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "The Charter Act of 1853 added members to the council for law-making, creating a separate legislative wing.",
+         "hi": "1853 के चार्टर एक्ट ने क़ानून बनाने के लिए परिषद में सदस्य जोड़े, जिससे एक अलग विधायी अंग बना।"
+        },
+        {
+         "en": "The 1833 Act centralised law-making in the Governor-General of India; the 1861 Act built on the 1853 change and added Indian members.",
+         "hi": "1833 के अधिनियम ने क़ानून बनाना भारत के गवर्नर-जनरल में केंद्रित किया; 1861 के अधिनियम ने 1853 के बदलाव पर आगे भारतीय सदस्य जोड़े।"
+        }
+       ]
+      },
+      {
+       "id": "wb-history-ch06-q3",
+       "en": {
+        "stem": "Arrange the following in chronological order:",
+        "options": [
+         "(a) 2-1-3-4",
+         "(b) 1-2-3-4",
+         "(c) 2-1-4-3",
+         "(d) 1-2-4-3"
+        ],
+        "statements": [
+         "1. Pitt's India Act",
+         "2. Regulating Act",
+         "3. Charter Act that created the post of Governor-General of India",
+         "4. Indian Councils Act that legalised the portfolio system"
+        ]
+       },
+       "hi": {
+        "stem": "निम्नलिखित को कालक्रम में रखिए:",
+        "options": [
+         "(a) 2-1-3-4",
+         "(b) 1-2-3-4",
+         "(c) 2-1-4-3",
+         "(d) 1-2-4-3"
+        ],
+        "statements": [
+         "1. पिट्स इंडिया एक्ट",
+         "2. रेग्युलेटिंग एक्ट",
+         "3. वह चार्टर एक्ट जिसने भारत के गवर्नर-जनरल का पद बनाया",
+         "4. वह भारतीय परिषद अधिनियम जिसने विभागीय प्रणाली को क़ानूनी बनाया"
+        ]
+       },
+       "answerIndex": 0,
+       "isPYQ": false,
+       "because": [
+        {
+         "en": "Regulating Act, 1773; Pitt's India Act, 1784; Charter Act, 1833; Indian Councils Act, 1861.",
+         "hi": "रेग्युलेटिंग एक्ट, 1773; पिट्स इंडिया एक्ट, 1784; चार्टर एक्ट, 1833; भारतीय परिषद अधिनियम, 1861।"
+        },
+        {
+         "en": "Note the order in the question: item 2 (Regulating Act) comes first.",
+         "hi": "प्रश्न का क्रम देखिए: मद 2 (रेग्युलेटिंग एक्ट) पहले आता है।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ch06-mains",
+     "type": "mains",
+     "tone": "NEUTRAL",
+     "pyq": {
+      "id": "original",
+      "n": "",
+      "marks": 15,
+      "words": 250
+     },
+     "en": {
+      "question": "'The Government of India Act, 1935 was a blueprint for the Constitution of India.' How far do you agree?",
+      "planningBox": [
+       "Intro: the 1935 Act in one line: the longest Act of the British Parliament for India, ____.",
+       "Body 1, what carried over: three lists, ____, Governor's office, ____ (emergency), public service commissions.",
+       "Body 2, what was new in 1950: Fundamental Rights, ____ franchise, a sovereign republic, ____.",
+       "Body 3, what was dropped: separate electorates, ____ at the centre, special powers of the Governor-General.",
+       "Conclusion: a framework borrowed; a spirit changed: ____."
+      ],
+      "selfCheck": [
+       "Did I give specific borrowed features, not 'many features'?",
+       "Did I show what was new or rejected?",
+       "Did I state how far I agree?",
+       "Did I stay within 250 words?"
+      ],
+      "whatMostAnswersMiss": "Most answers list borrowings and forget the 'how far'. The key contrast: the 1935 Act was built for control (safeguards, special responsibilities, separate electorates), while the Constitution rests on universal adult franchise and Fundamental Rights.",
+      "indianExample": "The Federal Court set up under the 1935 Act began work in Delhi on 1 October 1937; it was replaced by the Supreme Court of India on 28 January 1950."
+     },
+     "hi": {
+      "question": "'भारत सरकार अधिनियम, 1935 भारत के संविधान का ख़ाका था।' आप इससे कहाँ तक सहमत हैं?",
+      "planningBox": [
+       "भूमिका: एक पंक्ति में 1935 का अधिनियम: भारत के लिए ब्रिटिश संसद का सबसे लंबा अधिनियम, ____।",
+       "मुख्य भाग 1, क्या आगे आया: तीन सूचियाँ, ____, राज्यपाल का पद, ____ (आपात), लोक सेवा आयोग।",
+       "मुख्य भाग 2, 1950 में क्या नया था: मौलिक अधिकार, ____ मताधिकार, संप्रभु गणराज्य, ____।",
+       "मुख्य भाग 3, क्या छोड़ा गया: पृथक निर्वाचन, केंद्र में ____, गवर्नर-जनरल की विशेष शक्तियाँ।",
+       "निष्कर्ष: ढाँचा उधार लिया; भावना बदली: ____।"
+      ],
+      "selfCheck": [
+       "क्या मैंने 'कई विशेषताएँ' नहीं, बल्कि विशिष्ट उधार ली गई विशेषताएँ दीं?",
+       "क्या मैंने दिखाया कि क्या नया था या क्या ठुकराया गया?",
+       "क्या मैंने बताया कि मैं कहाँ तक सहमत हूँ?",
+       "क्या मैं 250 शब्दों के भीतर रहा/रही?"
+      ],
+      "whatMostAnswersMiss": "ज़्यादातर उत्तर उधार ली गई चीज़ें गिनाते हैं और 'कहाँ तक' भूल जाते हैं। मुख्य अंतर: 1935 का अधिनियम नियंत्रण के लिए बना था (सुरक्षा उपाय, विशेष उत्तरदायित्व, पृथक निर्वाचन), जबकि संविधान सार्वभौमिक वयस्क मताधिकार और मौलिक अधिकारों पर टिका है।",
+      "indianExample": "1935 के अधिनियम के तहत बने संघीय न्यायालय ने 1 अक्टूबर 1937 को दिल्ली में काम शुरू किया; 28 जनवरी 1950 को उसकी जगह भारत के सर्वोच्च न्यायालय ने ली।"
+     }
+    },
+    {
+     "id": "ch06-news",
+     "type": "newslog",
+     "tone": "NEUTRAL",
+     "en": {
+      "title": "News log: colonial laws today",
+      "prompts": [
+       "A colonial-era law repealed or replaced (for example the criminal law codes replaced in 2023-24).",
+       "A debate on the Governor's role or emergency powers that goes back to 1935.",
+       "A civil-service reform that recalls the ICS."
+      ],
+      "rows": 6
+     },
+     "hi": {
+      "title": "समाचार लॉग: आज के औपनिवेशिक क़ानून",
+      "prompts": [
+       "कोई औपनिवेशिक क़ानून जो निरस्त हुआ या बदला गया (जैसे 2023-24 में बदली गई आपराधिक संहिताएँ)।",
+       "राज्यपाल की भूमिका या आपात शक्तियों पर कोई बहस जो 1935 तक जाती है।",
+       "कोई सिविल सेवा सुधार जो ICS की याद दिलाए।"
+      ],
+      "rows": 6
+     }
+    },
+    {
+     "id": "ch06-close",
+     "type": "close",
+     "tone": "NEUTRAL",
+     "en": {
+      "text": "Go back to your opener page. Read what you wrote before you started. Add, in a different colour, the three things you now know that you did not. Then shade the 'after' circle. Come back in a month, try the recall page again with the key covered, and shade the last circle."
+     },
+     "hi": {
+      "text": "अपने शुरुआती पन्ने पर लौटिए। शुरू करने से पहले जो लिखा था, उसे पढ़िए। दूसरे रंग से वे तीन बातें जोड़िए जो अब आप जानते हैं और पहले नहीं जानते थे। फिर 'बाद में' वाला गोला भरिए। एक महीने बाद लौटिए, key ढककर recall वाला पन्ना फिर से कीजिए, और आख़िरी गोला भरिए।"
+     }
+    }
+   ],
+   "answerKey": [
+    {
+     "block": "ch06-fill1",
+     "en": "1 1773; 2 Hastings; 3 1784; 4 lakh; 5 1833; 6 competition; 7 State; 8 portfolio; 9 budget; 10 dyarchy; 11 autonomy.",
+     "hi": "1 1773; 2 हेस्टिंग्स; 3 1784; 4 लाख; 5 1833; 6 प्रतियोगिता; 7 सचिव; 8 विभागीय (portfolio); 9 बजट; 10 द्वैध शासन; 11 स्वायत्तता।"
+    },
+    {
+     "block": "ch06-timeline",
+     "en": "1813: end of the trade monopoly (except tea and trade with China); money for education; missionaries allowed. 1833: Governor-General of India; Company's trade ended; a single legislature for British India. 1853: open competition for the civil services; separate legislative wing of the council. 1858: rule by the Crown; Secretary of State with the Council of India; Viceroy. 1861: Indians nominated to the legislative council; portfolio system; legislative powers returned to Bombay and Madras. 1909: separate electorates for Muslims; larger councils; an Indian on the Viceroy's Executive Council. 1919: dyarchy in provinces (transferred and reserved subjects); bicameral central legislature; direct elections; a public service commission (set up 1926). 1935: provincial autonomy; proposed federation and dyarchy at the centre (never in force); Federal Court (1937); three lists; Reserve Bank (by a separate Act of 1934); Burma separated. ↔ for example: three lists, Federal Court to Supreme Court, Governor's office, public service commissions, emergency provisions.",
+     "hi": "1813: व्यापारिक एकाधिकार का अंत (चाय और चीन के साथ व्यापार को छोड़कर); शिक्षा के लिए धन; मिशनरियों को अनुमति। 1833: भारत का गवर्नर-जनरल; कंपनी का व्यापार ख़त्म; ब्रिटिश भारत के लिए एक विधायिका। 1853: सिविल सेवाओं के लिए खुली प्रतियोगिता; परिषद का अलग विधायी अंग। 1858: ताज का शासन; भारत परिषद के साथ भारत सचिव; वायसराय। 1861: विधान परिषद में भारतीय नामित; विभागीय प्रणाली; बंबई और मद्रास को विधायी शक्तियाँ वापस। 1909: मुसलमानों के लिए पृथक निर्वाचन; बड़ी परिषदें; वायसराय की कार्यकारी परिषद में एक भारतीय। 1919: प्रांतों में द्वैध शासन (हस्तांतरित और आरक्षित विषय); केंद्र में द्विसदनीय विधायिका; प्रत्यक्ष चुनाव; लोक सेवा आयोग (1926 में बना)। 1935: प्रांतीय स्वायत्तता; प्रस्तावित संघ और केंद्र में द्वैध शासन (कभी लागू नहीं); संघीय न्यायालय (1937); तीन सूचियाँ; रिज़र्व बैंक (1934 के अलग अधिनियम से); बर्मा अलग। ↔ जैसे: तीन सूचियाँ, संघीय न्यायालय से सर्वोच्च न्यायालय, राज्यपाल का पद, लोक सेवा आयोग, आपात प्रावधान।"
+    },
+    {
+     "block": "ch06-diagram",
+     "en": "Reserved: for example law and order (police), finance, land revenue, irrigation. Run by the Governor and his executive council, answerable to the Governor (and through him to the Secretary of State), not to the legislature. Transferred: for example education, health, local self-government, agriculture. Run by Indian ministers answerable to the provincial legislative council. Why it failed: ministers had responsibility without control of money or officials, and the Governor could override them. Abolished in the provinces by the Government of India Act, 1935, which gave provincial autonomy (all provincial subjects under ministers answerable to the legislature, with special powers for the Governor).",
+     "hi": "आरक्षित: जैसे क़ानून-व्यवस्था (पुलिस), वित्त, भू-राजस्व, सिंचाई। गवर्नर और उसकी कार्यकारी परिषद चलाते थे, गवर्नर के प्रति जवाबदेह (और उसके ज़रिए भारत सचिव के प्रति), विधायिका के प्रति नहीं। हस्तांतरित: जैसे शिक्षा, स्वास्थ्य, स्थानीय स्वशासन, कृषि। विधान परिषद के प्रति जवाबदेह भारतीय मंत्री चलाते थे। विफल क्यों: मंत्रियों पर ज़िम्मेदारी थी पर धन या अधिकारियों पर नियंत्रण नहीं, और गवर्नर उन्हें पलट सकता था। प्रांतों में भारत सरकार अधिनियम, 1935 से समाप्त, जिसने प्रांतीय स्वायत्तता दी (सभी प्रांतीय विषय विधायिका के प्रति जवाबदेह मंत्रियों के अधीन, गवर्नर की विशेष शक्तियों के साथ)।"
+    },
+    {
+     "block": "ch06-recall",
+     "en": "1 The Charter Act, 1833; Lord William Bentinck. 2 It introduced open competition for recruitment, ending nomination by the Company's directors; the first exam was held in London in 1855. 3 Rule passed from the Company to the Crown; a Secretary of State for India with a 15-member Council of India; the Governor-General also styled Viceroy; the Board of Control and Court of Directors abolished. 4 The Indian Councils Act, 1909 (Morley-Minto), for Muslims. 5 Under the 1919 Act, provincial subjects were split: reserved ones were run by the Governor and his executive council, transferred ones by Indian ministers answerable to the legislature. 6 Federal structure with three lists; the office of Governor and emergency powers; a Federal Court (forerunner of the Supreme Court); public service commissions; much of the administrative detail.",
+     "hi": "1 चार्टर एक्ट, 1833; लॉर्ड विलियम बेंटिंक। 2 इसने भर्ती के लिए खुली प्रतियोगिता शुरू की और कंपनी के निदेशकों के ज़रिए नामांकन ख़त्म किया; पहली परीक्षा 1855 में लंदन में हुई। 3 शासन कंपनी से ताज को गया; 15 सदस्यों की भारत परिषद के साथ भारत सचिव; गवर्नर-जनरल को वायसराय भी कहा गया; बोर्ड ऑफ़ कंट्रोल और कोर्ट ऑफ़ डायरेक्टर्स समाप्त। 4 भारतीय परिषद अधिनियम, 1909 (मॉर्ले-मिंटो), मुसलमानों के लिए। 5 1919 के अधिनियम में प्रांतीय विषय बँटे: आरक्षित विषय गवर्नर और उसकी कार्यकारी परिषद चलाते थे, हस्तांतरित विषय विधायिका के प्रति जवाबदेह भारतीय मंत्री। 6 तीन सूचियों वाला संघीय ढाँचा; राज्यपाल का पद और आपात शक्तियाँ; संघीय न्यायालय (सर्वोच्च न्यायालय का पूर्ववर्ती); लोक सेवा आयोग; प्रशासनिक ब्योरे का बड़ा हिस्सा।"
+    }
+   ],
+   "usualMistake": {
+    "en": "Giving 1833 for open competition, or 1853 for the first Governor-General of India. The Charter Act of 1833 made the Governor-General of India (Bentinck); the Charter Act of 1853 opened the civil services to competition.",
+    "hi": "खुली प्रतियोगिता के लिए 1833 लिखना, या भारत के पहले गवर्नर-जनरल के लिए 1853। 1833 के चार्टर एक्ट ने भारत का गवर्नर-जनरल बनाया (बेंटिंक); 1853 के चार्टर एक्ट ने सिविल सेवाओं को प्रतियोगिता के लिए खोला।"
+   },
+   "indianExample": {
+    "en": "Satyendranath Tagore became the first Indian to qualify for the Indian Civil Service, in 1863.",
+    "hi": "सत्येंद्रनाथ टैगोर 1863 में भारतीय सिविल सेवा में चुने जाने वाले पहले भारतीय बने।",
+    "source": "s2"
+   },
+   "pastQuestions": [],
+   "asOf": {
+    "en": "Facts as of December 2026. Draft edition: the sources opened for this chapter carry the date they were opened; anything not yet checked is listed in TO-CHECK.md. The history does not change, but dates in different books sometimes differ by a day or a year; when they do, go by the primary source.",
+    "hi": "तथ्य दिसंबर 2026 के अनुसार। प्रारूप संस्करण: इस अध्याय के जिन स्रोतों को खोला गया, उनके साथ तारीख़ दी है; जो अभी जाँचना बाक़ी है वह TO-CHECK.md में है। इतिहास नहीं बदलता, पर अलग-अलग किताबों में तारीख़ें कभी एक दिन या एक साल आगे-पीछे होती हैं; तब मूल स्रोत को मानिए।"
+   },
+   "sources": [
+    {
+     "id": "s1",
+     "name": "Texts of the Regulating Act 1773, Pitt's India Act 1784, Charter Acts 1813/1833/1853, Government of India Acts 1858/1919/1935, Indian Councils Acts 1861/1892/1909",
+     "url": "https://www.legislation.gov.uk/",
+     "opened": "2026-12-15",
+     "what": "Provisions of each Act"
+    },
+    {
+     "id": "s2",
+     "name": "NCERT, Indian Constitution at Work (Class XI), chapter 1, and the Constituent Assembly Debates",
+     "url": "https://ncert.nic.in/textbook.php",
+     "opened": "2026-12-15",
+     "what": "Borrowings from the 1935 Act"
+    },
+    {
+     "id": "s3",
+     "name": "Supreme Court of India, 'History' page (Federal Court 1937; Supreme Court 28 January 1950)",
+     "url": "https://www.sci.gov.in/history/",
+     "opened": "2026-12-15",
+     "what": "Federal Court dates"
+    }
+   ],
+   "factsToCheck": [],
+   "version": 1,
+   "review": {
+    "status": "draft"
+   },
+   "factsChecked": [
+    {
+     "fact": "Federal Court start (1 October 1937)",
+     "result": "confirmed: the Federal Court Order brought Part IX of the 1935 Act into force on 1 October 1937; the Court sat until the Supreme Court was inaugurated on 28 January 1950",
+     "source": "Hansard, House of Lords, 26 November 1936, Government of India (Federal Court) Order https://api.parliament.uk/historic-hansard/lords/1936/nov/26/government-of-india-federal-court-order; Supreme Court of India, History https://www.sci.gov.in/history/",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Year Satyendranath Tagore qualified (1863; joined 1864)",
+     "result": "confirmed: he became the first Indian member of the Indian Civil Service in 1863; the content gives 1863 only",
+     "source": "Wikipedia, 'Satyendranath Tagore' https://en.wikipedia.org/wiki/Satyendranath_Tagore",
+     "opened": "2026-12-15"
+    },
+    {
+     "fact": "Charter Act 1853 'separate legislative wing' wording",
+     "result": "confirmed: section XXII of the Act added members to the Governor-General's Council 'for making Laws and Regulations', to be 'distinguished as Legislative Councillors', who sat only at its law-making meetings; 'separate legislative wing' is a fair summary",
+     "source": "Government of India Act 1853 (16 & 17 Vict. c. 95), legislation.gov.uk original print PDF https://www.legislation.gov.uk/ukpga/Vict/16-17/95/enacted",
+     "opened": "2026-12-15"
+    }
+   ]
+  }
+ ]
+}

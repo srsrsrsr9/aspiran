@@ -1,0 +1,292 @@
+{
+  "id": "chem-p1-03",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "chemistry",
+  "paper": 1,
+  "why": {
+    "en": "Valence bond and molecular orbital theories are basic tools for the whole Chemistry optional and are asked directly in Paper 1: MO diagrams of homonuclear diatomics, bond order and magnetism of O2, hybridisation and resonance. This note compares the two theories, gives the MO filling order and shows how to answer bond order and magnetism questions.",
+    "hi": "संयोजकता बंध और आण्विक कक्षक सिद्धांत पूरे रसायन वैकल्पिक के मूल औज़ार हैं और पेपर 1 में सीधे पूछे जाते हैं: समनाभिकीय द्विपरमाणुकों के MO आरेख, O2 का बंध क्रम और चुंबकत्व, संकरण और अनुनाद। यह नोट दोनों सिद्धांतों की तुलना करता है, MO भरने का क्रम देता है और बंध क्रम और चुंबकत्व के प्रश्नों का उत्तर देने का तरीका दिखाता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Draw the MO energy diagram for O2 and explain its paramagnetism. Compare the bond orders of O2+, O2, O2− and O22−.",
+        "hi": "O2 का MO ऊर्जा आरेख बनाइए और इसका अनुचुंबकत्व समझाइए। O2+, O2, O2− और O22− के बंध क्रमों की तुलना कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Compare the valence bond and molecular orbital approaches to the hydrogen molecule.",
+        "hi": "हाइड्रोजन अणु के लिए संयोजकता बंध और आण्विक कक्षक दृष्टिकोणों की तुलना कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Why is the order of σ2p and π2p levels different in N2 and O2?",
+        "hi": "N2 और O2 में σ2p और π2p स्तरों का क्रम अलग क्यों है?"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Valence bond theory\nHeitler and London in 1927 treated H2 by letting two atomic orbitals, each with one electron, overlap; the bond is the shared, spin-paired pair. Pauling and Slater extended this with hybridisation (sp, sp2, sp3, dsp2, d2sp3) to explain shapes such as tetrahedral methane, and with resonance to describe molecules like benzene that one structure cannot capture. VB theory is pictorial and links well to Lewis structures, but it fails to explain the paramagnetism of O2 and handles excited states poorly.\nWhy does VB theory predict O2 to be diamagnetic?\n\n2. Molecular orbital theory\nMO theory, built by Mulliken and Hund, combines atomic orbitals over the whole molecule (LCAO). Two atomic orbitals give a lower bonding MO and a higher antibonding MO. Good combination needs similar energy, proper symmetry and real overlap. Electrons fill MOs by the aufbau principle, Pauli exclusion and Hund's rule. Bond order equals half the difference between bonding and antibonding electrons. A bond order of zero means no stable molecule, which is why He2 does not exist.\nWhy must combining orbitals have matching symmetry?\n\n3. Second-period diatomics\nFor O2 and F2 the order is σ2s, σ*2s, σ2p, π2p, π*2p, σ*2p. For B2, C2 and N2, s-p mixing pushes σ2p above π2p. O2 has 16 electrons; its last two go singly into the two degenerate π*2p orbitals, so it has two unpaired electrons, explaining paramagnetism, and bond order 2. Removing electrons from π* raises bond order: O2+ is 2.5, O2 is 2, O2− (superoxide) 1.5 and O22− (peroxide) 1. Bond length falls as bond order rises.\nWhy does s-p mixing matter only for the lighter diatomics?\n\n4. Heteronuclear molecules\nIn CO and NO the more electronegative atom has lower atomic orbitals, so bonding MOs lean towards it and antibonding MOs towards the other atom. CO is isoelectronic with N2, bond order 3, and its HOMO sits on carbon, which is why CO binds metals through carbon. NO has one electron in π*, bond order 2.5, and is paramagnetic.\nWhy does CO bond to metals through carbon rather than oxygen?\n\n5. Choosing a theory\nVB theory gives an intuitive picture of localised bonds and shapes; MO theory explains magnetism, spectra, delocalisation and ionisation energies. For H2, simple VB omits ionic terms and simple MO overweights them; improved versions of both converge. Examiners reward stating the strength of each and using MO for magnetism and bond order questions.\nIn which kinds of questions should MO theory be preferred?",
+    "hi": "1. संयोजकता बंध सिद्धांत\nहाइटलर और लंदन ने 1927 में H2 को ऐसे समझाया कि दो परमाण्विक कक्षक, हर एक में एक इलेक्ट्रॉन, अतिव्यापन करते हैं; बंध साझा, स्पिन-युग्मित युग्म है। पॉलिंग और स्लेटर ने इसे संकरण (sp, sp2, sp3, dsp2, d2sp3) से बढ़ाया ताकि चतुष्फलकीय मीथेन जैसी आकृतियाँ समझ आएँ, और अनुनाद से बेंज़ीन जैसे अणुओं का वर्णन किया जिन्हें एक संरचना नहीं पकड़ सकती। VB सिद्धांत चित्रात्मक है और लुईस संरचनाओं से अच्छी तरह जुड़ता है, पर O2 का अनुचुंबकत्व नहीं समझा पाता और उत्तेजित अवस्थाओं को ठीक से नहीं सँभालता।\nVB सिद्धांत O2 को प्रतिचुंबकीय क्यों बताता है?\n\n2. आण्विक कक्षक सिद्धांत\nमुलिकन और हुंड का बनाया MO सिद्धांत पूरे अणु पर परमाण्विक कक्षकों को जोड़ता है (LCAO)। दो परमाण्विक कक्षक एक नीचे का बंधी MO और एक ऊपर का प्रतिबंधी MO देते हैं। अच्छे संयोजन के लिए समान ऊर्जा, सही सममिति और वास्तविक अतिव्यापन चाहिए। इलेक्ट्रॉन आउफ़बाउ सिद्धांत, पाउली अपवर्जन और हुंड नियम से MO भरते हैं। बंध क्रम बंधी और प्रतिबंधी इलेक्ट्रॉनों के अंतर का आधा है। शून्य बंध क्रम का मतलब कोई स्थायी अणु नहीं, इसीलिए He2 नहीं होता।\nजुड़ने वाले कक्षकों की सममिति मेल खाना क्यों ज़रूरी है?\n\n3. दूसरे आवर्त के द्विपरमाणुक\nO2 और F2 के लिए क्रम σ2s, σ*2s, σ2p, π2p, π*2p, σ*2p है। B2, C2 और N2 में s-p मिश्रण σ2p को π2p से ऊपर धकेलता है। O2 में 16 इलेक्ट्रॉन हैं; आख़िरी दो अलग-अलग दो अपभ्रष्ट π*2p कक्षकों में जाते हैं, इसलिए इसमें दो अयुग्मित इलेक्ट्रॉन हैं, जो अनुचुंबकत्व समझाते हैं, और बंध क्रम 2 है। π* से इलेक्ट्रॉन हटाने पर बंध क्रम बढ़ता है: O2+ 2.5, O2 2, O2− (सुपरऑक्साइड) 1.5 और O22− (पेरॉक्साइड) 1। बंध क्रम बढ़ने पर बंध लंबाई घटती है।\ns-p मिश्रण केवल हल्के द्विपरमाणुकों के लिए क्यों मायने रखता है?\n\n4. विषमनाभिकीय अणु\nCO और NO में ज़्यादा विद्युत-ऋणात्मक परमाणु के परमाण्विक कक्षक नीचे होते हैं, इसलिए बंधी MO उसकी ओर और प्रतिबंधी MO दूसरे परमाणु की ओर झुकते हैं। CO, N2 के समइलेक्ट्रॉनी है, बंध क्रम 3, और इसका HOMO कार्बन पर है, इसीलिए CO धातुओं से कार्बन के ज़रिए जुड़ता है। NO के π* में एक इलेक्ट्रॉन है, बंध क्रम 2.5, और यह अनुचुंबकीय है।\nCO धातुओं से ऑक्सीजन की जगह कार्बन के ज़रिए क्यों जुड़ता है?\n\n5. सिद्धांत चुनना\nVB सिद्धांत स्थानीय बंधों और आकृतियों का सहज चित्र देता है; MO सिद्धांत चुंबकत्व, स्पेक्ट्रम, विस्थानीकरण और आयनन ऊर्जाएँ समझाता है। H2 के लिए सरल VB आयनिक पद छोड़ देता है और सरल MO उन्हें ज़्यादा महत्व देता है; दोनों के सुधरे रूप एक जगह मिलते हैं। परीक्षक हर एक की ताक़त बताने और चुंबकत्व और बंध क्रम प्रश्नों में MO के उपयोग को अंक देते हैं।\nकिस तरह के प्रश्नों में MO सिद्धांत को चुनना चाहिए?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "VB: overlap, hybridisation, resonance; fails for O2.",
+      "MO: LCAO; bonding/antibonding; bond order.",
+      "Diatomics: s-p mixing; O2 paramagnetic; O2 ion series.",
+      "CO and NO; when to use each theory."
+    ],
+    "hi": [
+      "VB: अतिव्यापन, संकरण, अनुनाद; O2 पर विफल।",
+      "MO: LCAO; बंधी/प्रतिबंधी; बंध क्रम।",
+      "द्विपरमाणुक: s-p मिश्रण; O2 अनुचुंबकीय; O2 आयन श्रेणी।",
+      "CO और NO; कौन-सा सिद्धांत कब।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is bond order in MO theory?",
+        "hi": "MO सिद्धांत में बंध क्रम क्या है?"
+      },
+      "a": {
+        "en": "Half of (bonding electrons − antibonding electrons).",
+        "hi": "(बंधी इलेक्ट्रॉन − प्रतिबंधी इलेक्ट्रॉन) का आधा।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is LCAO?",
+        "hi": "LCAO क्या है?"
+      },
+      "a": {
+        "en": "Linear combination of atomic orbitals, the method of building molecular orbitals.",
+        "hi": "परमाण्विक कक्षकों का रैखिक संयोजन, आण्विक कक्षक बनाने की विधि।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is hybridisation?",
+        "hi": "संकरण क्या है?"
+      },
+      "a": {
+        "en": "Mixing atomic orbitals on one atom to form equivalent orbitals that match molecular shape.",
+        "hi": "एक परमाणु पर परमाण्विक कक्षकों को मिलाकर अणु की आकृति से मेल खाते समान कक्षक बनाना।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare VB and MO theories on O2.",
+        "hi": "O2 पर VB और MO सिद्धांतों की तुलना करें।"
+      },
+      "a": {
+        "en": "VB pairs all electrons and predicts diamagnetism; MO places two unpaired electrons in π* and predicts paramagnetism.",
+        "hi": "VB सभी इलेक्ट्रॉन युग्मित करके प्रतिचुंबकत्व बताता है; MO π* में दो अयुग्मित इलेक्ट्रॉन रखकर अनुचुंबकत्व।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare bonding and antibonding MOs.",
+        "hi": "बंधी और प्रतिबंधी MO की तुलना करें।"
+      },
+      "a": {
+        "en": "Bonding MOs have electron density between nuclei and lower energy; antibonding have a node there and higher energy.",
+        "hi": "बंधी MO में नाभिकों के बीच इलेक्ट्रॉन घनत्व और कम ऊर्जा; प्रतिबंधी में वहाँ निस्पंद और ज़्यादा ऊर्जा।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a molecule isoelectronic with N2.",
+        "hi": "N2 के समइलेक्ट्रॉनी अणु का उदाहरण दें।"
+      },
+      "a": {
+        "en": "CO, with 14 electrons and bond order 3.",
+        "hi": "CO, 14 इलेक्ट्रॉन और बंध क्रम 3।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a diatomic that cannot exist by MO theory.",
+        "hi": "MO सिद्धांत के अनुसार न बन सकने वाला द्विपरमाणुक बताएँ।"
+      },
+      "a": {
+        "en": "He2, bond order zero.",
+        "hi": "He2, बंध क्रम शून्य।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Bond order of N2+?",
+        "hi": "N2+ का बंध क्रम?"
+      },
+      "a": {
+        "en": "2.5: one bonding electron removed from N2.",
+        "hi": "2.5: N2 से एक बंधी इलेक्ट्रॉन हटाया गया।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Which is longer, the O–O bond in O2 or in O22−?",
+        "hi": "O2 या O22− में से किसका O–O बंध लंबा है?"
+      },
+      "a": {
+        "en": "O22−, bond order 1 versus 2.",
+        "hi": "O22−, बंध क्रम 1 बनाम 2।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Is B2 paramagnetic?",
+        "hi": "क्या B2 अनुचुंबकीय है?"
+      },
+      "a": {
+        "en": "Yes; with s-p mixing its two π2p electrons are unpaired.",
+        "hi": "हाँ; s-p मिश्रण के साथ इसके दो π2p इलेक्ट्रॉन अयुग्मित हैं।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Fill MOs and count.",
+        "hi": "MO भरें और गिनें।"
+      },
+      "headings": [
+        {
+          "en": "Order for O2.",
+          "hi": "O2 के लिए क्रम।"
+        },
+        {
+          "en": "Two unpaired in π*.",
+          "hi": "π* में दो अयुग्मित।"
+        },
+        {
+          "en": "Ion series.",
+          "hi": "आयन श्रेणी।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: bond length trend.",
+        "hi": "निष्कर्ष: बंध लंबाई प्रवृत्ति।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Localised pair versus delocalised orbitals.",
+        "hi": "स्थानीय युग्म बनाम विस्थानित कक्षक।"
+      },
+      "headings": [
+        {
+          "en": "Heitler-London VB.",
+          "hi": "हाइटलर-लंदन VB।"
+        },
+        {
+          "en": "LCAO MO.",
+          "hi": "LCAO MO।"
+        },
+        {
+          "en": "Ionic terms.",
+          "hi": "आयनिक पद।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: refined versions converge.",
+        "hi": "निष्कर्ष: सुधरे रूप मिलते हैं।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "s-p mixing depends on 2s-2p gap.",
+        "hi": "s-p मिश्रण 2s-2p अंतर पर निर्भर।"
+      },
+      "headings": [
+        {
+          "en": "Small gap in N.",
+          "hi": "N में छोटा अंतर।"
+        },
+        {
+          "en": "Large gap in O.",
+          "hi": "O में बड़ा अंतर।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: spectra confirm.",
+        "hi": "निष्कर्ष: स्पेक्ट्रम पुष्टि करते हैं।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Liquid oxygen poured between the poles of a strong magnet clings there, a classroom proof of O2 paramagnetism.",
+      "hi": "तेज़ चुंबक के ध्रुवों के बीच डाली गई द्रव ऑक्सीजन वहीं चिपक जाती है, जो O2 अनुचुंबकत्व का कक्षा प्रमाण है।",
+      "source": "Standard chemistry demonstration"
+    },
+    {
+      "en": "Robert Mulliken received the 1966 Nobel Prize in Chemistry for the molecular orbital method.",
+      "hi": "रॉबर्ट मुलिकन को आण्विक कक्षक विधि के लिए 1966 का रसायन नोबेल मिला।",
+      "source": "Nobel Prize in Chemistry 1966, nobelprize.org"
+    },
+    {
+      "en": "Linus Pauling's 1939 book The Nature of the Chemical Bond made hybridisation and resonance standard ideas.",
+      "hi": "लाइनस पॉलिंग की 1939 की पुस्तक The Nature of the Chemical Bond ने संकरण और अनुनाद को मानक विचार बना दिया।",
+      "source": "Pauling, The Nature of the Chemical Bond, 1939"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Linus Pauling",
+      "idea": {
+        "en": "Bonds form by overlap of hybrid orbitals, and resonance blends structures.",
+        "hi": "बंध संकर कक्षकों के अतिव्यापन से बनते हैं, और अनुनाद संरचनाओं को मिलाता है।"
+      }
+    },
+    {
+      "name": "Robert Mulliken",
+      "idea": {
+        "en": "Electrons occupy orbitals spread over the whole molecule.",
+        "hi": "इलेक्ट्रॉन पूरे अणु पर फैले कक्षकों में रहते हैं।"
+      }
+    }
+  ],
+  "links": [
+    "chemistry/chem-p1-01",
+    "chemistry/chem-p1-02",
+    "chemistry/chem-p1-16",
+    "chemistry/chem-p2-01"
+  ],
+  "diagram": {
+    "en": "MO energy diagram for O2: 2s and 2p atomic levels of two O atoms at left and right, combining into σ2s, σ*2s, σ2p, π2p pair, π*2p pair with one arrow each, and σ*2p at top.",
+    "hi": "O2 का MO ऊर्जा आरेख: बाएँ और दाएँ दो O परमाणुओं के 2s और 2p स्तर, जुड़कर σ2s, σ*2s, σ2p, π2p युग्म, π*2p युग्म जिसमें एक-एक तीर, और सबसे ऊपर σ*2p।"
+  },
+  "factsToCheck": [
+    "Pauling book first edition 1939"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

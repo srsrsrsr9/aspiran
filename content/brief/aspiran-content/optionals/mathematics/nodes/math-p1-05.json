@@ -1,0 +1,285 @@
+{
+  "id": "math-p1-05",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "mathematics",
+  "paper": 1,
+  "why": {
+    "en": "Eigenvalues and the Cayley-Hamilton theorem appear in almost every Mathematics Paper 1, usually as a computation with a short proof. You need to find eigenvalues and eigenvectors, decide diagonalisability, verify Cayley-Hamilton and use it to find inverses and powers. This note gives the method, the key results and worked patterns.",
+    "hi": "आइगेनमान और कैली-हैमिल्टन प्रमेय लगभग हर गणित पेपर 1 में आते हैं, आमतौर पर छोटे प्रमाण के साथ गणना के रूप में। आपको आइगेनमान और आइगेनसदिश निकालने, विकर्णनीयता तय करने, कैली-हैमिल्टन सत्यापित करने और उससे व्युत्क्रम और घात निकालने होते हैं। यह नोट विधि, मुख्य नतीजे और हल किए गए ढर्रे देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Find the eigenvalues and eigenvectors of a given 3 x 3 matrix and decide whether it is diagonalisable.",
+        "hi": "दिए गए 3 x 3 आव्यूह के आइगेनमान और आइगेनसदिश ज्ञात कीजिए और तय कीजिए कि वह विकर्णनीय है या नहीं।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "State the Cayley-Hamilton theorem and use it to find the inverse of a 3 x 3 matrix.",
+        "hi": "कैली-हैमिल्टन प्रमेय बताइए और उससे 3 x 3 आव्यूह का व्युत्क्रम ज्ञात कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Prove that eigenvectors corresponding to distinct eigenvalues are linearly independent.",
+        "hi": "सिद्ध कीजिए कि भिन्न आइगेनमानों के संगत आइगेनसदिश रैखिकतः स्वतंत्र होते हैं।"
+      },
+      "isPYQ": false,
+      "marks": 10,
+      "words": 150
+    }
+  ],
+  "note": {
+    "en": "1. Definitions\nFor a square matrix A of order n, a scalar lambda is an eigenvalue if Av = lambda v for some non-zero vector v, called an eigenvector. This holds exactly when A − lambda I is singular, that is det(A − lambda I) = 0. This determinant is the characteristic polynomial, of degree n, and its roots are the eigenvalues. The sum of eigenvalues equals the trace of A and their product equals det A.\nHow can you check your eigenvalues quickly using the trace and determinant?\n\n2. Finding eigenvectors\nFor each eigenvalue, solve (A − lambda I)v = 0 by row reduction. The solution space is the eigenspace; its dimension is the geometric multiplicity. The number of times lambda is a root of the characteristic polynomial is its algebraic multiplicity. Geometric multiplicity is always at least 1 and at most the algebraic multiplicity.\nWhat does a geometric multiplicity smaller than the algebraic multiplicity tell you?\n\n3. Diagonalisation\nA is diagonalisable if A = PDP^(−1) with D diagonal; the columns of P are n independent eigenvectors and D holds the eigenvalues. A is diagonalisable exactly when, for every eigenvalue, geometric multiplicity equals algebraic multiplicity. Eigenvectors for distinct eigenvalues are linearly independent: if a relation existed with the fewest terms, applying A − lambda_1 I would give a shorter relation, a contradiction. So a matrix with n distinct eigenvalues is diagonalisable. Real symmetric matrices are always diagonalisable by an orthogonal matrix, with real eigenvalues.\nWhy does diagonalisation make computing A^k easy?\n\n4. Cayley-Hamilton theorem\nEvery square matrix satisfies its own characteristic equation: if p(lambda) = det(lambda I − A) = lambda^n + c_(n−1) lambda^(n−1) + ... + c_0, then p(A) = 0. A proof uses the adjugate: (lambda I − A) adj(lambda I − A) = p(lambda) I; comparing coefficients of powers of lambda and multiplying suitably by powers of A gives p(A) = 0.\nWhy is substituting lambda = A directly into det(lambda I − A) not a valid proof?\n\n5. Uses of Cayley-Hamilton\nIf c_0 is non-zero, A is invertible and A^(−1) = −(1/c_0)(A^(n−1) + c_(n−1) A^(n−2) + ... + c_1 I). Higher powers reduce to combinations of I, A, ..., A^(n−1); for example, if A^2 = 5A − 6I then A^3 = 5A^2 − 6A = 19A − 30I. The minimal polynomial divides the characteristic polynomial and has the same roots; A is diagonalisable exactly when its minimal polynomial has distinct linear factors.\nHow does the minimal polynomial test diagonalisability?",
+    "hi": "1. परिभाषाएँ\nn कोटि के वर्ग आव्यूह A के लिए अदिश lambda आइगेनमान है अगर किसी शून्येतर सदिश v के लिए Av = lambda v हो, जिसे आइगेनसदिश कहते हैं। यह ठीक तब होता है जब A − lambda I अव्युत्क्रमणीय हो, यानी det(A − lambda I) = 0। यह सारणिक अभिलक्षणिक बहुपद है, जिसकी घात n है, और इसके मूल आइगेनमान हैं। आइगेनमानों का योग A के अनुरेख के बराबर और गुणनफल det A के बराबर होता है।\nअनुरेख और सारणिक से आप अपने आइगेनमान जल्दी कैसे जाँच सकते हैं?\n\n2. आइगेनसदिश निकालना\nहर आइगेनमान के लिए पंक्ति संक्रिया से (A − lambda I)v = 0 हल करें। हल समष्टि आइगेनसमष्टि है; इसकी विमा ज्यामितीय बहुलता है। अभिलक्षणिक बहुपद में lambda जितनी बार मूल है, वह उसकी बीजीय बहुलता है। ज्यामितीय बहुलता हमेशा कम से कम 1 और अधिकतम बीजीय बहुलता होती है।\nबीजीय बहुलता से कम ज्यामितीय बहुलता क्या बताती है?\n\n3. विकर्णीकरण\nA विकर्णनीय है अगर A = PDP^(−1) हो, जहाँ D विकर्ण है; P के स्तंभ n स्वतंत्र आइगेनसदिश हैं और D में आइगेनमान हैं। A ठीक तब विकर्णनीय है जब हर आइगेनमान के लिए ज्यामितीय बहुलता बीजीय बहुलता के बराबर हो। भिन्न आइगेनमानों के आइगेनसदिश रैखिकतः स्वतंत्र होते हैं: अगर सबसे कम पदों वाला कोई संबंध हो, तो A − lambda_1 I लगाने पर उससे छोटा संबंध मिलेगा, जो विरोधाभास है। इसलिए n भिन्न आइगेनमानों वाला आव्यूह विकर्णनीय है। वास्तविक सममित आव्यूह हमेशा लांबिक आव्यूह से विकर्णनीय होते हैं, और उनके आइगेनमान वास्तविक होते हैं।\nविकर्णीकरण A^k निकालना आसान क्यों बनाता है?\n\n4. कैली-हैमिल्टन प्रमेय\nहर वर्ग आव्यूह अपने अभिलक्षणिक समीकरण को संतुष्ट करता है: अगर p(lambda) = det(lambda I − A) = lambda^n + c_(n−1) lambda^(n−1) + ... + c_0, तो p(A) = 0। एक प्रमाण सहखंडज से चलता है: (lambda I − A) adj(lambda I − A) = p(lambda) I; lambda की घातों के गुणांकों की तुलना करके और उन्हें A की घातों से उचित ढंग से गुणा करके p(A) = 0 मिलता है।\ndet(lambda I − A) में सीधे lambda = A रखना वैध प्रमाण क्यों नहीं है?\n\n5. कैली-हैमिल्टन के उपयोग\nअगर c_0 शून्येतर है, तो A व्युत्क्रमणीय है और A^(−1) = −(1/c_0)(A^(n−1) + c_(n−1) A^(n−2) + ... + c_1 I)। ऊँची घातें I, A, ..., A^(n−1) के संयोजनों में घट जाती हैं; जैसे, अगर A^2 = 5A − 6I हो तो A^3 = 5A^2 − 6A = 19A − 30I। अल्पिष्ठ बहुपद अभिलक्षणिक बहुपद को विभाजित करता है और उसके मूल वही होते हैं; A ठीक तब विकर्णनीय है जब उसके अल्पिष्ठ बहुपद के रैखिक गुणनखंड भिन्न हों।\nअल्पिष्ठ बहुपद विकर्णनीयता की जाँच कैसे करता है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Av = lambda v; det(A − lambda I) = 0; trace and det checks.",
+      "Eigenspace; algebraic vs geometric multiplicity.",
+      "Diagonalisation; distinct eigenvalues; symmetric matrices.",
+      "Cayley-Hamilton: proof by adjugate; inverse and powers; minimal polynomial."
+    ],
+    "hi": [
+      "Av = lambda v; det(A − lambda I) = 0; अनुरेख और सारणिक जाँच।",
+      "आइगेनसमष्टि; बीजीय बनाम ज्यामितीय बहुलता।",
+      "विकर्णीकरण; भिन्न आइगेनमान; सममित आव्यूह।",
+      "कैली-हैमिल्टन: सहखंडज से प्रमाण; व्युत्क्रम और घात; अल्पिष्ठ बहुपद।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is an eigenvalue?",
+        "hi": "आइगेनमान क्या है?"
+      },
+      "a": {
+        "en": "A scalar lambda with Av = lambda v for some non-zero vector v.",
+        "hi": "ऐसा अदिश lambda जिसके लिए किसी शून्येतर सदिश v पर Av = lambda v हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the characteristic polynomial?",
+        "hi": "अभिलक्षणिक बहुपद क्या है?"
+      },
+      "a": {
+        "en": "det(lambda I − A), a polynomial of degree n whose roots are the eigenvalues.",
+        "hi": "det(lambda I − A), n घात का बहुपद जिसके मूल आइगेनमान हैं।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is the minimal polynomial?",
+        "hi": "अल्पिष्ठ बहुपद क्या है?"
+      },
+      "a": {
+        "en": "The monic polynomial of least degree that A satisfies.",
+        "hi": "न्यूनतम घात का एकक-अग्रगुणांक बहुपद जिसे A संतुष्ट करता है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare algebraic and geometric multiplicity.",
+        "hi": "बीजीय और ज्यामितीय बहुलता की तुलना करें।"
+      },
+      "a": {
+        "en": "Algebraic counts repeats as a root; geometric is the dimension of the eigenspace, never larger.",
+        "hi": "बीजीय मूल के रूप में दोहराव गिनती है; ज्यामितीय आइगेनसमष्टि की विमा है, जो कभी बड़ी नहीं होती।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare the eigenvalues of symmetric and skew-symmetric real matrices.",
+        "hi": "वास्तविक सममित और विषम-सममित आव्यूहों के आइगेनमानों की तुलना करें।"
+      },
+      "a": {
+        "en": "Symmetric: all real; skew-symmetric: zero or purely imaginary.",
+        "hi": "सममित: सभी वास्तविक; विषम-सममित: शून्य या शुद्ध काल्पनिक।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a matrix that is not diagonalisable.",
+        "hi": "ऐसा आव्यूह बताएँ जो विकर्णनीय न हो।"
+      },
+      "a": {
+        "en": "[[1, 1], [0, 1]]: eigenvalue 1 twice but only one independent eigenvector.",
+        "hi": "[[1, 1], [0, 1]]: आइगेनमान 1 दो बार पर केवल एक स्वतंत्र आइगेनसदिश।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Find the eigenvalues of [[2, 1], [1, 2]].",
+        "hi": "[[2, 1], [1, 2]] के आइगेनमान निकालें।"
+      },
+      "a": {
+        "en": "lambda^2 − 4 lambda + 3 = 0, so lambda = 1 and 3.",
+        "hi": "lambda^2 − 4 lambda + 3 = 0, इसलिए lambda = 1 और 3।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Use Cayley-Hamilton to invert A = [[2, 1], [1, 2]].",
+        "hi": "A = [[2, 1], [1, 2]] का व्युत्क्रम कैली-हैमिल्टन से निकालें।"
+      },
+      "a": {
+        "en": "A^2 − 4A + 3I = 0, so A^(−1) = (4I − A)/3 = (1/3)[[2, −1], [−1, 2]].",
+        "hi": "A^2 − 4A + 3I = 0, इसलिए A^(−1) = (4I − A)/3 = (1/3)[[2, −1], [−1, 2]]।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "If A has eigenvalue lambda, what are the eigenvalues of A^2 + I?",
+        "hi": "अगर A का आइगेनमान lambda है, तो A^2 + I के आइगेनमान क्या हैं?"
+      },
+      "a": {
+        "en": "lambda^2 + 1, with the same eigenvector.",
+        "hi": "lambda^2 + 1, उसी आइगेनसदिश के साथ।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Is A invertible if 0 is an eigenvalue?",
+        "hi": "अगर 0 आइगेनमान हो तो क्या A व्युत्क्रमणीय है?"
+      },
+      "a": {
+        "en": "No; det A, the product of eigenvalues, is then zero.",
+        "hi": "नहीं; तब det A, जो आइगेनमानों का गुणनफल है, शून्य होता है।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Eigenvalues come from the characteristic equation; eigenvectors from the null space.",
+        "hi": "आइगेनमान अभिलक्षणिक समीकरण से और आइगेनसदिश शून्य समष्टि से मिलते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Characteristic polynomial.",
+          "hi": "अभिलक्षणिक बहुपद।"
+        },
+        {
+          "en": "Eigenvectors for each root.",
+          "hi": "हर मूल के लिए आइगेनसदिश।"
+        },
+        {
+          "en": "Multiplicities and diagonalisability.",
+          "hi": "बहुलताएँ और विकर्णनीयता।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: check with trace and det.",
+        "hi": "निष्कर्ष: अनुरेख और सारणिक से जाँच।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Cayley-Hamilton turns the characteristic equation into a matrix identity.",
+        "hi": "कैली-हैमिल्टन अभिलक्षणिक समीकरण को आव्यूह सर्वसमिका में बदलता है।"
+      },
+      "headings": [
+        {
+          "en": "Statement.",
+          "hi": "कथन।"
+        },
+        {
+          "en": "Verification for the given matrix.",
+          "hi": "दिए गए आव्यूह के लिए सत्यापन।"
+        },
+        {
+          "en": "Inverse formula.",
+          "hi": "व्युत्क्रम सूत्र।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: check AA^(−1) = I.",
+        "hi": "निष्कर्ष: AA^(−1) = I जाँचें।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Distinct eigenvalues give independent eigenvectors.",
+        "hi": "भिन्न आइगेनमान स्वतंत्र आइगेनसदिश देते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Set up a minimal dependence.",
+          "hi": "न्यूनतम निर्भरता मान लें।"
+        },
+        {
+          "en": "Apply A − lambda_1 I.",
+          "hi": "A − lambda_1 I लगाएँ।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: contradiction.",
+        "hi": "निष्कर्ष: विरोधाभास।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "Arthur Cayley stated the theorem for 2 x 2 and 3 x 3 matrices in his 1858 memoir on matrices.",
+      "hi": "आर्थर कैली ने 1858 के आव्यूहों पर अपने लेख में 2 x 2 और 3 x 3 आव्यूहों के लिए प्रमेय बताया।",
+      "source": "Philosophical Transactions of the Royal Society, 1858"
+    },
+    {
+      "en": "Frobenius gave the first general proof of the Cayley-Hamilton theorem in 1878.",
+      "hi": "फ़्रोबेनियस ने 1878 में कैली-हैमिल्टन प्रमेय का पहला सामान्य प्रमाण दिया।",
+      "source": "Journal für die reine und angewandte Mathematik, 1878"
+    },
+    {
+      "en": "Google's PageRank is the dominant eigenvector of a large link matrix.",
+      "hi": "गूगल का पेजरैंक एक बड़े लिंक आव्यूह का प्रमुख आइगेनसदिश है।",
+      "source": "Brin and Page, 1998"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "Arthur Cayley",
+      "idea": {
+        "en": "A matrix satisfies its own characteristic equation.",
+        "hi": "आव्यूह अपने अभिलक्षणिक समीकरण को संतुष्ट करता है।"
+      }
+    }
+  ],
+  "links": [
+    "mathematics/math-p1-04",
+    "mathematics/math-p1-06",
+    "mathematics/math-p1-02",
+    "mathematics/math-p1-03"
+  ],
+  "diagram": {
+    "en": "A plane diagram showing a vector v and Av lying on the same line through the origin, stretched by lambda, beside a vector w whose image Aw points in a different direction; below, the factorisation A = P D P^(−1) drawn as three boxes.",
+    "hi": "तल आरेख जिसमें सदिश v और Av मूल बिंदु से होकर एक ही रेखा पर हैं और lambda से खिंचे हैं, बगल में सदिश w जिसका प्रतिबिंब Aw दूसरी दिशा में है; नीचे A = P D P^(−1) तीन बक्सों के रूप में।"
+  },
+  "factsToCheck": [
+    "Cayley 1858; Frobenius 1878 general proof"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}

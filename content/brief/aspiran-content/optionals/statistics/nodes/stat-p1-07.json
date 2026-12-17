@@ -1,0 +1,298 @@
+{
+  "id": "stat-p1-07",
+  "version": 1,
+  "tone": "NEUTRAL",
+  "optional": "statistics",
+  "paper": 1,
+  "why": {
+    "en": "Properties of estimators are the backbone of Statistics Paper 1 inference. Questions ask you to define and test consistency, unbiasedness, efficiency, sufficiency and completeness, apply the factorisation theorem, and recognise the exponential family. This note gives each definition, a standard example and the theorem that links them.",
+    "hi": "आकलकों के गुण सांख्यिकी पेपर 1 के अनुमान भाग की रीढ़ हैं। सवाल संगति, अनभिनतता, दक्षता, पर्याप्तता और पूर्णता को परिभाषित और परखने, गुणनखंडन प्रमेय लागू करने और घातांकी परिवार पहचानने को कहते हैं। यह नोट हर परिभाषा, एक मानक उदाहरण और उन्हें जोड़ने वाला प्रमेय देता है।"
+  },
+  "practiceQuestions": [
+    {
+      "q": {
+        "en": "Define a consistent estimator. Show that the sample mean is consistent for the population mean, and give a sufficient condition for consistency.",
+        "hi": "संगत आकलक को परिभाषित कीजिए। दिखाइए कि प्रतिदर्श माध्य समष्टि माध्य के लिए संगत है, और संगति की एक पर्याप्त शर्त दीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "State the Neyman-Fisher factorisation theorem and use it to find a sufficient statistic for the Poisson parameter.",
+        "hi": "नेमन-फ़िशर गुणनखंडन प्रमेय बताइए और उससे प्वासों प्राचल के लिए पर्याप्त प्रतिदर्शज ज्ञात कीजिए।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    },
+    {
+      "q": {
+        "en": "Define completeness. Show that the one-parameter exponential family gives a complete sufficient statistic.",
+        "hi": "पूर्णता को परिभाषित कीजिए। दिखाइए कि एक-प्राचल घातांकी परिवार पूर्ण पर्याप्त प्रतिदर्शज देता है।"
+      },
+      "isPYQ": false,
+      "marks": 15,
+      "words": 200
+    }
+  ],
+  "note": {
+    "en": "1. Unbiasedness\nAn estimator T of a parameter theta is unbiased if E(T) = theta for every theta. The sample mean is unbiased for the population mean. The sample variance with divisor n − 1 is unbiased for sigma squared, while divisor n gives a biased estimator. Unbiasedness alone is weak: an unbiased estimator may have large variance, and unbiased estimators may not exist for some functions of theta.\nWhy is the divisor n − 1 used in the unbiased sample variance?\n\n2. Consistency\nT_n is consistent for theta if T_n converges in probability to theta as n grows. A sufficient condition is that E(T_n) tends to theta and Var(T_n) tends to zero. For the sample mean, E equals mu and the variance sigma squared over n tends to zero, so it is consistent; this also follows from the weak law of large numbers. Consistent estimators need not be unbiased, and consistency is preserved under continuous functions.\nCan a biased estimator be consistent, and why?\n\n3. Efficiency\nAmong unbiased estimators, the one with smaller variance is more efficient. The relative efficiency of T1 to T2 is Var(T2) / Var(T1). The Cramér-Rao inequality sets a lower bound: under regularity conditions, Var(T) is at least 1 / [n I(theta)], where I(theta) is Fisher information per observation. An unbiased estimator attaining the bound is efficient; for the normal mean, the sample mean attains it, while the sample median has asymptotic efficiency 2 / pi relative to it.\nWhy is the median less efficient than the mean for normal data?\n\n4. Sufficiency\nA statistic T is sufficient for theta if the conditional distribution of the sample given T does not depend on theta; T captures all the information about theta. The Neyman-Fisher factorisation theorem says T is sufficient if and only if the joint density factorises as g(T, theta) h(x), where h does not involve theta. For a Poisson sample, the likelihood is e^(−n theta) theta^(sum x) / product x!, so the sum of the observations is sufficient.\nWhat does the factor h(x) represent?\n\n5. Completeness and the exponential family\nA family of distributions of T is complete if E[g(T)] = 0 for all theta implies g(T) = 0 with probability one. Completeness ensures that an unbiased function of T is unique. A distribution belongs to the one-parameter exponential family if its density can be written as exp[c(theta) T(x) + d(theta) + S(x)]; then the sum of T(x_i) is sufficient and, if c(theta) ranges over an interval, complete. Binomial, Poisson, normal and gamma families are examples. Completeness and sufficiency together feed the Lehmann-Scheffé theorem for UMVU estimators.\nWhy does completeness guarantee uniqueness of an unbiased estimator based on T?",
+    "hi": "1. अनभिनतता\nप्राचल theta का आकलक T अनभिनत है अगर हर theta के लिए E(T) = theta हो। प्रतिदर्श माध्य समष्टि माध्य के लिए अनभिनत है। n − 1 भाजक वाला प्रतिदर्श प्रसरण sigma वर्ग के लिए अनभिनत है, जबकि n भाजक अभिनत आकलक देता है। केवल अनभिनतता कमज़ोर गुण है: अनभिनत आकलक का प्रसरण बड़ा हो सकता है, और theta के कुछ फलनों के लिए अनभिनत आकलक मौजूद ही न हों।\nअनभिनत प्रतिदर्श प्रसरण में भाजक n − 1 क्यों लिया जाता है?\n\n2. संगति\nT_n theta के लिए संगत है अगर n बढ़ने पर T_n प्रायिकता में theta की ओर अभिसरित हो। एक पर्याप्त शर्त है कि E(T_n) theta की ओर जाए और Var(T_n) शून्य की ओर। प्रतिदर्श माध्य के लिए E बराबर mu है और प्रसरण sigma वर्ग भाग n शून्य की ओर जाता है, इसलिए यह संगत है; यह बड़ी संख्याओं के दुर्बल नियम से भी निकलता है। संगत आकलकों का अनभिनत होना ज़रूरी नहीं, और संतत फलनों में संगति बनी रहती है।\nक्या अभिनत आकलक संगत हो सकता है, और क्यों?\n\n3. दक्षता\nअनभिनत आकलकों में कम प्रसरण वाला ज़्यादा दक्ष है। T2 की तुलना में T1 की सापेक्ष दक्षता Var(T2) / Var(T1) है। क्रैमर-राव असमिका एक निचली सीमा तय करती है: नियमितता शर्तों में Var(T) कम से कम 1 / [n I(theta)] है, जहाँ I(theta) प्रति प्रेक्षण फ़िशर सूचना है। सीमा तक पहुँचने वाला अनभिनत आकलक दक्ष है; प्रसामान्य माध्य के लिए प्रतिदर्श माध्य वहाँ पहुँचता है, जबकि प्रतिदर्श माध्यिका की उसकी तुलना में अनंतस्पर्शी दक्षता 2 / pi है।\nप्रसामान्य आँकड़ों के लिए माध्यिका माध्य से कम दक्ष क्यों है?\n\n4. पर्याप्तता\nप्रतिदर्शज T theta के लिए पर्याप्त है अगर T दिए होने पर प्रतिदर्श का सप्रतिबंध बंटन theta पर निर्भर न हो; T theta की सारी सूचना पकड़ लेता है। नेमन-फ़िशर गुणनखंडन प्रमेय कहता है कि T पर्याप्त है अगर और केवल अगर संयुक्त घनत्व g(T, theta) h(x) में टूटे, जहाँ h में theta न हो। प्वासों प्रतिदर्श के लिए संभाविता e^(−n theta) theta^(sum x) / product x! है, इसलिए प्रेक्षणों का योग पर्याप्त है।\nगुणनखंड h(x) क्या दर्शाता है?\n\n5. पूर्णता और घातांकी परिवार\nT के बंटनों का परिवार पूर्ण है अगर सभी theta के लिए E[g(T)] = 0 होने से प्रायिकता एक के साथ g(T) = 0 निकले। पूर्णता पक्का करती है कि T का अनभिनत फलन अद्वितीय हो। कोई बंटन एक-प्राचल घातांकी परिवार का है अगर उसका घनत्व exp[c(theta) T(x) + d(theta) + S(x)] लिखा जा सके; तब T(x_i) का योग पर्याप्त है और, अगर c(theta) किसी अंतराल में फैला हो, तो पूर्ण भी। द्विपद, प्वासों, प्रसामान्य और गामा परिवार इसके उदाहरण हैं। पूर्णता और पर्याप्तता मिलकर UMVU आकलकों के लिए लेहमान-शेफ़े प्रमेय का आधार बनती हैं।\nपूर्णता T पर आधारित अनभिनत आकलक की अद्वितीयता क्यों पक्की करती है?"
+  },
+  "onePagerPrompts": {
+    "en": [
+      "Unbiasedness; n − 1 divisor.",
+      "Consistency: E to theta, Var to 0; WLLN.",
+      "Efficiency; Cramér-Rao bound; median 2/pi.",
+      "Sufficiency, factorisation; completeness; exponential family."
+    ],
+    "hi": [
+      "अनभिनतता; n − 1 भाजक।",
+      "संगति: E theta की ओर, Var 0 की ओर; दुर्बल नियम।",
+      "दक्षता; क्रैमर-राव सीमा; माध्यिका 2/pi।",
+      "पर्याप्तता, गुणनखंडन; पूर्णता; घातांकी परिवार।"
+    ]
+  },
+  "recall": [
+    {
+      "q": {
+        "en": "What is an unbiased estimator?",
+        "hi": "अनभिनत आकलक क्या है?"
+      },
+      "a": {
+        "en": "An estimator whose expected value equals the parameter for all parameter values.",
+        "hi": "ऐसा आकलक जिसका प्रत्याशित मान सभी प्राचल मानों के लिए प्राचल के बराबर हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is a sufficient statistic?",
+        "hi": "पर्याप्त प्रतिदर्शज क्या है?"
+      },
+      "a": {
+        "en": "A statistic given which the sample's conditional distribution is free of the parameter.",
+        "hi": "ऐसा प्रतिदर्शज जिसके दिए होने पर प्रतिदर्श का सप्रतिबंध बंटन प्राचल से मुक्त हो।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "What is Fisher information?",
+        "hi": "फ़िशर सूचना क्या है?"
+      },
+      "a": {
+        "en": "I(theta) = E[(d/d theta log f(X, theta))^2], measuring information about theta in one observation.",
+        "hi": "I(theta) = E[(d/d theta log f(X, theta))^2], जो एक प्रेक्षण में theta की सूचना मापती है।"
+      },
+      "kind": "define"
+    },
+    {
+      "q": {
+        "en": "Compare unbiasedness and consistency.",
+        "hi": "अनभिनतता और संगति की तुलना करें।"
+      },
+      "a": {
+        "en": "Unbiasedness is a fixed-sample property of the mean of T; consistency is a large-sample property of convergence.",
+        "hi": "अनभिनतता T के माध्य का निश्चित-प्रतिदर्श गुण है; संगति अभिसरण का बड़े-प्रतिदर्श गुण है।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Compare sufficiency and completeness.",
+        "hi": "पर्याप्तता और पूर्णता की तुलना करें।"
+      },
+      "a": {
+        "en": "Sufficiency means no information is lost; completeness means no non-trivial unbiased estimator of zero exists.",
+        "hi": "पर्याप्तता का अर्थ है कोई सूचना नहीं खोती; पूर्णता का अर्थ है शून्य का कोई गैर-तुच्छ अनभिनत आकलक नहीं।"
+      },
+      "kind": "compare"
+    },
+    {
+      "q": {
+        "en": "Give a biased but consistent estimator.",
+        "hi": "अभिनत पर संगत आकलक का उदाहरण दें।"
+      },
+      "a": {
+        "en": "Sample variance with divisor n: biased for sigma squared but consistent.",
+        "hi": "n भाजक वाला प्रतिदर्श प्रसरण: sigma वर्ग के लिए अभिनत पर संगत।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Give a sufficient statistic for a Bernoulli sample.",
+        "hi": "बर्नूली प्रतिदर्श के लिए पर्याप्त प्रतिदर्शज बताएँ।"
+      },
+      "a": {
+        "en": "The number of successes, the sum of the observations.",
+        "hi": "सफलताओं की संख्या, यानी प्रेक्षणों का योग।"
+      },
+      "kind": "example"
+    },
+    {
+      "q": {
+        "en": "Find the Cramér-Rao bound for the Poisson mean.",
+        "hi": "प्वासों माध्य के लिए क्रैमर-राव सीमा निकालें।"
+      },
+      "a": {
+        "en": "I(lambda) = 1/lambda, so the bound is lambda/n, attained by the sample mean.",
+        "hi": "I(lambda) = 1/lambda, इसलिए सीमा lambda/n है, जिस तक प्रतिदर्श माध्य पहुँचता है।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Is the uniform (0, theta) family in the exponential family?",
+        "hi": "क्या समरूप (0, theta) परिवार घातांकी परिवार में है?"
+      },
+      "a": {
+        "en": "No; its support depends on theta, though the maximum is sufficient and complete.",
+        "hi": "नहीं; इसका आधार theta पर निर्भर है, हालाँकि अधिकतम मान पर्याप्त और पूर्ण है।"
+      },
+      "kind": "apply"
+    },
+    {
+      "q": {
+        "en": "Show the normal family with known variance is exponential.",
+        "hi": "दिखाएँ कि ज्ञात प्रसरण वाला प्रसामान्य परिवार घातांकी है।"
+      },
+      "a": {
+        "en": "Its density is exp[(mu/sigma^2) x − mu^2/(2 sigma^2) + S(x)], so T(x) = x.",
+        "hi": "इसका घनत्व exp[(mu/sigma^2) x − mu^2/(2 sigma^2) + S(x)] है, इसलिए T(x) = x।"
+      },
+      "kind": "apply"
+    }
+  ],
+  "skeletons": [
+    {
+      "for": 0,
+      "intro": {
+        "en": "Consistency asks whether an estimator settles on the truth as n grows.",
+        "hi": "संगति पूछती है कि n बढ़ने पर आकलक सच पर टिकता है या नहीं।"
+      },
+      "headings": [
+        {
+          "en": "Definition.",
+          "hi": "परिभाषा।"
+        },
+        {
+          "en": "Sufficient condition with proof.",
+          "hi": "प्रमाण के साथ पर्याप्त शर्त।"
+        },
+        {
+          "en": "Sample mean example.",
+          "hi": "प्रतिदर्श माध्य का उदाहरण।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: link to WLLN.",
+        "hi": "निष्कर्ष: दुर्बल नियम से संबंध।"
+      }
+    },
+    {
+      "for": 1,
+      "intro": {
+        "en": "Factorisation gives a quick test for sufficiency.",
+        "hi": "गुणनखंडन पर्याप्तता की तेज़ जाँच देता है।"
+      },
+      "headings": [
+        {
+          "en": "Statement.",
+          "hi": "कथन।"
+        },
+        {
+          "en": "Poisson likelihood.",
+          "hi": "प्वासों संभाविता।"
+        },
+        {
+          "en": "Identify g and h.",
+          "hi": "g और h पहचानें।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: sum is sufficient.",
+        "hi": "निष्कर्ष: योग पर्याप्त है।"
+      }
+    },
+    {
+      "for": 2,
+      "intro": {
+        "en": "Exponential families give complete sufficient statistics.",
+        "hi": "घातांकी परिवार पूर्ण पर्याप्त प्रतिदर्शज देते हैं।"
+      },
+      "headings": [
+        {
+          "en": "Definition of completeness.",
+          "hi": "पूर्णता की परिभाषा।"
+        },
+        {
+          "en": "Exponential family form.",
+          "hi": "घातांकी परिवार का रूप।"
+        },
+        {
+          "en": "Proof sketch via Laplace transform uniqueness.",
+          "hi": "लाप्लास रूपांतरण की अद्वितीयता से प्रमाण की रूपरेखा।"
+        }
+      ],
+      "wayForward": {
+        "en": "Close: use in Lehmann-Scheffé.",
+        "hi": "निष्कर्ष: लेहमान-शेफ़े में उपयोग।"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "en": "R. A. Fisher introduced sufficiency and efficiency in his 1922 paper 'On the mathematical foundations of theoretical statistics'.",
+      "hi": "आर. ए. फ़िशर ने 1922 के लेख 'On the mathematical foundations of theoretical statistics' में पर्याप्तता और दक्षता पेश कीं।",
+      "source": "Philosophical Transactions of the Royal Society A, 1922"
+    },
+    {
+      "en": "C. R. Rao derived the information inequality in 1945, independently of Harald Cramér.",
+      "hi": "सी. आर. राव ने 1945 में हैरल्ड क्रैमर से स्वतंत्र रूप से सूचना असमिका निकाली।",
+      "source": "Bulletin of the Calcutta Mathematical Society, 1945"
+    },
+    {
+      "en": "Lehmann and Scheffé published their completeness results in Sankhya in 1950.",
+      "hi": "लेहमान और शेफ़े ने 1950 में संख्या पत्रिका में अपने पूर्णता नतीजे प्रकाशित किए।",
+      "source": "Sankhya, 1950"
+    }
+  ],
+  "thinkers": [
+    {
+      "name": "R. A. Fisher",
+      "idea": {
+        "en": "A sufficient statistic summarises all the information a sample contains about a parameter.",
+        "hi": "पर्याप्त प्रतिदर्शज प्रतिदर्श में प्राचल की सारी सूचना का सार है।"
+      }
+    },
+    {
+      "name": "C. R. Rao",
+      "idea": {
+        "en": "No unbiased estimator can have variance below the inverse of the Fisher information.",
+        "hi": "कोई अनभिनत आकलक फ़िशर सूचना के व्युत्क्रम से कम प्रसरण नहीं रख सकता।"
+      }
+    }
+  ],
+  "links": [
+    "statistics/stat-p1-08",
+    "statistics/stat-p1-09",
+    "statistics/stat-p1-04",
+    "statistics/stat-p1-06"
+  ],
+  "diagram": {
+    "en": "A target diagram with four panels: unbiased and precise shots clustered on the bullseye; unbiased but imprecise shots scattered around it; biased but precise shots clustered off-centre; and biased, imprecise shots; beneath, a sequence of narrowing distributions around theta as n increases, labelled consistency.",
+    "hi": "चार हिस्सों वाला लक्ष्य आरेख: अनभिनत और सटीक निशाने केंद्र पर गुच्छे में; अनभिनत पर असटीक निशाने उसके आसपास बिखरे; अभिनत पर सटीक निशाने केंद्र से हटकर गुच्छे में; और अभिनत, असटीक निशाने; नीचे n बढ़ने के साथ theta के आसपास सिकुड़ते बंटनों का क्रम, 'संगति' लिखा।"
+  },
+  "factsToCheck": [
+    "Fisher 1922; Rao 1945; Lehmann-Scheffé 1950",
+    "Asymptotic efficiency of the median vs mean for normal data: 2/pi (about 0.64)",
+    "Hindi statistical terms (आकलक, अनभिनत, प्रतिदर्शज, घातांकी परिवार) follow standard Hindi textbook usage; check"
+  ],
+  "review": {
+    "status": "draft"
+  }
+}
