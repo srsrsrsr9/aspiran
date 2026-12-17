@@ -3323,7 +3323,7 @@ function viewMe() {
     link("#privacy", "Privacy", "Pause, Smarter Chotu, result-day mode, download or delete"),
     INST.meCard(),
     GA.meCard(lang() === "hi"),
-    plusOn() && link("#plus", "Plus (test mode)", "Everything in the Adda, Pod and Chotu stays free"),
+    plusOn() && link("#plus", "Plus: your plan and receipts", "Everything in the Adda, Pod and Chotu stays free"),
     link("#upgrade", "Plus", "Every mock, mock insights, the weekly test and revise my misses. Try them before deciding"),
     link("#routine", tr("routine.title"), tr("routine.lead")),
     !Auth.optional() && h("div.card", h("h3", { style: { marginTop: 0 } }, "Account"),
