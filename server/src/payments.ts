@@ -116,8 +116,9 @@ async function markPaid(env: Env, orderId: string, amount: number, cfPaymentId: 
       .bind(new Date().toISOString(), cfPaymentId, orderId),
   ]);
   if (!res.meta.changes) return false;
-  await bump(env, "plus_purchases");
-  await logEvent(env, "paid", { memberId: row.member_id }, { amount: row.amount_inr, founding: !!row.founding });
+  // A sandbox order moved no money: counted apart, so Results, Insights and the funnel show only real sales.
+  if (sandbox) { await bump(env, "plus_test_purchases"); await logEvent(env, "paid_test", { memberId: row.member_id }, { via: "cashfree" }); }
+  else { await bump(env, "plus_purchases"); await logEvent(env, "paid", { memberId: row.member_id }, { amount: row.amount_inr, founding: !!row.founding }); }
   return true;
 }
 
@@ -234,7 +235,7 @@ export async function listPayments(env: Env, q: string, limit: number) {
   await ensureSchema(env);
   const like = `%${q.replace(/[%_]/g, "")}%`;
   const rows = (await env.DB.prepare("SELECT * FROM payments WHERE (? = '' OR order_id LIKE ? OR member_id LIKE ?) ORDER BY created_at DESC LIMIT ?").bind(q, like, like, limit).all<PaymentRow>()).results;
-  const totals = await env.DB.prepare("SELECT SUM(status = 'paid') AS paid, SUM(status = 'refunded') AS refunded, COALESCE(SUM(CASE WHEN status = 'paid' THEN amount_inr END), 0) AS revenue FROM payments").first();
+  const totals = await env.DB.prepare("SELECT SUM(status = 'paid' AND mode != 'sandbox') AS paid, SUM(status = 'paid' AND mode = 'sandbox') AS testPaid, SUM(status = 'refunded') AS refunded, COALESCE(SUM(CASE WHEN status = 'paid' AND mode != 'sandbox' THEN amount_inr END), 0) AS revenue FROM payments").first();
   return { rows, totals, configured: cashfreeConfigured(env), mode: cashfreeMode(env), price: await currentPrice(env) };
 }
 

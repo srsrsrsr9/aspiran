@@ -170,7 +170,8 @@ export async function playRoute(req: Request, env: Env, path: string): Promise<R
   }
   const endsAt = await plusEnds(env, memberId);
   if (test) await rememberTester(env, memberId).catch(() => {});
-  await bump(env, "plus_purchases");
-  await logEvent(env, "paid", { memberId }, { amount: PRICES.yearly.inr, via: "play" });
+  // A license tester's purchase moves no money: counted apart, so Results, Insights and the funnel show only real sales.
+  if (test) { await bump(env, "plus_test_purchases"); await logEvent(env, "paid_test", { memberId }, { via: "play" }); }
+  else { await bump(env, "plus_purchases"); await logEvent(env, "paid", { memberId }, { amount: PRICES.yearly.inr, via: "play" }); }
   return json({ status: "granted", endsAt, test });
 }

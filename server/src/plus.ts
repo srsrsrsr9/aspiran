@@ -325,9 +325,10 @@ export async function plusRoute(req: Request, env: Env, path: string, url: URL):
     const endsAt = await grant(env, memberId, g.plan, "gift", PRICES[g.plan as "monthly" | "yearly"].days);
     return json({ ok: true, endsAt });
   }
-  // One free Plus seat per 10 paid, chosen by pod leads. The count is public.
+  // One free Plus seat per 10 paid, chosen by pod leads. The count is public. Only real money counts: test purchases
+  // (license testers, Cashfree sandbox, local test mode) and gifts never open a free seat.
   if (path === "/plus/scholarships") {
-    const paid = (await env.DB.prepare("SELECT COUNT(*) AS n FROM entitlements WHERE source IN ('test-purchase', 'gift', 'cashfree', 'play') AND ends_at > ?").bind(new Date().toISOString()).first<{ n: number }>())?.n ?? 0;
+    const paid = (await env.DB.prepare("SELECT COUNT(*) AS n FROM entitlements WHERE source IN ('cashfree', 'play') AND test = 0 AND ends_at > ?").bind(new Date().toISOString()).first<{ n: number }>())?.n ?? 0;
     const awarded = (await env.DB.prepare("SELECT COUNT(*) AS n FROM scholarships").first<{ n: number }>())?.n ?? 0;
     const seats = Math.floor(paid / 10);
     if (req.method === "POST") {

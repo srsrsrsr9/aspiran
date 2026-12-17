@@ -124,7 +124,7 @@ const CLIENT_EVENTS: Record<string, (p: any) => Record<string, unknown> | null> 
   install_referrer: (p) => ({ referrer: referrer(p.referrer) }),
 };
 /** Written only by the server. A client sending one of these is ignored (PostHog may still get the client's copy). */
-export const SERVER_EVENTS = new Set(["signup", "pod_joined", "first_chotu_chat", "checkout_started", "paid", "refunded", "room_joined", "answer_evaluated", "try_day3_sent",
+export const SERVER_EVENTS = new Set(["signup", "pod_joined", "first_chotu_chat", "checkout_started", "paid", "paid_test", "refunded", "room_joined", "answer_evaluated", "try_day3_sent",
   "inst_joined", "inst_left", "inst_attempt", "inst_doubt"]);
 /** Every name a client may send: for the tests and for the Android list to match. */
 export const CLIENT_EVENT_NAMES = () => Object.keys(CLIENT_EVENTS);

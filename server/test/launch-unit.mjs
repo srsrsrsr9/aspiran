@@ -65,7 +65,10 @@ try {
   assert.equal((await verify(id(3), token(2))).status, 409, "and to one member only");
   await verify(id(2), token(3));
   assert.ok(near(await days(id(2)), 730));
-  step("Play: tester purchase is one day on live; pending, cancelled and borrowed purchases give nothing; one token, one year");
+  const evs = (m) => sql.prepare("SELECT name FROM events WHERE member_id = ? AND name IN ('paid', 'paid_test') ORDER BY id").all(m).map((r) => r.name);
+  assert.deepEqual(evs(id(1)), ["paid_test"], "a license tester's purchase is never counted as a sale");
+  assert.deepEqual(evs(id(2)), ["paid", "paid"], "real purchases are");
+  step("Play: tester purchase is one day on live; pending, cancelled and borrowed purchases give nothing; one token, one year; tests aren't sales");
 
   // The database fails half way: neither the purchase record nor Plus is kept, and the app's retry gets the year.
   const real = DB.batch; DB.batch = async (l) => real([...l, stmt("INSERT INTO no_such_table VALUES (1)")]);
