@@ -44,12 +44,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Ahana",
+   "B": "Nakul"
+  },
+  "kokoro": {
    "A": "hf_beta",
    "B": "hm_omega"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -109,7 +113,7 @@
     }
    ],
    "data": {
-    "kicker": "Geography II · Syllabus · AI voices",
+    "kicker": "Geography II · Syllabus",
     "headline": "Cultural setting: languages",
     "illustration": "illustrations/syllabus/book.svg"
    },

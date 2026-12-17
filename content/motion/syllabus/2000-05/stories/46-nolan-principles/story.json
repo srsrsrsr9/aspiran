@@ -43,12 +43,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Ahana",
+   "B": "Nakul"
+  },
+  "kokoro": {
    "A": "hf_alpha",
    "B": "hm_psi"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -108,7 +112,7 @@
     }
    ],
    "data": {
-    "kicker": "GS4 · Syllabus · AI voices",
+    "kicker": "GS4 · Syllabus",
     "headline": "The Nolan Principles",
     "illustration": "illustrations/syllabus/scales.svg"
    },

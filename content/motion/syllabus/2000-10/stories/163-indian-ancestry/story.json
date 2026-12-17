@@ -44,12 +44,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Nakul",
+   "B": "Ahana"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_beta"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -109,7 +113,7 @@
     }
    ],
    "data": {
-    "kicker": "Anthropology II · Syllabus · AI voices",
+    "kicker": "Anthropology II · Syllabus",
     "headline": "Demographic profile: ancestry",
     "illustration": "illustrations/syllabus/people.svg"
    },

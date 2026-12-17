@@ -45,12 +45,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Nakul",
+   "B": "Ahana"
+  },
+  "kokoro": {
    "A": "hm_omega",
    "B": "hf_alpha"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -110,7 +114,7 @@
     }
    ],
    "data": {
-    "kicker": "GS2 · Syllabus · AI voices",
+    "kicker": "GS2 · Syllabus",
     "headline": "The diaspora: OCI and 9 January",
     "illustration": "illustrations/syllabus/people.svg"
    },

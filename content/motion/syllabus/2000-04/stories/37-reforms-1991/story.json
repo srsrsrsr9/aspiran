@@ -45,12 +45,16 @@
   "fps": 30
  },
  "voice": {
-  "provider": "kokoro",
+  "provider": "aspiran-studio",
+  "engine": "maya2",
   "speakers": {
+   "A": "Siddhant",
+   "B": "Charvi"
+  },
+  "kokoro": {
    "A": "hm_psi",
    "B": "hf_beta"
-  },
-  "speed": 1.04
+  }
  },
  "music": {
   "bed": "audio/bed.m4a",
@@ -110,7 +114,7 @@
     }
    ],
    "data": {
-    "kicker": "GS3 · Syllabus · AI voices",
+    "kicker": "GS3 · Syllabus",
     "headline": "1991: liberalisation, privatisation, globalisation",
     "illustration": "illustrations/syllabus/factory.svg"
    },
