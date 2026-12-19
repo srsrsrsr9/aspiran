@@ -96,11 +96,18 @@ step("never counted, thanked or shown as online");
 asha.send({ type: "say", text: "I'm so tired today, finished nothing", clientId: "c1" });
 await assert.rejects(asha.next(friendMsg, 1500), "no reaction to feelings");
 asha.send({ type: "say", text: "Finished 30 Polity questions today", clientId: "c2" });
-const cheer = await asha.next(friendMsg);
-assert.ok(!/Asha/.test(cheer.message.text), "never names the person");
-asha.send({ type: "say", text: "Also revised 2 chapters", clientId: "c3" });
-await assert.rejects(asha.next(friendMsg, 1500), "not again within 3 hours");
-step("a plain study win gets a general cheer; feelings never do; rate-limited");
+// The cheer uses the real clock, so the friends' quiet hours (23:30 to 07:00 IST) apply: at night, silence is right.
+const istHm = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(11, 16);
+if (istHm >= "23:30" || istHm < "07:00") {
+  await assert.rejects(asha.next(friendMsg, 1500), "no cheer in quiet hours");
+  step("a plain study win at night: friends stay quiet (quiet hours); feelings never get a reaction");
+} else {
+  const cheer = await asha.next(friendMsg);
+  assert.ok(!/Asha/.test(cheer.message.text), "never names the person");
+  asha.send({ type: "say", text: "Also revised 2 chapters", clientId: "c3" });
+  await assert.rejects(asha.next(friendMsg, 1500), "not again within 3 hours");
+  step("a plain study win gets a general cheer; feelings never do; rate-limited");
+}
 
 // A bigger pod (6 people): rituals only.
 const b2 = { stage: "fr" + rid().slice(0, 8), language: "english" };
