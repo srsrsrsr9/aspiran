@@ -1511,7 +1511,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optionals launch · WhatsApp",
-  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}\n\nकिसी optional वाले दोस्त को भेजिए 🙏",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। Notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}\n\nकिसी optional वाले दोस्त को भेजिए 🙏",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -1524,7 +1524,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optionals launch · Telegram",
-  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। Notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -1537,7 +1537,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "en",
   "title": "Optionals launch · X",
-  "body": "All 48 UPSC optionals. Yes, all of them.\n\nCoaching apps sell one optional at a time, ₹7,500 to ₹21,000 each.\nAspiran has all 48, the 23 literatures too. No separate optional course to buy.\n\n✅ Geography, PSIR, Sociology: the whole syllabus written, 259 topics, Hindi and English\n✅ Every topic: a note, questions, an answer frame, recall cards\n✅ Anthropology, History, Public Administration: notes in, more every week\n✅ The other 42: both papers mapped, books, questions to write\n\nRemember: your optional is 500 marks. Twice any single GS paper.\n\nFind yours, free: {link}",
+  "body": "All 48 UPSC optionals. Yes, all of them.\n\nCoaching apps sell one optional at a time, ₹7,500 to ₹21,000 each.\nAspiran has all 48, the 23 literatures too. Read the notes free. Plus checks every answer you write on them.\n\n✅ Geography, PSIR, Sociology: the whole syllabus written, 259 topics, Hindi and English\n✅ Every topic: a note, questions, an answer frame, recall cards\n✅ Anthropology, History, Public Administration: notes in, more every week\n✅ The other 42: both papers mapped, books, questions to write\n\nRemember: your optional is 500 marks. Twice any single GS paper.\n\nFind yours, free: {link}",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -1550,7 +1550,7 @@ const POSTS: PlanPost[] = [
   "format": "carousel",
   "lang": "hi",
   "title": "Optionals launch · Instagram carousel",
-  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: बायो में लिंक\n\n#UPSC #UPSCOptional #UPSCHindi #PSIR #Sociology #Geography",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। Notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: बायो में लिंक\n\n#UPSC #UPSCOptional #UPSCHindi #PSIR #Sociology #Geography",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": "Carousel: slide 1 'सारे 48 optionals। हाँ, सारे।', slide 2 the price line, slides 3-5 the three ticks, slide 6 '500 marks', last slide 'बायो में लिंक'. Instagram captions don't make links clickable: the bio link counts these."
  },
@@ -1563,7 +1563,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optionals launch · Facebook",
-  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
+  "body": "📢 सारे 48 UPSC optionals। हाँ, सारे।\n\nCoaching apps एक optional अलग से बेचते हैं, ₹7,500 से ₹21,000 में एक।\nAspiran पर सारे 48 हैं, 23 literature भी। Notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, 259 topics, हिंदी और English में\n✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n✅ बाकी 42: दोनों papers का map, किताबें, लिखने के सवाल\n\n💡 याद रखिए: optional 500 marks का है। किसी भी एक GS paper (250) से दोगुना।\n\nअपना optional देखिए, फ़्री: {link}",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -1576,7 +1576,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "en",
   "title": "Optionals launch · LinkedIn",
-  "body": "A UPSC optional is two papers and 500 marks: twice any single GS paper. Yet most aspirants pay for it separately, ₹7,500 to ₹21,000 for one subject, and mostly in English.\n\nWe think that's backwards. Aspiran now covers all 48 optionals, the 23 literatures included. Geography, PSIR and Sociology are written in full (259 topics), every topic with a note, questions, an answer frame and recall cards, in Hindi and English. It comes with the free app.\n\nIf you teach, mentor or know someone choosing an optional, this is for them: {link}",
+  "body": "A UPSC optional is two papers and 500 marks: twice any single GS paper. Yet most aspirants pay for it separately, ₹7,500 to ₹21,000 for one subject, and mostly in English.\n\nWe think that's backwards. Aspiran now covers all 48 optionals, the 23 literatures included. Geography, PSIR and Sociology are written in full (259 topics), every topic with a note, questions, an answer frame and recall cards, in Hindi and English. You read the notes free, and Plus checks every answer you write on them.\n\nIf you teach, mentor or know someone choosing an optional, this is for them: {link}",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -2538,7 +2538,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optional spotlight: Geography · WhatsApp",
-  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/geography/",
   "notes": null
  },
@@ -2551,7 +2551,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optional spotlight: Geography · Telegram",
-  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/geography/",
   "notes": null
  },
@@ -2564,7 +2564,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "en",
   "title": "Optional spotlight: Geography · X",
-  "body": "Optional: Geography\n\nThe whole syllabus, written: 75 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Here it comes with the free app.\n\nOne question from the notes: Name three types of evidence for continental drift.\nAnswer (think first): Jigsaw fit of coastlines, matching fossils like Glossopteris, and glacial deposits in now-tropical regions.\n\nAll of Geography: {link}",
+  "body": "Optional: Geography\n\nThe whole syllabus, written: 75 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Read it free here, and Plus checks every answer you write on it.\n\nOne question from the notes: Name three types of evidence for continental drift.\nAnswer (think first): Jigsaw fit of coastlines, matching fossils like Glossopteris, and glacial deposits in now-tropical regions.\n\nAll of Geography: {link}",
   "target": "https://aspiran.in/hi/optionals/geography/",
   "notes": null
  },
@@ -2577,7 +2577,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: Geography · Instagram",
-  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #GeographyOptional",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #GeographyOptional",
   "target": "https://aspiran.in/hi/optionals/geography/",
   "notes": "Picture: the question on one card, the answer on the next. Instagram captions don't make links clickable: the bio link counts these."
  },
@@ -2590,7 +2590,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: Geography · Facebook",
-  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
+  "body": "📚 Optional: भूगोल\n\nपूरा syllabus लिखा हुआ: 75 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: महाद्वीपीय विस्थापन के तीन तरह के सबूत बताइए।\n✅ जवाब (पहले ख़ुद सोचिए): तटों का पहेली जैसा मेल, ग्लोसॉप्टेरिस जैसे मेल खाते जीवाश्म, और अब उष्णकटिबंधीय क्षेत्रों में हिमनदीय निक्षेप।\n\nपूरा भूगोल देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/geography/",
   "notes": null
  },
@@ -3916,7 +3916,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optional spotlight: PSIR · WhatsApp",
-  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/psir/",
   "notes": null
  },
@@ -3929,7 +3929,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optional spotlight: PSIR · Telegram",
-  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/psir/",
   "notes": null
  },
@@ -3942,7 +3942,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "en",
   "title": "Optional spotlight: PSIR · X",
-  "body": "Optional: PSIR\n\nThe whole syllabus, written: 110 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Here it comes with the free app.\n\nOne question from the notes: What is political theory?\nAnswer (think first): Systematic thinking about the state, power and public values such as liberty, equality and justice, asking both what is and what ought to be.\n\nAll of PSIR: {link}",
+  "body": "Optional: PSIR\n\nThe whole syllabus, written: 110 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Read it free here, and Plus checks every answer you write on it.\n\nOne question from the notes: What is political theory?\nAnswer (think first): Systematic thinking about the state, power and public values such as liberty, equality and justice, asking both what is and what ought to be.\n\nAll of PSIR: {link}",
   "target": "https://aspiran.in/hi/optionals/psir/",
   "notes": null
  },
@@ -3955,7 +3955,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: PSIR · Instagram",
-  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #PSIROptional",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #PSIROptional",
   "target": "https://aspiran.in/hi/optionals/psir/",
   "notes": "Picture: the question on one card, the answer on the next. Instagram captions don't make links clickable: the bio link counts these."
  },
@@ -3968,7 +3968,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: PSIR · Facebook",
-  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
+  "body": "📚 Optional: PSIR\n\nपूरा syllabus लिखा हुआ: 110 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: राजनीतिक सिद्धांत क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): राज्य, शक्ति और स्वतंत्रता, समानता, न्याय जैसे सार्वजनिक मूल्यों पर व्यवस्थित चिंतन, जो 'क्या है' और 'क्या होना चाहिए' दोनों पूछता है।\n\nपूरा PSIR देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/psir/",
   "notes": null
  },
@@ -5294,7 +5294,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optional spotlight: Sociology · WhatsApp",
-  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/sociology/",
   "notes": null
  },
@@ -5307,7 +5307,7 @@ const POSTS: PlanPost[] = [
   "format": "channel",
   "lang": "hi",
   "title": "Optional spotlight: Sociology · Telegram",
-  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/sociology/",
   "notes": null
  },
@@ -5320,7 +5320,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "en",
   "title": "Optional spotlight: Sociology · X",
-  "body": "Optional: Sociology\n\nThe whole syllabus, written: 74 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Here it comes with the free app.\n\nOne question from the notes: What is anomie?\nAnswer (think first): Durkheim's term for a state of weak or confused norms, when rapid change leaves people without clear rules to guide them.\n\nAll of Sociology: {link}",
+  "body": "Optional: Sociology\n\nThe whole syllabus, written: 74 topics, Hindi and English. Coaching apps sell this one optional for ₹7,500 to ₹21,000. Read it free here, and Plus checks every answer you write on it.\n\nOne question from the notes: What is anomie?\nAnswer (think first): Durkheim's term for a state of weak or confused norms, when rapid change leaves people without clear rules to guide them.\n\nAll of Sociology: {link}",
   "target": "https://aspiran.in/hi/optionals/sociology/",
   "notes": null
  },
@@ -5333,7 +5333,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: Sociology · Instagram",
-  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #SociologyOptional",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: बायो में लिंक\n\n#UPSC #UPSCOptional #SociologyOptional",
   "target": "https://aspiran.in/hi/optionals/sociology/",
   "notes": "Picture: the question on one card, the answer on the next. Instagram captions don't make links clickable: the bio link counts these."
  },
@@ -5346,7 +5346,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "hi",
   "title": "Optional spotlight: Sociology · Facebook",
-  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ फ़्री ऐप के साथ।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
+  "body": "📚 Optional: Sociology\n\nपूरा syllabus लिखा हुआ: 74 topics, हिंदी और English में। Coaching में यही एक optional ₹7,500 से ₹21,000 का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n❓ एक सवाल, notes से: आदर्शशून्यता (एनॉमी) क्या है?\n✅ जवाब (पहले ख़ुद सोचिए): दुर्खीम का शब्द: कमज़ोर या उलझे मानदंडों की स्थिति, जब तेज़ परिवर्तन लोगों को मार्गदर्शक स्पष्ट नियमों के बिना छोड़ देता है।\n\nपूरा Sociology देखिए: {link}",
   "target": "https://aspiran.in/hi/optionals/sociology/",
   "notes": null
  },
@@ -6971,7 +6971,7 @@ const POSTS: PlanPost[] = [
   "format": "post",
   "lang": "en",
   "title": "Optional fact: price · X",
-  "body": "Coaching apps sell one optional for ₹7,500 to ₹21,000. On Aspiran, optional notes come with the free account. Not a Plus extra.\n\n{link}",
+  "body": "Coaching apps sell one optional for ₹7,500 to ₹21,000. On Aspiran you read the notes free, and Plus checks every optional answer you write, GS too, for ₹3,999 a year.\n\n{link}",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -6984,7 +6984,7 @@ const POSTS: PlanPost[] = [
   "format": "story",
   "lang": "hi",
   "title": "Optional fact: price · WhatsApp status",
-  "body": "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर optional notes फ़्री account के साथ आते हैं। Plus वाली चीज़ नहीं।\n\n{link}",
+  "body": "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर notes फ़्री पढ़िए, और Plus आपका लिखा हर optional answer check करता है, GS भी, ₹3,999 साल में।\n\n{link}",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": null
  },
@@ -6997,7 +6997,7 @@ const POSTS: PlanPost[] = [
   "format": "story",
   "lang": "hi",
   "title": "Optional fact: price · Instagram story",
-  "body": "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर optional notes फ़्री account के साथ आते हैं। Plus वाली चीज़ नहीं।",
+  "body": "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर notes फ़्री पढ़िए, और Plus आपका लिखा हर optional answer check करता है, GS भी, ₹3,999 साल में।",
   "target": "https://aspiran.in/hi/optionals/",
   "notes": "Story: the text on one card, with the link sticker (the post's short link)."
  },
