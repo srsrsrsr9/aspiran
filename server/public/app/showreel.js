@@ -27,6 +27,8 @@ export const TOPICS = ["path-pol-federalism"];
 // voice reads when it differs from the text on screen (numbers spelt out). Facts here match the topic file and the
 // Plus page (free: 3 answer reviews a week, one mock a month, 15 Chotu turns a day; Plus: no limits, 100 turns).
 // 11 Dec 2026: a Memory tricks scene (tricks, after cards), so "eleven ways" became twelve; intro-2 and variety-1 changed.
+// 19 Dec 2026: the cover shows all twelve ways (Chotu was cut off at eleven) and every clip is the Maya 2 recording of
+// this script (made 11 Dec), so the voice says twelve and the Memory tricks scene speaks.
 // Refreshed 8 Dec 2026 to match the app: marks out of 10 on five parts and the Marks Back win-back (desk), the 108 labs
 // and one-minute Bites (variety, finale). Changed lines were re-recorded (desk-2, desk-h, variety-1, finale-1).
 
@@ -617,7 +619,7 @@ async function sIntro(body, tok) {
     h("div.sr-letter.top"), h("div.sr-letter.bot"),
     h("p.sr-kick", L(topic.data.title)),
     h("h1.sr-hero", { html: t("title") }),
-    h("div.sr-reel", t("trophies").slice(0, 11).map((n, i) => h("span", { style: { "--i": i } }, n)))));
+    h("div.sr-reel", t("trophies").slice(0, 12).map((n, i) => h("span", { style: { "--i": i } }, n)))));
   SFX.boom();
   await say("intro", 0, tok);
   await say("intro", 1, tok);
