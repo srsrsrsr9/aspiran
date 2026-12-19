@@ -46,7 +46,7 @@ def add(day, slot, channel, fmt, lang, title, body, target=SITE, notes=None):
 # --- Launch day: Mon 14 Dec (day 10) -------------------------------------------------------------------------------
 L_HI = (f"📢 सारे 48 UPSC optionals। हाँ, सारे।\n\n"
         f"Coaching apps एक optional अलग से बेचते हैं, {ELSE_HI} में एक।\n"
-        f"Aspiran पर सारे 48 हैं, 23 literature भी। अलग course ख़रीदने की ज़रूरत नहीं।\n\n"
+        f"Aspiran पर सारे 48 हैं, 23 literature भी। Notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n"
         f"✅ Geography, PSIR, Sociology: पूरा syllabus लिखा हुआ, {FULL} topics, हिंदी और English में\n"
         f"✅ हर topic: note, सवाल, answer का ढाँचा, recall cards\n"
         f"✅ Anthropology, History, Public Administration: notes आ गए, हर हफ़्ते और\n"
@@ -55,7 +55,7 @@ L_HI = (f"📢 सारे 48 UPSC optionals। हाँ, सारे।\n\n"
         f"अपना optional देखिए, फ़्री: {{link}}")
 L_EN = (f"All 48 UPSC optionals. Yes, all of them.\n\n"
         f"Coaching apps sell one optional at a time, {ELSE_EN} each.\n"
-        f"Aspiran has all 48, the 23 literatures too. No separate optional course to buy.\n\n"
+        f"Aspiran has all 48, the 23 literatures too. Read the notes free. Plus checks every answer you write on them.\n\n"
         f"✅ Geography, PSIR, Sociology: the whole syllabus written, {FULL} topics, Hindi and English\n"
         f"✅ Every topic: a note, questions, an answer frame, recall cards\n"
         f"✅ Anthropology, History, Public Administration: notes in, more every week\n"
@@ -71,7 +71,7 @@ add(10, "launch", "instagram", "carousel", "hi", "Optionals launch · Instagram 
 add(10, "launch", "facebook", "post", "hi", "Optionals launch · Facebook", L_HI)
 add(10, "launch", "linkedin", "post", "en", "Optionals launch · LinkedIn",
     f"A UPSC optional is two papers and 500 marks: twice any single GS paper. Yet most aspirants pay for it separately, {ELSE_EN} for one subject, and mostly in English.\n\n"
-    f"We think that's backwards. Aspiran now covers all 48 optionals, the 23 literatures included. Geography, PSIR and Sociology are written in full ({FULL} topics), every topic with a note, questions, an answer frame and recall cards, in Hindi and English. It comes with the free app.\n\n"
+    f"We think that's backwards. Aspiran now covers all 48 optionals, the 23 literatures included. Geography, PSIR and Sociology are written in full ({FULL} topics), every topic with a note, questions, an answer frame and recall cards, in Hindi and English. You read the notes free, and Plus checks every answer you write on them.\n\n"
     f"If you teach, mentor or know someone choosing an optional, this is for them: {{link}}")
 
 # --- Quora (day 12): honest answer to the "which optional / which coaching" question ------------------------------
@@ -92,10 +92,10 @@ for day, sub, en_name, hi_name in SPOT:
   qen, aen, qhi, ahi = recall(sub, *PICK[sub])
   tgt = f"https://aspiran.in/hi/optionals/{sub}/"
   hi_body = (f"📚 Optional: {hi_name}\n\nपूरा syllabus लिखा हुआ: {N[sub] - (1 if sub == 'geography' else 0)} topics, हिंदी और English में। "
-             f"Coaching में यही एक optional {ELSE_HI} का है। यहाँ फ़्री ऐप के साथ।\n\n"
+             f"Coaching में यही एक optional {ELSE_HI} का है। यहाँ notes फ़्री पढ़िए, और Plus उन पर लिखा हर answer check करता है।\n\n"
              f"❓ एक सवाल, notes से: {qhi}\n✅ जवाब (पहले ख़ुद सोचिए): {ahi}\n\nपूरा {hi_name} देखिए: {{link}}")
   en_body = (f"Optional: {en_name}\n\nThe whole syllabus, written: {N[sub] - (1 if sub == 'geography' else 0)} topics, Hindi and English. "
-             f"Coaching apps sell this one optional for {ELSE_EN}. Here it comes with the free app.\n\n"
+             f"Coaching apps sell this one optional for {ELSE_EN}. Read it free here, and Plus checks every answer you write on it.\n\n"
              f"One question from the notes: {qen}\nAnswer (think first): {aen}\n\nAll of {en_name}: {{link}}")
   add(day, sub, "whatsapp", "channel", "hi", f"Optional spotlight: {en_name} · WhatsApp", hi_body, tgt)
   add(day, sub, "telegram", "channel", "hi", f"Optional spotlight: {en_name} · Telegram", hi_body, tgt)
@@ -195,8 +195,8 @@ FACTS = [
    "Sociology का एक शब्द: anomie। Durkheim का शब्द, जब तेज़ बदलाव में समाज के नियम कमज़ोर या उलझे हो जाते हैं। Aspiran पर Sociology के सारे 74 topics लिखे हैं।"),
   (34, "lit", "Literature optional answers are normally written in that language. Check the current UPSC notification for the script rules before you pick one.",
    "Literature optional के answers आमतौर पर उसी भाषा में लिखे जाते हैं। चुनने से पहले UPSC notification में script के नियम ज़रूर देखिए।"),
-  (38, "price", "Coaching apps sell one optional for ₹7,500 to ₹21,000. On Aspiran, optional notes come with the free account. Not a Plus extra.",
-   "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर optional notes फ़्री account के साथ आते हैं। Plus वाली चीज़ नहीं।"),
+  (38, "price", "Coaching apps sell one optional for ₹7,500 to ₹21,000. On Aspiran you read the notes free, and Plus checks every optional answer you write, GS too, for ₹3,999 a year.",
+   "Coaching apps एक optional ₹7,500 से ₹21,000 में बेचते हैं। Aspiran पर notes फ़्री पढ़िए, और Plus आपका लिखा हर optional answer check करता है, GS भी, ₹3,999 साल में।"),
 ]
 for day, slot, en_t, hi_t in FACTS:
   add(day, f"fact-{slot}", "x", "post", "en", f"Optional fact: {slot} · X", en_t + "\n\n{link}")
